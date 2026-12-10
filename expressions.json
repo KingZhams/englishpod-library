@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 09:32",
+  "updated": "2026-12-10 09:41",
   "count": 294,
   "fields": [
     "en",
@@ -147,8 +147,8 @@
     {
       "en": "come down with sth",
       "zh": "患上（小病）",
-      "ex": "Every time the weather turns cold, I come down with a cold that lasts for two weeks.\n— You look awful. — I think I'm coming down with something.",
-      "zh_ex": "天气一转凉，我就要感冒一场，一感冒就是两个星期。\n— 你脸色好差。—— 我觉得自己好像要病倒了。",
+      "ex": "Every time the AC in our office blasts below twenty degrees, half the team seems to come down with a stubborn summer cold.\n— Ugh, you sound totally stuffed up today. — Tell me about it, I think I'm coming down with whatever's going around.",
+      "zh_ex": "每次办公室空调开到二十度以下，团队里总有一半人要染上顽固的夏季感冒。\n—— 唉，你今天听起来鼻音好重啊。—— 别提了，最近大家都在传感冒，我估计我也中招了。",
       "cat": "work_health"
     },
     {
@@ -245,8 +245,8 @@
     {
       "en": "If I were you, I would / wouldn't ...",
       "zh": "如果我是你，我会/不会…（给建议）",
-      "ex": "If I were you, I wouldn't sign the contract until you've had a lawyer look at it.\n— Should I tell her the truth? — If I were you, I would.",
-      "zh_ex": "我要是你，找律师看过合同之前就不会签字。\n— 我该告诉她实话吗？—— 我要是你，我就会说。",
+      "ex": "If I were you, I'd definitely read the fine print on that gym membership before handing over my bank card.\n— Do you think I should just accept their first offer? — Honestly, if I were you, I wouldn't say yes without sleeping on it first.",
+      "zh_ex": "我要是你，在交出银行卡之前，肯定先把健身房会员合同里那些小字看清楚。\n—— 你觉得我该直接答应他们的第一次报价吗？—— 说真的，我要是你，怎么也得先睡一晚想想再说，不会当场点头。",
       "cat": "stance"
     },
     {
@@ -273,8 +273,8 @@
     {
       "en": "I'm dying for sth / to do sth",
       "zh": "我特别想要…、超想做…",
-      "ex": "It's been raining all week, and I'm dying for a few hours of sunshine.\n— You look exhausted. — I'm dying for a cup of coffee.",
-      "zh_ex": "下了一整周的雨，我特别想晒几个小时太阳。\n— 你看起来累坏了。—— 我特别想来杯咖啡。",
+      "ex": "After sitting in front of a spreadsheet for five hours straight, I'm honestly dying for some fresh air and a proper hot meal.\n— Wait, did you skip lunch again? — Yeah, I was swamped all afternoon, and now I'm dying for a big bowl of spicy noodles.",
+      "zh_ex": "盯着电子表格连着坐了五个小时，我现在真想出去透口气，再好好吃顿热乎饭。\n—— 等等，你中午又没吃吗？—— 是啊，整个下午忙炸了，我现在超级想来一大碗辣面。",
       "cat": "emotion"
     },
     {
@@ -294,8 +294,8 @@
     {
       "en": "from scratch",
       "zh": "从零开始、白手起家",
-      "ex": "She baked the whole birthday cake from scratch, including the jam in the middle.\n— Did you buy this sauce? — No, I made it from scratch.",
-      "zh_ex": "那个生日蛋糕是她从零开始做的，连中间的果酱都是自己熬的。\n— 这个酱是买的吗？—— 不是，我自己从头做的。",
+      "ex": "Since we moved into a flat with a decent oven, my roommate has been baking sourdough bread from scratch every single Sunday.\n— Wait, you didn't buy this tiramisu from that Italian bakery? — Nope, I made the whole thing from scratch this morning.",
+      "zh_ex": "自从搬进带大烤箱的公寓后，我室友每个周日都从头揉面烤欧包。\n—— 等等，这个提拉米苏难道不是从那家意大利烘焙坊买的？—— 不是呀，今天一早我从零开始自己做的。",
       "cat": "phrasal"
     },
     {
@@ -308,8 +308,8 @@
     {
       "en": "on the way",
       "zh": "在路上；即将到来",
-      "ex": "I'll grab some bread on the way home, so don't bother going out again.\n— Where are you? — On the way, about ten minutes out.",
-      "zh_ex": "我回家路上顺路买点面包，你就不用再跑一趟了。\n— 你到哪儿了？—— 在路上，大概还有十分钟。",
+      "ex": "I'll pick up some fresh dumplings on my way back from the subway, so don't bother starting dinner yet.\n— Hey, did you leave work already? — Yeah, I'm on the way right now—traffic's super light, so I should be back in ten minutes.",
+      "zh_ex": "我从地铁回来的路上顺便买点现包饺子，你先别忙活晚饭了。\n—— 嗨，你下班出发了吗？—— 嗯，正在路上了，这会儿不堵车，大概十分钟就到家。",
       "cat": "life"
     },
     {
@@ -581,8 +581,8 @@
     {
       "en": "all set",
       "zh": "都准备好了、可以开始了（be all set to do sth 准备好做某事）",
-      "ex": "We've packed the car, booked the hotel and charged the camera, so we're all set.\n— Are you ready to go? — All set, just grab the keys.",
-      "zh_ex": "车装好了、酒店订好了、相机充好电了，咱们万事俱备。\n— 可以出发了吗？—— 都准备好了，带上钥匙就行。",
+      "ex": "We've packed the cooler, downloaded the offline trail map, and filled up the tank, so we're all set for the road trip tomorrow.\n— Should I still run out to grab extra batteries? — No need, I checked everything twice last night—we're all set to head out.",
+      "zh_ex": "冰桶装好了，离线徒步地图下好了，油也加满了，明天自驾游咱们万事俱备。\n—— 我还需要出去多买几节备用电池吗？—— 不用啦，昨晚我都核对两遍了，咱们随时能出发。",
       "cat": "plan"
     },
     {
@@ -616,8 +616,8 @@
     {
       "en": "How are you doing? / How was your day?",
       "zh": "你最近怎么样 / 你今天过得怎么样（日常问候寒暄）",
-      "ex": "He always asks how my day was before talking about his own, which is why I like him.\n— How was your day? — Long, but better now that I'm home.",
-      "zh_ex": "他总是先问我今天过得怎么样，再讲自己的事，所以我喜欢他。\n— 今天过得怎么样？—— 很长，不过现在到家了就好。",
+      "ex": "Our barista always asks how my day is going before taking my order, which weirdly makes Monday mornings feel much less brutal.\n— Hey! Long time no see—how are you doing lately? — Pretty good actually, though how was your day with that big client pitch?",
+      "zh_ex": "我们楼下那家咖啡师每次点单前都会先问我今天过得怎么样，说来奇怪，周一早上的痛苦都少了一半。\n—— 嗨！好久不见，你最近怎么样？—— 还挺好的，你今天给大客户做提案，一整天下来还好吗？",
       "cat": "greet"
     },
     {
@@ -644,15 +644,15 @@
     {
       "en": "act up",
       "zh": "出毛病、闹脾气（机器/身体部位不受控地犯毛病；也指人闹情绪）",
-      "ex": "My phone has been acting up all morning and keeps turning itself off.\n— Is the printer working? — No, it's acting up again.",
-      "zh_ex": "我的手机闹了一早上，一直自己关机。\n— 打印机能用吗？—— 不行，又犯毛病了。",
+      "ex": "My laptop fan has been acting up all week and starts sounding like a jet engine whenever I open more than five tabs.\n— Hey, why'd you stop printing the handouts? — Ugh, the office printer is acting up again and keeps chewing up the paper.",
+      "zh_ex": "我的笔记本风扇这一整周都在犯毛病，只要多开几个网页就响得跟飞机引擎似的。\n—— 哎，怎么不接着打印讲义了？—— 别提了，办公室打印机又闹脾气了，老是卡纸咬纸。",
       "cat": "phrasal"
     },
     {
       "en": "be right up / I'll be right up",
       "zh": "我马上上来、马上到（be right up / down / over 表示「马上到某处」；right up there 另指数一数二）",
-      "ex": "I'll be right up once I've finished washing the dishes.\n— Are you coming? — I'll be right up, just give me a minute.",
-      "zh_ex": "我把碗刷完马上上来。\n— 你过来吗？—— 马上就到，再给我一分钟。",
+      "ex": "Leave the front door unlocked for me—I just parked the scooter downstairs and I'll be right up with the groceries.\n— Hey, dinner's getting cold and everyone's waiting at the table! — I'll be right up, I'm just grabbing the parcel from the locker.",
+      "zh_ex": "门给我留条缝别反锁——我刚把小电驴停楼下，拎着菜马上就上来。\n—— 喂，饭菜都要凉了，大家都在桌边等你呢！—— 马上上来，我顺手在丰巢柜取个快递。",
       "cat": "greet"
     },
     {
@@ -672,8 +672,8 @@
     {
       "en": "slip my mind",
       "zh": "（事情）从脑子里溜走了、我一时忘了（It slipped my mind.）",
-      "ex": "I was supposed to call the plumber, but it completely slipped my mind until the water was everywhere.\n— Did you book the table? — Sorry, it slipped my mind.",
-      "zh_ex": "我本该给水管工打电话的，但完全忘了，直到水漫出来才想起来。\n— 你订位子了吗？—— 抱歉，我忘了。",
+      "ex": "I meant to pay the electricity bill right after breakfast, but it completely slipped my mind until the power flickered off at night.\n— Wait, didn't you say you'd pick up grandma's prescription today? — Oh no, it totally slipped my mind—let me run over before they close!",
+      "zh_ex": "我本来早饭后就打算把电费交了，结果彻底忘在脑后，直到晚上突然跳闸断电才想起来。\n—— 等等，你今天不是说要去帮奶奶拿药吗？—— 糟了，完全从脑子里溜走了——我趁药店还没关门赶紧跑一趟！",
       "cat": "phrasal"
     },
     {
@@ -707,8 +707,8 @@
     {
       "en": "keep it down",
       "zh": "小声点、安静点（Keep it down! 叫人把音量降下来）",
-      "ex": "Could you keep it down? The neighbors have a baby and the walls are thin.\n— The music's too loud. — Sorry, I'll keep it down.",
-      "zh_ex": "能小声点吗？邻居家有婴儿，墙又薄。\n— 音乐太吵了。—— 抱歉，我调小点。",
+      "ex": "Could you please keep it down in the hallway after eleven? The walls here are paper-thin and my kid wakes up at the tiniest sound.\n— Guys, keep it down a notch—the neighbor just knocked on the wall again. — Oh, sorry! We didn't realize the speaker was still turned up.",
+      "zh_ex": "十一点以后在走廊能小声点吗？这楼墙薄得像纸一样，一点动静孩子就醒。\n—— 伙计们，动静小一点，隔壁刚又敲墙抗议了。—— 哎呀抱歉！没注意音响音量还开着呢。",
       "cat": "greet"
     },
     {
@@ -728,8 +728,8 @@
     {
       "en": "switch it off",
       "zh": "把它关掉（英式多用 switch off，美式多用 turn off）",
-      "ex": "Could you switch it off before you leave? The standby light keeps me awake.\n— The TV's still on. — I'll switch it off in a minute.",
-      "zh_ex": "你走之前把它关掉好吗？待机灯亮着我睡不着。\n— 电视还开着呢。—— 我一会儿就关。",
+      "ex": "Could you remember to switch the air purifier off before leaving the studio so it doesn't buzz away all weekend for nothing?\n— Wait, did anyone remember to switch off the space heater in the spare room? — Relax, I switched it off right before I locked up.",
+      "zh_ex": "出门离开工作室前能顺手把空气净化器关掉吗，免得它白白嗡嗡响一整个周末。\n—— 等等，有人记得关掉次卧的小太阳取暖器吗？—— 放心吧，我锁门前刚顺手给关了。",
       "cat": "phrasal"
     },
     {
@@ -742,8 +742,8 @@
     {
       "en": "can't hear a thing",
       "zh": "什么都听不见、一点儿也听不到（not ... a thing 表强调否定）",
-      "ex": "The signal in this building is terrible and I can't hear a thing on the phone.\n— Is the audio working? — No, I can't hear a thing.",
-      "zh_ex": "这栋楼信号很差，打电话什么都听不清。\n— 声音正常吗？—— 不行，我什么都听不见。",
+      "ex": "The café near the station plays music so loudly that I couldn't hear a thing my friend was saying across the tiny table.\n— Hey, can you hear me now that I walked out onto the balcony? — Honestly, barely—the wind's crazy and I still can't hear a thing.",
+      "zh_ex": "车站旁那家咖啡馆音乐震天响，隔着那么小的桌子，朋友说啥我愣是一句也没听清。\n—— 喂，我走到阳台上，现在能听见我说话了吗？—— 说实话几乎听不见，风太大了，我还是什么都听不清。",
       "cat": "life"
     },
     {
@@ -770,8 +770,8 @@
     {
       "en": "be here any minute",
       "zh": "马上就到、随时会到（any minute 随时、随时可能）",
-      "ex": "Sit tight, the plumber said he'd be here any minute, and that was forty minutes ago.\n— Is the taxi close? — It should be here any minute.",
-      "zh_ex": "稍等，水管工说他马上就到——那已经是四十分钟前的事了。\n— 出租车近了吗？—— 应该随时就到。",
+      "ex": "Don't start unpacking yet—the delivery guy just texted saying he'd be here any minute with the rest of our furniture.\n— Should I run downstairs to grab a quick coffee before the meeting starts? — Better not, the client's already in the lobby and will be here any minute.",
+      "zh_ex": "先别急着拆箱——送货师傅刚发消息说几分钟就到，剩下的家具马上送上来。\n—— 开会前我要不要跑下楼买杯咖啡？—— 最好别去了，客户已经到大堂了，随时就上来。",
       "cat": "plan"
     },
     {
@@ -784,8 +784,8 @@
     {
       "en": "It'll never fly.",
       "zh": "这行不通、根本没人买账（fly 口语指「行得通、被接受」）",
-      "ex": "A plan that expensive will never fly with the finance team.\n— I'm going to suggest we all work Saturdays. — It'll never fly.",
-      "zh_ex": "这么贵的方案，财务那边根本不会买账。\n— 我打算建议大家周六也上班。—— 这行不通的。",
+      "ex": "Suggesting that everyone skip lunch to hit the quarterly target will never fly with this team, especially after last month's crunch.\n— What if we ask guests to pay fifty yuan just to attend the opening party? — Forget it, that'll never fly—nobody's going to pay to walk into a store.",
+      "zh_ex": "提议让大家不吃午饭来赶季度目标，在我们团队根本行不通，尤其是上个月才刚连续加班过。\n—— 要是我们让来参加开业派对的客人交五十块入场费呢？—— 省省吧，这根本没人买账，谁会花钱逛商店啊。",
       "cat": "stance"
     },
     {
@@ -868,8 +868,8 @@
     {
       "en": "You'll never guess what I saw / heard.",
       "zh": "你绝对猜不到我看见了/听说了什么（开场吊胃口）",
-      "ex": "You'll never guess what I saw on the way to work: a man walking a goat down the main street.\n— You'll never guess what I heard. — What? Tell me.",
-      "zh_ex": "你绝对猜不到我上班路上看见了什么：一个男人牵着山羊走在主干道上。\n— 你绝对猜不到我听说了什么。—— 什么？快说。",
+      "ex": "You'll never guess what I saw on the subway this morning: a guy calmly peeling a whole durian in the corner seat like it was an apple.\n— Hey, sit down—you'll never guess what I just heard about the old bakery! — Wait, what happened? Don't leave me hanging, tell me already!",
+      "zh_ex": "你绝对猜不到我今天早高峰在地铁上看见啥了：有个哥们儿淡定地坐在角落剥一整个榴莲，跟啃苹果似的。\n—— 哎，快坐下——你绝对猜不到我刚听说那家老面包店怎么了！—— 啥情况？别卖关子了，快说！",
       "cat": "greet"
     },
     {
@@ -896,8 +896,8 @@
     {
       "en": "I'm sick of sth",
       "zh": "我烦透了…、厌倦了（同义：tired of / fed up with）",
-      "ex": "I'm sick of finding other people's dishes in the sink every single morning.\n— Another delay? — I'm sick of hearing the same excuse.",
-      "zh_ex": "我烦透了每天早上都在水槽里看见别人的碗。\n— 又延误了？—— 我听腻了这套借口。",
+      "ex": "After eating delivery bento boxes five nights in a row during finals week, I'm completely sick of plastic-tasting broccoli and cold rice.\n— Hey, want to grab burgers from that place downstairs again? — Ugh, pass—I'm honestly sick of greasy fast food lately, let's get soup.",
+      "zh_ex": "期末周连着五个晚上吃外卖盒饭，我现在真是烦透了那股塑料味的西兰花和冷米饭。\n—— 嗨，晚饭还要去楼下那家再吃汉堡吗？—— 算了吧，最近吃油腻快餐我都吃吐了，咱们去喝点热汤吧。",
       "cat": "emotion"
     },
     {
@@ -910,15 +910,15 @@
     {
       "en": "(not) really into sth",
       "zh": "很感兴趣 / 不太感兴趣（be (not) really into sth；not really into = 不太感冒，礼貌推辞时常用）",
-      "ex": "I'm not really into horror films, but I'll watch one if my friends insist.\n— What do you do at weekends? — I'm really into hiking at the moment.",
-      "zh_ex": "",
+      "ex": "I'm not really into crowded music festivals anymore, so I'd much rather stay in on a Friday night and cook something slow with friends.\n— Wait, didn't you buy passes for that midnight comedy show? — Honestly, I'm not really into stand-up, though my partner is super into it.",
+      "zh_ex": "我现在对人挤人的音乐节不太感冒了，宁愿周五晚上待在家里跟朋友慢慢做顿饭吃。\n—— 哎，你不是买了那场午夜脱口秀的票吗？—— 说实话我不太感兴趣，不过我对象特别喜欢。",
       "cat": "emotion"
     },
     {
       "en": "It comes down to ...",
       "zh": "归根结底是…、说到底取决于…",
-      "ex": "In the end, it comes down to whether we can afford the rent or not.\n— Why did they choose him? — It comes down to experience.",
-      "zh_ex": "说到底，就取决于我们付不付得起这份房租。\n— 为什么最后选了他？—— 归根结底还是看经验。",
+      "ex": "When you compare two decent laptops at the same price, it really just comes down to battery life and how heavy it feels in your backpack.\n— Why did you pick the smaller apartment over the bright one? — At the end of the day, it comes down to cutting twenty minutes off my morning commute.",
+      "zh_ex": "挑两台价位差不多的好电脑，说到底还是看续航顶不顶、塞进书包里沉不沉。\n—— 为什么最后选了小的那套，没选采光好的？—— 归根结底还是因为每天早上能少通勤二十分钟。",
       "cat": "stance"
     },
     {
@@ -959,22 +959,22 @@
     {
       "en": "take time off",
       "zh": "休假、腾出时间休息（比表内第 20 行 take the day off 更宽泛，可指一段时间）",
-      "ex": "You should take some time off; you've been working weekends since the summer.\n— Are you free next week? — I'm taking time off, so yes.",
-      "zh_ex": "你该休几天假了，从夏天开始你每个周末都在加班。\n— 你下周有空吗？—— 我在休假，所以有空。",
+      "ex": "After pulling two straight weeks of late nights before the product launch, my manager basically forced me to take a few days off.\n— Hey, any chance we can grab lunch next Wednesday? — Actually, I'm taking some time off to visit my parents up north, how about the week after?",
+      "zh_ex": "产品上线前连着熬了两个星期大夜，老板简直是逼着我赶紧休几天假。\n—— 哎，下周三方便一起吃个午饭不？—— 其实我下周请假回北方看爸妈了，再下周行不行？",
       "cat": "work_health"
     },
     {
       "en": "be short for ...",
       "zh": "是…的简称（和表内第 126 行 be short on 完全不同：一个指简称，一个指缺少）",
-      "ex": "I only found out last year that Ben is short for Benjamin.\n— What's fridge short for? — It's short for refrigerator.",
-      "zh_ex": "我去年才知道 Ben 是 Benjamin 的简称。\n— fridge 是什么的简称？—— 是 refrigerator 的简称。",
+      "ex": "Even after living in Melbourne for two years, it still cracks me up that \"arvo\" is just Aussie slang that's short for \"afternoon.\"\n— Wait, what's \"BYO\" short for on this restaurant's window? — It's short for \"bring your own,\" meaning you can carry your own bottle of wine in.",
+      "zh_ex": "哪怕在墨尔本住了两年，听到“arvo”居然只是澳洲人对“afternoon（下午）”的简称，我还是觉得挺逗。\n—— 等等，餐厅窗户上贴的“BYO”是什么的简称啊？—— 就是“bring your own（自带酒水）”的简称，意思是可以自己带瓶红酒进去喝。",
       "cat": "stance"
     },
     {
       "en": "pull over",
       "zh": "把车靠边停、靠边停车（司机把车停到路边）",
-      "ex": "Pull over at the next station; I need to check the map before we end up on the motorway again.\n— Can you stop here? — I'll pull over just after the lights.",
-      "zh_ex": "下一个路口靠边停吧，我得查一下地图，不然又要上高速了。\n— 能在这儿停一下吗？—— 过了红绿灯我就靠边。",
+      "ex": "I noticed a strange rattling sound under the hood, so I pulled over into the nearest rest stop to check if a tire was going flat.\n— Could you pull over right past that bakery so I can hop out? — Sure thing, let me put my blinker on and pull over by the bus bay.",
+      "zh_ex": "我听见引擎盖底下有阵怪响，赶紧靠边停进最近的服务区，看看是不是轮胎漏气了。\n—— 过了前面那家面包店能靠边停一下让我下车吗？—— 没问题，我打个转向灯靠公交港湾停。",
       "cat": "life"
     },
     {
@@ -994,8 +994,8 @@
     {
       "en": "pickup code",
       "zh": "取件码（取快递报的那串数字）",
-      "ex": "Show them your pickup code at the counter and they'll hand the parcel over.\n— Do I need my ID? — Just the pickup code is enough.",
-      "zh_ex": "到柜台出示取件码，他们就会把包裹给你。\n— 需要身份证吗？—— 只要取件码就够了。",
+      "ex": "I accidentally deleted the text message with my pickup code, so I had to scroll through the shopping app while a whole line waited behind me.\n— Hey, could you grab my parcel from the locker on your way up? — Sure, just screenshot the pickup code and send it over so the door pops open.",
+      "zh_ex": "我手滑把带取件码的短信删了，背后排着一长队人，害我尴尬地翻半天购物软件。\n—— 哎，你上楼的时候能顺便帮我在快递柜拿一下包裹吗？—— 行啊，把取件码截图发我，扫一下柜门就弹开了。",
       "cat": "life"
     },
     {
@@ -1036,8 +1036,8 @@
     {
       "en": "no wonder",
       "zh": "难怪、怪不得（It's no wonder (that) ... = …一点也不奇怪）",
-      "ex": "No wonder you're tired; you've been up since five and haven't eaten since breakfast.\n— The shop's closed. — No wonder, it's a public holiday.",
-      "zh_ex": "难怪你这么累，早上五点就起，早饭之后一直没吃东西。\n— 店没开。—— 难怪，今天是公共假期。",
+      "ex": "You skipped dinner and only slept four hours before an eight-hour road trip—no wonder you looked ready to pass out by noon.\n— Wait, why's the whole street blocked off on a Tuesday morning? — Oh, no wonder—look at the banners, they're filming a street scene for a movie.",
+      "zh_ex": "八小时长途自驾前你晚饭不吃、只睡四个钟头——难怪到中午看你都要晕过去了。\n—— 等等，周二一大早整条街怎么封起来了？—— 哦，怪不得呢，你看那些横幅，剧组在这儿拍外景呢。",
       "cat": "stance"
     },
     {
@@ -1057,8 +1057,8 @@
     {
       "en": "show up",
       "zh": "露面、到场（常指迟到或意外出现）",
-      "ex": "He showed up an hour late with no explanation and acted like nothing had happened.\n— Is everyone coming? — Half of them didn't show up.",
-      "zh_ex": "他迟到一个小时，什么解释都没有，还装作没事。\n— 人都到齐了吗？—— 一半人没来。",
+      "ex": "Half the guests showed up forty minutes late because of the sudden downpour, so we didn't even cut the cake until nearly nine.\n— Wait, did Marcus ever show up for the rehearsal yesterday? — Yeah, right at the very end with iced coffee for everyone, trying to play it cool.",
+      "zh_ex": "因为突然下暴雨，一半客人都晚了四十分钟才到场，我们快九点才切上蛋糕。\n—— 对了，昨天排练 Marcus 最后露面了吗？—— 来了，卡着结束点才拎着冰咖啡给大伙儿赔笑呢。",
       "cat": "phrasal"
     },
     {
@@ -1071,8 +1071,8 @@
     {
       "en": "lose track of time",
       "zh": "忘了时间、不知不觉过了很久（多指太投入或太放松而没注意时间）",
-      "ex": "I lost track of time in the bookstore and missed the last bus home.\n— You're late! — Sorry, I lost track of time at the gym.",
-      "zh_ex": "我在书店里忘了时间，错过了末班车。\n— 你迟到了！—— 抱歉，在健身房忘了时间。",
+      "ex": "Once I put my headphones on and start editing travel photos, I completely lose track of time until my stomach starts growling at midnight.\n— Hey, where have you been? Dinner was at seven! — Oh man, I'm so sorry—I got sucked into an old documentary and completely lost track of time.",
+      "zh_ex": "我只要戴上耳机开始修旅行照片，就会彻底忘了时间，直到半夜肚子咕咕叫才回过神。\n—— 喂，你跑哪儿去了？七点就开饭了！—— 哎呀对不住——看一部老纪录片看入迷了，完全没留意几点。",
       "cat": "plan"
     },
     {
@@ -1092,15 +1092,15 @@
     {
       "en": "split the bill",
       "zh": "分摊账单、各付各的（也作 split the check；「AA 制」还可说 go Dutch）",
-      "ex": "Let's split the bill; it's easier than working out who had what.\n— Do you want me to pay? — No, let's split it.",
-      "zh_ex": "咱们平摊吧，算谁吃了什么太麻烦。\n— 我来付？—— 不用，平摊。",
+      "ex": "When a huge group goes out for hotpot and everyone orders extra drinks, it's way easier to just split the bill evenly at the end.\n— Hold on, let me figure out how much my salad and tea came to. — Oh, don't stress over the math—let's just split the bill and tap our phones.",
+      "zh_ex": "一大群人出去吃火锅还各自加饮料，最后直接平摊账单比一点点算省心多了。\n—— 等等，我算算我那份沙拉和茶一共多少钱。—— 哎呀别费劲算了，咱们直接均摊手机扫一下吧。",
       "cat": "life"
     },
     {
       "en": "I'm just browsing.",
       "zh": "我只是随便看看（店员问 Can I help you? 时的标准回答；也说 Just looking.）",
-      "ex": "I walked into the shop planning to buy nothing, and when the assistant asked, I said I was just browsing.\n— Can I help you find anything? — I'm just browsing, thanks.",
-      "zh_ex": "我本来进店什么都不想买，店员一问，我就说随便看看。\n— 需要帮忙找什么吗？—— 我就随便看看，谢谢。",
+      "ex": "Whenever a salesperson follows three steps behind me in a clothing store, I immediately freeze up and mutter that I'm just browsing.\n— Hi there, welcome in! Looking for any gift in particular today? — Oh, I'm just browsing for now, thanks—I'll wave you over if I need a size!",
+      "zh_ex": "每次在服装店里有导购紧跟在我身后三步，我就立刻浑身不自在，赶忙小声说我就随便看看。\n—— 您好欢迎光临！今天想找什么礼物还是特定款式吗？—— 谢谢，我先随便转转，需要试尺码再喊您！",
       "cat": "life"
     },
     {
@@ -1134,8 +1134,8 @@
     {
       "en": "be under the weather",
       "zh": "身体不太舒服、有点难受（多指小病，常说 feel / be feeling under the weather）",
-      "ex": "I'm feeling a bit under the weather today, so I'm going to skip the gym and stay in.\n— You sound rough. — Yeah, I'm a bit under the weather.",
-      "zh_ex": "我今天有点不舒服，健身房就不去了，在家待着。\n— 你声音听着不对。—— 是有点不舒服。",
+      "ex": "I've been feeling a bit under the weather since yesterday afternoon, so I cancelled Friday's hotpot and spent the evening drinking ginger tea.\n— Wait, aren't you coming out for karaoke with the team tonight? — Honestly, I'm a bit under the weather, so I'd better head straight home and crash early.",
+      "zh_ex": "从昨天下午起我人就有点蔫、不大舒服，所以推掉了周五的火锅局，晚上老实在家喝姜茶。\n—— 哎，今晚团队去唱 K 你真不来了？—— 说实话今天身体有点发沉不舒服，我还是早点回家躺着吧。",
       "cat": "work_health"
     },
     {
@@ -1169,15 +1169,15 @@
     {
       "en": "toss-up",
       "zh": "五五开、很难说哪个更好（It's a toss-up between A and B）",
-      "ex": "It's a toss-up between the two apartments; one is closer, the other is cheaper.\n— Which team will win? — Honestly, it's a toss-up.",
-      "zh_ex": "这两套公寓五五开，一套近一套便宜。\n— 哪队会赢？—— 说实话，说不准。",
+      "ex": "Choosing between the seaside café and the rooftop noodle spot is always a tough toss-up for us whenever out-of-town friends visit.\n— So are we getting the grey sofa or the oatmeal one for the living room? — Honestly, it's a total toss-up—both look cozy, maybe pick whichever ships faster.",
+      "zh_ex": "每次外地朋友来玩，去海边咖啡馆还是楼顶小面馆，对我们来说永远是个五五开的选择题。\n—— 那客厅到底买灰沙发还是燕麦色那款？—— 真不好选，两个看着都舒服，要不谁发货快买谁吧。",
       "cat": "plan"
     },
     {
       "en": "call it a night",
       "zh": "今晚就到这儿吧（call it a day 的晚上版，多用于聚会或加班收尾）",
-      "ex": "It's nearly midnight, so let's call it a night and clean up in the morning.\n— One more game? — No, let's call it a night.",
-      "zh_ex": "快十二点了，今晚就到这儿吧，明早再收拾。\n— 再来一局？—— 不玩了，今晚到此为止。",
+      "ex": "My eyes have been blurring at this screen since nine in the morning, so let's call it a night and tackle the last chart with fresh eyes tomorrow.\n— Come on, just one more round of Mario Kart before everyone heads home! — No way, it's past midnight and I have an eight a.m. train—let's call it a night.",
+      "zh_ex": "从早上九点盯屏幕盯到现在眼睛都花了，今晚就到这儿吧，明天精神好了再收拾最后那张图。\n—— 来嘛，走之前咱们最后再飙一局马里奥赛车！—— 饶了我吧，都过零点了明早八点还得赶高铁，今天就散了吧。",
       "cat": "work_health"
     },
     {
@@ -1190,8 +1190,8 @@
     {
       "en": "rule out",
       "zh": "排除（可能性/原因）、排除…的嫌疑（rule out sth / rule sb out；反义为 rule in）",
-      "ex": "The doctor ruled out anything serious and told me to rest for a couple of days.\n— Could it be the wiring? — We can't rule that out yet.",
-      "zh_ex": "医生排除了严重问题，让我休息几天。\n— 会不会是线路问题？—— 还不能排除。",
+      "ex": "The mechanic checked the battery and starter motor first to rule out anything expensive before blaming the frozen winter weather.\n— Wait, could that loud noise be coming from our washing machine downstairs? — We can't rule that out yet, though it honestly sounds more like someone moving furniture.",
+      "zh_ex": "修车师傅先检查了电瓶和起动机，先把花大钱的大毛病排除掉，才确定是冬天冻着了。\n—— 等等，这么大的动静会不会是楼下咱家洗衣机发出来的？—— 暂时不能完全排除，但听着更像谁在挪家具。",
       "cat": "plan"
     },
     {
@@ -1218,8 +1218,8 @@
     {
       "en": "let sb down",
       "zh": "让某人失望、辜负（另义「把某人扶下来」，看语境）",
-      "ex": "I promised to help him move, and I'm not going to let him down at the last minute.\n— Can you keep a secret? — Of course, I won't let you down.",
-      "zh_ex": "我答应帮他搬家，不会在最后一刻放他鸽子。\n— 你能保密吗？—— 当然，我不会让你失望。",
+      "ex": "I'd feel awful letting my friend down on moving day after he already rented the van and bought pizza for everyone.\n— Are you sure you'll have the slides finished before Monday's pitch? — Relax, I already blocked off Sunday afternoon—I won't let you down.",
+      "zh_ex": "朋友搬家连货车都租好了、披萨都买齐了，我要是临时掉链子让他失望，心里真过不去。\n—— 周一提案前你确定能把幻灯片搞定吧？—— 放心吧，我周日下午全空出来了，肯定不掉链子。",
       "cat": "phrasal"
     },
     {
@@ -1232,8 +1232,8 @@
     {
       "en": "a bargain",
       "zh": "便宜货、划得来的东西（名词，重音在前；a real bargain = 真划算）",
-      "ex": "The coat was reduced to a third of its price, so it was a real bargain.\n— Was it expensive? — Not at all, it was a bargain.",
-      "zh_ex": "那件外套降到原价三分之一，真是捡到便宜。\n— 贵吗？—— 一点都不贵，超划算。",
+      "ex": "I picked up this wool winter coat at the end-of-season clearance for less than half price—it was an absolute bargain.\n— Wait, you got both concert tickets for under three hundred yuan? — Right? When my coworker couldn't go, she offered them at a real bargain.",
+      "zh_ex": "这件羊毛大衣是我在换季清仓时不到半价淘到的，简直捡了个大便宜。\n—— 等等，两张演唱会门票你不到三百块就拿下了？—— 是吧！我同事临时去不了，超划算转给我的。",
       "cat": "life"
     },
     {
@@ -1274,8 +1274,8 @@
     {
       "en": "pricey",
       "zh": "贵、价格偏高（口语，比 expensive 轻，略带调侃）",
-      "ex": "The restaurant is lovely, but it's a bit pricey for a weekday dinner.\n— How much was the coffee? — Too much, this area is pricey.",
-      "zh_ex": "餐厅很不错，但按工作日晚餐来说有点贵。\n— 咖啡多少钱？—— 太贵了，这一带价格高。",
+      "ex": "That neighborhood bakery makes flaky croissants to die for, though five bucks for a tiny pastry is definitely a bit pricey for every morning.\n— Hey, want to try that new rooftop bistro near the river tonight? — Looks gorgeous, though the menu's a bit pricey—maybe save it for payday?",
+      "zh_ex": "小区那家面包房做的牛角包酥到掉渣，就是小小一个卖五美元，天天当早饭实在有点肉疼。\n—— 嗨，今晚要不要去河边新开的那家露台小馆试试？—— 看着确实漂亮，就是菜价小贵，要不留着发工资再去？",
       "cat": "life"
     },
     {
@@ -1337,15 +1337,15 @@
     {
       "en": "be broke",
       "zh": "没钱、身无分文（口语；go broke = 破产。原写法 I'm broke 保留意思，统一成词典形）",
-      "ex": "I'd love to join you for dinner, but I'm completely broke until payday.\n— Can you lend me fifty? — Sorry, I'm broke too.",
-      "zh_ex": "我很想去赴晚餐，但发工资前我实在身无分文。\n— 能借我五十吗？—— 抱歉，我也没钱。",
+      "ex": "Between paying my annual rent deposit and fixing my bike, I'm flat broke until next Friday's paycheck finally hits my account.\n— Hey, want to split a cab back across town instead of waiting for the night bus? — Honestly, I'm kind of broke this week, so I don't mind taking the bus.",
+      "zh_ex": "又是交年付房租押金又是修车，在下周五发工资进账前，我彻底口袋空空了。\n—— 哎，要不要拼个出租车跨城回去，别傻等夜班公交了？—— 说实话这周我手头有点紧，坐公交也挺好。",
       "cat": "life"
     },
     {
       "en": "hit sb hard",
       "zh": "对某人打击很大（钱、情绪、坏消息都可用；原写 Hit me pretty hard 的 pretty 是「相当」）",
-      "ex": "The repair bill hit me pretty hard, so I'm cycling to work for the rest of the month.\n— You seem down. — The news hit me harder than I expected.",
-      "zh_ex": "修车账单给我的打击挺大，这个月剩下的日子我都骑车上班。\n— 你看起来很低落。—— 这个消息比我想象的更沉重。",
+      "ex": "Getting hit with a two-thousand-yuan dental bill right before the holiday really hit me hard and wiped out my whole travel budget.\n— You've been awfully quiet all morning—everything okay? — Yeah, sorry, hearing that our favorite café is closing next week hit me harder than I expected.",
+      "zh_ex": "节前突然来一张两千块的牙科账单，对我打击真挺大的，把我的旅游预算全掏空了。\n—— 你一早上都不怎么说话，没事吧？—— 嗯没事，就是听说咱们最爱去的那家咖啡馆下周要关门，心里比想的还难受。",
       "cat": "emotion"
     },
     {
@@ -1358,15 +1358,15 @@
     {
       "en": "knock sb/sth over",
       "zh": "把…撞倒、碰翻（也指开车撞倒人）",
-      "ex": "I knocked over a whole display of bottles in the shop and had to help clean it up.\n— What was that noise? — I knocked over the coffee cup again.",
-      "zh_ex": "我在店里把一整排瓶子碰倒了，还得帮忙收拾。\n— 刚才什么声音？—— 我又把咖啡杯碰翻了。",
+      "ex": "Our golden retriever got so excited chasing a squirrel in the park that he nearly knocked a toddler over on the grass.\n— Hey, what was that crash in the kitchen just now? — Nothing bad, I turned around too fast and accidentally knocked over your giant water bottle.",
+      "zh_ex": "我们家金毛在公园追松鼠追疯了，差点在草坪上把一个学步的小朋友扑倒。\n—— 喂，刚才厨房里“哐当”一声怎么了？—— 没事没事，我转身太猛，不小心把你的大水壶碰倒了。",
       "cat": "phrasal"
     },
     {
       "en": "What a coincidence!",
       "zh": "太巧了！（感叹句，用于碰到巧合时）",
-      "ex": "What a coincidence — I was just thinking about you when you called.\n— I'm from Nanjing too. — What a coincidence!",
-      "zh_ex": "太巧了——你打来电话时我正好在想你的事。\n— 我也是南京人。—— 太巧了！",
+      "ex": "What a coincidence—we spent ten years living just two blocks apart back home and ended up sitting right across from each other on a flight to London!\n— No way, you're heading to Chengdu this Friday on the morning train too? — What a coincidence! Let's check our seat numbers and swap if we're close.",
+      "zh_ex": "这也太巧了吧——在老家隔着两条街住了十年没碰上，结果飞伦敦的航班上居然正好坐对面！\n—— 不会吧，你也这周五坐早班高铁去成都？—— 太巧了！看看咱俩车厢座位号，离得近可以凑一块。",
       "cat": "greet"
     },
     {
@@ -1386,8 +1386,8 @@
     {
       "en": "step on it",
       "zh": "踩油门；快点、赶紧（口语催人加快，开车场景最常见）",
-      "ex": "We're going to miss the train, so step on it if you can.\n— Can you get me there by nine? — Sure, I'll step on it.",
-      "zh_ex": "我们要赶不上火车了，你能踩油门就踩。\n— 九点前能送我到吗？—— 可以，我踩油门赶过去。",
+      "ex": "The boarding gate closes in twelve minutes and we still have to clear security, so tell the driver to step on it if it's safe!\n— Hey, any chance we'll catch the start of the wedding before noon? — Hop in—if I step on it through the tunnel, we should make it with ten minutes to spare.",
+      "zh_ex": "还有十二分钟就关登机口了，咱们还没过安检呢，赶紧跟司机说安全的前提下开快点！\n—— 哎，十二点前还能赶上婚礼开场吗？—— 快上车——穿过前面隧道我踩脚油门赶过去，应该还能富余十分钟。",
       "cat": "life"
     },
     {
@@ -1400,15 +1400,15 @@
     {
       "en": "Are you nuts?",
       "zh": "你疯了吗？（口语强烈质疑对方；nuts = crazy）",
-      "ex": "You paid that much for a phone case? Are you nuts?\n— I'm going to quit my job tomorrow. — Are you nuts?",
-      "zh_ex": "一个手机壳你花那么多钱？你疯了吗？\n— 我明天就辞职。—— 你疯了吗？",
+      "ex": "You want to drive three hours in freezing rain just for a bowl of midnight noodles? Honestly, are you nuts?\n— Hey, I'm thinking of quitting my job tomorrow without any savings lined up. — Wait, are you nuts? At least wait until your year-end bonus lands!",
+      "zh_ex": "大冷天冒着冻雨开三个小时车，就为了吃一碗夜宵面？说真的，你疯了吗？\n—— 哎，我打算明天裸辞了，手里一分钱存款都没攒。—— 等等，你疯了吧？好歹等年终奖发到手再说啊！",
       "cat": "emotion"
     },
     {
       "en": "make a left / right",
       "zh": "左转 / 右转（开车指路说法，比 turn left 更口语；也说 take a left）",
-      "ex": "Make a left at the second traffic light, and the hospital is on your right.\n— Where do I turn? — Make a right just after the bridge.",
-      "zh_ex": "第二个红绿灯左转，医院就在右手边。\n— 我该在哪儿拐？—— 过了桥就右转。",
+      "ex": "Once you pass the yellow flower shop, make a sharp left into the alleyway and you'll spot the dumpling stall right under the old tree.\n— Wait, does the navigation mean we turn right at this overpass? — Look closer—no, make a left just past the gas station and hug the right lane.",
+      "zh_ex": "过了那家黄色花店往小巷子里急左转，就能看见老树底下的饺子摊了。\n—— 等等，导航的意思是前面立交桥右转吗？—— 看仔细点——不是，过了加油站就左转，然后靠右道开。",
       "cat": "life"
     },
     {
@@ -1435,15 +1435,15 @@
     {
       "en": "take that tone with sb",
       "zh": "用那种语气跟某人说话（多用于指责：Don't take that tone with me!）",
-      "ex": "I don't like it when customers take that tone with me over a small delay.\n— Don't take that tone with me. — Fine, I'll calm down.",
-      "zh_ex": "顾客因为一点延误就用那种语气跟我说话，我很不喜欢。\n— 别用那种语气跟我说话。—— 行，我冷静点。",
+      "ex": "I stayed completely calm trying to explain the refund policy, yet the customer kept taking that condescending tone with me in front of the whole queue.\n— Hey, I asked a simple question, don't take that tone with me! — You're right, my bad—I've been stuck in customer support all day and took it out on you.",
+      "zh_ex": "我明明一直平心静气地解释退款规则，可那个顾客当着一排队的面，还是拿那种居高临下的语气跟我说话。\n—— 喂，我只是随便问一句，别用这种冲人的口气跟我说话！—— 对不起我的错，当了一天客服心情太炸，不小心迁怒到你了。",
       "cat": "greet"
     },
     {
       "en": "Santa Claus",
       "zh": "圣诞老人（也简称 Santa）",
-      "ex": "My little cousin still believes Santa Claus comes down the chimney on Christmas Eve.\n— Who's that in the red suit? — It's Santa Claus, obviously.",
-      "zh_ex": "我小表弟还相信圣诞老人会在平安夜从烟囱里下来。\n— 那个穿红衣服的是谁？—— 当然是圣诞老人啊。",
+      "ex": "Our neighbors put an inflatable Santa Claus on their tiny balcony every December, and it lights up the whole courtyard at night.\n— Wait, how does your six-year-old still leave cookies out for Santa Claus? — Honestly, it's adorable—I don't have the heart to tell him I'm the one eating them.",
+      "zh_ex": "每年十二月，邻居家都在小阳台上摆个充气圣诞老人，一到晚上把整个院子都照亮了。\n—— 等等，你家六岁娃现在还会给圣诞老人留饼干呢？—— 真的可爱死了，我根本不忍心告诉他饼干其实是我半夜吃掉的。",
       "cat": "life"
     },
     {
@@ -1456,8 +1456,8 @@
     {
       "en": "blurry",
       "zh": "模糊的、看不清的（my vision is blurry / a blurry photo）",
-      "ex": "Everything looked blurry after the eye drops, so I took a taxi home.\n— Is this photo blurry? — A bit, my hands were shaking.",
-      "zh_ex": "滴了眼药水之后看什么都模糊，我就打车回家了。\n— 这张照片糊了吗？—— 有点，我当时手在抖。",
+      "ex": "After staring at tiny subtitles on my phone on the dark bus, everything across the room looked blurry for ten minutes.\n— Wait, why does this group photo from last night look so blurry? — Oh no, someone must have bumped my elbow right as I tapped the shutter.",
+      "zh_ex": "在昏暗的公交车上盯着手机里的小字幕看太久，下车进了屋看对面墙模糊了整整十分钟。\n—— 哎，昨晚拍的那张合照怎么看着这么糊啊？—— 糟了，肯定是我按快门那一瞬间谁撞了我胳膊肘一下。",
       "cat": "work_health"
     },
     {
@@ -1484,15 +1484,15 @@
     {
       "en": "make sth out",
       "zh": "勉强辨认出、看清（make out the words；⚠️ 另义「亲热」，看语境）",
-      "ex": "It was so foggy that I could barely make out the road signs.\n— What does that sign say? — I can't make it out from here.",
-      "zh_ex": "雾太大了，路牌我几乎辨认不出来。\n— 那个牌子上写的什么？—— 我从这儿看不清。",
+      "ex": "The doctor's handwriting on the prescription slip was so messy that not even the pharmacist could make the medicine name out.\n— Hey, can you read the arrival platform on that overhead board from here? — Let me squint—no, the glare's too strong, I can barely make out the train number.",
+      "zh_ex": "医生在处方单上龙飞凤舞写的字太潦草了，连药房药师都差点辨认不出是什么药名。\n—— 哎，从这儿你能看清上面大屏写的几号站台吗？—— 我眯着眼瞅瞅——不行，反光太刺眼了，连车次号我都勉强才看清。",
       "cat": "phrasal"
     },
     {
       "en": "blind as a bat",
       "zh": "视力极差、瞎得像蝙蝠（俚语，多用于自嘲）",
-      "ex": "Without my glasses I'm blind as a bat, so I never take them off outdoors.\n— Can you read that from here? — No way, I'm blind as a bat.",
-      "zh_ex": "不戴眼镜的话我瞎得像只蝙蝠，所以出门从不摘眼镜。\n— 你能看清那儿的东西吗？—— 完全不行，我近视得厉害。",
+      "ex": "Without my contact lenses in the morning, I'm blind as a bat and have to feel around the nightstand just to find my alarm.\n— Wait, didn't you wave back at Sarah across the street just now? — Haha, no way—without my glasses on I'm blind as a bat past five meters!",
+      "zh_ex": "早上没戴隐形眼镜时我简直瞎得像只蝙蝠，得摸索着床头柜才能关掉闹钟。\n—— 哎，刚才在马路对面你没看见 Sarah 朝你挥手吗？—— 哈哈真没有，我没戴眼镜五米开外简直两眼一抹黑！",
       "cat": "work_health"
     },
     {
@@ -1512,15 +1512,15 @@
     {
       "en": "it's about time",
       "zh": "早该如此、终于等到（可接 that + 句子，也可单独用，带一点抱怨的满意）",
-      "ex": "It's about time the canteen opened a second window; the queue was ridiculous.\n— They finally fixed the printer. — It's about time.",
-      "zh_ex": "食堂总算开了第二个窗口，之前那队排得简直离谱。\n— 打印机终于修好了。—— 早该修了。",
+      "ex": "It's about time the landlord fixed that squeaky hallway door—everybody on this floor has been woken up by it for six months.\n— Guess what, they finally added contactless tap-to-pay on all the buses here! — Honestly, it's about time—I was getting so tired of digging around for coins.",
+      "zh_ex": "房东早该修修走廊里那扇吱呀乱响的大门了——整层楼已经被它吵醒半年多了。\n—— 你猜怎么着，这儿所有公交车终于都能直接刷手机感应付钱了！—— 说真的，早该这样了，我找零钱都要找烦了。",
       "cat": "plan"
     },
     {
       "en": "wave at sb",
       "zh": "向某人挥手（wave to sb 也常用；wave goodbye = 挥手告别）",
-      "ex": "My neighbour waved at me from across the street while I was locking the door.\n— Did you see her? — Yes, she waved at us from the bus.",
-      "zh_ex": "我锁门的时候，邻居从街对面朝我挥手。\n— 你看见她了吗？—— 看见了，她在公交车上朝我们挥手。",
+      "ex": "As our train slowly pulled away from the platform, my mom kept standing in the cold wind waving at me until the carriage rounded the bend.\n— Wait, isn't that your old professor waving at us from the other side of the crosswalk? — Oh my gosh, yes! Wave back quickly before the light turns green.",
+      "zh_ex": "火车缓缓驶离站台时，妈妈一直站在冷风里不停朝我挥手，直到车厢拐过弯才看不见。\n—— 哎，斑马线对面朝咱们挥手的那位，是不是你以前的导师？—— 天呐真是他！趁绿灯还没亮赶紧招招手。",
       "cat": "greet"
     },
     {
@@ -1554,8 +1554,8 @@
     {
       "en": "available anytime",
       "zh": "任何时间都有空（原写 anytime available，语序调正；I'm available anytime + 时间）",
-      "ex": "I'm available anytime this week, so just pick a day and let me know.\n— When can you meet? — I'm available anytime after five.",
-      "zh_ex": "我这周任何时间都有空，你挑一天告诉我就行。\n— 你什么时候能见面？—— 五点之后我随时都有空。",
+      "ex": "After handing in my final essay on Monday, I'm basically available anytime this week if you still want help moving your bookshelf.\n— When works best for a quick coffee catch-up? — Honestly, my calendar cleared up completely, so I'm available anytime after four.",
+      "zh_ex": "周一交完期末论文之后，这周我基本随时都有空，你要还想找人帮忙搬书架随时叫我。\n—— 你什么时候方便出来喝杯咖啡叙叙旧？—— 这周我日程全空出来了，下午四点以后随时都行。",
       "cat": "plan"
     },
     {
@@ -1568,8 +1568,8 @@
     {
       "en": "booked solid",
       "zh": "档期排满、约满了（be booked solid for / until + 时间；与表内 overbooked「超额预订」不同）",
-      "ex": "The conference room is booked solid all week, so we'll meet in the lounge.\n— Can you fit me in today? — I'm booked solid until Friday.",
-      "zh_ex": "会议室整个星期都排满了，我们就在休息区碰头吧。\n— 今天能挤个时间见我吗？—— 我一直约到周五，全满了。",
+      "ex": "I tried booking a haircut at my regular barber for Saturday afternoon, only to find out he's booked solid for the entire holiday week.\n— Hey, could your dentist squeeze me in for a quick check-up tomorrow? — Probably not—last time I called, they were booked solid two weeks out.",
+      "zh_ex": "我想在常去的理发店约周六下午剪头发，结果发现整个假期周全约满了。\n—— 哎，你熟的那位牙医明天能帮我加个号简单查一下牙吗？—— 悬，我上次打电话他们两周内的号都排得满满当当。",
       "cat": "plan"
     },
     {
@@ -1582,15 +1582,15 @@
     {
       "en": "How's Thursday?",
       "zh": "周四怎么样？（Thursday 可套用任何日期；也常说 How's Thursday for you?，约时间专用）",
-      "ex": "How's Thursday for the team meeting — does that suit everyone?\n— When should we catch up? — How's Thursday?",
-      "zh_ex": "周四开小组会怎么样——大家都合适吗？\n— 咱们什么时候聚？—— 周四怎么样？",
+      "ex": "Before locking in the restaurant for the farewell dinner, I asked the group chat, \"How's Thursday for everyone around seven?\"\n— We really need to go over the budget slides before month-end—how's Thursday afternoon? — Wait, Thursday's packed with interviews; could we push it to Friday morning instead?",
+      "zh_ex": "定散伙饭的餐厅之前，我在群里问了句：“大家周四晚上七点左右怎么样？”\n—— 月底前咱们得把预算幻灯片过一遍——周四下午怎么样？—— 哎呀，周四全排满面试了，改到周五早上行不行？",
       "cat": "plan"
     },
     {
       "en": "Thursday is perfect.",
       "zh": "周四正好（回答约时间的肯定句，Thursday 可套用任何日期；也作 Thursday works for me）",
-      "ex": "Thursday is perfect for me because my mornings are free this week.\n— I can only meet on Thursday. — Thursday is perfect.",
-      "zh_ex": "周四对我来说正合适，这周我上午都有空。\n— 我只能周四见面。—— 周四正好。",
+      "ex": "Picking up the package on Thursday is perfect for me because I work from home all day and won't miss the courier.\n— Does Tuesday or Thursday work better for the rehearsal? — Honestly, Thursday is perfect—everyone finishes early and we can grab dinner right after.",
+      "zh_ex": "周四拿快递对我来说再合适不过了，因为我那天全天居家办公，不会错过快递员。\n—— 排练约周二还是周四更合适？—— 老实说周四最完美，大家下班都早，排练完还能顺便一起吃晚饭。",
       "cat": "plan"
     },
     {
@@ -1610,15 +1610,15 @@
     {
       "en": "go on about sth",
       "zh": "没完没了地讲、喋喋不休（口语，常带一点不耐烦）",
-      "ex": "He went on about the match for twenty minutes and I stopped listening.\n— What's he saying? — He's going on about his new car again.",
-      "zh_ex": "他滔滔不绝讲了二十分钟那场比赛，我后来就没听了。\n— 他在说什么呢？—— 又在没完没了地讲他的新车。",
+      "ex": "My uncle loves going on about his college basketball glory days at every family dinner until the kids quietly sneak off to the living room.\n— Why'd you bolt out of the break room so fast? — Ugh, Kevin was going on about his low-carb diet again and I didn't have twenty minutes to spare.",
+      "zh_ex": "我叔叔每次家庭聚餐都要没完没了地重温他大学打篮球的光辉岁月，最后小孩都悄悄溜客厅玩去了。\n—— 你刚才从茶水间跑那么快干嘛？—— 唉，Kevin 又在那儿喋喋不休聊他的低碳水食谱，我可没二十分钟耗。",
       "cat": "phrasal"
     },
     {
       "en": "under me",
       "zh": "在我手下、归我管（职场层级；work under sb = 在某人手下工作）",
-      "ex": "Two interns work under me, so I check their reports before submission.\n— Who handles the schedule? — That's under me now.",
-      "zh_ex": "有两个实习生归我带，他们交报告前都由我把关。\n— 排班归谁管？—— 现在归我管。",
+      "ex": "Since our supervisor went on parental leave, three junior analysts have been working directly under me for the quarterly audit.\n— Wait, if I need approval for travel expenses, who do I send the form to? — Just email it to me—all the regional interns report under me this quarter.",
+      "zh_ex": "主管休育儿假以后，季度审计这段时间有三个初级分析师直接归我带。\n—— 等等，我要报销差旅费的话，表该发给谁审批？—— 直接发我就行，这季度所有片区实习生都归我这边管。",
       "cat": "work_health"
     },
     {
@@ -1645,113 +1645,113 @@
     {
       "en": "likelihood",
       "zh": "可能性（the likelihood of sth / that...；increase the likelihood of 提高可能性）",
-      "ex": "The likelihood of rain tomorrow is high, so take the umbrella.\n— Will he come? — The likelihood is low, he never shows up.",
-      "zh_ex": "明天下雨的可能性很大，把伞带上。\n— 他会来吗？—— 可能性很低，他从来不出现。",
+      "ex": "Checking the weather radar every hour increases the likelihood of picking a dry weekend for our outdoor barbecue.\n— Do you think the train prices will drop closer to Friday? — Honestly, the likelihood of that happening during peak season is pretty much zero.",
+      "zh_ex": "每个小时盯一眼气象雷达，能大大提高咱们挑中一个不下雨的周末搞户外烧烤的可能性。\n—— 你觉得临近周五高铁票价还会降吗？—— 说实话，旺季指望它降价，可能性基本为零。",
       "cat": "stance"
     },
     {
       "en": "a huge fan of sth/sb",
       "zh": "超级粉丝、特别喜欢（be a huge fan of sth/sb；反义 not a big fan = 不太感冒）",
-      "ex": "I'm a huge fan of spicy food, so I order the hottest dish on the menu every time.\n— You listen to this podcast every day? — Yeah, I'm a huge fan of it.",
-      "zh_ex": "",
+      "ex": "I'm a huge fan of rainy weekend afternoons when you can curl up on the sofa with a mug of ginger tea and a detective novel.\n— No way, you actually listen to that true-crime podcast every single commute? — Oh yeah, I'm a huge fan of the host—she tells stories so naturally.",
+      "zh_ex": "我超爱下雨的周末午后，能捧着一杯热姜茶窝在沙发里翻侦探小说。\n—— 不是吧，你每天通勤真的都在听那个真实罪案播客？—— 嗯啊，我是主播的超级粉丝，她讲故事特别自然抓人。",
       "cat": "emotion"
     },
     {
       "en": "strike up a conversation",
       "zh": "攀谈、搭讪、开启对话（strike up a conversation / a friendship；strike up 也指乐队开始演奏）",
-      "ex": "She struck up a conversation with the guy waiting at the bus stop.\n— How did you two meet? — We struck up a conversation in a lift.",
-      "zh_ex": "",
+      "ex": "Waiting forty minutes at a delayed boarding gate is weirdly one of the easiest places to strike up a conversation with total strangers.\n— Wait, how on earth did you two end up becoming good friends? — Funny story—we struck up a conversation while sheltering from a thunderstorm under an awning.",
+      "zh_ex": "在延误的登机口干等四十分钟，说来也怪，反而是最容易跟陌生人打开话匣子聊起来的时候。\n—— 等等，你们俩当初到底怎么混成铁哥们的？—— 说起来挺逗，那天在屋檐下躲雷阵雨，随口搭话就聊熟了。",
       "cat": "greet"
     },
     {
       "en": "That's not the case for me.",
       "zh": "对我来说不是这样（that's (not) the case = 情况（不）是那样；Is that the case? = 是这样吗）",
-      "ex": "Everyone says the exam gets easier with practice, but that's not the case for me.\n— Coffee keeps you awake, right? — That's not the case for me; I can sleep right after.",
-      "zh_ex": "",
+      "ex": "Everyone swears that waking up at six a.m. doubles your productivity, though that's definitely not the case for me—I just stare blankly till nine.\n— Doesn't an afternoon espresso ruin your sleep completely at night? — Surprisingly, that's not the case for me—I can drink one at six and sleep like a rock.",
+      "zh_ex": "人人都说早上六点起床效率翻倍，但对我真不是这回事——我只会发呆到九点才醒神。\n—— 下午喝浓缩咖啡难道不会让你晚上彻底失眠吗？—— 神奇的是对我没用，我六点喝一杯晚上照样睡得跟石头一样死。",
       "cat": "stance"
     },
     {
       "en": "disturb sb's train of thought",
       "zh": "打断某人的思路（train of thought 思路；lose one's train of thought = 想到一半忘了）",
-      "ex": "Please don't disturb my train of thought while I'm doing the calculations.\n— What were you saying? — Sorry, the phone rang and it disturbed my train of thought.",
-      "zh_ex": "",
+      "ex": "Please mute your group chat notifications while I'm balancing these receipts—constant dinging completely disturbs my train of thought.\n— Wait, what were you about to suggest for the weekend trip? — Hold on, my phone buzzed mid-sentence and totally disturbed my train of thought—give me a sec.",
+      "zh_ex": "我对这些发票账目的时候，能不能把群消息提示音关了——老叮咚响直接把我思路打断。\n—— 哎，你刚才想提议周末去哪儿来着？—— 等等，刚才话说到一半手机震了一下，思路全飞了——让我缓缓。",
       "cat": "work_health"
     },
     {
       "en": "out of",
       "zh": "① 出于（某种动机）：out of curiosity / habit 出于好奇、出于习惯 ② 在多少里面有几个：9 out of 10 十个里有九个",
-      "ex": "Out of curiosity, how much does that camera cost?\nNine out of ten patients said the new medicine worked better.",
-      "zh_ex": "",
+      "ex": "Out of pure curiosity, I peeked into the tiny alleyway café and ended up discovering the best sesame latte in town; nine out of ten locals rave about it.\n— Why did you pick up that dusty ceramic teapot—do we even need another one? — Honestly, I just asked the price out of curiosity, and now I feel awkward putting it back.",
+      "zh_ex": "纯粹出于好奇，我探头看了眼小巷里的咖啡店，结果发现了全城最好喝的黑芝麻拿铁——十个本地人里有九个都夸。\n—— 你干嘛拿起那个积灰的陶瓷茶壶——咱家还缺茶壶吗？—— 说实话我就是好奇问了句价，现在不好意思再放回去了。",
       "cat": "stance"
     },
     {
       "en": "junk food",
       "zh": "垃圾食品（junk = 废物；同类 junk mail 垃圾邮件）",
-      "ex": "I've been eating too much junk food lately — mostly burgers and chips.\n— Why did you lose weight? — I cut out junk food completely.",
-      "zh_ex": "",
+      "ex": "After surviving on instant noodles and potato chips all through exam week, my stomach starts begging for real vegetables instead of junk food.\n— Wait, why'd you walk straight past the burger counter without ordering? — I swore off junk food for thirty days because my jeans stopped buttoning comfortably.",
+      "zh_ex": "考试周全靠泡面和薯片吊着命，现在胃都开始抗议，求着我吃点真蔬菜别再吃垃圾食品了。\n—— 等等，你刚才怎么路过汉堡柜台看都不看就走了？—— 我发誓戒掉垃圾食品三十天，因为牛仔裤扣子快扣不舒服了。",
       "cat": "life"
     },
     {
       "en": "I'm stuffed.",
       "zh": "我吃饱了、撑到了（stuffed = 塞满的；stuff yourself = 把自己撑到）",
-      "ex": "I'm stuffed — I had two bowls of noodles and half a pizza.\n— Are you having dessert? — No way, I'm stuffed.",
-      "zh_ex": "",
+      "ex": "After two helpings of homemade dumplings and a bowl of warm soup, I'm so stuffed I don't think I can even move off the couch.\n— Come on, we saved the last slice of mango cheesecake just for you! — Oh man, it looks amazing, but I'm completely stuffed—save it for my breakfast.",
+      "zh_ex": "连吃了两盘家里包的饺子外加一碗热汤，我现在撑得连沙发都挪不动了。\n—— 快来，最后一块芒果芝士蛋糕我们专门给你留的！—— 看着太诱人了，但我实在撑爆了，留着明早当早饭吧。",
       "cat": "life"
     },
     {
       "en": "cut out sth",
       "zh": "戒除、戒掉、剔除（不再吃 / 用某物：cut sth out of your diet / cut out sugar）",
-      "ex": "The doctor told him to cut out salt if he wanted to lower his blood pressure.\n— Did you cut out sugar? — Completely, and I feel much better.",
-      "zh_ex": "",
+      "ex": "Once I finally cut out late-night bubble tea from my routine, I stopped tossing and turning until two in the morning.\n— Wait, did your doctor tell you to quit coffee completely? — Not completely, she just advised me to cut out sugary drinks and heavy sauces for a month.",
+      "zh_ex": "自从我下狠心把深夜奶茶从日常里戒掉，终于不再在床上翻来覆去到凌晨两点了。\n—— 等等，医生是不是叫你彻底戒掉咖啡？—— 倒没全戒，只是建议我先把含糖饮料和重口酱料停一个月。",
       "cat": "phrasal"
     },
     {
       "en": "wait and see",
       "zh": "走着瞧、等等看（let's wait and see；wait-and-see attitude 观望态度）",
-      "ex": "The test results come out tomorrow, so we'll just have to wait and see.\n— Will the new policy work? — I don't know, let's wait and see.",
-      "zh_ex": "",
+      "ex": "Nobody knows yet whether the new subway line will stop near our apartment block, so we'll just have to wait and see next month.\n— Do you think the new manager is going to change everyone's work hours? — Hard to tell right now—let's keep quiet, wait and see how the first week goes.",
+      "zh_ex": "现在还不知道新地铁线会不会在咱小区门口设站，只好等下个月公告出来再看。\n—— 你觉得新来的经理会改大伙儿的打卡时间吗？—— 现在不好说，先别瞎传，观望第一周看看动静。",
       "cat": "plan"
     },
     {
       "en": "contingency plan",
       "zh": "应急预案、备用方案（contingency = 可能发生的意外情况；比 plan B 正式，工作报告常用）",
-      "ex": "We have a contingency plan in case the outdoor event gets rained off.\n— What if the client cancels? — That's what the contingency plan is for.",
-      "zh_ex": "",
+      "ex": "Since outdoor weddings always risk a sudden afternoon downpour, we rented a white canopy tent as a practical contingency plan.\n— Wait, what happens if the keynote speaker's flight gets delayed tomorrow morning? — Relax, we already built a contingency plan—our local director has a backup deck ready.",
+      "zh_ex": "户外婚礼最怕下午突然下大雨，所以我们提前租了一顶白色遮雨棚当应急预案。\n—— 等等，万一明天一早主讲嘉宾的航班延误了怎么办？—— 放心，我们早就做好备用方案了，本地总监手头有替补演讲稿。",
       "cat": "work_health"
     },
     {
       "en": "head up",
       "zh": "领导、带领、负责（head up a team / a department / a project；head 在这里作动词）",
-      "ex": "She heads up the marketing team, so you'll report directly to her.\n— Who's heading up this project? — Sarah is, since October.",
-      "zh_ex": "市场部由她带领，你以后直接向她汇报。\n— 这个项目谁在牵头？—— 十月起是 Sarah。",
+      "ex": "After organizing three successful charity runs, Maya was asked to head up the entire community wellness program starting next quarter.\n— Hey, do you happen to know who's heading up the new overseas campus team? — Pretty sure it's Daniel—he used to run our exchange office back in Singapore.",
+      "zh_ex": "连着办好三场公益跑之后，Maya 受邀从下个季度起牵头负责整个社区健康项目。\n—— 哎，你知道新成立的海外校区团队现在是谁在带队吗？—— 十有八九是 Daniel，他以前就在新加坡负责我们的交流办公室。",
       "cat": "work_health"
     },
     {
       "en": "check sth out",
       "zh": "看看、瞧瞧、去了解（Check this out! 快看这个！⚠️ 与表内 `check in / check out / double check` 的「退房」义不同）",
-      "ex": "You should check out that new noodle place near the station.\n— Check out this video I found. — Oh, that's amazing.",
-      "zh_ex": "",
+      "ex": "If you ever wander down the old bookshop street on a rainy afternoon, definitely check out the tiny jazz café hidden on the second floor.\n— Hey, check out how crisp this night-mode photo turned out on my phone! —Whoa, no kidding—the neon signs don't look washed out at all.",
+      "zh_ex": "下雨的下午你要是逛到老书店那条街，一定要去二楼角落里那家小爵士咖啡馆看看。\n—— 喂，快看我手机夜景模式拍的这张有多清楚！—— 哇塞，真的哎，霓虹灯牌一点都没过曝发白。",
       "cat": "phrasal"
     },
     {
       "en": "in the mood for sth",
       "zh": "有心情要某物 / 做某事（in the mood for sth / to do sth；not in the mood = 没心情）",
-      "ex": "I'm in the mood for something spicy tonight.\n— Do you want to watch a film? — Not really, I'm not in the mood.",
-      "zh_ex": "",
+      "ex": "After walking through icy wind for twenty minutes, I wasn't in the mood for cold salad at all and headed straight for a steaming bowl of ramen.\n— Feel like going out to check out that crowded street market tonight? — Honestly, I'm not really in the mood for crowds—how about ordering dumplings and watching a film?",
+      "zh_ex": "顶着冷风走了二十分钟，我对冷沙拉一点胃口都没有，直接冲去吃了碗冒热气的拉面。\n—— 今晚想不想去逛那个热闹的夜市？—— 说实话我今天不太想凑人堆的热闹，咱们点饺子在家看电影行不？",
       "cat": "emotion"
     },
     {
       "en": "I'd recommend giving it a try.",
       "zh": "我建议试一试（recommend doing sth；recommend that sb (should) do sth）",
-      "ex": "If you liked the first season, I'd recommend giving the second one a try.\n— Is the hotpot place any good? — Try it yourself; I'd recommend giving it a try.",
-      "zh_ex": "",
+      "ex": "The spicy peanut noodles look plain on the menu, yet I'd honestly recommend giving them a try at least once before you leave town.\n— Have you ever tried that cold-brew tonic with a slice of orange? — Not yet, is it weird? — Sounds strange at first, though I'd recommend giving it a try!",
+      "zh_ex": "菜单上那道香辣花生拌面看着平平无奇，但走之前我真心推荐你起码尝一回。\n—— 你喝过加了橙片的冷萃汤力美式吗？—— 还没，不会很怪吗？—— 听着有点奇葩，但我强烈推荐试试看！",
       "cat": "stance"
     },
     {
       "en": "use up",
       "zh": "用完、耗尽（use up sth；与 run out of 的区别：use up 强调「主动把某物用光」，主语是人）",
-      "ex": "I've used up all my data for this month, so I'm on wifi only now.\n— Why is the printer empty? — Someone used up all the paper.",
-      "zh_ex": "这个月的流量我用光了，现在只能连无线。\n— 打印机怎么没纸了？—— 有人把纸用完了。",
+      "ex": "I accidentally used up all my mobile data streaming football on the train, so my phone crawled at dial-up speed for the rest of the month.\n— Wait, why didn't anyone make coffee this morning? — Sorry, I used up the last spoonful of beans last night and totally forgot to put it on the list.",
+      "zh_ex": "我在高铁上看球赛不小心把手机流量全用光了，结果那月剩下的日子网速慢得跟拨号上网似的。\n—— 哎，今天早上怎么没人煮咖啡呀？—— 抱歉，昨晚我把最后一点咖啡豆全用完了，完全忘了记进采购清单。",
       "cat": "phrasal"
     },
     {
@@ -1771,22 +1771,22 @@
     {
       "en": "in advance",
       "zh": "提前、预先（book / pay / thank you in advance；in advance of sth 在某事之前）",
-      "ex": "You should book the train tickets in advance during the holiday season.\n— Can I pay on arrival? — No, you have to pay in advance.",
-      "zh_ex": "节假日期间你应该提前订火车票。\n—— 可以到了再付吗？—— 不行，必须提前付。",
+      "ex": "Around Lunar New Year, if you don't reserve window seats at least two weeks in advance, you're stuck standing by the train doors.\n— Hey, can we just pay the camping entry fee when we drive up to the gate? — Better not—they require everyone to book and pay online a few days in advance.",
+      "zh_ex": "快过年那几天，高铁靠窗票要是不提前起码两周抢，最后就只能站车门旁边了。\n—— 哎，露营入场费咱们开到大门口再现场付行不行？—— 最好别这样，人家要求必须提前几天在网上预约付款。",
       "cat": "plan"
     },
     {
       "en": "Do you have a second?",
       "zh": "你有点时间吗、方便说两句吗（second = 一小会儿；比 Do you have a moment? 更随意）",
-      "ex": "Do you have a second? I need your opinion on this email.\n— Do you have a second? — Sure, what's up?",
-      "zh_ex": "你有空吗？我想听听你对这封邮件的看法。\n—— 你现在方便吗？—— 可以，怎么了？",
+      "ex": "Hey, do you have a second before you pack up? I just need your quick gut check on the cover design before I hit send.\n— Sorry to interrupt—do you have a second to sign off on this courier slip? — Sure, hand me the pen, what's it for?",
+      "zh_ex": "嗨，收拾东西前能借你一分钟不？发邮件前我想让你快速瞄一眼封面设计感觉对不对。\n—— 不好意思打断一下，方便花几秒签个快递单吗？—— 可以呀，把笔递我，是什么件？",
       "cat": "greet"
     },
     {
       "en": "I'm fine / OK with that.",
       "zh": "我没问题、可以接受（表示同意对方的安排；be fine with sth / be OK with sth）",
-      "ex": "Moving the meeting to nine is fine with me, since I'm always up early.\n— We'll split the work three ways. — I'm OK with that.",
-      "zh_ex": "会议改到九点我没问题，我一向起得早。\n—— 活儿我们三等分。—— 我没意见。",
+      "ex": "Push the study session back to eight if dinner runs late—honestly, I'm totally fine with that since I'm a night owl anyway.\n— Would you mind sitting in the back row so the tall folks don't block anyone else? — Oh, I'm OK with that—honestly I prefer the back because I can stretch my legs.",
+      "zh_ex": "要是晚饭吃得迟，把学习局挪到八点我也完全没问题——反正我本来就是夜猫子。\n—— 你介意坐后排吗，免得高个子挡住后面别人？—— 我没问题的，其实我更爱坐后排，还能伸伸腿。",
       "cat": "greet"
     },
     {
@@ -1806,8 +1806,8 @@
     {
       "en": "give it a shot",
       "zh": "试一试、尝试一下（口语，常指第一次尝试；剑桥学习词典收录。与表内 I'd recommend giving it a try 近义；have / take a shot at sth 也常用）",
-      "ex": "I've never played badminton before, but I'll give it a shot.\n— Do you think I can pass the test? — Just give it a shot.",
-      "zh_ex": "我从来没打过羽毛球，但我想试一试。\n—— 你觉得我能通过考试吗？—— 试试呗。",
+      "ex": "I'd never held a paintbrush since primary school, yet I decided to give a weekend watercolor workshop a shot and loved every minute.\n— Think you can actually learn to parallel park on a narrow street in one afternoon? — Well, I've never tried without backup cameras, though I'm willing to give it a shot!",
+      "zh_ex": "小学以后我再没碰过画笔，结果上周末决定报个水彩体验课试试看，没想到全程玩得超开心。\n—— 你觉得一下午真能在窄街上学会侧方停车吗？—— 没倒车影像我还没试过呢，不过我愿意试一把！",
       "cat": "phrasal"
     },
     {
@@ -1932,8 +1932,8 @@
     {
       "en": "It's totally my cup of tea.",
       "zh": "完全是我的菜、正合我意（sb's cup of tea 感兴趣 / 喜欢的事物；not my cup of tea = 不是我的菜）",
-      "ex": "Documentaries about science are totally my cup of tea, so I watch them every weekend.\n— Do you like the new album? — It's totally my cup of tea.",
-      "zh_ex": "科学纪录片完全是我的菜，我每个周末都看。\n—— 你喜欢这张新专辑吗？—— 完全是我的菜。",
+      "ex": "Rainy indie bookstores with old wooden floors and quiet jazz in the background are totally my cup of tea on a lazy Sunday.\n— Hey, want to grab tickets to that loud superhero movie tonight? — Actually, action movies aren't really my cup of tea—that quirky little French comedy is totally my cup of tea though!",
+      "zh_ex": "下雨天的独立小书店，配着老木地板和轻柔的背景爵士乐，慵懒的周日里这完全就是我的菜。\n—— 嗨，今晚要不要去买那部吵翻天的超级英雄大片看？—— 其实打打杀杀的电影不是我的菜，旁边那部怪诞法国小喜剧倒是正合我胃口！",
       "cat": "emotion"
     },
     {
@@ -1960,8 +1960,8 @@
     {
       "en": "fill out sth",
       "zh": "填写（表格 / 表单）（fill out a form / an application；⚠️ fill in 也可以说 fill in a form）",
-      "ex": "Please fill out this form and hand it in before Friday.\n— What took you so long? — I had to fill out three forms at the bank.",
-      "zh_ex": "请填写这张表格，周五前交上来。\n—— 你怎么用了这么久？—— 我在银行填了三张表。",
+      "ex": "I hate standing at the clinic counter trying to remember my childhood allergies while filling out a three-page intake form.\n— Wait, why'd it take you forty minutes just to drop off a passport renewal? — Ugh, I made a typo on the first sheet and had to fill out the whole form again by hand.",
+      "zh_ex": "最烦站在诊所前台填三页登记表了，一边写还得一边回忆小时候对啥过敏。\n—— 等等，去交个护照换发材料怎么花了整整四十分钟？—— 别提了，第一页写错了个字母，整张表全得手写重填一遍。",
       "cat": "phrasal"
     },
     {
@@ -1974,36 +1974,36 @@
     {
       "en": "Something came up.",
       "zh": "突然有事、临时冒出急事（come up =（事情 / 问题）出现；原写 this thing came up，惯用说法是 something came up）",
-      "ex": "I was about to leave when something came up at the office.\n— Why did you cancel our lunch? — Something came up, sorry — can we reschedule?",
-      "zh_ex": "我正要出门，办公室突然冒出点急事。\n—— 你怎么取消了我们的午饭？—— 突然有事，抱歉——能改天吗？",
+      "ex": "I had my sneakers laced up for an evening run when something urgent came up at work and kept me glued to the desk till nine.\n— Hey, we saved a spot at the café—are you still joining us? — Ah, I'm so sorry! Something just came up with my landlord, so I have to wait here for the repair guy.",
+      "zh_ex": "运动鞋带都系好准备夜跑了，结果工作上突然冒出急事，硬把我摁在电脑前加班到九点。\n—— 喂，咖啡馆给你留好座了——你还来不来啊？—— 哎呀真对不住！房东那边临时有事找人来修东西，我得在家守着。",
       "cat": "greet"
     },
     {
       "en": "What's up? / Not much. / It's an ordinary day.",
       "zh": "怎么了？/ 最近咋样？—— 没啥（It's an ordinary day = 平平无奇的一天，回答「今天 / 周末过得怎么样」）",
-      "ex": "What's up? You look upset — is everything okay?\n— What's up? — Not much, just the usual work stuff.\n— How was your weekend? — Nothing special, just an ordinary day at home.",
-      "zh_ex": "怎么了？你看起来不开心——一切都好吗？\n—— 最近怎么样？—— 没啥，还是老样子的工作琐事。\n—— 周末过得怎么样？—— 没什么特别的，在家平平无奇的一天。",
+      "ex": "Whenever my roommate walks into the kitchen half-asleep, our entire morning check-in goes: \"What's up?\" — \"Not much, just another ordinary day.\"\n— Hey, long time no text—what's up with you lately? — Honestly, not much! Same commute, same coffee—just an ordinary day, really.",
+      "zh_ex": "每次室友半梦半醒晃进厨房，我俩早上的固定对白就是：“咋样？”——“没啥，又是平平无奇的一天。”\n—— 嗨，好久没发消息了——最近忙啥呢？—— 说实话没啥新鲜事！一样的通勤、一样的咖啡，就平平淡淡过日子。",
       "cat": "greet"
     },
     {
       "en": "inconvenience sb",
       "zh": "给某人带来不便（inconvenience v. 给…添麻烦；I'm sorry for / about the inconvenience 给您带来不便非常抱歉；inconvenient adj. 不方便的）",
-      "ex": "The roadworks inconvenienced local shops for almost two months.\n— Sorry to inconvenience you again. — It's fine, really.",
-      "zh_ex": "施工让附近的商铺麻烦了将近两个月。\n—— 又要给你添麻烦了。—— 真的没事。",
+      "ex": "The elevator maintenance ended up inconveniencing everyone on the upper floors, though the building crew brought free water bottles to apologize.\n— Sorry to inconvenience you on your day off, could you forward that PDF? — Not at all, don't worry about it—I have the file saved right on my phone anyway.",
+      "zh_ex": "电梯检修给住高层的住户添了不少麻烦，好在物业师傅挨家送了矿泉水赔不是。\n—— 真抱歉休息日还麻烦你，能不能把那个 PDF 转发我一下？—— 一点不麻烦别客气，文件正好就存在我手机里呢。",
       "cat": "greet"
     },
     {
       "en": "withdraw money",
       "zh": "取款、取钱（withdraw v. 取（钱）；withdrawal n. 取款；与 make a deposit 存款相对）",
-      "ex": "I withdrew two thousand yuan from the ATM next to the bank.\n— Where can I withdraw money on campus? — There's an ATM outside the canteen.",
-      "zh_ex": "我在银行旁边的取款机取了两千块钱。\n—— 校园里哪里能取钱？—— 食堂外面有台取款机。",
+      "ex": "Before heading to the weekend night market, I always remember to withdraw a little cash because half the snack carts still prefer bills over slow QR scans.\n— Hey, is there any place around here to withdraw cash without paying huge ATM fees? — Yep, walk past the bakery and there's your bank right on the corner.",
+      "zh_ex": "去周末夜市前我总会记得先取点现金，因为一半小吃摊信号差扫码慢，还是收零钱爽快。\n—— 哎，这附近哪儿能取现金还不收高额跨行手续费呀？—— 有的，走过面包店，拐角正好就是你们家银行网点。",
       "cat": "life"
     },
     {
       "en": "Put your wallet away — it's on me / my treat.",
       "zh": "把钱包收起来，这顿我请（it's on me / my treat = 我请客；Your treat. = 该你请了）",
-      "ex": "Put your wallet away — it's on me, you paid last time.\n— Let me get this one. — No way, it's my treat today.",
-      "zh_ex": "把钱包收起来——这次我来，上次就是你付的。\n—— 这次让我来付。—— 不行，今天我请。",
+      "ex": "You treated me to dinner when I landed my first apartment last month, so put your wallet away—tonight's hotpot is strictly on me.\n— Hold on, let me scan the QR code first before the waiter walks over! — Put your wallet away! You drove us all the way here, so this round's my treat.",
+      "zh_ex": "上个月我定下第一套公寓时就是你请的饭，所以今晚把钱包乖乖收起来——这顿火锅铁定我请。\n—— 别动，趁服务员还没过来我先扫码把单买了！—— 快把钱包揣回去！你大老远开车载我们过来的，这顿必须我请客。",
       "cat": "greet"
     },
     {
@@ -2030,8 +2030,8 @@
     {
       "en": "Never mind. / No worries. / Don't worry about it.",
       "zh": "没关系、别放在心上（三个都是「算了、不用在意」；no worries 偏澳洲与年轻人口语）",
-      "ex": "Never mind the dishes — just sit down and have some tea.\n— Sorry I'm late, the bus broke down. — No worries, you haven't missed anything.",
-      "zh_ex": "碗别管了——坐下喝口茶吧。\n—— 对不起我来晚了，公交车半路坏了。—— 没关系，你什么都没错过。",
+      "ex": "Never mind the tiny coffee spill on the tablecloth—it washes right out anyway, so just relax and enjoy your brunch.\n— Oh no, I completely forgot to bring the spare charger you asked for! — Hey, no worries at all! Don't worry about it—my battery's still at seventy percent.",
+      "zh_ex": "桌布上滴那一点点咖啡渍别管了——回头一洗就掉了，快安心吃你的早午餐吧。\n—— 糟了，你要的备用充电器我彻底忘带了！—— 哎呀完全没关系！别往心里去，我手机还有百分之七十的电呢。",
       "cat": "greet"
     },
     {
@@ -2058,22 +2058,22 @@
     {
       "en": "set an alarm",
       "zh": "设个闹钟（set an alarm for six 设六点的闹钟；alarm clock 闹钟；⚠️ 拼写 alarm）",
-      "ex": "I set an alarm for five thirty so I wouldn't miss the early flight.\n— Don't oversleep again. — Relax, I set three alarms.",
-      "zh_ex": "我设了个五点半的闹钟，免得误了早班飞机。\n—— 别再睡过头了。—— 放心，我设了三个闹钟。",
+      "ex": "Even when I have an important six a.m. flight, I still set an alarm on both my phone and an old desk clock just in case the phone updates overnight.\n— Wait, why'd you set an alarm for four-fifteen on a Saturday afternoon? — Haha, because if I don't, my quick power nap will accidentally turn into midnight!",
+      "zh_ex": "哪怕赶早上六点的要紧航班，我还是会在手机和老台钟上各设一个闹钟，生怕手机半夜自动更新重启。\n—— 等等，周六下午四点十五你设个闹钟干嘛？—— 哈哈，不设的话我这二十分钟午睡一不小心就睡到半夜十二点了！",
       "cat": "life"
     },
     {
       "en": "pick sb up",
       "zh": "接某人（开车去接）；⚠️ pick up 另两个常用义：随手学会（pick up Spanish 学点西语）、拿起（pick up the phone 接电话）",
-      "ex": "My dad picks me up from the airport whenever I fly home.\n— How are you getting to the station? — My roommate is picking me up at six.",
-      "zh_ex": "每次我坐飞机回家，爸爸都会来机场接我。\n—— 你怎么去车站？—— 室友六点开车来接我。",
+      "ex": "My dad still insists on driving forty minutes through morning traffic to pick me up from the train station whenever I carry a heavy suitcase home.\n— Wait, how are you hauling all those plants back without a car? — My cousin's finishing class nearby and promised to pick me up right at five.",
+      "zh_ex": "只要我拖着大箱子回家，老爸还是坚持在早高峰堵四十分钟车来高铁站接我。\n—— 等等，你没开车怎么把这么一大堆绿植搬回去啊？—— 我表弟正好在附近下课，答应五点准时开车来接我。",
       "cat": "phrasal"
     },
     {
       "en": "take a deep breath",
       "zh": "深呼吸（take a deep breath and... 深呼吸然后…；breath n. / breathe v. 注意拼写）",
-      "ex": "Before I opened the results email, I took a deep breath.\n— I'm so nervous about the interview. — Take a deep breath and just be yourself.",
-      "zh_ex": "打开成绩邮件之前，我深吸了一口气。\n—— 我面试好紧张。—— 深呼吸，做你自己就行。",
+      "ex": "Right before stepping into the IELTS speaking room, I closed my eyes, took a deep breath, and reminded myself just to chat naturally.\n— Ugh, my heart's pounding so hard before I go up on stage! — Hey, take a deep breath, drop your shoulders, and just focus on the first sentence.",
+      "zh_ex": "推开雅思口语考场门前的那一刻，我闭上眼深吸了一口气，提醒自己就当自然聊天。\n—— 唉，马上要上台了，我心跳快得要命！—— 别慌，深吸一口气，肩膀放沉，先专心把第一句说出来就好。",
       "cat": "emotion"
     },
     {
