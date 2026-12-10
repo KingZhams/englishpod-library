@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10 10:38",
-  "count": 306,
+  "updated": "2026-12-10 18:03",
+  "count": 310,
   "fields": [
     "en",
     "zh",
@@ -2181,6 +2181,34 @@
       "ex": "I can't stand it when people blast short videos on full volume in a quiet train car without wearing headphones.\n— Why do you look so annoyed? — I can't stand it when someone texts \"Can I ask you a quick question?\" and then vanishes for three hours.",
       "zh_ex": "我最受不了有人在安静的车厢里不戴耳机，把短视频声音外放到最大。\n— 你怎么看着一脸火大？— 我最烦别人发一句“能问你个小问题吗”，然后直接消失三个小时。",
       "cat": "emotion"
+    },
+    {
+      "en": "make a big difference",
+      "zh": "产生很大影响、起到很大作用、大不相同（可替换修饰词为 make a huge / real difference，反义 make no difference「没什么区别」；后接 to sth/sb 表示「对…影响很大」）",
+      "ex": "Just swapping out my flickering desk lamp for a warm reading light made a big difference to how long I can focus at night.\n— Does starting your morning with a twenty-minute walk really help? — Oh, it makes a big difference—I don't even need a second cup of coffee anymore.",
+      "zh_ex": "光是把那盏一闪一闪的台灯换成暖光阅读灯，对我晚上能专注多久就起了很大作用。\n— 早上先散步二十分钟真的管用吗？— 哦，差别可大了——我现在连第二杯咖啡都用不着喝了。",
+      "cat": "stance"
+    },
+    {
+      "en": "catch up (with sb / on sth)",
+      "zh": "叙旧、聊聊近况；补上落下的进度（catch up with sb 找久违的朋友聊天叙旧，或追上某人；catch up on sleep / work / shows 补觉、补工作、追落下的剧；⚠️ 与表内 hang out 区别：hang out 泛指一块消磨时间玩耍，catch up 侧重「好久不见互相更新近况」）",
+      "ex": "After pulling two late nights in a row for the product launch, all I want to do this Saturday is stay in bed and catch up on sleep.\n— Hey, it's been ages! Are you free for coffee this Friday so we can catch up? — Yes! Let's do five o'clock—I've got so much to tell you.",
+      "zh_ex": "为了产品上线连熬了两个大夜之后，这个周六我只想赖在床上好好补觉。\n— 嗨，好久不见啦！这周五有空喝杯咖啡叙叙旧吗？— 有空！那就五点见——我有好多事想跟你聊。",
+      "cat": "greet"
+    },
+    {
+      "en": "niche",
+      "zh": "小众的、冷门的；细分市场 / 专属小圈子（美音常读 /niːʃ/ 或 /nɪtʃ/，英音常读 /niːʃ/；可作形容词 a niche hobby / niche market「小众爱好/细分市场」，也可作名词 find one's niche「找到适合自己的定位/赛道」）",
+      "ex": "Restoring vintage mechanical keyboards sounds like a super niche hobby, yet there's a surprisingly huge community for it online.\n— Have you heard of this Icelandic folk band? — Probably not, my music taste is pretty niche—most of my playlists barely have ten thousand streams.",
+      "zh_ex": "修复老式机械键盘听起来像个超级小众的爱好，但网上居然有规模出人意料的同好圈。\n— 你听说过这支冰岛民谣乐队吗？— 多半没听过吧，我听歌口味挺冷门的——我歌单里好多歌播放量连一万都不到。",
+      "cat": "stance"
+    },
+    {
+      "en": "It's none of your business.",
+      "zh": "这不关你的事、少管闲事（注意拼写是 It's 和 business，不是 its / bisiness；语气比较强硬直接，常用于反击爱打听隐私或爱指手画脚的人；委婉一点可以说 I'd rather keep that private「我不太想公开这件事」）",
+      "ex": "I hate it when nosey relatives ask how much I make at family dinners—I'm always tempted to tell them it's none of their business.\n— Wait, why did you turn down that offer from the big consulting firm? — Honestly, Jake, it's none of your business, so let's just drop it.",
+      "zh_ex": "我最烦家庭聚餐时爱打听的亲戚问我赚多少钱——每次都差点忍不住回一句这不关他们的事。\n— 等等，你干嘛拒了那家大咨询公司的 offer 啊？— 老实说杰克，这不关你的事，咱们翻篇吧。",
+      "cat": "stance"
     }
   ],
   "daily": [
