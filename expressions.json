@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10 10:14",
-  "count": 294,
+  "updated": "2026-12-10 10:38",
+  "count": 306,
   "fields": [
     "en",
     "zh",
@@ -2097,6 +2097,90 @@
       "ex": "I'm halfway through the book, so please don't tell me the ending.\n— Did you finish the slides? — Not yet, I'm halfway through them.",
       "zh_ex": "这本书我读到一半了，所以千万别跟我说结局。\n—— 幻灯片做好了吗？—— 还没，做到一半了。",
       "cat": "plan"
+    },
+    {
+      "en": "It's kind of noisy here.",
+      "zh": "这儿有点吵（kind of = a bit / sort of，美式口语常用缓和语气，比直接说 noisy 更礼貌自然；⚠️ 与表内 keep it down 区别：本句用来描述环境嘈杂、常引出换地方或换安静处接电话，而 keep it down 是请别人把声音放小）",
+      "ex": "I tried taking my client call at the coffee shop, but it was kind of noisy there with the espresso machine hissing nonstop.\n— Sorry, can you speak up a bit? It's kind of noisy here on the subway. — No worries, just text me when you get off.",
+      "zh_ex": "我本来想在咖啡店接客户电话，但意式咖啡机一直嘶嘶响，那儿着实有点吵。\n— 不好意思，你能说大声点吗？我这会儿在地铁里有点吵。— 没事，等你下车直接发消息给我就行。",
+      "cat": "life"
+    },
+    {
+      "en": "It's expired.",
+      "zh": "这东西过期了（既可指食品、牛奶、药品变质过期，也可指优惠券、会员卡、护照等失效；动词原形 expire，形容词 expired）",
+      "ex": "Don't pour that milk into your coffee—I just checked the carton and it expired three days ago.\n— Why won't this promo code work at checkout? — Let me check the fine print... oh, bummer, it's expired.",
+      "zh_ex": "别把那盒牛奶往咖啡里倒——我刚看了眼包装盒，三天前就过期了。\n— 结账时这串优惠码怎么用不了啊？— 我看看底部小字……哎呀真扫兴，已经过期了。",
+      "cat": "life"
+    },
+    {
+      "en": "You're going too far. / go too far",
+      "zh": "你太过分了 / 做得过火了（注意拼写是 too far 不是 to far；指玩笑开大了、要求离谱或行为超出合理限度；⚠️ 与表内 cross the line 区别：cross the line 侧重「踩了底线/越界」，go too far 语气更直白、口语里当面制止对方很常用）",
+      "ex": "I don't mind a little friendly teasing, but bringing up my old breakup in front of the whole team is really going too far.\n— Come on, I was only messing with him! — Nah, you're going too far this time—you owe him an apology.",
+      "zh_ex": "朋友间稍微打趣几句我无所谓，但当着全组人的面翻我以前分手的旧账，那真就太过分了。\n— 拜托，我就是逗他玩玩而已！— 不行，你这次真的过火了，你欠他一句道歉。",
+      "cat": "stance"
+    },
+    {
+      "en": "a bold question",
+      "zh": "一个大胆的问题 / 挺冒昧的问题（bold 本义「大胆的、敢言的」，常用于口语铺垫或评价别人问了个很直接、尖锐或略微冒昧的问题，同类表达 a bold move / a bold claim）",
+      "ex": "Asking the CEO during an all-hands meeting why bonuses were cut was a bold question, and the whole room went dead silent.\n— Mind if I ask a bold question? How much do they actually pay for that role? — Fair enough, I don't mind sharing a ballpark figure.",
+      "zh_ex": "全员大会上直接问 CEO 为什么砍奖金，这问题可真够大胆的，全场瞬间鸦雀无声。\n— 介意我问个有点冒昧的问题吗？那个岗位实际薪资大概给多少？— 没关系，跟你透个大概区间倒也无妨。",
+      "cat": "greet"
+    },
+    {
+      "en": "Don't underestimate me.",
+      "zh": "别小看我（underestimate v. 低估、小瞧，反义词 overestimate 高估；口语里既可认真反击轻视，也常带点自信调侃的语气）",
+      "ex": "Everyone thought I'd drop out of the half-marathon halfway through, so crossing that finish line felt amazing—never underestimate me.\n— Are you sure you can finish all these slides before five? — Hey, don't underestimate me—give me a double espresso and watch me fly.",
+      "zh_ex": "大伙都以为我跑半马中途肯定退赛，所以冲过终点线那一刻太爽了——永远别小看我。\n— 你确定五点前能把这堆 PPT 全做完？— 嘿，别小看我，给我来杯双份浓缩，看我飞速搞定。",
+      "cat": "stance"
+    },
+    {
+      "en": "settle for sth",
+      "zh": "将就、退而求其次接受（指没拿到最理想的结果，只好勉强接受次优选择；否定形式 never settle for less「绝不将就」在口语和雅思里极高频）",
+      "ex": "All the window seats were already taken, so I had to settle for a middle seat right near the bathroom on a six-hour flight.\n— Did you get the exact apartment you wanted? — Not quite, the rent was way over budget, so I settled for a smaller studio two stops away.",
+      "zh_ex": "靠窗座位全被人占光了，六小时的航班我只能凑合坐卫生间旁边的中间座。\n— 你租到最想要的那套公寓了吗？— 没完全如愿，房租超预算太多了，所以我退而求其次选了两站外的小开间。",
+      "cat": "plan"
+    },
+    {
+      "en": "Would you rather A or B?",
+      "zh": "你更愿意选 A 还是 B？（高频口语二选一提问句式，A/B 可接动词原形或名词短语；也是经典破冰小游戏名称；⚠️ 与表内 would rather ... than ... 区别：前者用于向别人发问二选一，后者用于陈述「我宁愿…也不愿…」）",
+      "ex": "Whenever we get stuck on a long road trip, we play \"Would you rather\" for hours just to keep the driver awake.\n— I'm starving—would you rather grab hot pot or order Thai takeout tonight? — Honestly, I'm too wiped out to go out, let's do Thai on the couch.",
+      "zh_ex": "每次跑长途自驾无聊了，我们就会玩好几个小时“你更愿意选哪个”的小游戏，好让司机提神。\n— 我快饿扁了——今晚你更想去吃火锅，还是点泰餐外卖？— 说实话累得实在不想出门了，咱们窝沙发吃泰餐吧。",
+      "cat": "emotion"
+    },
+    {
+      "en": "I'm more of a ...",
+      "zh": "我更偏向于是个… / 我更喜欢…（注意语序是 more of a + 名词，不是 a more of；地道表达个人类型偏好，如 a morning person / a tea person / a homebody；⚠️ 与表内 I'm not much of a ... 区别：两者正好构成正反配对，前者委婉说「我更偏向…」，后者说「我不太算/不太擅长…」）",
+      "ex": "Most of my friends love clubbing on weekends, but I'm more of a stay-at-home-with-a-good-book kind of person.\n— Do you take your coffee black or with oat milk? — Actually, I'm more of a tea person—I'll just grab an iced oolong.",
+      "zh_ex": "我大多数朋友周末爱去蹦迪，但我更偏向于那种宅家看本好书的类型。\n— 你咖啡喝美式还是加燕麦奶？— 其实我更偏爱喝茶，我直接来杯冰乌龙就好。",
+      "cat": "emotion"
+    },
+    {
+      "en": "a mixed bag",
+      "zh": "好坏参半、良莠不齐、毁誉参半（形容一件事、一个地方、一群人或一段经历既有优点也有缺点，非常地道的综合评价习语）",
+      "ex": "Working from home has been a mixed bag for me—I love skipping the commute, but I really miss chatting with coworkers over lunch.\n— How was that new sci-fi series everyone's hyping up? — Honestly, it's a mixed bag: stunning visuals, but the plot completely falls apart halfway.",
+      "zh_ex": "居家办公对我来说真是喜忧参半——不用通勤太爽了，但我挺怀念午饭时跟同事插科打诨的日子。\n— 大家吹爆的那部新科幻剧怎么样？— 老实说好坏参半：画面确实惊艳，但剧情到一半就彻底崩了。",
+      "cat": "stance"
+    },
+    {
+      "en": "let alone",
+      "zh": "更不用说、更别提（用于否定或含否定意味的句子后，引出更不可能的事，后接名词、动名词或动词原形；比 not to mention 更强调「连前者都做不到，更别说后者」）",
+      "ex": "I barely have time to cook myself a decent dinner on weekdays, let alone meal-prep for the entire week.\n— Think you can run a full marathon next month? — Are you kidding? I can barely run five kilometers without gasping for air, let alone forty-two.",
+      "zh_ex": "工作日我连给自己好好做顿晚饭的时间都挤不出来，更别提提前备好一整周的餐了。\n— 下个月全马你觉得能跑下来不？— 逗我呢？我跑五公里都快喘不上气了，更不用说四十二公里。",
+      "cat": "stance"
+    },
+    {
+      "en": "get around to (doing) sth / I'll get around to it",
+      "zh": "抽空做某事、终于顾得上做（to 是介词，后接名词或动名词 doing；常说 I'll get around to it「我回头找时间弄」或 I never got around to doing sth「一直没顾上做」；⚠️ 与表内 I've been meaning to do sth / put off 区别：meaning to 侧重「一直有这个念头」，put off 侧重「故意拖延」，get around to 侧重「忙完别的终于腾出空去做」）",
+      "ex": "That stack of unread books has been sitting on my nightstand since January, and I still haven't gotten around to opening the first one.\n— Did you fix that squeaky cabinet hinge yet? — Not yet, work's been nonstop, but I promise I'll get around to it this weekend.",
+      "zh_ex": "床头柜上那摞没看的书从一月堆到现在，我连第一本都还没腾出空翻开。\n— 那个吱呀响的柜子合页你修好了没？— 还没呢，最近活儿连轴转，不过我保证这周末一定抽空弄好。",
+      "cat": "plan"
+    },
+    {
+      "en": "I can't stand it when ...",
+      "zh": "我最受不了…的时候（注意必须带形式宾语 it 再接 when 从句，不可漏掉 it；语气比 I don't like 强烈得多；⚠️ 与表内 I'm sick of sth 区别：sick of 侧重「重复太多烦透了/腻了」，can't stand it when 侧重「一遇到某类具体行为就忍无可忍」）",
+      "ex": "I can't stand it when people blast short videos on full volume in a quiet train car without wearing headphones.\n— Why do you look so annoyed? — I can't stand it when someone texts \"Can I ask you a quick question?\" and then vanishes for three hours.",
+      "zh_ex": "我最受不了有人在安静的车厢里不戴耳机，把短视频声音外放到最大。\n— 你怎么看着一脸火大？— 我最烦别人发一句“能问你个小问题吗”，然后直接消失三个小时。",
+      "cat": "emotion"
     }
   ],
   "daily": [
