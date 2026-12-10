@@ -14,10 +14,12 @@ LIB_DIR = Path(__file__).resolve().parent
 JSON_PATH = LIB_DIR / "expressions.json"
 JS_PATH = LIB_DIR / "expressions.js"
 CSV_PATH = LIB_DIR / "expressions.csv"
+DAILY_JSON_PATH = LIB_DIR / "daily_sentences.json"
 
 PURGE_URLS = [
     "https://purge.jsdelivr.net/gh/KingZhams/englishpod-library@main/expressions.js",
     "https://purge.jsdelivr.net/gh/KingZhams/englishpod-library@main/expressions.json",
+    "https://purge.jsdelivr.net/gh/KingZhams/englishpod-library@main/daily_sentences.json",
 ]
 
 CATEGORIES = [
@@ -44,19 +46,33 @@ def load_lib():
     return data
 
 
+def load_daily():
+    if not DAILY_JSON_PATH.exists():
+        return {"updated": "", "count": 0, "items": []}
+    data = json.loads(DAILY_JSON_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        raise ValueError("daily_sentences.json 格式无效：缺少 items 列表")
+    return data
+
+
 def save_outputs(items, updated=None):
     if updated is None:
         updated = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    daily_data = load_daily()
+    daily_items = daily_data.get("items", [])
+
     lib_obj = {
         "updated": updated,
         "count": len(items),
         "fields": list(REQUIRED_FIELDS),
         "categories": CATEGORIES,
+        "dailyCount": len(daily_items),
         "items": items,
+        "daily": daily_items,
     }
     JSON_PATH.write_text(json.dumps(lib_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    js_header = f"/* EnglishPod 表达库 · Antigravity 主库同步 {updated} · {len(items)} 条 */\n"
+    js_header = f"/* EnglishPod 表达库 · Antigravity 主库同步 {updated} · {len(items)} 表达 / {len(daily_items)} 每日一句 */\n"
     JS_PATH.write_text(
         js_header + "window.EP_LIBRARY = " + json.dumps(lib_obj, separators=(",", ":"), ensure_ascii=False) + ";\n",
         encoding="utf-8",
@@ -79,7 +95,8 @@ def norm_en(s):
 def cmd_stats(_args):
     lib = load_lib()
     items = lib["items"]
-    print(f"总条数：{len(items)}")
+    daily = load_daily().get("items", [])
+    print(f"总条数：{len(items)}（每日一句：{len(daily)} 句）")
     print(f"更新时间：{lib.get('updated', '未知')}")
     counts = Counter(it.get("cat", "") for it in items)
     print("分类统计：")
@@ -93,6 +110,88 @@ def cmd_stats(_args):
     for idx, it in enumerate(items[start_idx:], start_idx + 1):
         cat_label = CAT_NAME_MAP.get(it.get("cat", ""), "未分类")
         print(f"  [{idx}] [{cat_label}] {it['en']} — {it['zh']}")
+
+
+def cmd_daily_stats(_args):
+    daily_data = load_daily()
+    items = daily_data["items"]
+    print(f"每日一句总条数：{len(items)}")
+    print(f"更新时间：{daily_data.get('updated', '未知')}")
+    counts = Counter(str(it.get("scene", "未分组")).strip() or "未分组" for it in items)
+    print("场景分布：")
+    for sc, n in counts.most_common():
+        print(f"  - {sc}: {n} 句")
+    print("最近 3 句：")
+    start_idx = max(0, len(items) - 3)
+    for idx, it in enumerate(items[start_idx:], start_idx + 1):
+        print(f"  [{idx}] [{it.get('scene','')}] {it['en'][:85]}...")
+
+
+def validate_daily_entry(raw):
+    if not isinstance(raw, dict):
+        raise ValueError("每日一句条目必须是 JSON 对象")
+    en = str(raw.get("en", "")).strip()
+    cn = str(raw.get("cn", "")).strip()
+    scene = str(raw.get("scene", "")).strip()
+    uses = [str(u).strip() for u in (raw.get("uses") or []) if str(u).strip()]
+    if not en or not cn or not scene:
+        raise ValueError(f"每日一句必填字段 en / cn / scene 不能为空（en={en!r}）")
+    if not uses:
+        raise ValueError(f"每日一句 uses 不能为空（en={en!r}）")
+    en_l = en.lower()
+    for u in uses:
+        if u.lower() not in en_l:
+            raise ValueError(f"每日一句 uses 中的 {u!r} 未逐字出现在英文句中：{en!r}")
+    return {"en": en, "cn": cn, "uses": uses, "scene": scene}
+
+
+def cmd_daily_add(args):
+    p = Path(args.json_file)
+    if not p.exists():
+        print(f"文件不存在：{p}", file=sys.stderr)
+        sys.exit(1)
+    loaded = json.loads(p.read_text(encoding="utf-8-sig"))
+    entries = [loaded] if isinstance(loaded, dict) else (loaded if isinstance(loaded, list) else None)
+    if entries is None:
+        print("JSON 文件根元素必须是对象或数组", file=sys.stderr)
+        sys.exit(1)
+
+    validated = [validate_daily_entry(x) for x in entries]
+    daily_data = load_daily()
+    items = list(daily_data["items"])
+    index_by_key = {norm_en(it["en"]): i for i, it in enumerate(items)}
+
+    added, updated_list, skipped = [], [], []
+    for entry in validated:
+        key = norm_en(entry["en"])
+        if key in index_by_key:
+            pos = index_by_key[key]
+            if args.update:
+                items[pos] = entry
+                updated_list.append(entry["en"][:40])
+            else:
+                skipped.append(entry["en"][:40])
+        else:
+            index_by_key[key] = len(items)
+            items.append(entry)
+            added.append(entry["en"][:40])
+
+    if not added and not updated_list:
+        print(f"每日一句无新增或更新（跳过重复 {len(skipped)} 句），当前共 {len(items)} 句。")
+        return
+
+    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    DAILY_JSON_PATH.write_text(
+        json.dumps({"updated": now_str, "count": len(items), "items": items}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    lib = load_lib()
+    save_outputs(lib["items"], updated=now_str)
+    print(f"每日一句写入完成：新增 {len(added)} 句，更新 {len(updated_list)} 句，跳过 {len(skipped)} 句；共 {len(items)} 句。")
+
+    if args.push:
+        summary = f"daily: +{len(added)} ~{len(updated_list)} ({len(items)} daily sentences)"
+        cmd_push(argparse.Namespace(message=args.message or summary))
 
 
 def cmd_search(args):
@@ -208,7 +307,7 @@ def cmd_build(_args):
     lib = load_lib()
     items = [validate_entry(it, allow_empty_zh_ex=True) for it in lib["items"]]
     lib_obj = save_outputs(items)
-    print(f"已重建 expressions.json / expressions.js / expressions.csv：共 {lib_obj['count']} 条（{lib_obj['updated']}）")
+    print(f"已重建 expressions.json / expressions.js / expressions.csv：共 {lib_obj['count']} 表达 / {lib_obj['dailyCount']} 每日一句（{lib_obj['updated']}）")
 
 
 def run_git(cmd, env=None, timeout=30):
@@ -246,7 +345,7 @@ def purge_cdn():
 
 
 def cmd_push(args):
-    add_proc = run_git(["add", "expressions.json", "expressions.js", "expressions.csv", "index.html", "manage_lib.py", "README.md"])
+    add_proc = run_git(["add", "expressions.json", "expressions.js", "expressions.csv", "daily_sentences.json", "index.html", "manage_lib.py", "README.md"])
     if add_proc.returncode != 0:
         print(f"git add 失败：{add_proc.stderr.strip()}", file=sys.stderr)
         sys.exit(add_proc.returncode)
@@ -301,6 +400,16 @@ def main():
 
     p_stats = sub.add_parser("stats", help="查看统计与最新条目")
     p_stats.set_defaults(func=cmd_stats)
+
+    p_dstats = sub.add_parser("daily-stats", help="查看每日一句数量与场景分布")
+    p_dstats.set_defaults(func=cmd_daily_stats)
+
+    p_dadd = sub.add_parser("daily-add", help="新增或更新每日一句")
+    p_dadd.add_argument("--json-file", required=True, help="JSON 文件路径（对象或对象数组）")
+    p_dadd.add_argument("--update", action="store_true", help="若英文句已存在则覆盖更新")
+    p_dadd.add_argument("--push", action="store_true", help="写入后自动 commit + push + 刷新 CDN")
+    p_dadd.add_argument("--message", "-m", help="自定义 commit message")
+    p_dadd.set_defaults(func=cmd_daily_add)
 
     p_search = sub.add_parser("search", help="搜索与查重")
     p_search.add_argument("query", help="搜索关键词")

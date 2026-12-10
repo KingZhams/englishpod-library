@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 09:41",
+  "updated": "2026-12-10 10:14",
   "count": 294,
   "fields": [
     "en",
@@ -38,6 +38,7 @@
       "name": "职场与健康"
     }
   ],
+  "dailyCount": 158,
   "items": [
     {
       "en": "Sorry to bother you / I don't mean to bother you",
@@ -2096,6 +2097,1546 @@
       "ex": "I'm halfway through the book, so please don't tell me the ending.\n— Did you finish the slides? — Not yet, I'm halfway through them.",
       "zh_ex": "这本书我读到一半了，所以千万别跟我说结局。\n—— 幻灯片做好了吗？—— 还没，做到一半了。",
       "cat": "plan"
+    }
+  ],
+  "daily": [
+    {
+      "en": "I was about to order takeout when my roommate walked in. She'd been meaning to try that new noodle place around here, so we ended up going together.",
+      "cn": "我刚要点外卖，室友就进来了。她一直想试试附近那家新开的面馆，于是我们最后一起去了。",
+      "uses": [
+        "about to",
+        "order takeout",
+        "been meaning to",
+        "around here"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "I'm dying for a cold drink — I've been running experiments all morning and I'm completely drained. Let's grab something after I shut down the equipment.",
+      "cn": "我太想喝杯冰饮了——一上午都在做实验，整个人都累瘫了。等我把设备关了就去买点喝的。",
+      "uses": [
+        "dying for",
+        "drained",
+        "shut down"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Sorry to bother you, but could you do me a favor? My phone's been acting up all day and I can't figure out what's wrong with it.",
+      "cn": "抱歉打扰了，能帮我个忙吗？我手机一整天都在出毛病，我怎么都弄不明白哪里出了问题。",
+      "uses": [
+        "sorry to bother you",
+        "do me a favor",
+        "acting up",
+        "figure out"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I was going to take the day off, but it turns out we ran into some problems with the samples, so I had to stay in the lab.",
+      "cn": "我本来打算请一天假的，结果发现样品出了些问题，只好留在实验室。",
+      "uses": [
+        "was going to",
+        "take the day off",
+        "it turns out",
+        "ran into some problems"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I've been meaning to call my parents for ages, but I keep putting it off. It's high time I gave them a ring tonight.",
+      "cn": "我早就想给爸妈打电话了，却一直拖着。今晚我真该给他们打个电话了。",
+      "uses": [
+        "been meaning to",
+        "putting it off",
+        "it's high time"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "If I were you, I'd ask for an extension instead of shooting yourself in the foot by handing in sloppy work.",
+      "cn": "如果我是你，我会去申请延期，而不是交出一份敷衍的作业，最后搬起石头砸自己的脚。",
+      "uses": [
+        "if i were you",
+        "ask for an extension",
+        "shooting yourself in the foot"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I'm not much of a morning person, but the coffee kicks in around nine, and after that I feel ready to get down to business.",
+      "cn": "我算不上是个习惯早起的人，但咖啡一般九点左右开始起效，之后我就能进入状态、认真干活了。",
+      "uses": [
+        "not much of a",
+        "kicks in",
+        "get down to business"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "Don't zone out during the seminar — keep your ears open for anything related to our project, and take careful notes.",
+      "cn": "研讨会的时候别走神，留意听任何和我们课题相关的内容，认真做笔记。",
+      "uses": [
+        "zone out",
+        "keep your ears open"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I'm a bit short on time today — could you give me a hand with these pipettes? I'll return the favor later.",
+      "cn": "我今天有点赶时间，能帮我搭把手处理这些移液枪吗？下次我还你这个人情。",
+      "uses": [
+        "short on",
+        "give me a hand"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "Speaking of the canteen, what's good there? I'm really into spicy food lately and I'm dying for something hot.",
+      "cn": "说到食堂，那里有什么好吃的？我最近特别迷辣的东西，超想吃点辣的。",
+      "uses": [
+        "speaking of",
+        "what's good",
+        "really into",
+        "dying for"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "It slipped my mind that the reservation was under my supervisor's name. There was a mix-up at the front desk, but they gave us a complimentary upgrade.",
+      "cn": "我一时忘了预订是用导师名字登记的。前台那边出了点误会，不过他们给我们免费升级了房间。",
+      "uses": [
+        "slipped my mind",
+        "reservation",
+        "mix-up",
+        "complimentary upgrade"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "I was so stressed out about the presentation that I zoned out halfway through — it was beyond my control, though, because my laptop suddenly shut down.",
+      "cn": "我当时为汇报焦虑坏了，讲到一半居然走神了——不过这也由不得我，因为我电脑突然关机了。",
+      "uses": [
+        "stressed out",
+        "zoned out",
+        "beyond my control",
+        "shut down"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Why don't we grab a bite after class? I haven't eaten anything since breakfast and I'm dying for a proper meal.",
+      "cn": "下课后我们为什么不去吃点东西呢？我早饭后就什么都没吃，超想来一顿正经饭。",
+      "uses": [
+        "why don't we",
+        "dying for"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "You'll never guess who I ran into at the pharmacy — our old classmate! You have to let me fill you in on all the juicy details.",
+      "cn": "你绝对猜不到我在药店碰到谁了——我们的老同学！你一定得让我把那些劲爆细节都讲给你听。",
+      "uses": [
+        "you'll never guess",
+        "fill you in",
+        "juicy details"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I don't feel like cooking tonight, and we're fresh out of instant noodles, so let's just order takeout and call it a night.",
+      "cn": "我今晚不想做饭，泡面又刚好吃光了，我们就点外卖，然后早点休息吧。",
+      "uses": [
+        "feel like",
+        "fresh out of",
+        "order takeout",
+        "call it a night"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Take your time with the report — this is by no means an easy experiment, and it's worth doing right.",
+      "cn": "报告你慢慢来——这绝不是个简单的实验，值得把它做好。",
+      "uses": [
+        "take your time",
+        "by no means",
+        "worth doing"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I'm sick of putting things off. From tomorrow I'm ten toes down on my study plan — no more zoning out in the library.",
+      "cn": "我受够了拖延。从明天起我要百分百投入学习计划，再也不在图书馆走神了。",
+      "uses": [
+        "sick of",
+        "putting things off",
+        "ten toes down",
+        "zoning out"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "When I came down with a fever last week, everything felt like too much. Finishing that paper took a huge weight off my shoulders.",
+      "cn": "上周我发烧的时候，什么事都让人觉得喘不过气。写完那篇论文后，我心里的大石头终于落地了。",
+      "uses": [
+        "came down with",
+        "took a huge weight off my shoulders"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "The first episode really pulls you in. I was going to watch just ten minutes, but by the time I checked the clock, it was already midnight.",
+      "cn": "第一集就特别让人入戏。我本来只想看十分钟，等我看时间的时候，已经是半夜了。",
+      "uses": [
+        "pulls you in",
+        "was going to",
+        "by the time"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "There's no way I'm waiting in that queue — it must be a mile long. Let's come back later; I'm in a bit of a hurry right now anyway.",
+      "cn": "我绝不可能排那个队——肯定长得望不到头。我们晚点再来吧，反正我现在有点赶时间。",
+      "uses": [
+        "there's no way",
+        "a mile long",
+        "in a bit of a hurry"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "I've been really stressed out lately, so on weekends I like to switch off my phone, take it easy, and do something stress-relieving, like a long walk.",
+      "cn": "我最近压力特别大，所以周末喜欢关掉手机，放松下来，做点解压的事，比如散个长步。",
+      "uses": [
+        "stressed out",
+        "switch off",
+        "take it easy",
+        "stress-relieving"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "I think I'm coming down with a cold and I'm feeling a bit under the weather. I'd better call in sick, since the visiting professor will be here any minute and I can't afford to look awful.",
+      "cn": "我觉得自己快要感冒了，人有点难受。我最好打个电话请病假，因为来访的教授随时就到，我不想这副样子去见人。",
+      "uses": [
+        "coming down with",
+        "under the weather",
+        "call in sick",
+        "here any minute"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "Submitting the literature review was a huge relief. I'm still working on the methods section, so I'm not quite done yet. But once the references are sorted, we'll be all set — and I couldn't agree more that we should celebrate tonight.",
+      "cn": "把文献综述交上去真是松了口气。方法部分我还在写，还没完全弄完。不过只要把参考文献整理好，我们就万事俱备了——而且你说今晚该庆祝，我再同意不过。",
+      "uses": [
+        "still working on",
+        "all set",
+        "couldn't agree more"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "Learning a language is less about talent and more about habit. I've been building my vocabulary from scratch, and yesterday I got so absorbed in a podcast that I lost track of time.",
+      "cn": "学一门语言，与其说是靠天赋，不如说是靠习惯。我从零开始攒词汇，昨天听播客听得太投入，连时间都忘了。",
+      "uses": [
+        "less about",
+        "more about",
+        "from scratch",
+        "lost track of time"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Don't turn your nose up at the canteen just because it's cheap — it's not such a big deal where we eat. Let's grab a table and split the bill for whatever we order.",
+      "cn": "别因为食堂便宜就看不上它，在哪儿吃没什么大不了的。咱们找个位置坐下，点了什么各付各的就行。",
+      "uses": [
+        "turn your nose up at",
+        "not such a big deal",
+        "split the bill"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "I'm done with organizing these reagent bottles by myself — I'd rather ask for help than keep reaching for the wrong bottle. It's not worth wasting another hour.",
+      "cn": "我实在不想再一个人整理这些试剂瓶了——我宁可找人帮忙，也不想一直伸手够错瓶子。再耗一个小时不值得。",
+      "uses": [
+        "done with",
+        "i'd rather",
+        "reaching for"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "I'm still on the fence about which journal to submit to, and my supervisor's plan is still up in the air. I can't make up my mind today, so I'd rather sleep on it and decide tomorrow.",
+      "cn": "投哪本期刊我还在犹豫，导师的方案也还没定下来。我今天拿不定主意，不如先睡一觉，明天再决定。",
+      "uses": [
+        "on the fence",
+        "up in the air",
+        "make up my mind",
+        "sleep on it"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "After being sick for a week, I fell behind on my reading. Don't worry, I won't get ahead of myself — I'll play it safe and finish one chapter at a time.",
+      "cn": "病了一周之后，我的阅读进度落下了。别担心，我不会好高骛远，我会稳扎稳打，一次只啃完一章。",
+      "uses": [
+        "fell behind",
+        "get ahead of myself",
+        "play it safe"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "These group meetings really drain my energy. By six I could no longer keep my eyes open, so I saved my draft and called it a day.",
+      "cn": "这些小组会真的特别耗精力。到六点我已经困得睁不开眼，于是存了草稿就收工了。",
+      "uses": [
+        "drain my energy",
+        "no longer",
+        "called it a day"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "Repeating the same protocol every day makes me feel completely stuck. I can't get out of running the controls, and I shouldn't freak out just because the data looks messy.",
+      "cn": "每天重复同样的实验流程，让我感觉自己完全卡住了。我躲不掉做对照实验，也不该因为数据难看就慌了神。",
+      "uses": [
+        "feel completely stuck",
+        "get out of",
+        "freak out"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "You really freaked me out when you walked into the lab without a sound — the empty building after dark kind of creeps me out, so next time make some noise before opening the door.",
+      "cn": "你一声不响地走进实验室，真把我吓了一跳——天黑后空荡荡的楼本来就有点瘆人，下次推门前先弄出点动静。",
+      "uses": [
+        "freaked me out",
+        "creeps me out",
+        "make some noise"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "I don't know if you've heard, but the new imaging technique completely blew my mind. Something that never showed up in our old scans is now visible in real time.",
+      "cn": "不知道你听说了没有，那个新成像技术让我大开眼界。以前旧扫描里根本显现不出来的东西，现在能实时看到了。",
+      "uses": [
+        "don't know if you've heard",
+        "blew my mind",
+        "showed up"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I'd love to join the exchange program, but the timing is just not right. Still, it sounds like something we should consider — do you get the point I'm trying to make?",
+      "cn": "我很想参加这个交换项目，但时机就是不对。不过这事儿确实值得考虑，你明白我想表达的意思了吧？",
+      "uses": [
+        "timing is just not right",
+        "sounds like something we should consider",
+        "get the point"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "I'm completely occupied with my thesis this week, so I need a moment to gather my thoughts before the presentation. The workshop is meant for people of all ages, but right now I barely have time to breathe.",
+      "cn": "这周我整个人都扑在论文上，汇报前得先花一分钟理一理思路。这个工作坊虽然面向各个年龄段的人，但我眼下连喘口气的时间都没有。",
+      "uses": [
+        "occupied with",
+        "gather my thoughts",
+        "people of all ages"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "When the paper came out, she was in the spotlight and expected to explain every figure. She gathered her courage and spoke slowly, and suddenly everything the reviewers asked started to make sense.",
+      "cn": "论文发表后，她成了焦点，大家都等着她解释每一张图。她鼓起勇气、放慢语速，结果评委问的每个问题忽然都讲得通了。",
+      "uses": [
+        "in the spotlight",
+        "gathered her courage",
+        "make sense"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I'm just browsing, thanks. The cheaper notebooks don't come with a pocket, and that's the only feature I'm really looking for.",
+      "cn": "我就是随便看看，谢谢。便宜的笔记本不带笔袋，而笔袋恰恰是我最看重的一点。",
+      "uses": [
+        "just browsing",
+        "come with"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "A package arrived for me, and it should be at the pickup station near the gate. I just need to show the pickup code when I collect it.",
+      "cn": "我有个包裹到了，应该就在门口的取件点。取件的时候我报一下取件码就行。",
+      "uses": [
+        "package",
+        "pickup station",
+        "pickup code"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "The flight was overbooked, so we volunteered to take the next one, and we only packed one piece of carry-on luggage. We also kept an umbrella in case it rained, and asked the driver to pull over at the entrance.",
+      "cn": "那趟航班超售了，我们就自愿改签下一班，而且只带了一件随身行李。我们还备了把伞以防下雨，最后让司机把车停在了入口处。",
+      "uses": [
+        "overbooked",
+        "carry-on luggage",
+        "in case",
+        "pull over"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Do you know what the lunch set comes with, or should we ask the waiter what's good here? Also, that table by the window is so loud that I wish someone would tell them to keep it down.",
+      "cn": "你知道午市套餐附带什么吗，还是咱们问问服务员这儿什么好吃？另外窗边那桌太吵了，真希望有人过去提醒他们小点声。",
+      "uses": [
+        "comes with",
+        "what's good here",
+        "keep it down"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "He arrived an hour late, swearing he didn't do it on purpose. I'd been waiting my turn the whole time, and I was ready to say something if anyone tried to cut in line.",
+      "cn": "他迟到了一个小时才到，还发誓说自己不是故意的。我一直排着队等，要是有人想插队，我当时都准备开口了。",
+      "uses": [
+        "on purpose",
+        "waiting my turn",
+        "cut in line"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "After she explained the data three times, I finally got the point. Her patience is a testament to how much she cares, and she even drew what each abbreviation stands for on the board.",
+      "cn": "她把数据解释了三遍，我才终于弄明白。她这么耐心，足见她有多上心，甚至还在白板上把每个缩写分别代表什么都画了出来。",
+      "uses": [
+        "got the point",
+        "a testament to",
+        "stands for"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I'm terrible with these old speakers — I can't hear a thing on the recording, so it's sort of impossible to fill in the blanks. Could you lend me your headphones?",
+      "cn": "我对这种老式音箱真是没辙，录音里什么都听不清，这个填空根本没法做。能把你的耳机借我用一下吗？",
+      "uses": [
+        "terrible with",
+        "can't hear a thing",
+        "sort of"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "If we're out of gloves, the experiment will fail to meet the safety protocol, so I need to grab a box from the stockroom before anything else.",
+      "cn": "要是手套用完了，实验就达不到安全规程的要求，所以我得先去库房领一盒。",
+      "uses": [
+        "out of",
+        "fail to"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I'm too tired to hang out with anyone tonight. Let's just order in and watch an episode — we can catch up properly over the weekend.",
+      "cn": "我今晚太累了，没力气和任何人聚。咱们就点个外卖、看一集剧吧，叙旧的事等周末好好聊。",
+      "uses": [
+        "hang out",
+        "order in"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I wouldn't rule out any cause before the results are back. There's no fixed protocol, so we'll just have to play it by ear and see what the samples show.",
+      "cn": "结果出来之前，我不会排除任何一种可能。现在没有固定流程，我们只能走一步看一步，等样品给出答案。",
+      "uses": [
+        "rule out",
+        "play it by ear"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "If the centrifuge breaks down one more time, I'm going to lose my mind. As for that proposal with no budget, it'll never fly — the numbers simply don't add up.",
+      "cn": "离心机要是再坏一次，我就要崩溃了。至于那个一分钱预算都没有的方案，肯定行不通——数字根本对不上。",
+      "uses": [
+        "lose my mind",
+        "it'll never fly"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "You should take some time off. I mean it — how was your day? You look exhausted. We often take a proper rest for granted, but a few quiet days would really help.",
+      "cn": "你该腾出几天好好休息。说真的，你今天过得怎么样？看着都累坏了。我们总把好好休息当成理所当然，可安安静静歇几天真的会有用。",
+      "uses": [
+        "take some time off",
+        "how was your day",
+        "for granted"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "Spilling a sample happens to me all the time. Let's get rid of these contaminated tubes, redo the run, and nobody needs to know.",
+      "cn": "洒样品这种事我常犯。把这些被污染的管子处理掉，重新跑一遍就行，没必要让别人知道。",
+      "uses": [
+        "happens to me all the time",
+        "get rid of"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "No wonder these meetings drag on — half the people don't even show up, and the ones who do just repeat themselves. I'd rather do something useful.",
+      "cn": "难怪这些会开起来没完——一半人压根不到场，来的人又尽在重复。我宁愿去干点正经事。",
+      "uses": [
+        "no wonder",
+        "show up",
+        "i'd rather"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I felt completely at ease once the interview started, and I simply reached for the pen on the desk without thinking. Afterwards I asked if there's a pharmacy nearby.",
+      "cn": "面试一开始我就彻底放松下来了，想都没想就伸手拿起桌上的笔。面试结束后我还问了附近有没有药店。",
+      "uses": [
+        "at ease",
+        "reached for"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Stick to the new schedule and pay attention to the small wins, but don't try to change everything at once. A little progress every day is all it takes.",
+      "cn": "坚持新的作息，多留意那些小进步，但别想着一下子把所有事都改掉。每天进步一点点，就够了。",
+      "uses": [
+        "stick to",
+        "pay attention to",
+        "at once"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "I think I'm coming down with something. I've had a sore throat and a runny nose since yesterday, and I'm feeling quite ill this morning.",
+      "cn": "我觉得我要感冒了。从昨天起就嗓子疼、流鼻涕，今早还感觉病得挺重。",
+      "uses": [
+        "coming down with",
+        "a sore throat",
+        "a runny nose",
+        "feeling quite ill"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "I'm running a slight fever, so I won't be able to make it to the seminar. Could you send me the notes afterwards? I'd really appreciate it.",
+      "cn": "我有点低烧，去不了研讨会了。你能事后把笔记发我吗？太感谢了。",
+      "uses": [
+        "fever",
+        "make it to"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "We checked in under the name of my supervisor, and the front desk gave us a complimentary room on the top floor. The view up there is amazing.",
+      "cn": "我们用导师的名字办了入住，前台免费给我们安排了顶楼的房间。上面的风景特别好。",
+      "uses": [
+        "checked in",
+        "under the name of",
+        "complimentary"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Let's double-check the room before we check out — my power bank completely slipped my mind last trip, and I really don't want to leave anything behind this time.",
+      "cn": "退房前咱们再仔细核对一遍房间吧——上次旅行我把充电宝彻底忘在酒店了，这次可不想再落东西。",
+      "uses": [
+        "double-check",
+        "check out",
+        "slipped my mind"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "I'll go with the lunch special, please—and does it come with soup, or is that extra? Either way, I'm dying for a cold iced tea after walking in this heat.",
+      "cn": "我就要今日特惠午餐，谢谢——请问这个配汤吗，还是得单点？不管怎样，这大热天走过来我可太想喝杯冰红茶了。",
+      "uses": [
+        "i'll go with",
+        "come with",
+        "dying for"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Go ahead and order first—I'll be right up once I switch off the lab ventilator and lock the back door, so I won't keep you waiting long.",
+      "cn": "你先点吧——我把实验室通风柜关掉、锁好后门马上就上来，不会让你等太久的。",
+      "uses": [
+        "i'll be right up",
+        "switch off"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I'm still working on the quarterly report, and I'll be occupied with client calls all afternoon—unless it's urgent, let's put off the review till tomorrow.",
+      "cn": "季度报告我还在做，而且整个下午都要忙着接客户电话——要是不算十万火急，咱们把复盘推到明天行不？",
+      "uses": [
+        "still working on",
+        "occupied with",
+        "put off"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I felt completely stuck on this equation, but by the time my roommate explained it, I realized it was actually pretty simple.",
+      "cn": "我被这个方程彻底卡住了，可等室友一讲，我才意识到其实挺简单的。",
+      "uses": [
+        "felt completely stuck",
+        "by the time"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "I was exhausted at first, but the coffee kicked in after twenty minutes and I was finally able to get down to work.",
+      "cn": "一开始我累坏了，但二十分钟后咖啡开始起效，我终于能静下心来干活了。",
+      "uses": [
+        "kicked in"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "The new device filters out the background noise, and honestly I can't tell the difference between these two samples anymore.",
+      "cn": "新设备把背景噪音过滤掉了，说实话我现在已经分不清这两个样品了。",
+      "uses": [
+        "filters out",
+        "can't tell the difference"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "It's worth spending a few hours on this presentation, even if you don't enjoy being in the spotlight. The panel will notice the effort.",
+      "cn": "值得在这次汇报上花几个小时，哪怕你不喜欢成为焦点。评审团会注意到这份用心的。",
+      "uses": [
+        "worth",
+        "in the spotlight"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "The results blew my mind — it's less about how much data we collect and more about how we interpret it.",
+      "cn": "结果让我大开眼界——与其说关键在我们收集了多少数据，不如说在我们怎么解读它。",
+      "uses": [
+        "blew my mind",
+        "less about",
+        "more about"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Don't get ahead of yourself — we haven't even run the first trial yet. The timing is just not right for a celebration.",
+      "cn": "别操之过急——我们连第一次试验都还没跑呢。现在庆祝根本不是时候。",
+      "uses": [
+        "get ahead of yourself",
+        "timing is just not right"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "Hearing that the deadline was extended really took a weight off my shoulders. I can finally sleep properly tonight.",
+      "cn": "听说截止日期延后了，我真是松了一口气。今晚终于能好好睡一觉了。",
+      "uses": [
+        "took a weight off my shoulders"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "I keep forgetting what these letters stand for. Is 'pharma' short for 'pharmaceutical', by the way?",
+      "cn": "我老忘这些字母代表什么。顺便问一下，pharma 是 pharmaceutical 的简称吗？",
+      "uses": [
+        "stand for",
+        "short for"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "The queue at the canteen must be a mile long. Let's not jump the queue — we'll just wait our turn like everyone else.",
+      "cn": "食堂的队伍肯定长得望不到头。我们别插队了，就像其他人一样排队等着吧。",
+      "uses": [
+        "a mile long",
+        "jump the queue",
+        "wait our turn"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "I think we've got all bases covered for the experiment, so let's get down to business and start the first run.",
+      "cn": "我觉得实验的方方面面都准备周全了，咱们开始干正事、启动第一轮吧。",
+      "uses": [
+        "got all bases covered",
+        "get down to business"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "Don't turn your nose up at the cafeteria food — it's a bit inconsiderate when the people next to you are happily eating it.",
+      "cn": "别对食堂的饭菜不屑一顾——旁边的人正吃得开心，你这样有点不体谅人。",
+      "uses": [
+        "turn your nose up at",
+        "inconsiderate"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Hey, how was your day? Mine was chaotic from nine to six because the main centrifuge kept acting up, and fixing it practically drained my energy.",
+      "cn": "嘿，你今天过得怎么样？我从早九点乱到晚六点，主要离心机一直在闹脾气，折腾它差点把我的精力掏空。",
+      "uses": [
+        "how was your day",
+        "acting up",
+        "drained my energy"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I'm terrible with names, so it completely slipped my mind. Could you write down your contact details in my notebook?",
+      "cn": "我对名字特别不擅长，所以我彻底忘了。你能把联系方式写在我笔记本上吗？",
+      "uses": [
+        "terrible with",
+        "slipped my mind",
+        "contact details"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I don't mean to gossip, but there's something weird going on next door, and it's kind of creeping me out.",
+      "cn": "我不是想八卦，但隔壁发生了些奇怪的事，让我有点毛骨悚然。",
+      "uses": [
+        "gossip",
+        "weird",
+        "creeping me out"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I don't know if you've heard the news, but you have to fill me in — I've been away from the lab all week.",
+      "cn": "不知道你听说那个消息没，你可得跟我讲讲——我一整周都不在实验室。",
+      "uses": [
+        "i don't know if you've heard",
+        "fill me in"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "I'm trying to get out of this weekend shift, and honestly I'm sick of always being short on time for my own revision.",
+      "cn": "我正想办法躲掉这个周末的班，说实话我烦透了，自己复习的时间老是不够。",
+      "uses": [
+        "get out of",
+        "sick of",
+        "short on time"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I'm done with this chapter, and I don't feel like cooking tonight. I've been really into that new noodle place lately.",
+      "cn": "这一章我搞定了，今晚不想做饭。我最近特别迷那家新开的面馆。",
+      "uses": [
+        "done with",
+        "feel like",
+        "really into"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "It all comes down to confidence. I took a deep breath to gather my thoughts and pluck up the courage to raise my hand.",
+      "cn": "归根结底就是自信。我深吸一口气整理思绪，鼓起勇气举起了手。",
+      "uses": [
+        "comes down to",
+        "gather my thoughts",
+        "courage"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "I'm taking a couple of days off next week. There's a parcel on the way, and I want to be home when it arrives.",
+      "cn": "我下周要休几天假。有个包裹正在路上，我想在它送到时待在家里。",
+      "uses": [
+        "parcel",
+        "on the way"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "There's no way the committee will accept this proposal. Honestly, I don't think it'll ever fly in its current form.",
+      "cn": "委员会绝不可能接受这个提案。说实话，我觉得它现在这样根本行不通。",
+      "uses": [
+        "there's no way",
+        "ever fly"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I know my bargaining skills are pretty weak, so when I saw that handmade leather bag, I politely asked the stall owner, \"Can you give me a better deal if I pay cash?\"",
+      "cn": "我知道自己砍价本领挺菜的，所以看到那只手工皮包时，我只好礼貌地问摊主：“如果我付现金，能给个更优惠的价吗？”",
+      "uses": [
+        "bargaining skills",
+        "give me a better deal"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Always shop around online before ordering a new mattress—I found the exact same model on clearance yesterday, and it turned out to be a real bargain.",
+      "cn": "买新床垫前一定要先在网上多逛几家比价——我昨天看到一模一样的型号正在清仓，最后买下来真捡到大便宜了。",
+      "uses": [
+        "shop around",
+        "turned out",
+        "bargain"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "The neighborhood florist looks gorgeous, though thirty bucks for a tiny bouquet is out of my price range—especially since things around here are already pricey enough.",
+      "cn": "小区那家花店看着是真漂亮，不过一小束花要三十美元实在超出我的预算了——更何况这一带物价本来就已经够高的。",
+      "uses": [
+        "out of my price range",
+        "around here",
+        "pricey"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Even after the vendor offered to give a discount of ten percent, that's still more than I wanted to spend, so I thanked him and walked away.",
+      "cn": "就算摊主愿意给九折优惠，那还是超出了我原本想花的钱，所以我道了谢就转身走了。",
+      "uses": [
+        "give a discount",
+        "more than I wanted to spend"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Once the seller looked me in the eye and said, \"That's my last offer,\" I knew I could no longer expect him to lower the price—there was no point trying to bargain with him.",
+      "cn": "卖家盯着我眼睛说出“这是我最后的报价”那一刻，我就知道不能再指望他降价了——再跟他讨价还价也没用了。",
+      "uses": [
+        "last offer",
+        "no longer",
+        "bargain with"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "After fixing my laptop and paying rent in the same week, I'm flat broke until payday, though at least I managed not to be in debt to anyone.",
+      "cn": "同一周里又要修电脑又要交房租，发工资前我是彻彻底底没钱了，不过好歹没欠任何人的钱。",
+      "uses": [
+        "broke",
+        "in debt"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Wait until Friday to check your bank account—when I checked my account balance this morning, half my savings had gone into paying off this semester's tuition.",
+      "cn": "等周五再去查银行账户吧——我今天早上看了一眼账户余额，一半存款都拿去交这学期的学费了。",
+      "uses": [
+        "bank account",
+        "account balance"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Before you make a deposit at the counter, fill out this slip first, or just withdraw money from the ATM outside if you only need cash.",
+      "cn": "去柜台存钱前先把这张单子填好，要是只取现金的话，直接去外头取款机取就行。",
+      "uses": [
+        "make a deposit",
+        "fill out",
+        "withdraw money"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "When you open a new bank account in a foreign city, remember to book a slot in advance and fill out the address verification form before going in.",
+      "cn": "去陌生城市开银行新户时，记得提前预约时段，进去前先把住址核验表填完。",
+      "uses": [
+        "bank account",
+        "in advance",
+        "fill out"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "We've been staring at budget sheets since noon, so let's call it a night and take a breather before tackling the final draft tomorrow.",
+      "cn": "从中午盯预算表盯到现在，今晚就到这儿吧，先喘口气，明天再接着搞定终稿。",
+      "uses": [
+        "call it a night",
+        "take a breather"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "If everyone in a group project fails to pull their weight, the whole team ends up scrambling at midnight just to cover one person's fair share of work.",
+      "cn": "小组作业里要是大家都不尽自己的本分，最后全组人都得半夜手忙脚乱替那个人补上他该干的那份活。",
+      "uses": [
+        "pull their weight",
+        "fair share of work"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "She heads up the overseas research team now, and with three new interns working under her, she always keeps a solid contingency plan ready before product launches.",
+      "cn": "她现在牵头海外研究团队，手下带着三个新实习生，每次产品上线前她总会备好靠谱的应急预案。",
+      "uses": [
+        "heads up",
+        "contingency plan"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "Our department finally managed to reach a consensus on the flexible schedule, even though the final plan will take up a lot of time to carry out properly.",
+      "cn": "我们部门总算就弹性考勤方案达成一致了，虽说要把最终计划落到实处还得占用不少时间。",
+      "uses": [
+        "reach a consensus",
+        "take up a lot of time",
+        "carry out"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I've already used up all my paid vacation days for the year, so if my sister gets married in October, I'll have to apply for unpaid leave.",
+      "cn": "我今年的带薪年假天数已经全用光了，要是十月份妹妹结婚，我只能请无薪假了。",
+      "uses": [
+        "used up",
+        "vacation days",
+        "unpaid leave"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "I have nothing scheduled for Friday, so I'm available anytime after ten—though let's check the meeting room calendar because it's usually booked solid all week.",
+      "cn": "我周五没排任何事，十点之后随时都有空——不过咱们最好先查下会议室日程，因为平时整周都排得满满的。",
+      "uses": [
+        "scheduled",
+        "available anytime",
+        "booked solid"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "I tried to make an appointment with the dentist this morning, and when the nurse asked, \"How's Thursday?\" I replied right away, \"Thursday is perfect.\"",
+      "cn": "我今早想预约牙医，护士一问“周四怎么样？”我立马回答说：“周四正好。”",
+      "uses": [
+        "make an appointment",
+        "How's Thursday",
+        "Thursday is perfect"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "Honestly, I'm terrible at beating procrastination—no matter how early I wake up, I still end up scrambling when a deadline is just hours away.",
+      "cn": "说实话，我最不擅长的就是对抗拖延症——不管起得多早，每次一到截止前几个小时我还是手忙脚乱。",
+      "uses": [
+        "terrible at",
+        "procrastination"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "It's about time we got rid of these old paper folders and put our digital files in order once and for all before the audit starts.",
+      "cn": "早该把这些旧纸质文件夹清掉了，趁审计开始前咱们一劳永逸把电子档案归置整齐吧。",
+      "uses": [
+        "it's about time",
+        "got rid of",
+        "once and for all"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "Once in a while, my advisor lets the whole lab knock off early, though if anyone happens to screw up an expensive assay, we stay late together to fix it.",
+      "cn": "每隔一阵子导师就会放全实验室早点下班，不过要是谁不小心把贵重实验搞砸了，大家还是一起留下来加班重做。",
+      "uses": [
+        "once in a while",
+        "screw up"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "After surviving exam month on junk food, I'm trying to cut out sugary drinks and eat more low calorie food, even if my homemade weight loss meal looks pretty boring.",
+      "cn": "熬过全靠垃圾食品顶着的考试月后，我开始戒掉含糖饮料、多吃低卡食物，哪怕自己做的减脂餐看着挺清汤寡水。",
+      "uses": [
+        "junk food",
+        "cut out",
+        "low calorie food",
+        "weight loss meal"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "Thank goodness I only ordered the regular set meal tonight—just two bites into the dessert, I'm completely stuffed and can't eat another bite.",
+      "cn": "谢天谢地今晚我只点了常规套餐——甜品才吃了两口，我就已经撑得再也咽不下一点东西了。",
+      "uses": [
+        "set meal",
+        "stuffed"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "Without my glasses, I'm blind as a bat—everything across the street looks blurry, and I can barely make out the bus numbers until they pull right up to the curb.",
+      "cn": "不戴眼镜我简直瞎得像只蝙蝠——马路对面糊成一片，公交车都要靠站了我才勉强辨认出几路车。",
+      "uses": [
+        "blind as a bat",
+        "blurry",
+        "make out"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "I used to have 20/20 vision all through high school, yet staring at tiny spreadsheets late at night eventually wrecked my eyesight and made me slightly nearsighted.",
+      "cn": "我高中那会儿还是 1.0 的正常视力呢，结果熬夜盯着密密麻麻的表格，到底还是把视力熬坏了，弄成了轻度近视。",
+      "uses": [
+        "20/20 vision",
+        "eyesight",
+        "nearsighted"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "My grandpa's become so farsighted lately that he has to hold the newspaper at arm's length just to read the headlines—guess it's time to schedule an eye exam.",
+      "cn": "我爷爷最近老花远视得厉害，看报纸标题都得举到手臂伸直那么远——看来该帮他约个眼科检查了。",
+      "uses": [
+        "farsighted",
+        "schedule"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "Whenever I suffer from insomnia before a big presentation, I set an alarm thirty minutes early, take a deep breath, and walk to work so my head clears naturally.",
+      "cn": "每次大汇报前失眠睡不着，我就把闹钟调早半小时，深呼吸几口走着去上班，让脑子在路上一路清醒过来。",
+      "uses": [
+        "suffer from insomnia",
+        "set an alarm",
+        "take a deep breath"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "During the final ten seconds of our pickup game, Maya sank a wild three-pointer from the corner—honestly, watching her make the shot gave everyone goosebumps.",
+      "cn": "业余球赛最后十秒，Maya 在底角飚进了一记不可思议的三分球——说真的，看着她把那球投进，大伙儿鸡皮疙瘩都起来了。",
+      "uses": [
+        "three-pointer",
+        "make the shot"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "My brother and I have zero luck with weekend traffic—whenever we forget to check the map in advance, we end up stuck in traffic and miss half the dinner.",
+      "cn": "我和我哥一到周末出门就没运气——哪次忘了提前看路况，准保堵在路上，一顿饭错过一半才到。",
+      "uses": [
+        "in advance",
+        "stuck in traffic"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Sorry to hold you up! Something came up with the courier right as I was leaving, so let's take a shortcut through the park and we'll still make it to class.",
+      "cn": "抱歉把你拖晚了！出门那一刻快递那边临时有事，咱们穿过公园抄近路，照样能赶上课。",
+      "uses": [
+        "hold you up",
+        "Something came up",
+        "take a shortcut",
+        "make it to"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Tell the cab driver to step on it, make a left right after the bridge, and drop us outside the south gate—I'm running late for my interview and can't miss the elevator.",
+      "cn": "让出租车师傅开快点，过了桥就左转，把我们在南门外放下就行——我面试快迟到了，可不能错过这趟电梯。",
+      "uses": [
+        "step on it",
+        "make a left",
+        "running late"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Let me step out of the meeting room for a second to pick up my cousin at the subway exit, or she'll get totally lost in this maze of office towers.",
+      "cn": "我从会议室出去一分钟去地铁口接下表妹，不然她在这片写字楼迷宫里准迷路。",
+      "uses": [
+        "step out of",
+        "pick up"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "What a coincidence running into you at the hardware store! By coincidence, I was just wondering if I could borrow your drill for ten minutes this Saturday.",
+      "cn": "在五金店碰见你真是太巧了！说来也巧，我刚好还在想这周六能不能借你的电钻用十分钟呢。",
+      "uses": [
+        "What a coincidence",
+        "by coincidence",
+        "wondering if I could"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Even in a quiet town like ours, it's surprisingly easy to strike up a conversation and break the ice when everyone lines up at the same morning coffee cart.",
+      "cn": "哪怕在我们这种安静的小镇，大伙儿早上在同一辆咖啡车前排队时，也很容易顺口搭上话把尴尬气氛打破。",
+      "uses": [
+        "strike up a conversation",
+        "break the ice"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Hey, do you have a second to look over this slide? Pushing the review to tomorrow is fine with me, though I wanted to check if your team is okay with that.",
+      "cn": "嗨，方便花一分钟帮我看一眼这页幻灯片吗？把复盘推到明天我没问题，不过我想确认下你们组能接受吗。",
+      "uses": [
+        "do you have a second",
+        "fine with",
+        "okay with that"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Sorry to inconvenience you on Sunday morning, especially since we only had an ordinary day planned—let me make it up to you with homemade pancakes later.",
+      "cn": "抱歉周日大早给你添麻烦了，明明咱们本来只打算安安静静过平平无奇的一天——回头我亲自摊松饼补偿你。",
+      "uses": [
+        "inconvenience",
+        "ordinary day",
+        "make it up to you"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Put your wallet away right now—you drove us all the way across town and picked me up at the station, so tonight's noodles are strictly my treat.",
+      "cn": "赶紧把钱包收起来——你大老远开车横穿全城，还专门去车站接我，今晚这碗面铁定我请客。",
+      "uses": [
+        "Put your wallet away",
+        "picked me up",
+        "my treat"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "No worries at all about spilling water on my notes—it's really easy to get along with someone who waves at the neighbors and stays calm over tiny accidents.",
+      "cn": "打翻水洒我笔记上完全没关系——像你这样出门会跟邻居招手、碰上小意外也不慌不忙的人，相处起来真舒服。",
+      "uses": [
+        "No worries",
+        "get along with",
+        "waves at"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Wait, how was that repair bill so cheap?! After it hit me hard financially last month, finding a reliable mechanic who charges fairly finally took a weight off my shoulders.",
+      "cn": "等等，这笔维修费怎么这么便宜？！上个月修车大出血重重伤了我一回，这回总算找到个收费公道的靠谱师傅，心里石头终于落地了。",
+      "uses": [
+        "hit me hard",
+        "took a weight off my shoulders"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Whenever my toddler starts to lose control of his temper in the supermarket, my husband doesn't have a fit—he stays calm and lets the kid pick out one piece of fruit.",
+      "cn": "每次我家小孩在超市快要情绪失控发脾气时，我老公从不大发雷霆——他稳稳地让娃自己挑一颗水果转移注意力。",
+      "uses": [
+        "lose control of",
+        "have a fit"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Are you nuts—paying double for overnight shipping on a mug?! Seriously, don't take that tone with the delivery clerk either, it wasn't even his fault.",
+      "cn": "你疯了吧——为一个马克杯付两倍价钱发加急件？！而且说真的，别用那种口气冲快递员说话，这根本不是他的错。",
+      "uses": [
+        "Are you nuts",
+        "take that tone with"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Rainy jazz bars that suit my taste are honestly a hidden gem in this noisy district—cozy live piano is totally my cup of tea on a Friday evening.",
+      "cn": "这片吵闹街区里那家正合我口味的雨夜爵士小酒馆，简直是个宝藏角落——周五晚上配着舒服的现场钢琴完全就是我的菜。",
+      "uses": [
+        "suit my taste",
+        "hidden gem",
+        "my cup of tea"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "That quiet indie film really struck a chord with our generation, and even though it didn't cause a huge sensation online, I'd recommend giving it a try.",
+      "cn": "那部安静的独立小电影真是狠狠戳中了我们这一代人的心声，哪怕没在网上掀起轩然大波，我还是真心建议你看一看。",
+      "uses": [
+        "struck a chord",
+        "cause a huge sensation",
+        "recommend giving it a try"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I'm a huge fan of well-known local food markets, yet that tourist street didn't suit my taste at all—sometimes popularity and quality are two different things.",
+      "cn": "我本来是本地知名菜市场的超级粉丝，但那条网红美食街完全不合我胃口——有时候名气大和东西好真不是一回事。",
+      "uses": [
+        "huge fan of",
+        "well-known",
+        "suit my taste"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "When a manager tries to use humor but brings up someone's personal life during an office meeting, it's fair to say they've crossed the line and failed to set a good example.",
+      "cn": "如果主管在部门会上想玩幽默却当众扯人家的私生活，平心而论他已经越界了，完全没树立起好榜样。",
+      "uses": [
+        "it's fair to say",
+        "crossed the line",
+        "set a good example"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Your guess about why the cafe closed early was spot on—out of curiosity I asked the owner next door, and she confirmed the lease doubled overnight.",
+      "cn": "你猜中了那家咖啡馆提前关门的原因，真是神准——我出于好奇问了隔壁店主，她也证实房租一夜之间翻了倍。",
+      "uses": [
+        "spot on",
+        "out of"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Reviewing a movie is always subjective rather than objective, so don't trust one harsh review—check out the trailer yourself and give it a shot.",
+      "cn": "影评永远偏主观而不是纯客观的，所以别光听一条差评就劝退——自己看看预告片，干脆试着看一回。",
+      "uses": [
+        "subjective",
+        "objective",
+        "check out",
+        "give it a shot"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "People claim to be multitaskers at work, yet every slack ping disturbs my train of thought and reduces the likelihood of finishing deep writing on time.",
+      "cn": "好多人自称工作时能一心多用，但对我来说每次群消息一响思路就被彻底打断，按时写完深度稿件的可能性直线下降。",
+      "uses": [
+        "claim to be",
+        "disturbs my train of thought",
+        "likelihood"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Whenever our product pricing comes under attack online, our PR lead loves going on about tiny details—though honestly, that's not the case for me; I'd rather fix the product.",
+      "cn": "每次产品定价在网上挨骂，公关主管就爱没完没了抠小细节——不过老实说我不这么觉得，我宁愿直接把产品做好。",
+      "uses": [
+        "under attack",
+        "not the case for me",
+        "i'd rather"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Everyone assumes remote workers automatically become lazier, yet that's not always the case—when I'm in the mood for deep focus, home feels way quieter than open offices.",
+      "cn": "人人都以为居家办公一定会偷懒，其实事情并不总是这样——只要我有心情深度专注，家里比开放式办公室安静多了。",
+      "uses": [
+        "not always the case",
+        "in the mood for"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "My roommate claims a five-hour mountain drive feels easy, yet we're only halfway through the trip and I'm already wishing we'd decided to wait and see before booking.",
+      "cn": "室友打包票说五个小时山路车程小意思，可这会儿我们才开到一半路程，我已经后悔当初没再等等看再订票了。",
+      "uses": [
+        "halfway through",
+        "wait and see"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "When you start organizing a cluttered desk before finals, simply putting your textbooks and receipts in order saves hours—though preparing for graduation is still far from the end.",
+      "cn": "期末前收拾乱糟糟的书桌时，单是把课本和票据按顺序理一理就能省出几个小时——不过说到毕业准备，这还远没到头呢。",
+      "uses": [
+        "in order",
+        "far from the end"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "After hours of searching for a decent brunch spot near campus, we finally managed to find a cozy bakery that wasn't packed—and we weren't even running late.",
+      "cn": "在学校附近转悠了好几个小时找一家像样的早午餐店，我们总算成功挖到一家人还不多的温馨烘焙坊——甚至都没迟到。",
+      "uses": [
+        "managed to",
+        "running late"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Before throwing away old winter coats, I always check out every pocket carefully—you'd be amazed how often forgotten train tickets or spare cash show up inside.",
+      "cn": "扔旧冬衣前我总会里里外外把每个口袋都检查一遍——你绝对想不到里头经常能翻出早忘了的火车票或零钱。",
+      "uses": [
+        "check out",
+        "show up"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "I know memorizing ten new idioms daily feels tiny at first, yet staying consistent is far from the end—halfway through the term, your spoken fluency noticeably clicks.",
+      "cn": "我也知道每天背十个地道习语刚开始觉得微不足道，可坚持这事还远没到头——一学期走到一半时，你开口的流畅度自己都能明显感觉不一样。",
+      "uses": [
+        "far from the end",
+        "halfway through"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "I hate when salespeople follow me asking about my budget, so I usually smile, say I'm just browsing, and check the discount rack on my own.",
+      "cn": "我最怕导购一路跟着问预算多少，所以通常笑笑说我就随便看看，然后自己一个人慢慢挑打折区。",
+      "uses": [
+        "just browsing",
+        "discount",
+        "on my own"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "It takes real courage to move abroad from scratch, especially when you're terrible with directions and can't tell the difference between local bus routes at first.",
+      "cn": "去国外从零开始生活真的需要挺大勇气的，尤其是刚到那会儿你方向感极差，连本地公交线路都分不清谁是谁。",
+      "uses": [
+        "courage",
+        "from scratch",
+        "terrible with",
+        "tell the difference"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Learning to filter out negative comments online isn't easy at first, though once you manage to do it, your mood stops swinging with every stranger's opinion.",
+      "cn": "学会把网上的负面评论过滤掉一开始确实不容易，但一旦你能做到，心情就再也不会跟着陌生人的评价起起伏伏了。",
+      "uses": [
+        "filter out",
+        "manage to"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "If your knee keeps acting up every time it rains, don't put off seeing a specialist—ask the reception desk to schedule a morning scan instead.",
+      "cn": "要是每次一下雨你的膝盖就犯毛病，可别再拖着不去看专科医生了——干脆让前台帮你约个早上的检查吧。",
+      "uses": [
+        "acting up",
+        "put off",
+        "schedule"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "When an unexpected thunderstorm floods the subway stairs during evening rush hour, I'd rather take a breather at a bookstore than fight crowds for a taxi.",
+      "cn": "晚高峰一场大雷雨把地铁台阶全淹了的时候，我宁可躲进书店歇口气，也不愿在人堆里抢出租车。",
+      "uses": [
+        "flood",
+        "i'd rather",
+        "take a breather"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "By the time I reached the bakery before closing, they were fresh out of almond croissants, so I took a shortcut home with simple toast instead.",
+      "cn": "赶在关门前跑进面包店时，杏仁可颂早就卖空一点不剩了，我只好买了普通吐司抄近路回家。",
+      "uses": [
+        "by the time",
+        "fresh out of",
+        "took a shortcut"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Whenever I feel stuck on an IELTS Part 2 story, I prime myself by picturing one vivid sensory detail—like stinky market alleys or fragrant freshly brewed tea.",
+      "cn": "每次雅思口语第二部分卡壳想不出来时，我会先用一个鲜活的感官细节预热——比如臭哄哄的老菜场小巷或者刚泡好的香茶。",
+      "uses": [
+        "feel stuck",
+        "prime",
+        "stinky",
+        "fragrant"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Living on my own taught me never to take clean laundry or warm dinners for granted, especially on rainy Mondays when nobody asks how my day was.",
+      "cn": "独自生活教会我永远别把干净衣服和热晚饭当成理所当然，尤其是在下雨的周一晚上，连问一句你今天过得怎样的人都没有。",
+      "uses": [
+        "on my own",
+        "for granted"
+      ],
+      "scene": "情绪管理"
+    },
+    {
+      "en": "Every family has that one relative who goes on about house prices at holiday dinners, leaving younger cousins dying for a quiet corner to zone out in.",
+      "cn": "每家好像都有那么一位逢年过节就喋喋不休聊房价的亲戚，搞得年轻表弟表妹们只想找个安静角落放空发呆。",
+      "uses": [
+        "dying for",
+        "zone out"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Although street food can look messy from the outside, you'll never know what's good around here unless you're willing to put aside bias and give it a shot.",
+      "cn": "路边摊虽然看着乱哄哄的，但要是不肯放下偏见尝一口，你永远不知道这附近到底藏着什么好味道。",
+      "uses": [
+        "what's good",
+        "around here",
+        "give it a shot"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Our old neighborhood noodle shop had zero marketing budget, yet word of mouth drove sales so hard that the lunch queue became a mile long.",
+      "cn": "我们小区那家老面馆一分钱推广预算都没有，纯靠口碑就把销量拉得飞起，中午排的队都能有一里地长。",
+      "uses": [
+        "drove sales",
+        "a mile long"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Trying to match the competitors only by slashing prices is a trap—it's less about being the cheapest and more about giving customers zero reason to switch.",
+      "cn": "光靠降价去死磕竞争对手其实是个坑——与其拼谁最便宜，不如做到让顾客根本不想换别家。",
+      "uses": [
+        "match the competitors",
+        "less about",
+        "more about"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "Before committing to an expensive graduate degree, it's worth talking to three alumni and ruling out rosy fantasies so you don't shoot yourself in the foot.",
+      "cn": "下决心读一个高学费硕士前，很值得先找三位毕业生聊聊、把不切实际的幻想排除掉，免得将来搬起石头砸自己的脚。",
+      "uses": [
+        "it's worth",
+        "shoot yourself in the foot"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "After a sudden mix-up at hotel check-in, the front desk offered us a complimentary room facing the garden—wait and see pays off better than yelling.",
+      "cn": "酒店入住登记出了小差错后，前台反而免费给我们换了朝花园的房间——事实证明沉住气等等看比扯着嗓子吵架管用多了。",
+      "uses": [
+        "mix-up",
+        "complimentary",
+        "wait and see"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Because our tour guide always gets all bases covered—from backup ponchos to offline tickets—nobody ever gets stressed out when mountain weather acts up.",
+      "cn": "因为我们领队向来把方方面面都考虑周全了——从备用雨衣到离线门票——哪怕山里天气闹脾气也没人抓狂焦虑。",
+      "uses": [
+        "all bases covered",
+        "stressed out",
+        "acts up"
+      ],
+      "scene": "旅行出行"
+    },
+    {
+      "en": "Please double check your account balance before hitting transfer at midnight—one tired slip can freeze your card and ruin an otherwise stress-relieving weekend.",
+      "cn": "半夜点转账前千万再核对一遍账户余额——困糊涂点错一下可能就锁卡了，白白毁掉一个本来很解压的周末。",
+      "uses": [
+        "double check",
+        "account balance",
+        "stress-relieving"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "Whenever visual cues get buried under too much text on a slide, the audience quickly zones out and loses track of time checking their phones instead.",
+      "cn": "每当幻灯片上的视觉线索被大片文字淹没时，台下观众很快就会走神发呆，低头刷起手机忘了时间。",
+      "uses": [
+        "visual",
+        "zones out",
+        "loses track of time"
+      ],
+      "scene": "职场沟通"
+    },
+    {
+      "en": "Wait until Thursday to finalize the volunteer roster—half of our classmates are still on the fence because their lab shifts haven't been scheduled yet.",
+      "cn": "等周四再定最终志愿者名单吧——班里还有一半同学在观望拿不定主意，因为他们的实验排班还没定下来。",
+      "uses": [
+        "on the fence",
+        "scheduled"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "It's a total toss-up between renting closer to the subway or saving five hundred a month in debt repayment—sometimes adult decisions come down to picking the lesser headache.",
+      "cn": "住离地铁近点还是每月省五百块先还债，真是个五五开的难题——有时候成年人的决定归根结底就是在两件烦心事里挑没那么烦的。",
+      "uses": [
+        "toss-up",
+        "in debt",
+        "come down to"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "Don't let one awkward silence creep you out on a first date—laugh it off, mention a funny coincidence, and most people immediately feel at ease.",
+      "cn": "第一次约会碰到冷场别心里发毛——笑着带过，聊一件好玩的巧合，大多数人立刻就会放松自在起来。",
+      "uses": [
+        "creep you out",
+        "coincidence",
+        "at ease"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "My doctor warned that constant overtime would eventually drain my energy and wreck my immune system—no wonder I keep coming down with colds every single month.",
+      "cn": "医生早警告过我总加班迟早会把精力耗光、免疫力垮掉——难怪我每个月都要准时感冒一场。",
+      "uses": [
+        "drain my energy",
+        "no wonder",
+        "coming down with"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "When you're halfway through a dense research paper and start zoning out, stand up, step out of your cubicle for water, and give your eyes a break.",
+      "cn": "文献读到一半开始走神发呆时，站起来走出工位去倒杯水，让眼睛歇一会儿再看。",
+      "uses": [
+        "halfway through",
+        "step out of"
+      ],
+      "scene": "健康生活"
+    },
+    {
+      "en": "People assume winning every small argument proves who's right, yet it's fair to say that learning to drop minor pride and say \"Never mind\" saves far more friendships.",
+      "cn": "好多人以为每次小争执都吵赢才证明自己有理，但平心而论，懂得收起一点小傲气说句“算了没事”，反而能留住更多朋友。",
+      "uses": [
+        "it's fair to say",
+        "Never mind"
+      ],
+      "scene": "雅思观点"
+    },
+    {
+      "en": "My roommate can't stand spicy hotpot, whereas I'm dying for chilies every winter—so when we order in, we compromise with a split pot and split the bill evenly.",
+      "cn": "我室友一点辣火锅都吃不了，我一到冬天又超想啃辣椒——所以每次在家叫火锅，我们就妥协点鸳鸯锅，账单平摊。",
+      "uses": [
+        "dying for",
+        "order in",
+        "split the bill"
+      ],
+      "scene": "消费生活"
+    },
+    {
+      "en": "When a courier calls saying your package is downstairs any minute, don't shut down your work completely—just note your line and pick it up right after.",
+      "cn": "快递员打电话说包裹随时到楼下时，别一下子把手里活全停掉——顺手记下写到哪行，拿完回来接着接上。",
+      "uses": [
+        "package",
+        "any minute",
+        "shut down"
+      ],
+      "scene": "日常社交"
+    },
+    {
+      "en": "Before you make a final decision on switching majors, gather your thoughts, talk with someone who actually graduated from it, and sleep on it for a weekend.",
+      "cn": "决定转专业之前，先好好整理下思绪，找个真从那专业毕业的人聊聊，再给自己留个周末慢慢沉淀想想。",
+      "uses": [
+        "gather your thoughts",
+        "sleep on it"
+      ],
+      "scene": "计划时间"
+    },
+    {
+      "en": "Even if an old friend moves cities and only texts once in a while, it turns out that picking up right where you left off is a real testament to how strong your bond is.",
+      "cn": "哪怕老朋友搬去别的城市、隔好久才偶尔发条消息，结果你会发现一开口依然能接上话，这正是你们深厚情谊的明证。",
+      "uses": [
+        "once in a while",
+        "it turns out",
+        "testament to"
+      ],
+      "scene": "雅思观点"
     }
   ]
 }
