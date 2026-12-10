@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -225,14 +226,23 @@ def run_git(cmd, env=None, timeout=30):
 
 
 def purge_cdn():
+    delays = (3, 6)
     for url in PURGE_URLS:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Antigravity-EP-Sync/1.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                body = resp.read().decode("utf-8", errors="replace").strip()
-                print(f"CDN 刷新 [{resp.status}] {url} -> {body[:160]}")
-        except Exception as e:
-            print(f"CDN 刷新失败 {url} -> {e}", file=sys.stderr)
+        last_err = None
+        for attempt in range(1, 4):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Antigravity-EP-Sync/1.0"})
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    body = resp.read().decode("utf-8", errors="replace").strip()
+                    print(f"CDN 刷新 [{resp.status}] (第 {attempt} 次) {url} -> {body[:160]}")
+                    last_err = None
+                    break
+            except Exception as e:
+                last_err = e
+                if attempt <= len(delays):
+                    time.sleep(delays[attempt - 1])
+        if last_err is not None:
+            print(f"CDN 刷新失败（已重试 3 次）{url} -> {last_err}", file=sys.stderr)
 
 
 def cmd_push(args):
@@ -256,20 +266,30 @@ def cmd_push(args):
     env["GIT_TERMINAL_PROMPT"] = "0"
     env["GCM_INTERACTIVE"] = "never"
 
-    try:
-        push_proc = run_git(["push", "origin", "main"], env=env, timeout=25)
-    except subprocess.TimeoutExpired:
-        print(
-            "git push 超时（可能是系统正等待交互式凭据授权）。请在本机终端运行一次：\n"
-            f'git -C "{LIB_DIR}" push -u origin main',
-            file=sys.stderr,
-        )
-        sys.exit(1)
+    delays = (3, 6)
+    last_err = ""
+    last_code = 1
+    pushed = False
+    for attempt in range(1, 4):
+        try:
+            push_proc = run_git(["push", "origin", "main"], env=env, timeout=30)
+            if push_proc.returncode == 0:
+                pushed = True
+                break
+            last_code = push_proc.returncode
+            last_err = (push_proc.stderr or push_proc.stdout).strip()
+        except subprocess.TimeoutExpired:
+            last_code = 1
+            last_err = "git push 单次超时（30s）"
 
-    if push_proc.returncode != 0:
-        err = (push_proc.stderr or push_proc.stdout).strip()
-        print(f"git push 失败：{err}", file=sys.stderr)
-        sys.exit(push_proc.returncode)
+        if attempt <= len(delays):
+            wait_s = delays[attempt - 1]
+            print(f"第 {attempt} 次推送未成功（{last_err[:120]}），{wait_s} 秒后自动重试…", file=sys.stderr)
+            time.sleep(wait_s)
+
+    if not pushed:
+        print(f"git push 失败（已重试 3 次）：{last_err}", file=sys.stderr)
+        sys.exit(last_code)
 
     print("GitHub 推送成功：origin/main 已更新。")
     purge_cdn()
