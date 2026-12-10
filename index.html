@@ -103,6 +103,38 @@
   .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.primary:hover { opacity: 0.92; color: #fff; }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .cat-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .cat-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .cat-chip i {
+    font-style: normal;
+    font-size: 11.5px;
+    opacity: 0.8;
+  }
   .list {
     display: grid;
     gap: 12px;
@@ -119,6 +151,21 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .cat-tag {
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #cdddc9;
+    white-space: nowrap;
   }
   .idx {
     display: inline-block;
@@ -200,7 +247,7 @@
     <div class="hero-top">
       <div>
         <h1>EnglishPod 表达库</h1>
-        <p class="sub">「午后书桌 · IELTS」工作台云端主库 · 本地离线 / GitHub Pages 速查版</p>
+        <p class="sub">「午后书桌 · IELTS」工作台云端主库 · 按开口功能 7 大类精分 · 离线速查版</p>
       </div>
       <div class="badge-row">
         <span class="badge" id="badge-count">加载中…</span>
@@ -212,6 +259,7 @@
       <button class="btn" id="btn-order">倒序看最新</button>
       <button class="btn primary" id="btn-clear">清空搜索</button>
     </div>
+    <div class="cats" id="cats"></div>
   </header>
 
   <main class="list" id="list"></main>
@@ -221,13 +269,28 @@
 <script src="./expressions.js"></script>
 <script>
 (function () {
-  const lib = window.EP_LIBRARY || { updated: '-', count: 0, items: [] };
+  const lib = window.EP_LIBRARY || { updated: '-', count: 0, categories: [], items: [] };
   const items = Array.isArray(lib.items) ? lib.items : [];
+  const cats = Array.isArray(lib.categories) && lib.categories.length
+    ? lib.categories
+    : [
+        { id: 'greet', name: '寒暄请求' },
+        { id: 'stance', name: '观点立场' },
+        { id: 'emotion', name: '情绪喜恶' },
+        { id: 'plan', name: '计划决策' },
+        { id: 'phrasal', name: '高频动词短语' },
+        { id: 'life', name: '日常生活场景' },
+        { id: 'work_health', name: '职场与健康' }
+      ];
+  const catNameMap = Object.fromEntries(cats.map((c) => [c.id, c.name]));
+
   let reverseOrder = false;
+  let activeCat = 'all';
 
   const badgeCount = document.getElementById('badge-count');
   const badgeUpdated = document.getElementById('badge-updated');
   const qInput = document.getElementById('q');
+  const catsEl = document.getElementById('cats');
   const listEl = document.getElementById('list');
   const btnOrder = document.getElementById('btn-order');
   const btnClear = document.getElementById('btn-clear');
@@ -267,25 +330,46 @@
     ta.remove();
   }
 
+  function renderCats() {
+    const counts = {};
+    items.forEach((it) => {
+      const cid = it.cat || '';
+      counts[cid] = (counts[cid] || 0) + 1;
+    });
+    const chips = [{ id: 'all', name: '全部', count: items.length }].concat(
+      cats.map((c) => ({ id: c.id, name: c.name, count: counts[c.id] || 0 }))
+    );
+    catsEl.innerHTML = chips
+      .map(
+        (c) =>
+          `<button class="cat-chip${activeCat === c.id ? ' active' : ''}" data-cat="${esc(c.id)}">${esc(c.name)}<i>${c.count}</i></button>`
+      )
+      .join('');
+  }
+
   function render() {
     const kw = qInput.value.trim().toLowerCase();
     const indexed = items.map((it, idx) => ({ idx: idx + 1, it }));
-    const filtered = kw
-      ? indexed.filter(({ it }) =>
-          (it.en + '\n' + it.zh + '\n' + it.ex + '\n' + it.zh_ex).toLowerCase().includes(kw)
-        )
-      : indexed;
+    const filtered = indexed.filter(({ it }) => {
+      if (activeCat !== 'all' && it.cat !== activeCat) return false;
+      if (!kw) return true;
+      return (it.en + '\n' + it.zh + '\n' + it.ex + '\n' + it.zh_ex + '\n' + (catNameMap[it.cat] || '')).toLowerCase().includes(kw);
+    });
     const view = reverseOrder ? filtered.slice().reverse() : filtered;
 
-    badgeCount.textContent = kw ? `筛选 ${view.length} / ${items.length} 条` : `共 ${items.length} 条表达`;
+    badgeCount.textContent = (kw || activeCat !== 'all')
+      ? `筛选 ${view.length} / ${items.length} 条`
+      : `共 ${items.length} 条表达`;
 
     if (!view.length) {
-      listEl.innerHTML = '<div class="empty">没有匹配的表达，换个关键词试试。</div>';
+      listEl.innerHTML = '<div class="empty">当前分类或关键词下没有匹配的表达，换个条件试试。</div>';
       return;
     }
 
     listEl.innerHTML = view
       .map(({ idx, it }) => {
+        const catNm = catNameMap[it.cat] || '';
+        const catBadge = catNm ? `<span class="cat-tag">${esc(catNm)}</span>` : '';
         const exLines = String(it.ex || '').split('\n');
         const zhLines = String(it.zh_ex || '').split('\n');
         const pairs = exLines
@@ -299,7 +383,7 @@
           `<article class="card">` +
           `<div class="card-head">` +
           `<div><span class="idx">#${idx}</span><span class="en">${esc(it.en)}</span></div>` +
-          `<button class="copy-btn" data-copy="${esc(it.en)}">复制表达</button>` +
+          `<div class="card-actions">${catBadge}<button class="copy-btn" data-copy="${esc(it.en)}">复制表达</button></div>` +
           `</div>` +
           `<div class="zh">${esc(it.zh)}</div>` +
           `<div class="ex-block">${pairs}</div>` +
@@ -308,6 +392,14 @@
       })
       .join('');
   }
+
+  catsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-chip');
+    if (!btn) return;
+    activeCat = btn.getAttribute('data-cat') || 'all';
+    renderCats();
+    render();
+  });
 
   listEl.addEventListener('click', (e) => {
     const btn = e.target.closest('.copy-btn');
@@ -322,10 +414,13 @@
   });
   btnClear.addEventListener('click', () => {
     qInput.value = '';
+    activeCat = 'all';
+    renderCats();
     render();
     qInput.focus();
   });
 
+  renderCats();
   render();
 })();
 </script>

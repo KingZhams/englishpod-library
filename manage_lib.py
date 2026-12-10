@@ -5,8 +5,8 @@ import json
 import os
 import subprocess
 import sys
-import urllib.error
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 LIB_DIR = Path(__file__).resolve().parent
@@ -19,7 +19,19 @@ PURGE_URLS = [
     "https://purge.jsdelivr.net/gh/KingZhams/englishpod-library@main/expressions.json",
 ]
 
-REQUIRED_FIELDS = ("en", "zh", "ex", "zh_ex")
+CATEGORIES = [
+    {"id": "greet", "name": "寒暄请求"},
+    {"id": "stance", "name": "观点立场"},
+    {"id": "emotion", "name": "情绪喜恶"},
+    {"id": "plan", "name": "计划决策"},
+    {"id": "phrasal", "name": "高频动词短语"},
+    {"id": "life", "name": "日常生活场景"},
+    {"id": "work_health", "name": "职场与健康"},
+]
+CAT_NAME_MAP = {c["id"]: c["name"] for c in CATEGORIES}
+CAT_ID_SET = set(CAT_NAME_MAP.keys())
+
+REQUIRED_FIELDS = ("en", "zh", "ex", "zh_ex", "cat")
 
 
 def load_lib():
@@ -38,6 +50,7 @@ def save_outputs(items, updated=None):
         "updated": updated,
         "count": len(items),
         "fields": list(REQUIRED_FIELDS),
+        "categories": CATEGORIES,
         "items": items,
     }
     JSON_PATH.write_text(json.dumps(lib_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -50,9 +63,10 @@ def save_outputs(items, updated=None):
 
     with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["英文表达", "中文意思", "例句", "例句中文翻译"])
+        w.writerow(["分类", "英文表达", "中文意思", "例句", "例句中文翻译"])
         for it in items:
-            w.writerow([it["en"], it["zh"], it["ex"], it["zh_ex"]])
+            cat_label = CAT_NAME_MAP.get(it.get("cat", ""), it.get("cat", ""))
+            w.writerow([cat_label, it["en"], it["zh"], it["ex"], it["zh_ex"]])
 
     return lib_obj
 
@@ -66,10 +80,18 @@ def cmd_stats(_args):
     items = lib["items"]
     print(f"总条数：{len(items)}")
     print(f"更新时间：{lib.get('updated', '未知')}")
+    counts = Counter(it.get("cat", "") for it in items)
+    print("分类统计：")
+    for c in CATEGORIES:
+        print(f"  - {c['name']} ({c['id']}): {counts.get(c['id'], 0)} 条")
+    unknown = sum(v for k, v in counts.items() if k not in CAT_ID_SET)
+    if unknown:
+        print(f"  - [异常未归类]: {unknown} 条")
     print("最近 5 条：")
     start_idx = max(0, len(items) - 5)
     for idx, it in enumerate(items[start_idx:], start_idx + 1):
-        print(f"  [{idx}] {it['en']} — {it['zh']}")
+        cat_label = CAT_NAME_MAP.get(it.get("cat", ""), "未分类")
+        print(f"  [{idx}] [{cat_label}] {it['en']} — {it['zh']}")
 
 
 def cmd_search(args):
@@ -80,23 +102,29 @@ def cmd_search(args):
         sys.exit(1)
     hits = []
     for idx, it in enumerate(lib["items"], 1):
-        hay = "\n".join(str(it.get(k, "")) for k in REQUIRED_FIELDS).lower()
+        cat_label = CAT_NAME_MAP.get(it.get("cat", ""), "")
+        hay = "\n".join([str(it.get(k, "")) for k in ("en", "zh", "ex", "zh_ex", "cat")] + [cat_label]).lower()
         if q in hay:
             hits.append((idx, it))
     print(f"匹配到 {len(hits)} 条（关键词：{args.query}）：")
     for idx, it in hits:
-        print(f"  [{idx}] {it['en']}\n      释义：{it['zh']}")
+        cat_label = CAT_NAME_MAP.get(it.get("cat", ""), "未分类")
+        print(f"  [{idx}] [{cat_label}] {it['en']}\n      释义：{it['zh']}")
 
 
-def validate_entry(raw):
+def validate_entry(raw, allow_empty_zh_ex=False):
     if not isinstance(raw, dict):
         raise ValueError("条目必须是 JSON 对象")
     cleaned = {}
     for k in REQUIRED_FIELDS:
         val = str(raw.get(k, "")).strip()
-        if not val:
+        if not val and not (allow_empty_zh_ex and k == "zh_ex"):
             raise ValueError(f"字段 '{k}' 不能为空（en={raw.get('en', '')!r}）")
         cleaned[k] = val
+    if cleaned["cat"] not in CAT_ID_SET:
+        raise ValueError(
+            f"字段 'cat' 值 {cleaned['cat']!r} 无效，可选值：{sorted(CAT_ID_SET)}"
+        )
     return cleaned
 
 
@@ -116,10 +144,18 @@ def cmd_add(args):
             print("JSON 文件根元素必须是对象或数组", file=sys.stderr)
             sys.exit(1)
     else:
-        if not all([args.en, args.zh, args.ex, args.zh_ex]):
-            print("未传 --json-file 时，必须同时提供 --en --zh --ex --zh-ex", file=sys.stderr)
+        if not all([args.en, args.zh, args.ex, args.zh_ex, args.cat]):
+            print("未传 --json-file 时，必须同时提供 --en --zh --ex --zh-ex --cat", file=sys.stderr)
             sys.exit(1)
-        entries = [{"en": args.en, "zh": args.zh, "ex": args.ex, "zh_ex": args.zh_ex}]
+        entries = [
+            {
+                "en": args.en,
+                "zh": args.zh,
+                "ex": args.ex,
+                "zh_ex": args.zh_ex,
+                "cat": args.cat,
+            }
+        ]
 
     validated = [validate_entry(x) for x in entries]
 
@@ -169,7 +205,8 @@ def cmd_add(args):
 
 def cmd_build(_args):
     lib = load_lib()
-    lib_obj = save_outputs(lib["items"])
+    items = [validate_entry(it, allow_empty_zh_ex=True) for it in lib["items"]]
+    lib_obj = save_outputs(items)
     print(f"已重建 expressions.json / expressions.js / expressions.csv：共 {lib_obj['count']} 条（{lib_obj['updated']}）")
 
 
@@ -199,7 +236,7 @@ def purge_cdn():
 
 
 def cmd_push(args):
-    add_proc = run_git(["add", "expressions.json", "expressions.js", "expressions.csv", "index.html"])
+    add_proc = run_git(["add", "expressions.json", "expressions.js", "expressions.csv", "index.html", "manage_lib.py", "README.md"])
     if add_proc.returncode != 0:
         print(f"git add 失败：{add_proc.stderr.strip()}", file=sys.stderr)
         sys.exit(add_proc.returncode)
@@ -255,6 +292,7 @@ def main():
     p_add.add_argument("--zh", help="中文释义")
     p_add.add_argument("--ex", help="英文例句（两条以换行分隔）")
     p_add.add_argument("--zh-ex", dest="zh_ex", help="例句中文翻译（两条以换行分隔）")
+    p_add.add_argument("--cat", choices=sorted(CAT_ID_SET), help="功能分类 ID")
     p_add.add_argument("--update", action="store_true", help="若英文已存在则覆盖更新")
     p_add.add_argument("--push", action="store_true", help="写入后自动 commit + push + 刷新 CDN")
     p_add.add_argument("--message", "-m", help="自定义 commit message")
