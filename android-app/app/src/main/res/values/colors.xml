@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="desk_bg">#e6ded0</color>
+    <color name="desk_dark_bg">#141210</color>
+    <color name="ic_launcher_bg">#3f6b58</color>
+</resources>
