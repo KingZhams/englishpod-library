@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnglishPod 表达库 · 午后书桌速查版</title>
+<style>
+  :root {
+    --bg: #f6f1e6;
+    --paper: #fdfaf2;
+    --ink: #2c261f;
+    --muted: #6f665a;
+    --line: #e4dccb;
+    --accent: #4c7356;
+    --accent-soft: #e9f0ea;
+    --warn: #a6692b;
+    --shadow: 0 8px 28px rgba(62, 48, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top left, #fbf7ee, var(--bg));
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+  .hero {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 0.4px;
+  }
+  .sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #cdddc9;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-box:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(76, 115, 86, 0.14);
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { opacity: 0.92; color: #fff; }
+  .list {
+    display: grid;
+    gap: 12px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px rgba(60, 45, 25, 0.04);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .idx {
+    display: inline-block;
+    min-width: 30px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .en {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #1f2a22;
+  }
+  .zh {
+    margin-top: 6px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .ex-block {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: grid;
+    gap: 8px;
+  }
+  .ex-pair {
+    background: #f8f4ea;
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .ex-en {
+    font-size: 14px;
+    color: #26221d;
+  }
+  .ex-zh {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c261f;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 0.94; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>EnglishPod 表达库</h1>
+        <p class="sub">「午后书桌 · IELTS」工作台云端主库 · 本地离线 / GitHub Pages 速查版</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge" id="badge-count">加载中…</span>
+        <span class="badge" id="badge-updated">更新时间：-</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="q" class="search-box" type="search" placeholder="搜索英文表达、中文释义、辨析或例句（支持中英文模糊匹配）…" autocomplete="off">
+      <button class="btn" id="btn-order">倒序看最新</button>
+      <button class="btn primary" id="btn-clear">清空搜索</button>
+    </div>
+  </header>
+
+  <main class="list" id="list"></main>
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script src="./expressions.js"></script>
+<script>
+(function () {
+  const lib = window.EP_LIBRARY || { updated: '-', count: 0, items: [] };
+  const items = Array.isArray(lib.items) ? lib.items : [];
+  let reverseOrder = false;
+
+  const badgeCount = document.getElementById('badge-count');
+  const badgeUpdated = document.getElementById('badge-updated');
+  const qInput = document.getElementById('q');
+  const listEl = document.getElementById('list');
+  const btnOrder = document.getElementById('btn-order');
+  const btnClear = document.getElementById('btn-clear');
+  const toastEl = document.getElementById('toast');
+
+  badgeUpdated.textContent = '更新时间：' + (lib.updated || '-');
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text)).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('已复制：' + text); } catch (e) {}
+    ta.remove();
+  }
+
+  function render() {
+    const kw = qInput.value.trim().toLowerCase();
+    const indexed = items.map((it, idx) => ({ idx: idx + 1, it }));
+    const filtered = kw
+      ? indexed.filter(({ it }) =>
+          (it.en + '\n' + it.zh + '\n' + it.ex + '\n' + it.zh_ex).toLowerCase().includes(kw)
+        )
+      : indexed;
+    const view = reverseOrder ? filtered.slice().reverse() : filtered;
+
+    badgeCount.textContent = kw ? `筛选 ${view.length} / ${items.length} 条` : `共 ${items.length} 条表达`;
+
+    if (!view.length) {
+      listEl.innerHTML = '<div class="empty">没有匹配的表达，换个关键词试试。</div>';
+      return;
+    }
+
+    listEl.innerHTML = view
+      .map(({ idx, it }) => {
+        const exLines = String(it.ex || '').split('\n');
+        const zhLines = String(it.zh_ex || '').split('\n');
+        const pairs = exLines
+          .map((line, i) =>
+            `<div class="ex-pair"><div class="ex-en">${esc(line)}</div>` +
+            (zhLines[i] ? `<div class="ex-zh">${esc(zhLines[i])}</div>` : '') +
+            `</div>`
+          )
+          .join('');
+        return (
+          `<article class="card">` +
+          `<div class="card-head">` +
+          `<div><span class="idx">#${idx}</span><span class="en">${esc(it.en)}</span></div>` +
+          `<button class="copy-btn" data-copy="${esc(it.en)}">复制表达</button>` +
+          `</div>` +
+          `<div class="zh">${esc(it.zh)}</div>` +
+          `<div class="ex-block">${pairs}</div>` +
+          `</article>`
+        );
+      })
+      .join('');
+  }
+
+  listEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy-btn');
+    if (btn) copyText(btn.getAttribute('data-copy') || '');
+  });
+
+  qInput.addEventListener('input', render);
+  btnOrder.addEventListener('click', () => {
+    reverseOrder = !reverseOrder;
+    btnOrder.textContent = reverseOrder ? '正序看全部' : '倒序看最新';
+    render();
+  });
+  btnClear.addEventListener('click', () => {
+    qInput.value = '';
+    render();
+    qInput.focus();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
