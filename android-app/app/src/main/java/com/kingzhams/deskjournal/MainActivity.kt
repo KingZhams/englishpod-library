@@ -11,6 +11,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
@@ -30,6 +32,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
 import java.io.File
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -38,6 +41,8 @@ class MainActivity : AppCompatActivity() {
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingPermissionRequest: PermissionRequest? = null
     private var lastBackPressedAt: Long = 0L
+    private var tts: TextToSpeech? = null
+    private var ttsReady: Boolean = false
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -121,6 +126,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.addJavascriptInterface(AndroidNativeBridge(), "AndroidNative")
+
+        tts = TextToSpeech(this) { status ->
+            ttsReady = (status == TextToSpeech.SUCCESS)
+        }
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(
@@ -257,6 +266,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        tts?.stop()
+        tts?.shutdown()
+        tts = null
+        ttsReady = false
         pendingPermissionRequest?.deny()
         pendingPermissionRequest = null
         filePathCallback?.onReceiveValue(null)
@@ -312,6 +325,61 @@ class MainActivity : AppCompatActivity() {
                         "保存文件失败：${e.message}",
                         Toast.LENGTH_LONG
                     ).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun hasNativeTts(): Boolean = ttsReady
+
+        @JavascriptInterface
+        fun stopTts() {
+            runOnUiThread {
+                try {
+                    tts?.stop()
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun speakTts(text: String, accent: String, rate: Float) {
+            val clean = text.trim()
+            if (clean.isEmpty()) return
+            runOnUiThread {
+                val engine = tts
+                if (!ttsReady || engine == null) return@runOnUiThread
+                val wantGb = accent.equals("gb", ignoreCase = true)
+                val targetLocale = if (wantGb) Locale.UK else Locale.US
+                val targetCountry = if (wantGb) "GB" else "US"
+                try {
+                    val bestVoice = try {
+                        engine.voices?.filter { v ->
+                            val loc = v.locale
+                            loc != null &&
+                                loc.language.equals("en", ignoreCase = true) &&
+                                loc.country.equals(targetCountry, ignoreCase = true)
+                        }?.maxByOrNull { v ->
+                            var score = 0
+                            if (!v.isNetworkConnectionRequired) score += 20
+                            if (v.quality >= Voice.QUALITY_HIGH) score += 40
+                            else if (v.quality >= Voice.QUALITY_NORMAL) score += 20
+                            val nm = (v.name ?: "").lowercase()
+                            if (nm.contains("neural") || nm.contains("natural") || nm.contains("enhanced") || nm.contains("local")) score += 15
+                            score
+                        }
+                    } catch (_: Exception) {
+                        null
+                    }
+                    if (bestVoice != null) {
+                        engine.voice = bestVoice
+                    } else {
+                        engine.language = targetLocale
+                    }
+                    engine.setSpeechRate(rate.coerceIn(0.5f, 1.5f))
+                    engine.setPitch(1.0f)
+                    engine.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "deskjournal_${System.currentTimeMillis()}")
+                } catch (_: Exception) {
                 }
             }
         }

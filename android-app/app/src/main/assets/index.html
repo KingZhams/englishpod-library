@@ -512,17 +512,36 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 
 /* 页内常驻「问 Gemini」AI 栏（雅言/展卷/每日一句并排直接显示） */
 .ai-fab,.ai-fab-panel,.ai-fab-backdrop{display:none!important}
-.inline-ai-card{display:flex;flex-direction:column;border-radius:var(--radius);background:var(--paper-card);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden;position:sticky;top:72px;max-height:calc(100vh - 96px)}
-.iac-head{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--accent-grad);color:var(--btn-ink);flex:none}
+.inline-ai-card{display:flex;flex-direction:column;border-radius:16px;background:var(--paper-card);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden;position:sticky;top:72px;max-height:calc(100vh - 96px)}
+.iac-head{display:flex;align-items:center;gap:9px;padding:12px 15px;background:var(--accent-grad);color:var(--btn-ink);flex:none}
+.iac-head::before{content:'';width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 0 3px rgba(255,255,255,.22);flex:none}
 .iac-head b{font-family:var(--font-serif);font-size:14.5px;flex:1;letter-spacing:.4px}
-.iac-head .fp-mini{background:rgba(255,255,255,.2);color:var(--btn-ink);border:none;border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer}
-.iac-ctx{padding:9px 12px;border-bottom:1px solid var(--line-2);max-height:142px;overflow:auto;background:var(--paper-left);flex:none}
-.iac-quick{display:flex;gap:6px;flex-wrap:wrap;padding:7px 12px 2px;background:var(--paper);flex:none}
-.iac-qbtn{border:1px solid var(--line);background:var(--fill);color:var(--p2);border-radius:999px;padding:3px 10px;font-size:11.5px;cursor:pointer;transition:all .15s}
+.iac-head .fp-mini{background:rgba(255,255,255,.22);color:var(--btn-ink);border:none;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.16s}
+.iac-head .fp-mini:hover{background:rgba(255,255,255,.35)}
+.iac-ctx{padding:10px 13px;border-bottom:1px solid var(--line-2);max-height:142px;overflow:auto;background:var(--paper-left);flex:none}
+.iac-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 13px 4px;background:var(--paper);flex:none}
+.iac-qbtn{border:1px solid var(--line);background:var(--fill);color:var(--p2);border-radius:999px;padding:4px 11px;font-size:11.5px;cursor:pointer;transition:all .15s}
 .iac-qbtn:hover{border-color:var(--p1);background:var(--p-soft)}
-.iac-msgs{flex:1;min-height:170px;max-height:360px;overflow:auto;padding:12px;background:var(--paper)}
-.iac-input-row{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--line);background:var(--paper-card);flex:none}
-.iac-input-row input{flex:1;min-width:0}
+.iac-msgs{flex:1;min-height:190px;max-height:380px;overflow:auto;padding:14px;background:var(--paper);display:flex;flex-direction:column;gap:11px}
+.inline-ai-card.minimal .iac-msgs{min-height:300px;max-height:480px;padding:16px 14px;gap:12px}
+.iac-empty{margin:auto;text-align:center;max-width:92%;padding:18px 16px;border-radius:14px;border:1px dashed var(--line);background:var(--paper-left);color:var(--text-2);font-size:12.5px;line-height:1.75}
+.iac-empty b{display:block;color:var(--p2);font-family:var(--font-serif);font-size:13.5px;margin-bottom:4px}
+.iac-input-row{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--paper-card);flex:none}
+.iac-input-row .pp-input{flex:1;min-width:0;border-radius:999px;padding:9px 14px;background:var(--paper-left);border:1px solid var(--line)}
+.iac-input-row .pp-input:focus{background:var(--paper-card);border-color:var(--p1);box-shadow:0 0 0 3px color-mix(in srgb,var(--p1) 14%,transparent)}
+.iac-input-row .btn{border-radius:999px;padding:8px 15px;flex:none}
+.voice-accent-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.voice-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper-card);color:var(--text-2);font-size:12.5px;font-weight:600;cursor:pointer;transition:.16s}
+.voice-pill:hover{border-color:var(--p1);color:var(--p2)}
+.voice-pill.active{background:var(--accent-grad);color:var(--btn-ink);border-color:transparent;box-shadow:var(--shadow-active)}
+.daily-lib-bar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.daily-lib-item{margin:0;padding:14px 15px;border-radius:13px;display:grid;gap:8px}
+.daily-lib-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.daily-lib-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.daily-lib-en{font-family:var(--font-en);font-size:15.5px;font-weight:600;line-height:1.65;color:var(--text)}
+.daily-lib-en .hl{color:var(--p2);background:var(--p-soft);border-radius:5px;padding:0 4px}
+.daily-lib-cn{font-size:13px;color:var(--text-2);line-height:1.65}
+.daily-lib-ops{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
 .expr-cat-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;line-height:1.3;background:var(--ok-soft)!important;color:var(--ok)!important;border:1px solid color-mix(in srgb,var(--ok) 25%,transparent);font-weight:600;white-space:nowrap;letter-spacing:.2px}
 .icon-round.danger-soft{color:var(--bad)}
 .icon-round.danger-soft:hover{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
@@ -532,7 +551,8 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 @keyframes spin360{to{transform:rotate(360deg)}}
 @media (max-width:980px){
   .inline-ai-card{position:static;max-height:none;margin-top:14px}
-  .iac-msgs{min-height:150px;max-height:290px}
+  .iac-msgs{min-height:170px;max-height:300px}
+  .inline-ai-card.minimal .iac-msgs{min-height:220px;max-height:360px}
 }
 /* 页内问 AI：右侧手账耳标 + 滑出面板 */
 .ai-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;padding:14px 0;border-radius:14px 0 0 14px;background:var(--accent-grad);color:var(--btn-ink);box-shadow:var(--shadow-active);cursor:pointer;gap:5px;transition:transform .2s var(--ease)}
@@ -1309,7 +1329,10 @@ input[type=checkbox]{accent-color:var(--p1)}
 
         <!-- 每日一句 -->
         <div class="home-sec" id="sec-daily" style="display:none">
-          <div class="page-head"><h1>每日一句</h1><p>用表达库里的短语写成的生活化长句，先听、再跟读、最后默写；右侧可随时向 Gemini 提问拆解。</p></div>
+          <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+            <div><h1>每日一句</h1><p>用表达库里的短语写成的生活化长句，先听、再跟读、最后默写；右侧可随时向 Gemini 提问拆解。</p></div>
+            <button type="button" class="btn sm ghost" id="btn-daily-all" onclick="openDailyLibViewer()">查看全部（<span id="daily-total-n">158</span> 句）</button>
+          </div>
           <div class="module-layout">
             <div class="card sentence-hero" id="daily-card"></div>
             <div id="ai-dock-daily"></div>
@@ -1383,17 +1406,26 @@ input[type=checkbox]{accent-color:var(--p1)}
           </div>
           <div class="card">
             <h3>朗读与考试</h3>
-            <div class="set-row">
-              <div><div class="sr-label">朗读发音</div><div class="sr-desc">云端发音跨设备一致、美音英音真正不同；本地发音可离线；选择后自动试听</div></div>
-              <select class="sl" id="sel-voice">
-                <option value="cloud:us">云端 · 美式发音（Google，推荐）</option>
-              </select>
+            <div class="set-row" style="flex-wrap:wrap">
+              <div><div class="sr-label">朗读发音（美式 / 英式）</div><div class="sr-desc">单词与表达采用真人词典音，长句自动选用清晰地道英美朗读并支持本机原生语音离线兜底</div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:210px">
+                <div class="voice-accent-pills" id="voice-accent-pills">
+                  <button type="button" class="voice-pill" data-accent="us" onclick="quickSetVoiceAccent('us')">美式发音 (US)</button>
+                  <button type="button" class="voice-pill" data-accent="gb" onclick="quickSetVoiceAccent('gb')">英式发音 (UK)</button>
+                </div>
+                <select class="sl" id="sel-voice">
+                  <option value="pro:us">地道美式 · 云端自然音（推荐）</option>
+                  <option value="pro:gb">地道英式 · 云端自然音（推荐）</option>
+                  <option value="native:us">本机系统 · 美式发音（纯离线）</option>
+                  <option value="native:gb">本机系统 · 英式发音（纯离线）</option>
+                </select>
+              </div>
             </div>
             <div class="set-row">
-              <div><div class="sr-label">朗读语速 <span id="rate-val" style="color:var(--p2)">1.0×</span></div><div class="sr-desc">0.6 慢速跟读，1.0 正常语速；可点下方试听</div></div>
+              <div><div class="sr-label">朗读语速 <span id="rate-val" style="color:var(--p2)">1.0×</span></div><div class="sr-desc">0.6 慢速跟读，1.0 正常语速；点击试听对比美英口音</div></div>
               <div style="display:flex;align-items:center;gap:10px">
                 <input type="range" id="sel-rate" min="0.6" max="1.2" step="0.05" value="1" style="flex:1">
-                <button class="btn sm" id="btn-voice-test">试听</button>
+                <button class="btn sm" id="btn-voice-test">试听对比</button>
               </div>
             </div>
             <div class="set-row">
@@ -1414,9 +1446,9 @@ input[type=checkbox]{accent-color:var(--p1)}
                 </select>
               </div>
               <div class="set-row" style="flex-wrap:wrap">
-                <div><div class="sr-label">Gemini API Key</div><div class="sr-desc">在 aistudio.google.com 创建（AIza 开头）；仅存本机，绝不随同步上传</div></div>
+                <div><div class="sr-label">Gemini API Key</div><div class="sr-desc">支持 Google AI Studio（AIza 开头）与 Vertex AI Express（AQ. 开头），自动识别官方端点；仅存本机，绝不上传至公开仓库</div></div>
                 <div class="ai-key-row">
-                  <input class="pp-input" id="ai-key" type="password" placeholder="粘贴你的 Gemini API Key" autocomplete="off">
+                  <input class="pp-input" id="ai-key" type="password" placeholder="粘贴 AIza 或 AQ. 开头的 Gemini API Key" autocomplete="off">
                   <button class="btn sm ghost" id="ai-key-eye" type="button">显示</button>
                 </div>
               </div>
@@ -14814,18 +14846,34 @@ function normalizeForSpeak(raw){
  t=t.replace(/\s{2,}/g,' ').trim();
  return t;
 }
-/* 多引擎 TTS：云端 Google（跨设备一致）/ 有道（单词地道）/ 本地系统（可离线），由 speak 统一路由 */
-function parseVoiceId(){
- const id=String(S.voiceId||'cloud:us'); const i=id.indexOf(':');
- const engine=i>=0?id.slice(0,i):'cloud';
- const rest=i>=0?id.slice(i+1):'us';
- return {engine:engine, accent:rest==='gb'?'gb':'us', name:engine==='local'?rest:''};
+/* 多引擎 TTS：地道美式/英式（短表达走有道真人词典音，长句走百度自然英美朗读，离线自动切 Android 原生 TTS / speechSynthesis） */
+function normalizeVoiceId(raw){
+ const v=String(raw||'').trim();
+ if(v==='pro:us'||v==='pro:gb'||v==='native:us'||v==='native:gb') return v;
+ if(v==='cloud:gb'||v==='youdao:gb') return 'pro:gb';
+ if(v==='cloud:us'||v==='youdao:us'||!v) return 'pro:us';
+ if(v.indexOf('local:')===0){
+  const lower=v.toLowerCase();
+  return (lower.indexOf('gb')>=0||lower.indexOf('uk')>=0||lower.indexOf('british')>=0)?'native:gb':'native:us';
+ }
+ return 'pro:us';
 }
-const SOT_API='https://api.soundoftext.com/sounds';
+function parseVoiceId(){
+ const id=normalizeVoiceId(S&&S.voiceId);
+ if(S&&S.voiceId!==id){ S.voiceId=id; }
+ const i=id.indexOf(':');
+ const engine=i>=0?id.slice(0,i):'pro';
+ const accent=(i>=0&&id.slice(i+1)==='gb')?'gb':'us';
+ return {engine:engine, accent:accent, id:id};
+}
 const YOUDAO_URL='https://dict.youdao.com/dictvoice';
-/* 本地英文声音及口音归类（用于离线选项与本地播放） */
+const BAIDU_TTS_URL='https://fanyi.baidu.com/gettts';
+/* 本地英文声音及口音归类（用于桌面端离线 fallback 与原生桥接检测） */
 function localEnglishVoices(){ if(!voices.length) loadVoices(); return voices.filter(x=>x.lang&&x.lang.indexOf('en')===0); }
 function localVoiceAccent(v){ return (v.lang||'').toLowerCase().indexOf('en-gb')===0?'gb':'us'; }
+function hasNativeBridgeTts(){
+ try{ return !!(window.AndroidNative && typeof window.AndroidNative.speakTts==='function' && (!window.AndroidNative.hasNativeTts || window.AndroidNative.hasNativeTts())); }catch(e){ return false; }
+}
 /* 英文发音人评分：优先神经网络/在线/Google 等自然语音，规避老式机械离线音 */
 function voiceScore(x, want){
  const name=x.name||''; const region=want.slice(3);
@@ -14841,12 +14889,12 @@ function voiceScore(x, want){
  if(/Zira|Mark|Huihui|Kangkang|Desktop/i.test(name)) s-=15;
  return s;
 }
-/* 长文本按 ≤180 字符切分，优先在句末标点、其次空格处断开，不切断单词（Google 单次上限约 200） */
+/* 长句按 ≤110 字符切分，优先在句末/从句标点、其次空格处断开，保证百度 TTS 停顿自然且不断词 */
 function splitForTts(text){
- const t=String(text||'').trim(); const LIMIT=180; const out=[]; let i=0;
+ const t=String(text||'').trim(); const LIMIT=110; const out=[]; let i=0;
  while(i<t.length){
   if(t.length-i<=LIMIT){ out.push(t.slice(i).trim()); break; }
-  const j=i+LIMIT; let cut=-1; const seg=t.slice(i,j); const marks=seg.match(/[.?!;]\s/g);
+  const j=i+LIMIT; let cut=-1; const seg=t.slice(i,j); const marks=seg.match(/[.?!;,]\s/g);
   if(marks){ const last=marks[marks.length-1]; cut=i+seg.lastIndexOf(last)+last.length; }
   if(cut<=i){ const sp=seg.lastIndexOf(' '); if(sp>0) cut=i+sp; }
   if(cut<=i||cut>j) cut=j;
@@ -14855,59 +14903,35 @@ function splitForTts(text){
  }
  return out.filter(Boolean);
 }
-/* 云端 Google：请求一段文本，Promise 得到可播放的 mp3 地址。
-   结果缓存 + 进行中去重；POST 后立即查询（实测常一次即 Done），未就绪再 250ms 短轮询，避免固定 700ms 空等 */
-const ttsCache={}, ttsPending={};
-async function sotFetch(segment, accent){
- const voice=accent==='gb'?'en-GB':'en-US'; const key=voice+'|'+segment;
- if(ttsCache[key]) return ttsCache[key];
- if(ttsPending[key]) return ttsPending[key];
- const job=(async()=>{
-  const pr=await fetch(SOT_API,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({engine:'Google',data:{text:segment,voice:voice}})});
-  const j=await pr.json();
-  if(!j.success) throw new Error('tts post failed');
-  const id=j.id;
-  for(let tries=0;tries<20;tries++){
-   if(tries>0) await new Promise(r=>setTimeout(r,250));
-   const gr=await fetch(SOT_API+'/'+id); const g=await gr.json();
-   if(g.status==='Done'){ ttsCache[key]=g.location; return g.location; }
-   if(g.status==='Error') throw new Error('tts error');
-  }
-  throw new Error('tts timeout');
- })();
- ttsPending[key]=job;
- try{ return await job; } finally { delete ttsPending[key]; }
+function isShortPhraseForYoudao(clean){
+ if(!clean) return false;
+ if(/[.?!;].*[A-Za-z]/.test(clean)) return false;
+ return clean.split(/\s+/).filter(Boolean).length<=4 && clean.length<=32;
 }
-/* 预取：把当前屏幕上即将朗读的文本提前合成进缓存，点击时直接命中、几乎零延迟；串行队列避免请求洪峰 */
-const prefetchQueue=[]; let prefetchRunning=false;
-function prefetchSpeak(text){
- try{
-  const info=parseVoiceId();
-  if(info.engine==='local') return;
-  const clean=normalizeForSpeak(text);
-  const segs=(info.engine==='youdao'&&clean.split(/\s+/).length<=4&&clean.length<=48)?[clean]:splitForTts(clean);
-  segs.forEach(s=>{
-   const voice=info.accent==='gb'?'en-GB':'en-US'; const k=voice+'|'+s;
-   if(ttsCache[k]||ttsPending[k]||prefetchQueue.some(q=>q.key===k)) return;
-   if(prefetchQueue.length<12) prefetchQueue.push({key:k,seg:s,accent:info.accent});
-  });
-  runPrefetch();
- }catch(e){}
+function buildYoudaoTtsUrl(text, accent){
+ return YOUDAO_URL+'?audio='+encodeURIComponent(text)+'&type='+(accent==='gb'?1:2);
 }
-/* 预热音频文件本身：用临时 Audio 触发浏览器下载并缓存 mp3（不播放），点击时连缓冲都省掉 */
+function buildBaiduTtsUrl(segment, accent){
+ return BAIDU_TTS_URL+'?lan='+(accent==='gb'?'uk':'en')+'&text='+encodeURIComponent(segment)+'&spd=4&source=web';
+}
+/* 轻量预热短表达发音，保证点击瞬间响应 */
 const preloadedUrls={};
 function warmMedia(url){
  if(!url||preloadedUrls[url])return; preloadedUrls[url]=true;
  try{ const a=new Audio(); a.preload='auto'; a.src=url; }catch(e){}
 }
-async function runPrefetch(){
- if(prefetchRunning) return; prefetchRunning=true;
- while(prefetchQueue.length){
-  const item=prefetchQueue.shift();
-  try{ warmMedia(await sotFetch(item.seg,item.accent)); }catch(e){}
- }
- prefetchRunning=false;
+function prefetchSpeak(text){
+ try{
+  const info=parseVoiceId();
+  if(info.engine==='native') return;
+  const clean=normalizeForSpeak(text);
+  if(!clean) return;
+  if(isShortPhraseForYoudao(clean)) warmMedia(buildYoudaoTtsUrl(clean,info.accent));
+  else{
+   const segs=splitForTts(clean);
+   if(segs[0]) warmMedia(buildBaiduTtsUrl(segs[0],info.accent));
+  }
+ }catch(e){}
 }
 /* 重绘后预取当前可见内容：前几个朗读按钮 + 单词页当前词 */
 function schedulePrefetchVisible(){
@@ -14922,8 +14946,7 @@ function schedulePrefetchVisible(){
   }catch(e){}
  },60);
 }
-/* 全局复用的播放器单例 + 首次手势解锁：移动端要求音频由用户手势触发，这里在首次交互时同步解锁，
-   之后即便经过网络请求再 play 也已被浏览器信任，避免“第一次点不响、要连点好几次” */
+/* 全局复用的播放器单例 + 首次手势解锁 */
 const audioEl=new Audio(); audioEl.preload='auto';
 let audioUnlocked=false;
 const SILENCE_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
@@ -14931,7 +14954,7 @@ function unlockAudio(){
  if(audioUnlocked) return;
  audioUnlocked=true;
  try{ audioEl.src=SILENCE_WAV; const p=audioEl.play(); if(p&&p.then) p.then(()=>audioEl.pause()).catch(()=>{}); }catch(e){}
- try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); speechSynthesis.resume(); } }catch(e){}
+ try{ if(typeof speechSynthesis!=='undefined'&&speechSynthesis){ speechSynthesis.cancel(); speechSynthesis.resume(); } }catch(e){}
 }
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>
  document.addEventListener(ev, unlockAudio, {capture:true, passive:true}));
@@ -14939,62 +14962,79 @@ let cloudToken=0;
 function stopSpeak(){
  cloudToken++;
  try{ audioEl.pause(); audioEl.onended=null; audioEl.onerror=null; }catch(e){}
- if('speechSynthesis' in window){ try{speechSynthesis.cancel();}catch(e){} }
+ try{ if(window.AndroidNative && typeof window.AndroidNative.stopTts==='function') window.AndroidNative.stopTts(); }catch(e){}
+ if(typeof speechSynthesis!=='undefined'&&speechSynthesis){ try{speechSynthesis.cancel();}catch(e){} }
  document.querySelectorAll('.speaking').forEach(el=>el.classList.remove('speaking'));
 }
-/* 云端播放：分段顺序播放，playbackRate 控制语速；任一段失败自动降级本地 */
-function speakCloud(segments, accent, btn){
- const token=cloudToken; const rate=S.voiceRate||1; let idx=0;
+/* 百度长句顺序播放：地道美式(lan=en)/英式(lan=uk)，失败自动无感降级本机系统语音 */
+function speakBaiduSegments(segments, accent, btn, fullText){
+ const token=cloudToken; const rate=Number(S.voiceRate)||1; let idx=0;
+ function fallbackLocal(){
+  if(token!==cloudToken) return;
+  speakLocal(fullText||segments.join(' '), btn, accent);
+ }
  function playNext(){
   if(token!==cloudToken) return;
   if(idx>=segments.length){ if(btn)btn.classList.remove('speaking'); return; }
   const seg=segments[idx++];
-  sotFetch(seg,accent).then(url=>{
-   if(token!==cloudToken) return;
-   audioEl.playbackRate=rate;
-   audioEl.onended=playNext;
-   audioEl.onerror=()=>{ if(token===cloudToken) speakLocal(segments.join(' '),btn); };
-   audioEl.src=url;
-   const p=audioEl.play();
-   if(p&&p.catch) p.catch(()=>{ if(token===cloudToken) speakLocal(segments.join(' '),btn); });
-  }).catch(()=>{ if(token===cloudToken) speakLocal(segments.join(' '),btn); });
+  const url=buildBaiduTtsUrl(seg, accent);
+  audioEl.playbackRate=rate;
+  audioEl.onended=playNext;
+  audioEl.onerror=fallbackLocal;
+  audioEl.src=url;
+  const p=audioEl.play();
+  if(p&&p.catch) p.catch(fallbackLocal);
  }
  playNext();
 }
-/* 有道：仅单词/短语（长句服务端 500），超长自动改走云端 */
+/* 有道真人词典音：美式 type=2 / 英式 type=1，失败自动转百度对应口音再转本机 */
 function speakYoudao(text, accent, btn){
  const t=String(text||'').trim(); const token=cloudToken;
- if(t.split(/\s+/).length>4||t.length>48){ speakCloud(splitForTts(t),accent,btn); return; }
- audioEl.playbackRate=S.voiceRate||1;
+ if(!isShortPhraseForYoudao(t)){ speakBaiduSegments(splitForTts(t),accent,btn,t); return; }
+ const fb=function(){ if(token===cloudToken) speakBaiduSegments(splitForTts(t),accent,btn,t); };
+ audioEl.playbackRate=Number(S.voiceRate)||1;
  audioEl.onended=()=>{ if(btn)btn.classList.remove('speaking'); };
- audioEl.onerror=()=>{ if(token===cloudToken) speakCloud(splitForTts(t),accent,btn); };
- audioEl.src=YOUDAO_URL+'?audio='+encodeURIComponent(t)+'&type='+(accent==='gb'?1:0);
+ audioEl.onerror=fb;
+ audioEl.src=buildYoudaoTtsUrl(t, accent);
  const p=audioEl.play();
- if(p&&p.catch) p.catch(()=>{ if(token===cloudToken) speakLocal(t,btn); });
+ if(p&&p.catch) p.catch(fb);
 }
 /* 构造一条本地朗读 utterance（含发音人选择）；重试时需要新建，已用过的 utterance 不能重复 speak */
 function makeUtterance(text, info, btn){
  const u=new SpeechSynthesisUtterance(normalizeForSpeak(text));
- let v=null;
- if(info.engine==='local'&&info.name) v=localEnglishVoices().find(x=>x.name===info.name);
- if(!v){
-  const want=info.accent==='gb'?'en-GB':'en-US';
-  const ranked=localEnglishVoices().map(x=>({x,s:voiceScore(x,want)})).filter(o=>o.s>=0).sort((a,b)=>b.s-a.s);
-  if(ranked.length) v=ranked[0].x;
- }
- if(v)u.voice=v;
- u.lang=info.accent==='gb'?'en-GB':'en-US';
- u.rate=S.voiceRate||1; u.pitch=1;
+ const want=info.accent==='gb'?'en-GB':'en-US';
+ const ranked=localEnglishVoices().map(x=>({x,s:voiceScore(x,want)})).filter(o=>o.s>=0).sort((a,b)=>b.s-a.s);
+ if(ranked.length) u.voice=ranked[0].x;
+ u.lang=want;
+ u.rate=Number(S.voiceRate)||1; u.pitch=1;
  return u;
 }
-/* 本地系统播放（离线可用）；watchdog 处理 Chrome/Android 上 speak 后卡住不出声的著名 bug：先 resume，仍不行再重 speak 一次 */
-function speakLocal(text, btn){
- if(!('speechSynthesis' in window)){ toast('当前浏览器不支持语音朗读'); return; }
- const info=parseVoiceId(); const token=cloudToken;
+/* 本地系统播放（离线可用）：Android WebView 走原生 AndroidNative.speakTts，桌面走 speechSynthesis */
+function speakLocal(text, btn, accentOverride){
+ const info=parseVoiceId();
+ const accent=(accentOverride==='gb'||accentOverride==='us')?accentOverride:info.accent;
+ const rate=Number(S.voiceRate)||1;
+ if(window.AndroidNative && typeof window.AndroidNative.speakTts==='function'){
+  try{
+   if(!window.AndroidNative.hasNativeTts || window.AndroidNative.hasNativeTts()){
+    window.AndroidNative.speakTts(text, accent, rate);
+    const estMs=Math.min(12000, Math.max(900, Math.round((text.length*65)/Math.max(0.5,rate))));
+    const tok=cloudToken;
+    setTimeout(()=>{ if(tok===cloudToken && btn) btn.classList.remove('speaking'); }, estMs);
+    return;
+   }
+  }catch(e){}
+ }
+ if(typeof speechSynthesis==='undefined'||!speechSynthesis){
+  if(btn) btn.classList.remove('speaking');
+  toast('离线语音未就绪，请检查网络连接使用云端发音');
+  return;
+ }
+ const token=cloudToken;
  let attempt=0, started=false, done=false;
  function run(){
   attempt++;
-  const u=makeUtterance(text,info,btn);
+  const u=makeUtterance(text,{engine:'native',accent:accent},btn);
   u.onstart=()=>{ started=true; };
   u.onend=u.onerror=()=>{ done=true; if(btn)btn.classList.remove('speaking'); };
   try{ speechSynthesis.cancel(); speechSynthesis.resume(); }catch(e){}
@@ -15010,30 +15050,19 @@ function speakLocal(text, btn){
  run();
 }
 /* 统一朗读入口 */
-/* 单词/短语（≤4 词）走有道：国内服务、确定性 URL、约 0.2 秒直接出音频，无需预取与等待 */
-function useYoudaoPath(clean, info){
- return (info.engine==='cloud'||info.engine==='youdao') &&
-  clean.split(/\s+/).length<=4 && clean.length<=48;
-}
-/* 点击是否可即时出声：有道路径视为即时；Google 长句需各分段都已缓存 */
-function cloudReady(clean, info){
- if(useYoudaoPath(clean,info)) return true;
- const voice=info.accent==='gb'?'en-GB':'en-US';
- return splitForTts(clean).every(s=>ttsCache[voice+'|'+s]);
-}
 let lastSpeakKey='', lastSpeakAt=0;
 function speak(text, btn){
  const clean=normalizeForSpeak(text);
+ if(!clean) return;
  const info=parseVoiceId();
- const key=info.engine+'|'+clean, now=Date.now();
- if(key===lastSpeakKey && now-lastSpeakAt<500) return;  // 同内容 500ms 内连点直接忽略，避免反复取消正在加载的请求
+ const key=info.id+'|'+clean, now=Date.now();
+ if(key===lastSpeakKey && now-lastSpeakAt<500) return;
  lastSpeakKey=key; lastSpeakAt=now;
  stopSpeak();
  if(btn)btn.classList.add('speaking');
- if(info.engine==='local'){ speakLocal(clean,btn); return; }
- if(!cloudReady(clean,info)) toast('正在联网取音…');
- if(useYoudaoPath(clean,info)){ speakYoudao(clean,info.accent,btn); return; }
- speakCloud(splitForTts(clean),info.accent,btn);
+ if(info.engine==='native'){ speakLocal(clean,btn,info.accent); return; }
+ if(isShortPhraseForYoudao(clean)){ speakYoudao(clean,info.accent,btn); return; }
+ speakBaiduSegments(splitForTts(clean),info.accent,btn,clean);
 }
 
 /* ==================== 语音识别（已停用，仅保留能力检测） ==================== */
@@ -17326,9 +17355,11 @@ function dailyRemain(){
  return ds.filter(s=>!excl.has(s.en)).length;
 }
 function renderDaily(){
+ const dsAll=DAILY_LIST();
+ const totEl=$('#daily-total-n'); if(totEl) totEl.textContent=dsAll.length;
  const s=ensureDailySentence();
  if(!s){
-  $('#daily-card').innerHTML='<div class="card" style="text-align:center;padding:36px 18px"><h3 style="margin:0 0 8px">每日一句已全部学完或收藏</h3><p class="muted" style="margin:0">已学和已收藏的句子不会再出现。若想重新学习，可在「收藏夹」取消对应收藏。</p></div>';
+  $('#daily-card').innerHTML='<div class="card" style="text-align:center;padding:36px 18px"><h3 style="margin:0 0 8px">每日一句已全部学完或收藏</h3><p class="muted" style="margin:0 0 14px">已学和已收藏的句子不会再出现。你可以查看全库挑一句继续练，或在「收藏夹」取消收藏。</p><button type="button" class="btn primary sm" onclick="openDailyLibViewer()">查看全部每日一句</button></div>';
   if(typeof renderInlineAiDock==='function') renderInlineAiDock('daily');
   return;
  }
@@ -17347,6 +17378,7 @@ function renderDaily(){
   '<div class="sentence-actions">'+
    '<button class="btn primary" onclick="speak(this.dataset.t,this)" data-t="'+esc(s.en)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 朗读整句</button>'+
    '<button class="btn ghost" onclick="dailyRandom()">换一句</button>'+
+   '<button class="btn ghost" onclick="openDailyLibViewer()">全部句库</button>'+
    '<button class="btn primary" id="btn-daily-rec" onclick="toggleRec(\'btn-daily-rec\',\'daily-rec-slot\',\'markDailyDone\')">录音</button>'+
    (done?'<span class="tag green" style="align-self:center">今日已跟读 ✓</span>':'<button class="btn ghost" onclick="markDailyDone()">完成跟读打卡</button>')+
   '</div>'+
@@ -17356,6 +17388,103 @@ function renderDaily(){
  const inp=$('#daily-input');
  if(inp) inp.addEventListener('keydown',e=>{ if(e.key==='Enter') gradeDaily(e.target.value); });
  if(typeof renderInlineAiDock==='function') renderInlineAiDock('daily');
+}
+/* ==================== 查看全部每日一句弹窗（搜索、按状态/场景筛选、朗读/收藏/切换练习） ==================== */
+let dailyLibStatus='all', dailyLibScene='all';
+function openDailyLibViewer(){
+ const ds=DAILY_LIST();
+ modal('<div class="close-row"><h3>每日一句全库（共 '+ds.length+' 句）</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+
+  '<input class="field-input" id="daily-lib-search" placeholder="搜索英文句子、中文翻译、场景或句内表达" oninput="renderDailyLibList()">'+
+  '<div id="daily-lib-filters" class="daily-lib-bar"></div>'+
+  '<div id="daily-lib-scenes" class="lib-cats"></div>'+
+  '<div id="daily-lib-list" class="lib-view-list"></div>');
+ renderDailyLibFilters();
+ renderDailyLibList();
+ setTimeout(function(){ const s=$('#daily-lib-search'); if(s) s.focus(); },120);
+}
+function setDailyLibStatus(st){ dailyLibStatus=st; renderDailyLibFilters(); renderDailyLibList(); }
+function setDailyLibScene(sc){ dailyLibScene=sc; renderDailyLibFilters(); renderDailyLibList(); }
+function renderDailyLibFilters(){
+ const fbox=$('#daily-lib-filters'), sbox=$('#daily-lib-scenes');
+ const ds=DAILY_LIST();
+ const seenSet=new Set(Array.isArray(S.dailySeen)?S.dailySeen:[]);
+ const favSet=new Set((S.favDaily||[]).map(f=>f.en));
+ let cntSeen=0, cntFav=0, cntTodo=0;
+ const scMap={};
+ ds.forEach(s=>{
+  const isSeen=seenSet.has(s.en), isFav=favSet.has(s.en);
+  if(isSeen) cntSeen++; else cntTodo++;
+  if(isFav) cntFav++;
+  if(s.scene) scMap[s.scene]=(scMap[s.scene]||0)+1;
+ });
+ if(fbox){
+  const fchip=(id,nm,n)=>'<button type="button" class="lib-cat-chip'+(dailyLibStatus===id?' active':'')+'" data-st="'+id+'" onclick="setDailyLibStatus(this.dataset.st)">'+nm+' <i>'+n+'</i></button>';
+  fbox.innerHTML=fchip('all','全部',ds.length)+fchip('todo','未学',cntTodo)+fchip('seen','已学',cntSeen)+fchip('fav','已收藏',cntFav);
+ }
+ if(sbox){
+  const schip=(id,nm,n)=>'<button type="button" class="lib-cat-chip'+(dailyLibScene===id?' active':'')+'" data-sc="'+esc(id)+'" onclick="setDailyLibScene(this.dataset.sc)">'+esc(nm)+' <i>'+n+'</i></button>';
+  let h=schip('all','全部场景',ds.length);
+  Object.keys(scMap).forEach(sc=>{ h+=schip(sc,sc,scMap[sc]); });
+  sbox.innerHTML=h;
+ }
+}
+function renderDailyLibList(){
+ const box=$('#daily-lib-list'); if(!box) return;
+ const ds=DAILY_LIST();
+ const q=(($('#daily-lib-search')&&$('#daily-lib-search').value)||'').trim().toLowerCase();
+ const seenSet=new Set(Array.isArray(S.dailySeen)?S.dailySeen:[]);
+ const favSet=new Set((S.favDaily||[]).map(f=>f.en));
+ const rows=[];
+ ds.forEach((s,idx)=>{
+  const isSeen=seenSet.has(s.en), isFav=favSet.has(s.en);
+  if(dailyLibStatus==='todo'&&isSeen) return;
+  if(dailyLibStatus==='seen'&&!isSeen) return;
+  if(dailyLibStatus==='fav'&&!isFav) return;
+  if(dailyLibScene!=='all'&&(s.scene||'')!==dailyLibScene) return;
+  if(q){
+   const hay=(s.en+' '+(s.cn||'')+' '+(s.scene||'')+' '+(Array.isArray(s.uses)?s.uses.join(' '):'')).toLowerCase();
+   if(!q.split(/\s+/).filter(Boolean).every(k=>hay.indexOf(k)>=0)) return;
+  }
+  rows.push({s,idx,isSeen,isFav});
+ });
+ if(!rows.length){
+  box.innerHTML='<div class="lib-empty">没有符合条件的句子，换个关键词或筛选条件试试。</div>';
+  return;
+ }
+ box.innerHTML=rows.map(({s,idx,isSeen,isFav})=>{
+  const isCur=S.dailyCurEn===s.en;
+  const uses=Array.isArray(s.uses)?s.uses:[];
+  return '<div class="card daily-lib-item">'+
+   '<div class="daily-lib-top">'+
+    '<div class="daily-lib-tags"><span class="expr-idx">'+(idx+1)+'</span>'+
+     (s.scene?'<span class="tag green">'+esc(s.scene)+'</span>':'')+
+     (isCur?'<span class="tag blue">当前句</span>':'')+
+     (isSeen?'<span class="tag green">已学 ✓</span>':'')+
+     (isFav?'<span class="tag amber">已收藏 ★</span>':'')+
+    '</div>'+
+   '</div>'+
+   '<div class="daily-lib-en en">'+highlight(s.en,uses)+'</div>'+
+   '<div class="daily-lib-cn">'+esc(s.cn||'')+'</div>'+
+   (uses.length?'<div style="display:flex;gap:6px;flex-wrap:wrap">'+uses.map(u=>'<span class="tag en ep-tag" data-ep="'+esc(u)+'">'+esc(u)+'</span>').join('')+'</div>':'')+
+   '<div class="daily-lib-ops">'+
+    '<button type="button" class="btn sm" onclick="speak(this.dataset.t,this)" data-t="'+esc(s.en)+'">朗读</button>'+
+    '<button type="button" class="btn sm ghost" onclick="toggleFavDailyFromLib('+idx+')">'+(isFav?'取消收藏':'收藏')+'</button>'+
+    '<button type="button" class="btn sm primary" onclick="pickDailyFromLib('+idx+')">练这句</button>'+
+   '</div></div>';
+ }).join('');
+}
+function toggleFavDailyFromLib(idx){
+ const s=DAILY_LIST()[idx]; if(!s) return;
+ const p=S.favDaily.findIndex(f=>f.en===s.en);
+ if(p>=0){ S.favDaily.splice(p,1); toast('已取消收藏'); }
+ else{ S.favDaily.unshift({en:s.en,cn:s.cn,uses:(s.uses||[]).slice()}); toast('已加入收藏'); }
+ save(); renderDailyLibFilters(); renderDailyLibList(); renderDaily();
+}
+function pickDailyFromLib(idx){
+ const ds=DAILY_LIST(); const s=ds[idx]; if(!s) return;
+ S.dailyCurEn=s.en; S.dailyDay=todayKey(); S.dailyCurAt=Date.now(); dailyIdx=idx;
+ save(); closeModal(); renderDaily();
+ toast('已切换为第 '+(idx+1)+' 句');
 }
 function gradeDaily(heard){
  const s=DAILY_LIST()[dailyIdx];
@@ -18602,25 +18731,18 @@ function renderSettings(){
  $('#swatches').innerHTML=Object.keys(ACCENTS).map(k=>
   '<button type="button" class="swatch'+(S.accent===k?' active':'')+'" onclick="setAccent(\''+k+'\')" title="'+ACCENTS[k].name+'"><i style="background:linear-gradient(135deg,'+ACCENTS[k].c[0]+','+ACCENTS[k].c[1]+')"></i><span>'+ACCENTS[k].name+'</span></button>').join('');
  (function(){
-   const sel=$('#sel-voice'); if(!sel) return;
-   const cur=S.voiceId||'cloud:us';
-   let locs=[]; try{ locs=localEnglishVoices(); }catch(e){ locs=[]; }
-   const us=locs.filter(v=>localVoiceAccent(v)==='us');
-   const gb=locs.filter(v=>localVoiceAccent(v)==='gb');
-   const opt=(v,label)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(label)+'</option>';
-   let h='<optgroup label="云端发音 · 在线（全设备一致，推荐）">'+
-     opt('cloud:us','美式发音 · Google（en-US）')+
-     opt('cloud:gb','英式发音 · Google（en-GB）')+'</optgroup>';
-   h+='<optgroup label="有道词典 · 在线（单词更地道）">'+
-     opt('youdao:us','美式发音 · 有道')+
-     opt('youdao:gb','英式发音 · 有道')+'</optgroup>';
-   h+='<optgroup label="本地系统 · 离线（声音取决于本设备）">'+
-     us.map(v=>opt('local:'+v.name,v.name+'（'+v.lang+'）')).join('')+
-     gb.map(v=>opt('local:'+v.name,v.name+'（'+v.lang+'）')).join('');
-   if(!locs.length) h+='<option disabled>本设备无系统英文声音</option>';
-   h+='</optgroup>';
-   sel.innerHTML=h;
-   sel.value=Array.prototype.some.call(sel.options,o=>o.value===cur)?cur:'cloud:us';
+   const sel=$('#sel-voice'); const info=parseVoiceId();
+   document.querySelectorAll('#voice-accent-pills .voice-pill').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.accent===info.accent);
+   });
+   if(!sel) return;
+   const opt=(v,label)=>'<option value="'+v+'"'+(v===info.id?' selected':'')+'>'+label+'</option>';
+   sel.innerHTML=
+    opt('pro:us','地道美式 · 云端自然音（推荐）')+
+    opt('pro:gb','地道英式 · 云端自然音（推荐）')+
+    opt('native:us','本机系统 · 美式发音（纯离线）')+
+    opt('native:gb','本机系统 · 英式发音（纯离线）');
+   sel.value=info.id;
  })();
  $('#sel-rate').value=S.voiceRate; $('#rate-val').textContent=Number(S.voiceRate).toFixed(2)+'×';
  $('#sel-exam').value=S.examDate||'';
@@ -18691,13 +18813,32 @@ function readSplashFile(file){
 }
 function setAccent(k){ S.accent=k; save(); applyTheme(); renderSettings(); }
 $('#sw-dark').addEventListener('click',()=>{ S.theme=S.theme==='dark'?'light':'dark'; save(); applyTheme(); renderSettings(); });
+function playVoiceDemo(){
+ speak("I'll schedule a quick water break before we check the afternoon project.");
+}
+function quickSetVoiceAccent(accent){
+ const info=parseVoiceId();
+ const eng=info.engine==='native'?'native':'pro';
+ S.voiceId=eng+':'+(accent==='gb'?'gb':'us');
+ save();
+ document.querySelectorAll('#voice-accent-pills .voice-pill').forEach(btn=>{
+  btn.classList.toggle('active', btn.dataset.accent===accent);
+ });
+ const sel=$('#sel-voice'); if(sel) sel.value=S.voiceId;
+ toast(accent==='gb'?'已切换为地道英式发音 (UK)':'已切换为地道美式发音 (US)');
+ playVoiceDemo();
+}
 $('#sel-voice').addEventListener('change',e=>{
- S.voiceId=e.target.value||'cloud:us'; save();
- toast(parseVoiceId().accent==='gb'?'已切换为英式发音':'已切换为美式发音');
- speak('Hello, this is a sample sentence. Would you like to do something together today?');
+ S.voiceId=normalizeVoiceId(e.target.value||'pro:us'); save();
+ const info=parseVoiceId();
+ document.querySelectorAll('#voice-accent-pills .voice-pill').forEach(btn=>{
+  btn.classList.toggle('active', btn.dataset.accent===info.accent);
+ });
+ toast(info.accent==='gb'?'已切换为英式发音 (UK)':'已切换为美式发音 (US)');
+ playVoiceDemo();
 });
 $('#btn-voice-test').addEventListener('click',()=>{
- speak("Let's settle this once and for all. I'd rather take the train than sit in traffic.");
+ playVoiceDemo();
 });
 $('#sel-rate').addEventListener('input',e=>{ S.voiceRate=parseFloat(e.target.value); $('#rate-val').textContent=Number(S.voiceRate).toFixed(2)+'×'; save(); });
 $('#sel-exam').addEventListener('change',e=>{ S.examDate=e.target.value; save(); renderExam(); toast(S.examDate?'考试日期已保存':'已清除考试日期'); });
@@ -20458,10 +20599,21 @@ function mdToHtml(src){
 }
 function renderAI(){ renderAISettings(); }
 function buildGeminiReq(a, systemPrompt, history, question, stream){
+ const key=String(a&&a.key||'').trim();
+ const isVertexExpress=/^AQ\./.test(key);
  const rawBase=(a.baseURL||AI_MODELS['gemini-2.5-flash'].baseURL).replace(/\/+$/,'');
- const root=(/\/v1(beta)?$/i.test(rawBase))?rawBase:(rawBase+'/v1beta');
+ const isOfficial=(a.pick!=='custom')||/generativelanguage\.googleapis\.com|aiplatform\.googleapis\.com/i.test(rawBase);
+ const model=encodeURIComponent(a.model||'gemini-2.5-flash');
  const method=stream?'streamGenerateContent?alt=sse':'generateContent';
- const url=root+'/models/'+encodeURIComponent(a.model||'gemini-2.5-flash')+':'+method;
+ let url;
+ if(isOfficial){
+  url=isVertexExpress
+   ? ('https://aiplatform.googleapis.com/v1/publishers/google/models/'+model+':'+method)
+   : ('https://generativelanguage.googleapis.com/v1beta/models/'+model+':'+method);
+ }else{
+  const root=(/\/v1(beta1?)?(\/publishers\/google)?$/i.test(rawBase))?rawBase:(rawBase+'/v1beta');
+  url=root+'/models/'+model+':'+method;
+ }
  const contents=[];
  (history||[]).forEach(m=>{
   if(!m||!m.content) return;
@@ -20470,7 +20622,7 @@ function buildGeminiReq(a, systemPrompt, history, question, stream){
  contents.push({role:'user',parts:[{text:String(question||'')}]});
  const payload={contents:contents};
  if(systemPrompt) payload.system_instruction={parts:[{text:String(systemPrompt)}]};
- return {url:url, headers:{'Content-Type':'application/json','x-goog-api-key':a.key}, body:payload};
+ return {url:url, isVertexExpress:isVertexExpress, headers:{'Content-Type':'application/json','x-goog-api-key':key}, body:payload};
 }
 function extractGeminiText(j){
  const cand=j&&j.candidates&&j.candidates[0];
@@ -20484,10 +20636,13 @@ async function aiTest(){
  if(!a.baseURL||!a.model){ toast('请完善接口地址和模型'); return; }
  try{
   const req=buildGeminiReq(a,'',[],'Reply with OK',false);
-  req.body={contents:[{role:'user',parts:[{text:'Reply with OK'}]}],generationConfig:{maxOutputTokens:8}};
+  req.body={contents:[{role:'user',parts:[{text:'Reply with OK'}]}],generationConfig:{maxOutputTokens:16}};
   const res=await fetch(req.url,{method:'POST',headers:req.headers,body:JSON.stringify(req.body)});
-  if(res.ok) toast('连接成功，Gemini API Key 有效！');
-  else if(res.status===400||res.status===401||res.status===403) toast('Gemini API Key 无效或无权限（HTTP '+res.status+'）');
+  if(res.ok) toast('连接成功！已通过 '+(req.isVertexExpress?'Vertex AI Express':'Google AI Studio')+' 验证 Key 有效');
+  else if(res.status===400||res.status===401||res.status===403){
+   let detail=''; try{ const j=await res.json(); detail=(j.error&&j.error.message)||''; }catch(_){}
+   toast('API Key 无效或无权限（HTTP '+res.status+(detail?'：'+detail.slice(0,40):'')+'）',3600);
+  }
   else toast('连接失败：HTTP '+res.status);
  }catch(e){ toast('无法连接 Gemini（请检查网络/代理或填中转地址）：'+e.message); }
 }
@@ -20720,6 +20875,7 @@ function fpExpandFromInline(text){
 }
 function renderDockCtx(m){
  m=aiModKey(m);
+ if(m==='speak') return;
  const box=document.getElementById('fp-context-'+m); if(!box) return;
  const st=fpState(m);
  if(m==='speak'){
@@ -20759,7 +20915,8 @@ function renderDockMsgs(m){
  if(!w) return;
  w.innerHTML='';
  if(!st.view.length){
-  w.innerHTML='<div class="fp-hint">'+(m==='speak'?'点选上方某句或卡片「问 AI」，随时向 Gemini 问地道用法与仿写。':m==='daily'?'点选上方整句/高亮表达，或直接让 Gemini 拆解长难句与语法。':'在左侧文章点词或划词，或直接就文章主题向 Gemini 提问。')+'</div>';
+  w.innerHTML='<div class="iac-empty"><b>'+(m==='speak'?'问 Gemini 口语助手':m==='daily'?'问 Gemini 句式精讲':'问 Gemini 精读助手')+'</b>'+
+   (m==='speak'?'直接在下方输入任何表达、例句或造句疑问，Gemini 回答会直接呈现在这里；也可以点左侧卡片上的「问 AI」。':m==='daily'?'点选上方整句或高亮表达，或直接让 Gemini 拆解长难句与语法。':'在左侧文章点词或划词，或直接就文章主题向 Gemini 提问。')+'</div>';
   return;
  }
  st.view.forEach(v=>{
@@ -20788,7 +20945,6 @@ function quickAskDock(m, preset){
  if(m==='speak'&&(!st.ctx||!st.ctx.text)){
   const ten=today10();
   if(ten[0]) st.ctx={kind:'speak',idx:0,label:'第1句',text:ten[0].en};
-  renderDockCtx(m);
  }
  fpSendWith(preset, m);
 }
@@ -20798,28 +20954,40 @@ function renderInlineAiDock(m){
  if(!mount) return;
  if(!mount.dataset.built){
   mount.dataset.built='1';
-  const title=m==='speak'?'问 Gemini · 口语伴学':m==='read'?'问 Gemini · 精读助手':'问 Gemini · 句式精讲';
-  const quicks=m==='speak'
-   ? [['用法与语境','请详细讲解这条表达的地道语境和常见替换说法。'],['雅思口语造句','请用这条表达写 2 句雅思口语 7 分以上回答示例（带中文）。']]
-   : m==='read'
-   ? [['核心长难句','请结合上下文，挑出这段内容最核心的词汇搭配与句型用法。'],['文章主旨问答','请用简洁中文梳理当前内容的逻辑主旨。']]
-   : [['拆解句型结构','请拆解这句的语法主干、从句和高亮表达是如何串联起来的。'],['口语同主题仿写','请保留句中的高亮表达，按生活/雅思场景再仿写 2 句（带中文）。']];
-  mount.innerHTML=
-   '<div class="inline-ai-card">'+
-    '<div class="iac-head"><b>'+title+'</b><button type="button" class="fp-mini" id="fp-clear-'+m+'">清空</button></div>'+
-    '<div class="iac-ctx" id="fp-context-'+m+'"></div>'+
-    '<div class="iac-quick">'+quicks.map((q,qi)=>'<button type="button" class="iac-qbtn" data-qi="'+qi+'">'+esc(q[0])+'</button>').join('')+'</div>'+
-    '<div class="iac-msgs" id="fp-msgs-'+m+'"></div>'+
-    '<div class="iac-input-row"><input class="pp-input" id="fp-input-'+m+'" placeholder="向 Gemini 提问（回车发送）"><button type="button" class="btn sm primary" id="fp-send-'+m+'">发送</button></div>'+
-   '</div>';
-  mount.querySelectorAll('.iac-qbtn').forEach(btn=>{
-   btn.addEventListener('click',()=>quickAskDock(m, quicks[Number(btn.dataset.qi)][1]));
-  });
-  document.getElementById('fp-clear-'+m).addEventListener('click',()=>{
-   const st=fpState(m); st.chat=[]; st.view=[]; renderDockMsgs(m);
-  });
-  document.getElementById('fp-send-'+m).addEventListener('click',()=>fpSend(m));
-  document.getElementById('fp-input-'+m).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); fpSend(m); } });
+  if(m==='speak'){
+   mount.innerHTML=
+    '<div class="inline-ai-card minimal">'+
+     '<div class="iac-head"><b>问 Gemini · 口语助手</b><button type="button" class="fp-mini" id="fp-clear-speak">清空</button></div>'+
+     '<div class="iac-msgs" id="fp-msgs-speak"></div>'+
+     '<div class="iac-input-row"><input class="pp-input" id="fp-input-speak" placeholder="输入英语表达、用法对比或造句问题…"><button type="button" class="btn sm primary" id="fp-send-speak">提问</button></div>'+
+    '</div>';
+   document.getElementById('fp-clear-speak').addEventListener('click',()=>{
+    const st=fpState('speak'); st.chat=[]; st.view=[]; st.ctx=null; renderDockMsgs('speak');
+   });
+   document.getElementById('fp-send-speak').addEventListener('click',()=>fpSend('speak'));
+   document.getElementById('fp-input-speak').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); fpSend('speak'); } });
+  }else{
+   const title=m==='read'?'问 Gemini · 精读助手':'问 Gemini · 句式精讲';
+   const quicks=m==='read'
+    ? [['核心长难句','请结合上下文，挑出这段内容最核心的词汇搭配与句型用法。'],['文章主旨问答','请用简洁中文梳理当前内容的逻辑主旨。']]
+    : [['拆解句型结构','请拆解这句的语法主干、从句和高亮表达是如何串联起来的。'],['口语同主题仿写','请保留句中的高亮表达，按生活/雅思场景再仿写 2 句（带中文）。']];
+   mount.innerHTML=
+    '<div class="inline-ai-card">'+
+     '<div class="iac-head"><b>'+title+'</b><button type="button" class="fp-mini" id="fp-clear-'+m+'">清空</button></div>'+
+     '<div class="iac-ctx" id="fp-context-'+m+'"></div>'+
+     '<div class="iac-quick">'+quicks.map((q,qi)=>'<button type="button" class="iac-qbtn" data-qi="'+qi+'">'+esc(q[0])+'</button>').join('')+'</div>'+
+     '<div class="iac-msgs" id="fp-msgs-'+m+'"></div>'+
+     '<div class="iac-input-row"><input class="pp-input" id="fp-input-'+m+'" placeholder="向 Gemini 提问（回车发送）"><button type="button" class="btn sm primary" id="fp-send-'+m+'">发送</button></div>'+
+    '</div>';
+   mount.querySelectorAll('.iac-qbtn').forEach(btn=>{
+    btn.addEventListener('click',()=>quickAskDock(m, quicks[Number(btn.dataset.qi)][1]));
+   });
+   document.getElementById('fp-clear-'+m).addEventListener('click',()=>{
+    const st=fpState(m); st.chat=[]; st.view=[]; renderDockMsgs(m);
+   });
+   document.getElementById('fp-send-'+m).addEventListener('click',()=>fpSend(m));
+   document.getElementById('fp-input-'+m).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); fpSend(m); } });
+  }
  }
  renderDockCtx(m);
  renderDockMsgs(m);
