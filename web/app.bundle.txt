@@ -1408,7 +1408,7 @@ input[type=checkbox]{accent-color:var(--p1)}
             <h3>应用更新（免重下安装包）</h3>
             <div class="set-row" style="flex-wrap:wrap">
               <div>
-                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.3.2</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
+                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.3.3</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
                 <div class="sr-desc" id="ota-status-desc">以后改界面、加功能无需卸载重装 APK，点一下即可完成热更新，学习记录与 API 密钥全部保留</div>
               </div>
               <div class="set-actions">
@@ -1458,38 +1458,44 @@ input[type=checkbox]{accent-color:var(--p1)}
             </div>
           </div>
           <div class="card" id="ai-config-card">
-            <h3 id="ai-config-toggle" style="cursor:pointer">Gemini AI 接口（各板块旁「问 AI」共用） <span class="hm-hint">点击展开 / 收起</span></h3>
+            <h3 id="ai-config-toggle" style="cursor:pointer">AI 助手接口（DeepSeek 国内直连 / Gemini 共用） <span class="hm-hint">点击展开 / 收起</span></h3>
             <div id="ai-config-body">
               <div class="set-row">
-                <div><div class="sr-label">Gemini 模型</div><div class="sr-desc">4 Hydrogen 速度与质量均衡；3.8 Flash 极速高性价比；4 Neon / Carbon 适合深度精讲</div></div>
+                <div><div class="sr-label">AI 模型</div><div class="sr-desc">DeepSeek 国内免翻墙直连推荐；Gemini 支持最新 4 / 3.8 系列</div></div>
                 <select class="sl" id="ai-model-pick">
-                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（推荐）</option>
-                  <option value="gemini-3.8-flash">Gemini 3.8 Flash（极速高效）</option>
-                  <option value="gemini-4-neon">Gemini 4 Neon（强推理精讲）</option>
-                  <option value="gemini-4-carbon">Gemini 4 Carbon（旗舰推理）</option>
-                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite（超轻量）</option>
-                  <option value="custom">自定义 Gemini 模型 / 中转地址</option>
+                  <optgroup label="DeepSeek（国内免翻墙直连）">
+                    <option value="deepseek-chat">DeepSeek Chat（国内直连 · 推荐）</option>
+                    <option value="deepseek-reasoner">DeepSeek Reasoner（国内直连 · 深度推理）</option>
+                  </optgroup>
+                  <optgroup label="Google Gemini（需国际网络 / 反代）">
+                    <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（推荐）</option>
+                    <option value="gemini-3.8-flash">Gemini 3.8 Flash（极速高效）</option>
+                    <option value="gemini-4-neon">Gemini 4 Neon（强推理精讲）</option>
+                    <option value="gemini-4-carbon">Gemini 4 Carbon（旗舰推理）</option>
+                    <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite（超轻量）</option>
+                  </optgroup>
+                  <option value="custom">自定义模型 / 中转地址</option>
                 </select>
               </div>
               <div class="set-row" style="flex-wrap:wrap">
-                <div><div class="sr-label">Gemini API Key</div><div class="sr-desc">支持 Google AI Studio（AIza 开头）与 Vertex AI Express（AQ. 开头），自动识别官方端点；仅存本机，绝不上传至公开仓库</div></div>
+                <div><div class="sr-label" id="ai-key-label">API Key</div><div class="sr-desc" id="ai-key-desc">DeepSeek（sk- 开头）与 Gemini（AIza / AQ. 开头）密钥各自独立保存、互不覆盖；仅存本机，绝不上传至公开仓库</div></div>
                 <div class="ai-key-row">
-                  <input class="pp-input" id="ai-key" type="password" placeholder="粘贴 AIza 或 AQ. 开头的 Gemini API Key" autocomplete="off">
+                  <input class="pp-input" id="ai-key" type="password" placeholder="粘贴对应模型的 API Key" autocomplete="off">
                   <button class="btn sm ghost" id="ai-key-eye" type="button">显示</button>
                 </div>
               </div>
               <div id="ai-custom-box" style="display:none">
                 <div class="set-row">
-                  <div><div class="sr-label">接口域名</div><div class="sr-desc">官方地址无需修改；如使用自建反代可填自定义地址</div></div>
-                  <input class="pp-input" id="ai-base" style="min-width:220px" placeholder="https://generativelanguage.googleapis.com">
+                  <div><div class="sr-label">接口域名</div><div class="sr-desc">可填 DeepSeek / OpenAI 兼容地址（如 https://api.deepseek.com）或 Gemini 反代域名</div></div>
+                  <input class="pp-input" id="ai-base" style="min-width:220px" placeholder="https://api.deepseek.com">
                 </div>
                 <div class="set-row">
-                  <div><div class="sr-label">自定义模型名</div><div class="sr-desc">填写全小写官方 Gemini 模型 ID（会自动修正首字母大写）</div></div>
-                  <input class="pp-input" id="ai-model" style="min-width:220px" placeholder="gemini-4-hydrogen">
+                  <div><div class="sr-label">自定义模型名</div><div class="sr-desc">填写模型 ID（Gemini 官方模型会自动转为全小写）</div></div>
+                  <input class="pp-input" id="ai-model" style="min-width:220px" placeholder="deepseek-chat 或 gemini-4-hydrogen">
                 </div>
               </div>
               <div class="set-row" style="flex-wrap:wrap">
-                <span class="ai-note" id="ai-test-note">保存后，每日 10 句、每日精读、每日一句旁的「问 Gemini」即可直接对话。</span>
+                <span class="ai-note" id="ai-test-note">保存后，每日 10 句、每日精读、每日一句旁的「问 AI」即可直接对话。</span>
                 <div class="set-actions">
                   <button class="btn sm primary" id="ai-save" type="button">保存设置</button>
                   <button class="btn sm ghost" id="ai-test" type="button">测试连接</button>
@@ -20503,63 +20509,125 @@ if(isEpAutoSyncOn()){
  bootAutoSync();
 })();
 
-/* ==================== AI 小助手（Google Gemini API 原生对接 + 三模块旁直接显示 AI 栏） ==================== */
+/* ==================== AI 小助手（DeepSeek 国内直连 + Google Gemini 双引擎独立密钥） ==================== */
 const AI_MODELS={
- 'gemini-4-hydrogen':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-hydrogen'},
- 'gemini-3.8-flash':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-3.8-flash'},
- 'gemini-4-neon':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-neon'},
- 'gemini-4-carbon':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-carbon'},
- 'gemini-3.5-flash-lite':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-3.5-flash-lite'}
+ 'deepseek-chat':{provider:'openai',baseURL:'https://api.deepseek.com',model:'deepseek-chat',label:'DeepSeek'},
+ 'deepseek-reasoner':{provider:'openai',baseURL:'https://api.deepseek.com',model:'deepseek-reasoner',label:'DeepSeek'},
+ 'gemini-4-hydrogen':{provider:'gemini',baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-hydrogen',label:'Gemini'},
+ 'gemini-3.8-flash':{provider:'gemini',baseURL:'https://generativelanguage.googleapis.com',model:'gemini-3.8-flash',label:'Gemini'},
+ 'gemini-4-neon':{provider:'gemini',baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-neon',label:'Gemini'},
+ 'gemini-4-carbon':{provider:'gemini',baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-carbon',label:'Gemini'},
+ 'gemini-3.5-flash-lite':{provider:'gemini',baseURL:'https://generativelanguage.googleapis.com',model:'gemini-3.5-flash-lite',label:'Gemini'}
 };
 const AI_DEF_MODEL='gemini-4-hydrogen';
 const AI_RETIRED_MODELS=new Set(['gemini-2.5-flash','gemini-2.5-pro','gemini-2.0-flash']);
 function normGeminiModelId(raw){
  return String(raw||AI_DEF_MODEL).trim().replace(/^models\//i,'').toLowerCase()||AI_DEF_MODEL;
 }
+function aiProviderOf(pick, baseURL, model){
+ if(pick && AI_MODELS[pick]) return AI_MODELS[pick].provider;
+ const b=String(baseURL||'').toLowerCase();
+ const m=String(model||'').toLowerCase();
+ if(/deepseek\.com|\/chat\/completions/i.test(b)) return 'openai';
+ if(b && !/googleapis\.com/i.test(b) && m && m.indexOf('gemini')<0) return 'openai';
+ if(/^deepseek/i.test(m)) return 'openai';
+ return 'gemini';
+}
+function aiBrandName(a){
+ const cfg=a||getAI();
+ if(cfg.pick==='deepseek-chat'||cfg.pick==='deepseek-reasoner'||/deepseek/i.test(String(cfg.baseURL||'')+String(cfg.model||''))) return 'DeepSeek';
+ return aiProviderOf(cfg.pick, cfg.baseURL, cfg.model)==='openai' ? 'AI' : 'Gemini';
+}
 const AI_SYS='你是「午后书桌」雅思英语学习工作台的内置学习助手。用户在备考雅思，可能问词汇、语法、长难句、写作、口语、听力等问题。用中文清晰讲解，简洁具体，必要时给英文例句和可套用的表达；不要啰嗦，不要编造没有把握的内容。';
+function ensureAiKeysBucket(d){
+ if(!d.keys||typeof d.keys!=='object') d.keys={gemini:'',openai:''};
+ if(typeof d.keys.gemini!=='string') d.keys.gemini='';
+ if(typeof d.keys.openai!=='string') d.keys.openai='';
+ /* 兼容旧版单一 S.ai.key 迁移至对应引擎槽位 */
+ const legacy=String(d.key||'').trim();
+ if(legacy){
+  if(/^sk-/i.test(legacy) && !d.keys.openai) d.keys.openai=legacy;
+  else if(!/^sk-/i.test(legacy) && !d.keys.gemini) d.keys.gemini=legacy;
+  else{
+   const curProv=aiProviderOf(d.pick, d.baseURL, d.model);
+   if(!d.keys[curProv]) d.keys[curProv]=legacy;
+  }
+ }
+ return d.keys;
+}
 function getAI(){
- const d={key:'',pick:AI_DEF_MODEL,baseURL:AI_MODELS[AI_DEF_MODEL].baseURL,model:AI_MODELS[AI_DEF_MODEL].model};
+ const d={key:'',keys:{gemini:'',openai:''},pick:AI_DEF_MODEL,provider:'gemini',baseURL:AI_MODELS[AI_DEF_MODEL].baseURL,model:AI_MODELS[AI_DEF_MODEL].model};
  if(S.ai&&typeof S.ai==='object'){
   Object.assign(d,S.ai);
-  /* 自动迁移旧 DeepSeek 与已退市 2.5/2.0 模型至最新在役模型 */
+  ensureAiKeysBucket(d);
+  /* 仅迁移已退市的 Gemini 2.5/2.0，保留 DeepSeek 配置 */
   const lowPick=String(d.pick||'').trim().toLowerCase();
-  const lowMod=normGeminiModelId(d.model);
-  if(lowPick.indexOf('deepseek')>=0||String(d.baseURL||'').indexOf('deepseek')>=0||lowMod.indexOf('deepseek')>=0||AI_RETIRED_MODELS.has(lowPick)||AI_RETIRED_MODELS.has(lowMod)){
+  const lowMod=String(d.model||'').trim().toLowerCase();
+  if(AI_RETIRED_MODELS.has(lowPick)||AI_RETIRED_MODELS.has(lowMod)){
    d.pick=AI_DEF_MODEL;
    d.baseURL=AI_MODELS[AI_DEF_MODEL].baseURL;
    d.model=AI_MODELS[AI_DEF_MODEL].model;
    S.ai=d;
   }
+ }else{
+  ensureAiKeysBucket(d);
  }
+ d.provider=aiProviderOf(d.pick, d.baseURL, d.model);
+ d.key=d.keys[d.provider]||'';
  S.ai=d; return d;
+}
+function updateAiKeyHints(pickVal, baseVal, modelVal){
+ const prov=aiProviderOf(pickVal, baseVal, modelVal);
+ const lbl=$('#ai-key-label'), desc=$('#ai-key-desc'), inp=$('#ai-key');
+ if(prov==='openai'){
+  if(lbl) lbl.textContent='DeepSeek API Key';
+  if(desc) desc.textContent='在 platform.deepseek.com 创建（sk- 开头），国内免翻墙直连；与 Gemini 密钥独立保存，互不覆盖';
+  if(inp) inp.placeholder='粘贴 sk- 开头的 DeepSeek API Key';
+ }else{
+  if(lbl) lbl.textContent='Gemini API Key';
+  if(desc) desc.textContent='支持 Google AI Studio（AIza / AQ. 开头）与 Vertex AI Express；与 DeepSeek 密钥独立保存，互不覆盖';
+  if(inp) inp.placeholder='粘贴 AIza 或 AQ. 开头的 Gemini API Key';
+ }
 }
 function renderAISettings(){
  const a=getAI();
  const pick=$('#ai-model-pick');
  if(pick) pick.value=(a.pick&&(AI_MODELS[a.pick]||a.pick==='custom'))?a.pick:AI_DEF_MODEL;
- const key=$('#ai-key'); if(key) key.value=a.key||'';
  const isCustom=pick&&pick.value==='custom';
  const box=$('#ai-custom-box'); if(box) box.style.display=isCustom?'block':'none';
  const base=$('#ai-base'); if(base) base.value=a.baseURL||'';
  const model=$('#ai-model'); if(model) model.value=a.model||'';
+ const key=$('#ai-key'); if(key) key.value=(a.keys&&a.keys[a.provider])||a.key||'';
+ updateAiKeyHints(pick?pick.value:a.pick, base?base.value:a.baseURL, model?model.value:a.model);
 }
 function saveAISettings(){
  const a=getAI();
+ ensureAiKeysBucket(a);
  const pick=$('#ai-model-pick');
- const key=$('#ai-key'); if(key) a.key=key.value.trim();
+ const base=$('#ai-base');
+ const model=$('#ai-model');
+ const key=$('#ai-key');
  if(pick&&pick.value==='custom'){
   a.pick='custom';
-  const base=$('#ai-base'); if(base) a.baseURL=(base.value.trim()||AI_MODELS[AI_DEF_MODEL].baseURL).replace(/\/+$/,'');
-  const model=$('#ai-model');
-  const normM=normGeminiModelId(model?model.value:'');
-  a.model=normM;
-  if(model) model.value=normM;
+  const rawBase=(base?base.value.trim():'')||AI_MODELS[AI_DEF_MODEL].baseURL;
+  a.baseURL=rawBase.replace(/\/+$/,'');
+  const rawModel=(model?model.value.trim():'')||'deepseek-chat';
+  const prov=aiProviderOf('custom', a.baseURL, rawModel);
+  a.provider=prov;
+  a.model=(prov==='gemini')?normGeminiModelId(rawModel):rawModel;
+  if(model) model.value=a.model;
  }else if(pick){
   a.pick=pick.value;
   const m=AI_MODELS[pick.value]||AI_MODELS[AI_DEF_MODEL];
+  a.provider=m.provider;
   a.baseURL=m.baseURL; a.model=m.model;
  }
- save(); return a;
+ const kVal=key?key.value.trim():'';
+ a.keys[a.provider]=kVal;
+ a.key=kVal;
+ save();
+ if(typeof refreshAiDockHeaders==='function') refreshAiDockHeaders();
+ return a;
 }
 let aiChat=[];
 function mdInline(s){
@@ -20676,6 +20744,33 @@ function nativeHttpPostJson(url, headers, payloadObj, timeoutMs){
   }
  });
 }
+function buildOpenAiReq(a, systemPrompt, history, question, stream){
+ const key=String(a&&a.key||'').trim();
+ const rawBase=(a.baseURL||'https://api.deepseek.com').replace(/\/+$/,'');
+ const url=/\/chat\/completions$/i.test(rawBase)?rawBase:(rawBase+'/chat/completions');
+ const messages=[];
+ if(systemPrompt) messages.push({role:'system',content:String(systemPrompt)});
+ (history||[]).forEach(m=>{
+  if(!m||!m.content) return;
+  messages.push({role:(m.role==='model'||m.role==='assistant')?'assistant':'user',content:String(m.content)});
+ });
+ messages.push({role:'user',content:String(question||'')});
+ return {
+  url:url,
+  mode:'openai',
+  label:aiBrandName(a),
+  provider:'openai',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+  body:{model:String(a.model||'deepseek-chat').trim()||'deepseek-chat',messages:messages,stream:!!stream}
+ };
+}
+function extractOpenAiText(j){
+ const c=j&&j.choices&&j.choices[0];
+ if(!c) return '';
+ if(c.delta&&typeof c.delta.content==='string') return c.delta.content;
+ if(c.message&&typeof c.message.content==='string') return c.message.content;
+ return '';
+}
 function buildGeminiCandidates(a, systemPrompt, history, question, stream){
  const key=String(a&&a.key||'').trim();
  const isAQ=/^AQ\./.test(key);
@@ -20694,10 +20789,10 @@ function buildGeminiCandidates(a, systemPrompt, history, question, stream){
  const headers={'Content-Type':'application/json','x-goog-api-key':key};
  if(!isOfficial){
   const root=(/\/v1(beta1?)?(\/publishers\/google)?$/i.test(rawBase))?rawBase:(rawBase+'/v1beta');
-  return [{url:root+'/models/'+model+':'+method, mode:'custom', label:'自定义地址', isVertexExpress:isAQ, headers:headers, body:payload}];
+  return [{url:root+'/models/'+model+':'+method, mode:'custom', label:'自定义地址', provider:'gemini', isVertexExpress:isAQ, headers:headers, body:payload}];
  }
- const cVertex={url:'https://aiplatform.googleapis.com/v1/publishers/google/models/'+model+':'+method, mode:'vertex', label:'Vertex AI Express', isVertexExpress:true, headers:headers, body:payload};
- const cStudio={url:'https://generativelanguage.googleapis.com/v1beta/models/'+model+':'+method, mode:'aistudio', label:'Google AI Studio', isVertexExpress:false, headers:headers, body:payload};
+ const cVertex={url:'https://aiplatform.googleapis.com/v1/publishers/google/models/'+model+':'+method, mode:'vertex', label:'Vertex AI Express', provider:'gemini', isVertexExpress:true, headers:headers, body:payload};
+ const cStudio={url:'https://generativelanguage.googleapis.com/v1beta/models/'+model+':'+method, mode:'aistudio', label:'Google AI Studio', provider:'gemini', isVertexExpress:false, headers:headers, body:payload};
  if(isAQ){
   return (a.resolvedMode==='aistudio')?[cStudio,cVertex]:[cVertex,cStudio];
  }
@@ -20712,26 +20807,29 @@ function extractGeminiText(j){
  if(!Array.isArray(parts)) return '';
  return parts.filter(p=>p&&p.text&&!p.thought).map(p=>p.text).join('');
 }
-function parseGeminiErrText(status, rawBody, netErr){
+function parseAiErrText(provider, status, rawBody, netErr){
  if(status===0){
   const short=String(netErr||'').slice(0,90);
-  return '无法连上 Google 服务器（请确认手机已开启国际网络代理，或在上方选「自定义中转地址」填入国内反代域名）'+(short?(' ['+short+']'):'');
+  if(provider==='openai') return '无法连接接口服务器（请检查手机网络连接或域名是否正确）'+(short?(' ['+short+']'):'');
+  return '无法连上 Google 服务器（请确认手机已开启国际网络代理，或在上方切用 DeepSeek / 自定义反代）'+(short?(' ['+short+']'):'');
  }
  let info='';
- try{ const j=JSON.parse(rawBody||'{}'); info=(j.error&&j.error.message)||''; }catch(_){}
+ try{ const j=JSON.parse(rawBody||'{}'); info=(j.error&&j.error.message)||j.message||''; }catch(_){}
+ if(status===402) return 'API 账户余额不足或欠费（HTTP 402'+(info?'：'+info.slice(0,80):'')+'）';
  if(status===400||status===401||status===403) return 'API Key 无效或无权限（HTTP '+status+(info?'：'+info.slice(0,100):'')+'）';
  if(status===404) return '模型或接口地址不存在（HTTP 404'+(info?'：'+info.slice(0,80):'')+'）';
  if(status===429) return '请求过于频繁或额度不足（HTTP 429'+(info?'：'+info.slice(0,80):'')+'）';
  return '请求失败 HTTP '+status+(info?'：'+info.slice(0,80):'');
 }
-async function postGeminiRaw(cand, bodyObj, timeoutMs){
+function parseGeminiErrText(status, rawBody, netErr){ return parseAiErrText('gemini', status, rawBody, netErr); }
+async function postAiRaw(req, bodyObj, timeoutMs){
  if(hasNativeHttp()){
-  return await nativeHttpPostJson(cand.url, cand.headers, bodyObj, timeoutMs||30000);
+  return await nativeHttpPostJson(req.url, req.headers, bodyObj, timeoutMs||30000);
  }
  const ctrl=new AbortController();
  const timer=setTimeout(()=>ctrl.abort(), timeoutMs||30000);
  try{
-  const res=await fetch(cand.url,{method:'POST',headers:cand.headers,signal:ctrl.signal,body:JSON.stringify(bodyObj)});
+  const res=await fetch(req.url,{method:'POST',headers:req.headers,signal:ctrl.signal,body:JSON.stringify(bodyObj)});
   const txt=await res.text();
   return {ok:res.ok,status:res.status,body:txt,error:'',json:async()=>JSON.parse(txt||'{}'),text:async()=>txt};
  }catch(e){
@@ -20743,15 +20841,30 @@ async function postGeminiRaw(cand, bodyObj, timeoutMs){
 async function aiTest(){
  const a=saveAISettings();
  const noteEl=document.getElementById('ai-test-note');
- if(!a.key){ toast('请先填写 Gemini API Key'); return; }
+ if(!a.key){ toast('请先填写 API Key'); return; }
  if(!a.baseURL||!a.model){ toast('请完善接口地址和模型'); return; }
- if(noteEl){ noteEl.textContent='正在通过'+(hasNativeHttp()?'原生直连通道':'网络')+'测试连接…'; noteEl.style.color='var(--text-2)'; }
+ if(noteEl){ noteEl.textContent='正在通过'+(hasNativeHttp()?'原生直连通道':'网络')+'测试 '+aiBrandName(a)+' 连接…'; noteEl.style.color='var(--text-2)'; }
+ if(a.provider==='openai'){
+  const req=buildOpenAiReq(a,'',[],'Reply with OK',false);
+  req.body.max_tokens=16;
+  const r=await postAiRaw(req, req.body, 25000);
+  if(r.ok){
+   const okMsg='连接成功！'+aiBrandName(a)+'（'+a.model+'）Key 验证有效'+(hasNativeHttp()?'（原生通道）':'');
+   if(noteEl){ noteEl.textContent=okMsg; noteEl.style.color='var(--ok)'; }
+   toast(okMsg, 3200);
+   return;
+  }
+  const fail=aiBrandName(a)+'：'+parseAiErrText('openai', r.status, r.body, r.error);
+  if(noteEl){ noteEl.textContent=fail; noteEl.style.color='var(--bad)'; }
+  toast(fail, 4200);
+  return;
+ }
  const cands=buildGeminiCandidates(a,'',[],'Reply with OK',false);
  const testBody={contents:[{role:'user',parts:[{text:'Reply with OK'}]}],generationConfig:{maxOutputTokens:16}};
  let lastFail='连接失败';
  for(let i=0;i<cands.length;i++){
   const cand=cands[i];
-  const r=await postGeminiRaw(cand, testBody, 25000);
+  const r=await postAiRaw(cand, testBody, 25000);
   if(r.ok){
    a.resolvedMode=cand.mode; S.ai=a; save();
    const okMsg='连接成功！已通过 '+cand.label+' 验证 Key 有效'+(hasNativeHttp()?'（原生通道）':'');
@@ -20759,20 +20872,29 @@ async function aiTest(){
    toast(okMsg, 3200);
    return;
   }
-  lastFail=cand.label+'：'+parseGeminiErrText(r.status, r.body, r.error);
+  lastFail=cand.label+'：'+parseAiErrText('gemini', r.status, r.body, r.error);
   if(r.status===0) break;
  }
  if(noteEl){ noteEl.textContent=lastFail; noteEl.style.color='var(--bad)'; }
  toast(lastFail, 4200);
 }
 async function nonStreamOnce(a,systemPrompt,history,question,o){
+ if(a.provider==='openai'){
+  const req=buildOpenAiReq(a,systemPrompt,history,question,false);
+  const r=await postAiRaw(req, req.body, 45000);
+  if(!r.ok) throw new Error(parseAiErrText('openai', r.status, r.body, r.error));
+  const j=await r.json();
+  const content=extractOpenAiText(j);
+  if(content&&o.botEl) o.botEl.innerHTML=mdToHtml(content);
+  return content;
+ }
  const cands=buildGeminiCandidates(a,systemPrompt,history,question,false);
  let lastErr=null;
  for(let i=0;i<cands.length;i++){
   const cand=cands[i];
-  const r=await postGeminiRaw(cand, cand.body, 45000);
+  const r=await postAiRaw(cand, cand.body, 45000);
   if(!r.ok){
-   lastErr=new Error(parseGeminiErrText(r.status, r.body, r.error));
+   lastErr=new Error(parseAiErrText('gemini', r.status, r.body, r.error));
    if(r.status!==0 && i+1<cands.length && (r.status===400||r.status===401||r.status===403||r.status===404)) continue;
    throw lastErr;
   }
@@ -20786,10 +20908,10 @@ async function nonStreamOnce(a,systemPrompt,history,question,o){
 }
 async function runAIStream(o){
  const a=getAI();
- if(!a.key) throw new Error('请先在「书房设置 · Gemini AI 接口」填写 API Key');
- if(!a.baseURL||!a.model) throw new Error('请先在「书房设置 · Gemini AI 接口」完善接口地址和模型');
+ if(!a.key) throw new Error('请先在「书房设置 · AI 助手接口」填写 '+aiBrandName(a)+' API Key');
+ if(!a.baseURL||!a.model) throw new Error('请先在「书房设置 · AI 助手接口」完善接口地址和模型');
  if(hasNativeHttp()){
-  if(o.botEl) o.botEl.innerHTML='<span class="muted">Gemini 正在思考…</span>';
+  if(o.botEl) o.botEl.innerHTML='<span class="muted">'+esc(aiBrandName(a))+' 正在思考…</span>';
   let lastErr=null;
   for(let attempt=0; attempt<2; attempt++){
    try{
@@ -20799,7 +20921,7 @@ async function runAIStream(o){
    }catch(e){
     lastErr=e;
     const m=e.message||'';
-    if(m.indexOf('无效')>=0||m.indexOf('无权限')>=0||m.indexOf('不存在')>=0||m.indexOf('过于频繁')>=0) throw e;
+    if(m.indexOf('无效')>=0||m.indexOf('无权限')>=0||m.indexOf('不存在')>=0||m.indexOf('余额不足')>=0||m.indexOf('过于频繁')>=0) throw e;
     if(attempt<1) await new Promise(r=>setTimeout(r,600));
    }
   }
@@ -20809,17 +20931,19 @@ async function runAIStream(o){
  for(let attempt=0; attempt<3; attempt++){
   let acc='';
   try{
-   const req=buildGeminiReq(a,o.systemPrompt||AI_SYS,o.history||[],o.question,true);
+   const req=(a.provider==='openai')
+    ? buildOpenAiReq(a,o.systemPrompt||AI_SYS,o.history||[],o.question,true)
+    : buildGeminiReq(a,o.systemPrompt||AI_SYS,o.history||[],o.question,true);
    const ctrl=new AbortController();
    const timer=setTimeout(()=>ctrl.abort(),45000);
    let res;
    try{
     res=await fetch(req.url,{method:'POST',headers:req.headers,signal:ctrl.signal,body:JSON.stringify(req.body)});
-   }catch(fe){ clearTimeout(timer); throw new Error(ctrl.signal.aborted?'请求超时':'网络连接中断（若无法直连 Google，可在设置里填写反代地址）'); }
+   }catch(fe){ clearTimeout(timer); throw new Error(ctrl.signal.aborted?'请求超时':(a.provider==='openai'?'网络连接中断':'网络连接中断（若无法直连 Google，可切换 DeepSeek 或填写反代地址）')); }
    clearTimeout(timer);
    if(!res.ok){
     const errTxt=await res.text().catch(()=>'');
-    const msg=parseGeminiErrText(res.status, errTxt, '');
+    const msg=parseAiErrText(a.provider, res.status, errTxt, '');
     if(res.status<500) throw new Error(msg);
     throw new Error('服务器繁忙');
    }
@@ -20841,7 +20965,7 @@ async function runAIStream(o){
      if(!data||data==='[DONE]') continue;
      try{
       const j=JSON.parse(data);
-      const piece=extractGeminiText(j);
+      const piece=(a.provider==='openai')?extractOpenAiText(j):extractGeminiText(j);
       if(piece){ acc+=piece; if(o.botEl) o.botEl.innerHTML=mdToHtml(acc); if(o.scrollEl) o.scrollEl.scrollTop=o.scrollEl.scrollHeight; }
      }catch(e){}
     }
@@ -20852,7 +20976,7 @@ async function runAIStream(o){
    throw new Error('模型未返回内容');
   }catch(e){
    lastErr=e; const m=e.message||'';
-   if(m.indexOf('无效')>=0||m.indexOf('无权限')>=0||m.indexOf('不存在')>=0||m.indexOf('过于频繁')>=0||m.indexOf('请求失败 HTTP')===0) throw e;
+   if(m.indexOf('无效')>=0||m.indexOf('无权限')>=0||m.indexOf('不存在')>=0||m.indexOf('余额不足')>=0||m.indexOf('过于频繁')>=0||m.indexOf('请求失败 HTTP')===0) throw e;
    if(attempt<2){
     if(o.botEl) o.botEl.innerHTML=mdToHtml(acc)+'<div class="fp-retry">'+esc(m)+'，正在重试（'+(attempt+1)+'/2）…</div>';
     await new Promise(r=>setTimeout(r,700*(attempt+1)));
@@ -20903,22 +21027,31 @@ function initAI(){
  const toggle=$('#ai-config-toggle'), card=$('#ai-config-card');
  if(toggle&&card) toggle.addEventListener('click',()=>card.classList.toggle('collapsed'));
  const pick=$('#ai-model-pick');
- if(pick) pick.addEventListener('change',()=>{
-  const box=$('#ai-custom-box');
-  if(box) box.style.display=pick.value==='custom'?'block':'none';
-  if(AI_MODELS[pick.value]){
-   const base=$('#ai-base'), model=$('#ai-model');
-   if(base) base.value=AI_MODELS[pick.value].baseURL;
-   if(model) model.value=AI_MODELS[pick.value].model;
-  }
- });
+ if(pick){
+  let prevProv=getAI().provider;
+  pick.addEventListener('focus',()=>{ prevProv=aiProviderOf(pick.value, ($('#ai-base')||{}).value, ($('#ai-model')||{}).value); });
+  pick.addEventListener('change',()=>{
+   const a=getAI(); ensureAiKeysBucket(a);
+   const keyEl=$('#ai-key'), base=$('#ai-base'), model=$('#ai-model'), box=$('#ai-custom-box');
+   if(keyEl && prevProv) a.keys[prevProv]=keyEl.value.trim();
+   if(box) box.style.display=pick.value==='custom'?'block':'none';
+   if(AI_MODELS[pick.value]){
+    if(base) base.value=AI_MODELS[pick.value].baseURL;
+    if(model) model.value=AI_MODELS[pick.value].model;
+   }
+   const nextProv=aiProviderOf(pick.value, base?base.value:'', model?model.value:'');
+   if(keyEl) keyEl.value=a.keys[nextProv]||'';
+   updateAiKeyHints(pick.value, base?base.value:'', model?model.value:'');
+   prevProv=nextProv;
+  });
+ }
  const eye=$('#ai-key-eye'), key=$('#ai-key');
  if(eye&&key) eye.addEventListener('click',()=>{
   if(key.type==='password'){ key.type='text'; eye.textContent='隐藏'; }
   else{ key.type='password'; eye.textContent='显示'; }
  });
  const saveBtn=$('#ai-save');
- if(saveBtn) saveBtn.addEventListener('click',()=>{ saveAISettings(); toast('Gemini 接口设置已保存'); });
+ if(saveBtn) saveBtn.addEventListener('click',()=>{ const a=saveAISettings(); toast(aiBrandName(a)+' 接口设置已保存'); });
  const testBtn=$('#ai-test'); if(testBtn) testBtn.addEventListener('click',aiTest);
 }
 initAI();
@@ -20929,6 +21062,17 @@ const fpStore={
  read:{chat:[],view:[],ctx:null},
  daily:{chat:[],view:[],ctx:null}
 };
+
+function refreshAiDockHeaders(){
+ const b=aiBrandName();
+ const map={speak:'口语助手',read:'精读助手',daily:'句式精讲'};
+ ['speak','read','daily'].forEach(m=>{
+  const tEl=document.getElementById('fp-title-'+m);
+  if(tEl) tEl.textContent='问 '+b+' · '+map[m];
+  const st=fpState(m);
+  if(st&&!st.view.length) renderDockMsgs(m);
+ });
+}
 function aiModKey(m){ const k=m||curMod; return (k==='speak'||k==='read'||k==='daily')?k:'speak'; }
 function fpState(m){ return fpStore[aiModKey(m)]; }
 function fpTruncate(s,n){ s=String(s==null?'':s); return s.length>n?s.slice(0,n)+'…':s; }
@@ -21050,7 +21194,7 @@ function renderDockMsgs(m){
  if(!w) return;
  w.innerHTML='';
  if(!st.view.length){
-  w.innerHTML='<div class="iac-empty"><b>'+(m==='speak'?'问 Gemini 口语助手':m==='daily'?'问 Gemini 句式精讲':'问 Gemini 精读助手')+'</b>'+
+  w.innerHTML='<div class="iac-empty"><b>'+(m==='speak'?('问 '+aiBrandName()+' 口语助手'):m==='daily'?('问 '+aiBrandName()+' 句式精讲'):('问 '+aiBrandName()+' 精读助手'))+'</b>'+
    (m==='speak'?'直接在下方输入任何表达、例句或造句疑问，Gemini 回答会直接呈现在这里；也可以点左侧卡片上的「问 AI」。':m==='daily'?'点选上方整句或高亮表达，或直接让 Gemini 拆解长难句与语法。':'在左侧文章点词或划词，或直接就文章主题向 Gemini 提问。')+'</div>';
   return;
  }
@@ -21102,13 +21246,13 @@ function renderInlineAiDock(m){
    document.getElementById('fp-send-speak').addEventListener('click',()=>fpSend('speak'));
    document.getElementById('fp-input-speak').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); fpSend('speak'); } });
   }else{
-   const title=m==='read'?'问 Gemini · 精读助手':'问 Gemini · 句式精讲';
+   const title=m==='read'?'问 '+aiBrandName()+' · 精读助手':'问 '+aiBrandName()+' · 句式精讲';
    const quicks=m==='read'
     ? [['核心长难句','请结合上下文，挑出这段内容最核心的词汇搭配与句型用法。'],['文章主旨问答','请用简洁中文梳理当前内容的逻辑主旨。']]
     : [['拆解句型结构','请拆解这句的语法主干、从句和高亮表达是如何串联起来的。'],['口语同主题仿写','请保留句中的高亮表达，按生活/雅思场景再仿写 2 句（带中文）。']];
    mount.innerHTML=
     '<div class="inline-ai-card">'+
-     '<div class="iac-head"><b>'+title+'</b><button type="button" class="fp-mini" id="fp-clear-'+m+'">清空</button></div>'+
+     '<div class="iac-head"><b id="fp-title-'+m+'">'+title+'</b><button type="button" class="fp-mini" id="fp-clear-'+m+'">清空</button></div>'+
      '<div class="iac-ctx" id="fp-context-'+m+'"></div>'+
      '<div class="iac-quick">'+quicks.map((q,qi)=>'<button type="button" class="iac-qbtn" data-qi="'+qi+'">'+esc(q[0])+'</button>').join('')+'</div>'+
      '<div class="iac-msgs" id="fp-msgs-'+m+'"></div>'+
@@ -21132,7 +21276,7 @@ async function fpSendWith(q, modOverride){
  const a=getAI();
  if(!q||!String(q).trim()) return;
  if(!a.key){
-  toast('请先在「书房设置 · Gemini AI 接口」填写 API Key', 3200);
+  toast('请先在「书房设置 · AI 助手接口」填写 '+aiBrandName()+' API Key', 3200);
   goPage('settings');
   setTimeout(()=>{
    const c=document.getElementById('ai-config-card'); if(c){ c.classList.remove('collapsed'); c.scrollIntoView({behavior:'smooth',block:'center'}); }
@@ -21179,8 +21323,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.3.2';
-const WEB_APP_BUILD=1320;
+const WEB_APP_VERSION='1.3.3';
+const WEB_APP_BUILD=1330;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{
