@@ -1408,7 +1408,7 @@ input[type=checkbox]{accent-color:var(--p1)}
             <h3>应用更新（免重下安装包）</h3>
             <div class="set-row" style="flex-wrap:wrap">
               <div>
-                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.3.1</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
+                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.3.2</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
                 <div class="sr-desc" id="ota-status-desc">以后改界面、加功能无需卸载重装 APK，点一下即可完成热更新，学习记录与 API 密钥全部保留</div>
               </div>
               <div class="set-actions">
@@ -1461,11 +1461,13 @@ input[type=checkbox]{accent-color:var(--p1)}
             <h3 id="ai-config-toggle" style="cursor:pointer">Gemini AI 接口（各板块旁「问 AI」共用） <span class="hm-hint">点击展开 / 收起</span></h3>
             <div id="ai-config-body">
               <div class="set-row">
-                <div><div class="sr-label">Gemini 模型</div><div class="sr-desc">2.5 Flash 速度快且免费额度高；2.5 Pro 精讲写作更强</div></div>
+                <div><div class="sr-label">Gemini 模型</div><div class="sr-desc">4 Hydrogen 速度与质量均衡；3.8 Flash 极速高性价比；4 Neon / Carbon 适合深度精讲</div></div>
                 <select class="sl" id="ai-model-pick">
-                  <option value="gemini-2.5-flash">Gemini 2.5 Flash（推荐）</option>
-                  <option value="gemini-2.5-pro">Gemini 2.5 Pro（更强）</option>
-                  <option value="gemini-2.0-flash">Gemini 2.0 Flash（轻量快速）</option>
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（推荐）</option>
+                  <option value="gemini-3.8-flash">Gemini 3.8 Flash（极速高效）</option>
+                  <option value="gemini-4-neon">Gemini 4 Neon（强推理精讲）</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon（旗舰推理）</option>
+                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite（超轻量）</option>
                   <option value="custom">自定义 Gemini 模型 / 中转地址</option>
                 </select>
               </div>
@@ -1482,8 +1484,8 @@ input[type=checkbox]{accent-color:var(--p1)}
                   <input class="pp-input" id="ai-base" style="min-width:220px" placeholder="https://generativelanguage.googleapis.com">
                 </div>
                 <div class="set-row">
-                  <div><div class="sr-label">自定义模型名</div><div class="sr-desc">填写 Gemini 模型 ID</div></div>
-                  <input class="pp-input" id="ai-model" style="min-width:220px" placeholder="gemini-2.5-flash">
+                  <div><div class="sr-label">自定义模型名</div><div class="sr-desc">填写全小写官方 Gemini 模型 ID（会自动修正首字母大写）</div></div>
+                  <input class="pp-input" id="ai-model" style="min-width:220px" placeholder="gemini-4-hydrogen">
                 </div>
               </div>
               <div class="set-row" style="flex-wrap:wrap">
@@ -20503,20 +20505,29 @@ if(isEpAutoSyncOn()){
 
 /* ==================== AI 小助手（Google Gemini API 原生对接 + 三模块旁直接显示 AI 栏） ==================== */
 const AI_MODELS={
- 'gemini-2.5-flash':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-2.5-flash'},
- 'gemini-2.5-pro':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-2.5-pro'},
- 'gemini-2.0-flash':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-2.0-flash'}
+ 'gemini-4-hydrogen':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-hydrogen'},
+ 'gemini-3.8-flash':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-3.8-flash'},
+ 'gemini-4-neon':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-neon'},
+ 'gemini-4-carbon':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-4-carbon'},
+ 'gemini-3.5-flash-lite':{baseURL:'https://generativelanguage.googleapis.com',model:'gemini-3.5-flash-lite'}
 };
+const AI_DEF_MODEL='gemini-4-hydrogen';
+const AI_RETIRED_MODELS=new Set(['gemini-2.5-flash','gemini-2.5-pro','gemini-2.0-flash']);
+function normGeminiModelId(raw){
+ return String(raw||AI_DEF_MODEL).trim().replace(/^models\//i,'').toLowerCase()||AI_DEF_MODEL;
+}
 const AI_SYS='你是「午后书桌」雅思英语学习工作台的内置学习助手。用户在备考雅思，可能问词汇、语法、长难句、写作、口语、听力等问题。用中文清晰讲解，简洁具体，必要时给英文例句和可套用的表达；不要啰嗦，不要编造没有把握的内容。';
 function getAI(){
- const d={key:'',pick:'gemini-2.5-flash',baseURL:AI_MODELS['gemini-2.5-flash'].baseURL,model:AI_MODELS['gemini-2.5-flash'].model};
+ const d={key:'',pick:AI_DEF_MODEL,baseURL:AI_MODELS[AI_DEF_MODEL].baseURL,model:AI_MODELS[AI_DEF_MODEL].model};
  if(S.ai&&typeof S.ai==='object'){
   Object.assign(d,S.ai);
-  /* 自动迁移旧 DeepSeek 配置至 Gemini */
-  if(String(d.pick||'').indexOf('deepseek')>=0||String(d.baseURL||'').indexOf('deepseek')>=0||String(d.model||'').indexOf('deepseek')>=0){
-   d.pick='gemini-2.5-flash';
-   d.baseURL=AI_MODELS['gemini-2.5-flash'].baseURL;
-   d.model=AI_MODELS['gemini-2.5-flash'].model;
+  /* 自动迁移旧 DeepSeek 与已退市 2.5/2.0 模型至最新在役模型 */
+  const lowPick=String(d.pick||'').trim().toLowerCase();
+  const lowMod=normGeminiModelId(d.model);
+  if(lowPick.indexOf('deepseek')>=0||String(d.baseURL||'').indexOf('deepseek')>=0||lowMod.indexOf('deepseek')>=0||AI_RETIRED_MODELS.has(lowPick)||AI_RETIRED_MODELS.has(lowMod)){
+   d.pick=AI_DEF_MODEL;
+   d.baseURL=AI_MODELS[AI_DEF_MODEL].baseURL;
+   d.model=AI_MODELS[AI_DEF_MODEL].model;
    S.ai=d;
   }
  }
@@ -20525,7 +20536,7 @@ function getAI(){
 function renderAISettings(){
  const a=getAI();
  const pick=$('#ai-model-pick');
- if(pick) pick.value=(a.pick&&(AI_MODELS[a.pick]||a.pick==='custom'))?a.pick:'gemini-2.5-flash';
+ if(pick) pick.value=(a.pick&&(AI_MODELS[a.pick]||a.pick==='custom'))?a.pick:AI_DEF_MODEL;
  const key=$('#ai-key'); if(key) key.value=a.key||'';
  const isCustom=pick&&pick.value==='custom';
  const box=$('#ai-custom-box'); if(box) box.style.display=isCustom?'block':'none';
@@ -20538,11 +20549,14 @@ function saveAISettings(){
  const key=$('#ai-key'); if(key) a.key=key.value.trim();
  if(pick&&pick.value==='custom'){
   a.pick='custom';
-  const base=$('#ai-base'); if(base) a.baseURL=(base.value.trim()||AI_MODELS['gemini-2.5-flash'].baseURL).replace(/\/+$/,'');
-  const model=$('#ai-model'); if(model) a.model=model.value.trim()||'gemini-2.5-flash';
+  const base=$('#ai-base'); if(base) a.baseURL=(base.value.trim()||AI_MODELS[AI_DEF_MODEL].baseURL).replace(/\/+$/,'');
+  const model=$('#ai-model');
+  const normM=normGeminiModelId(model?model.value:'');
+  a.model=normM;
+  if(model) model.value=normM;
  }else if(pick){
   a.pick=pick.value;
-  const m=AI_MODELS[pick.value]||AI_MODELS['gemini-2.5-flash'];
+  const m=AI_MODELS[pick.value]||AI_MODELS[AI_DEF_MODEL];
   a.baseURL=m.baseURL; a.model=m.model;
  }
  save(); return a;
@@ -20665,9 +20679,9 @@ function nativeHttpPostJson(url, headers, payloadObj, timeoutMs){
 function buildGeminiCandidates(a, systemPrompt, history, question, stream){
  const key=String(a&&a.key||'').trim();
  const isAQ=/^AQ\./.test(key);
- const rawBase=(a.baseURL||AI_MODELS['gemini-2.5-flash'].baseURL).replace(/\/+$/,'');
+ const rawBase=(a.baseURL||AI_MODELS[AI_DEF_MODEL].baseURL).replace(/\/+$/,'');
  const isOfficial=(a.pick!=='custom')||/generativelanguage\.googleapis\.com|aiplatform\.googleapis\.com/i.test(rawBase);
- const model=encodeURIComponent(a.model||'gemini-2.5-flash');
+ const model=encodeURIComponent(normGeminiModelId(a.model));
  const method=stream?'streamGenerateContent?alt=sse':'generateContent';
  const contents=[];
  (history||[]).forEach(m=>{
@@ -21165,8 +21179,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.3.1';
-const WEB_APP_BUILD=1310;
+const WEB_APP_VERSION='1.3.2';
+const WEB_APP_BUILD=1320;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{
