@@ -548,6 +548,9 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .btn-sync-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper-card);color:var(--p2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s}
 .btn-sync-pill:hover{border-color:var(--p1);background:var(--p-soft)}
 .btn-sync-pill.syncing svg{animation:spin360 .9s linear infinite}
+.ota-banner{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1280px;margin:10px auto 0;padding:10px 16px;border-radius:14px;background:var(--p-soft);border:1px solid color-mix(in srgb,var(--p1) 36%,transparent);color:var(--text);font-size:13px;box-shadow:var(--shadow-sm)}
+.ota-banner.show{display:flex}
+.ota-banner b{color:var(--p2)}
 @keyframes spin360{to{transform:rotate(360deg)}}
 @media (max-width:980px){
   .inline-ai-card{position:static;max-height:none;margin-top:14px}
@@ -1067,6 +1070,14 @@ input[type=checkbox]{accent-color:var(--p1)}
   </div>
 </header>
 
+<div id="ota-banner" class="ota-banner" role="status">
+  <span id="ota-banner-txt">发现新版本，已就绪</span>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button type="button" class="btn sm primary" id="btn-ota-apply-banner" onclick="applyOtaUpdateNow()">点此立即更新</button>
+    <button type="button" class="btn sm ghost" onclick="dismissOtaBanner()">稍后</button>
+  </div>
+</div>
+
 <!-- ===== 摊开精装双页笔记本 ===== -->
 <div id="app">
   <div class="jn-book">
@@ -1393,6 +1404,19 @@ input[type=checkbox]{accent-color:var(--p1)}
       <section class="view" id="view-settings">
         <div class="page-head"><h1>书房设置</h1><p>个性化偏好与数据管理，所有更改自动保存。</p></div>
         <div class="settings-layout">
+          <div class="card" id="ota-settings-card">
+            <h3>应用更新（免重下安装包）</h3>
+            <div class="set-row" style="flex-wrap:wrap">
+              <div>
+                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.3.0</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
+                <div class="sr-desc" id="ota-status-desc">以后改界面、加功能无需卸载重装 APK，点一下即可完成热更新，学习记录与 API 密钥全部保留</div>
+              </div>
+              <div class="set-actions">
+                <button type="button" class="btn sm primary" id="btn-ota-check" onclick="triggerOtaCheck(true)">检查并一键更新</button>
+                <button type="button" class="btn sm ghost" id="btn-ota-rollback" style="display:none" onclick="rollbackOtaUpdate()">恢复内置版</button>
+              </div>
+            </div>
+          </div>
           <div class="card">
             <h3>外观</h3>
             <div class="set-row">
@@ -18774,6 +18798,7 @@ function renderSettings(){
  const nk=$('#set-nickname'); if(nk) nk.value=S.nickname||'';
  renderSplashSetting();
  renderAISettings();
+ if(typeof renderOtaPanel==='function') renderOtaPanel();
 }
 /* ==================== 开屏画面（默认开启，不在设置页展示） ==================== */
 function getSplash(){ return {on:true,img:'',mode:'cover',dur:1.5}; }
@@ -21042,6 +21067,102 @@ function fpSend(m){
  if(inp) inp.value='';
  fpSendWith(q, m);
 }
+
+/* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
+const WEB_APP_VERSION='1.3.0';
+const WEB_APP_BUILD=1300;
+function getOtaInfo(){
+ const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
+ try{
+  if(window.AndroidNative && typeof window.AndroidNative.getWebVersionInfo==='function'){
+   const info=JSON.parse(window.AndroidNative.getWebVersionInfo()||'{}');
+   return Object.assign(fallback, info);
+  }
+ }catch(e){}
+ return fallback;
+}
+function renderOtaPanel(){
+ const info=getOtaInfo();
+ const verEl=document.getElementById('ota-ver-label');
+ if(verEl) verEl.textContent='v'+(info.webVersion||WEB_APP_VERSION)+'（build '+(info.webBuild||WEB_APP_BUILD)+'）';
+ const tagEl=document.getElementById('ota-src-tag');
+ if(tagEl){
+  tagEl.textContent=info.source==='ota'?'热更最新版':'内置版';
+  tagEl.className='tag '+(info.source==='ota'?'blue':'green');
+ }
+ const rb=document.getElementById('btn-ota-rollback');
+ if(rb) rb.style.display=(info.otaSupported&&info.source==='ota')?'inline-flex':'none';
+}
+function setOtaBtnState(busy, label){
+ const btn=document.getElementById('btn-ota-check');
+ if(!btn) return;
+ btn.disabled=!!busy;
+ btn.textContent=label||'检查并一键更新';
+}
+function dismissOtaBanner(){
+ const b=document.getElementById('ota-banner');
+ if(b) b.classList.remove('show');
+}
+function applyOtaUpdateNow(){
+ if(window.AndroidNative && typeof window.AndroidNative.applyWebUpdateNow==='function'){
+  window.AndroidNative.applyWebUpdateNow();
+ }else{
+  location.reload();
+ }
+}
+function triggerOtaCheck(manual){
+ if(!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function')){
+  if(manual) toast('当前在浏览器环境中运行，请直接刷新页面获取最新版本');
+  return;
+ }
+ setOtaBtnState(true, '检查中…');
+ window.AndroidNative.checkWebUpdate(!!manual);
+}
+function rollbackOtaUpdate(){
+ if(!(window.AndroidNative && typeof window.AndroidNative.rollbackWebUpdate==='function')) return;
+ if(!confirm('确定清除热更缓存并恢复到安装包内置版本？你的学习记录与密钥不会受影响。')) return;
+ window.AndroidNative.rollbackWebUpdate();
+}
+window.__onOtaEvent=function(ev){
+ if(!ev||!ev.status) return;
+ const desc=document.getElementById('ota-status-desc');
+ if(ev.status==='checking'){
+  setOtaBtnState(true, '检查更新中…');
+  if(desc) desc.textContent='正在从云端查询最新版本…';
+ }else if(ev.status==='downloading'){
+  setOtaBtnState(true, '下载 v'+(ev.version||'')+'…');
+  if(desc) desc.textContent='发现新版本 v'+(ev.version||'')+'，正在校验并下载…';
+  if(ev.manual) toast('发现新版本 v'+(ev.version||'')+'，正在一键下载…');
+ }else if(ev.status==='ready'){
+  setOtaBtnState(false, '检查并一键更新');
+  const note=ev.notes?('（'+ev.notes+'）'):'';
+  if(desc) desc.textContent='新版本 v'+(ev.version||'')+' 已准备就绪'+note+'，即将切换。';
+  if(ev.manual){
+   toast('新版本 v'+(ev.version||'')+' 已就绪，正在自动切换…', 1800);
+   setTimeout(applyOtaUpdateNow, 600);
+  }else{
+   const b=document.getElementById('ota-banner');
+   const bt=document.getElementById('ota-banner-txt');
+   if(bt) bt.innerHTML='发现新版本 <b>v'+esc(ev.version||'')+'</b>'+(ev.notes?' · '+esc(ev.notes):'');
+   if(b) b.classList.add('show');
+  }
+ }else if(ev.status==='up_to_date'){
+  setOtaBtnState(false, '检查并一键更新');
+  if(desc) desc.textContent='当前已是最新版本（v'+(ev.version||WEB_APP_VERSION)+'），无需更新。';
+  if(ev.manual) toast('当前已是最新版本 ✓');
+ }else if(ev.status==='error'){
+  setOtaBtnState(false, '检查并一键更新');
+  const msg=ev.message||'网络暂时不通';
+  if(desc) desc.textContent='检查更新未成功：'+msg;
+  if(ev.manual) toast('检查更新失败：'+msg, 3200);
+ }
+};
+try{
+ if(window.AndroidNative && typeof window.AndroidNative.markWebBootOk==='function'){
+  window.AndroidNative.markWebBootOk();
+ }
+}catch(e){}
+renderOtaPanel();
 
 </script>
 <script>

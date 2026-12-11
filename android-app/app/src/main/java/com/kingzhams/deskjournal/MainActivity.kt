@@ -3,6 +3,7 @@ package com.kingzhams.deskjournal
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -31,8 +32,19 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
+import org.json.JSONObject
+import java.io.BufferedInputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
 import java.util.Locale
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 class MainActivity : AppCompatActivity() {
 
@@ -43,6 +55,16 @@ class MainActivity : AppCompatActivity() {
     private var lastBackPressedAt: Long = 0L
     private var tts: TextToSpeech? = null
     private var ttsReady: Boolean = false
+    private val otaExecutor: ExecutorService = Executors.newSingleThreadExecutor()
+    private val otaBusy = AtomicBoolean(false)
+
+    companion object {
+        const val APK_VERSION = "1.3.0"
+        const val BUILTIN_WEB_VERSION = "1.3.0"
+        const val BUILTIN_WEB_BUILD = 1300
+        const val PREFS_NAME = "wuhou_ota_prefs"
+        const val REPO_SLUG = "KingZhams/englishpod-library"
+    }
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -105,8 +127,16 @@ class MainActivity : AppCompatActivity() {
         rootContainer.addView(webView)
         setContentView(rootContainer)
 
+        val builtinAssetHandler = WebViewAssetLoader.AssetsPathHandler(this)
+        val otaAssetHandler = WebViewAssetLoader.PathHandler { path ->
+            if (path == "index.html") {
+                serveIndexWithOtaFallback(builtinAssetHandler)
+            } else {
+                builtinAssetHandler.handle(path)
+            }
+        }
         val assetLoader = WebViewAssetLoader.Builder()
-            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .addPathHandler("/assets/", otaAssetHandler)
             .build()
 
         webView.settings.apply {
@@ -248,6 +278,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
         }
+        webView.postDelayed({ performOtaCheck(false) }, 3500L)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -266,6 +297,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        otaExecutor.shutdownNow()
         tts?.stop()
         tts?.shutdown()
         tts = null
@@ -281,6 +313,250 @@ class MainActivity : AppCompatActivity() {
     private fun hasPermission(permission: String): Boolean {
         return ContextCompat.checkSelfPermission(this, permission) ==
             PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun otaPrefs() = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    private fun otaDir(): File = File(filesDir, "web_ota").apply { if (!exists()) mkdirs() }
+
+    private fun serveIndexWithOtaFallback(builtinHandler: WebViewAssetLoader.AssetsPathHandler): WebResourceResponse? {
+        try {
+            val prefs = otaPrefs()
+            val activeBuild = prefs.getInt("active_build", 0)
+            val activeFile = File(otaDir(), "active_index.html")
+            if (activeFile.exists() && activeFile.length() > 200_000L && activeBuild > BUILTIN_WEB_BUILD) {
+                val failCount = prefs.getInt("fail_count", 0)
+                if (failCount >= 2) {
+                    val prevFile = File(otaDir(), "prev_index.html")
+                    val prevBuild = prefs.getInt("prev_build", 0)
+                    if (prevFile.exists() && prevFile.length() > 200_000L && prevBuild > BUILTIN_WEB_BUILD) {
+                        prevFile.copyTo(activeFile, overwrite = true)
+                        prevFile.delete()
+                        prefs.edit()
+                            .putInt("active_build", prevBuild)
+                            .putString("active_version", prefs.getString("prev_version", BUILTIN_WEB_VERSION))
+                            .putInt("prev_build", 0)
+                            .putInt("fail_count", 0)
+                            .putBoolean("pending_boot", false)
+                            .apply()
+                    } else {
+                        activeFile.delete()
+                        prefs.edit()
+                            .putInt("active_build", 0)
+                            .putString("active_version", "")
+                            .putInt("fail_count", 0)
+                            .putBoolean("pending_boot", false)
+                            .apply()
+                    }
+                    return builtinHandler.handle("index.html")
+                }
+                prefs.edit()
+                    .putBoolean("pending_boot", true)
+                    .putInt("fail_count", failCount + 1)
+                    .apply()
+                return WebResourceResponse("text/html", "UTF-8", FileInputStream(activeFile)).apply {
+                    responseHeaders = mapOf("Cache-Control" to "no-store")
+                }
+            }
+        } catch (_: Exception) {
+        }
+        return builtinHandler.handle("index.html")
+    }
+
+    private fun resolveLatestRef(): String {
+        return try {
+            val conn = (URL("https://api.github.com/repos/$REPO_SLUG/commits/main").openConnection() as HttpURLConnection).apply {
+                connectTimeout = 7000
+                readTimeout = 8000
+                setRequestProperty("User-Agent", "WuhouDeskJournal/$APK_VERSION")
+                setRequestProperty("Accept", "application/vnd.github+json")
+            }
+            try {
+                if (conn.responseCode == 200) {
+                    val raw = conn.inputStream.bufferedReader(Charsets.UTF_8).readText()
+                    val sha = JSONObject(raw).optString("sha", "").trim()
+                    if (sha.length >= 7) sha else "main"
+                } else {
+                    "main"
+                }
+            } finally {
+                conn.disconnect()
+            }
+        } catch (_: Exception) {
+            "main"
+        }
+    }
+
+    private fun buildMirrorUrls(ref: String, relPath: String): List<String> {
+        val ts = System.currentTimeMillis()
+        return listOf(
+            "https://fastly.jsdelivr.net/gh/$REPO_SLUG@$ref/$relPath",
+            "https://cdn.jsdelivr.net/gh/$REPO_SLUG@$ref/$relPath",
+            "https://raw.githubusercontent.com/$REPO_SLUG/$ref/$relPath?t=$ts"
+        )
+    }
+
+    private fun downloadBytesWithFallback(urls: List<String>, connectMs: Int, readMs: Int): ByteArray {
+        var lastErr: Exception? = null
+        for (u in urls) {
+            var conn: HttpURLConnection? = null
+            try {
+                conn = (URL(u).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = connectMs
+                    readTimeout = readMs
+                    instanceFollowRedirects = true
+                    setRequestProperty("User-Agent", "WuhouDeskJournal/$APK_VERSION")
+                }
+                if (conn.responseCode == 200) {
+                    BufferedInputStream(conn.inputStream).use { input ->
+                        val baos = ByteArrayOutputStream()
+                        val buf = ByteArray(16384)
+                        while (true) {
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            baos.write(buf, 0, n)
+                        }
+                        return baos.toByteArray()
+                    }
+                } else {
+                    lastErr = IllegalStateException("HTTP ${conn.responseCode}")
+                }
+            } catch (e: Exception) {
+                lastErr = e
+            } finally {
+                conn?.disconnect()
+            }
+        }
+        throw lastErr ?: IllegalStateException("下载失败")
+    }
+
+    private fun sha256Hex(bytes: ByteArray): String {
+        val md = MessageDigest.getInstance("SHA-256")
+        val digest = md.digest(bytes)
+        val sb = StringBuilder(digest.size * 2)
+        for (b in digest) {
+            val v = b.toInt() and 0xFF
+            if (v < 16) sb.append('0')
+            sb.append(Integer.toHexString(v))
+        }
+        return sb.toString()
+    }
+
+    private fun emitOtaEvent(
+        status: String,
+        version: String = "",
+        notes: String = "",
+        manual: Boolean = false,
+        message: String = ""
+    ) {
+        val payload = JSONObject().apply {
+            put("status", status)
+            put("version", version)
+            put("notes", notes)
+            put("manual", manual)
+            put("message", message)
+        }
+        runOnUiThread {
+            if (!::webView.isInitialized) return@runOnUiThread
+            try {
+                webView.evaluateJavascript(
+                    "window.__onOtaEvent && window.__onOtaEvent(${payload});",
+                    null
+                )
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun performOtaCheck(manual: Boolean) {
+        if (!otaBusy.compareAndSet(false, true)) {
+            if (manual) emitOtaEvent("checking", manual = true)
+            return
+        }
+        otaExecutor.execute {
+            try {
+                if (manual) emitOtaEvent("checking", manual = true)
+                val ref = resolveLatestRef()
+                val metaBytes = downloadBytesWithFallback(buildMirrorUrls(ref, "web/app-meta.json"), 8000, 12000)
+                val meta = JSONObject(String(metaBytes, Charsets.UTF_8))
+                val remoteBuild = meta.optInt("build", 0)
+                val remoteVersion = meta.optString("version", "").trim()
+                val expectedSha = meta.optString("sha256", "").trim().lowercase()
+                val notes = meta.optString("notes", "").trim()
+
+                val prefs = otaPrefs()
+                val activeBuild = prefs.getInt("active_build", 0)
+                val activeFile = File(otaDir(), "active_index.html")
+                val effectiveBuild = if (activeFile.exists() && activeFile.length() > 200_000L && activeBuild > BUILTIN_WEB_BUILD) {
+                    activeBuild
+                } else {
+                    BUILTIN_WEB_BUILD
+                }
+
+                if (remoteBuild <= effectiveBuild) {
+                    if (manual) {
+                        val curVer = if (effectiveBuild > BUILTIN_WEB_BUILD) {
+                            prefs.getString("active_version", BUILTIN_WEB_VERSION) ?: BUILTIN_WEB_VERSION
+                        } else {
+                            BUILTIN_WEB_VERSION
+                        }
+                        emitOtaEvent("up_to_date", version = curVer, manual = true)
+                    }
+                    return@execute
+                }
+                if (expectedSha.length != 64 || remoteVersion.isEmpty()) {
+                    throw IllegalStateException("云端版本清单校验信息无效")
+                }
+
+                emitOtaEvent("downloading", version = remoteVersion, notes = notes, manual = manual)
+                val htmlBytes = downloadBytesWithFallback(buildMirrorUrls(ref, "web/index.html"), 10000, 35000)
+                if (htmlBytes.size < 300_000) {
+                    throw IllegalStateException("更新包体积异常")
+                }
+                val headCheck = String(htmlBytes, 0, minOf(4096, htmlBytes.size), Charsets.UTF_8)
+                val fullText = String(htmlBytes, Charsets.UTF_8)
+                if (!headCheck.contains("<!DOCTYPE html>", ignoreCase = true) || !fullText.contains("午后书桌")) {
+                    throw IllegalStateException("更新包内容校验失败")
+                }
+                val actualSha = sha256Hex(htmlBytes)
+                if (!actualSha.equals(expectedSha, ignoreCase = true)) {
+                    throw IllegalStateException("更新包 SHA-256 校验未通过")
+                }
+
+                val dir = otaDir()
+                val pendingFile = File(dir, "pending_index.html")
+                val prevFile = File(dir, "prev_index.html")
+                FileOutputStream(pendingFile).use { it.write(htmlBytes) }
+                val prevBuild = if (activeFile.exists() && activeFile.length() > 200_000L && activeBuild > BUILTIN_WEB_BUILD) {
+                    activeFile.copyTo(prevFile, overwrite = true)
+                    activeBuild
+                } else {
+                    0
+                }
+                val prevVersion = if (prevBuild > 0) (prefs.getString("active_version", "") ?: "") else ""
+                if (activeFile.exists()) activeFile.delete()
+                if (!pendingFile.renameTo(activeFile)) {
+                    pendingFile.copyTo(activeFile, overwrite = true)
+                    pendingFile.delete()
+                }
+                prefs.edit()
+                    .putInt("active_build", remoteBuild)
+                    .putString("active_version", remoteVersion)
+                    .putInt("prev_build", prevBuild)
+                    .putString("prev_version", prevVersion)
+                    .putInt("fail_count", 0)
+                    .putBoolean("pending_boot", false)
+                    .apply()
+
+                emitOtaEvent("ready", version = remoteVersion, notes = notes, manual = manual)
+            } catch (e: Exception) {
+                if (manual) {
+                    emitOtaEvent("error", manual = true, message = e.message ?: "网络请求失败")
+                }
+            } finally {
+                otaBusy.set(false)
+            }
+        }
     }
 
     inner class AndroidNativeBridge {
@@ -327,6 +603,67 @@ class MainActivity : AppCompatActivity() {
                     ).show()
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun getWebVersionInfo(): String {
+            val prefs = otaPrefs()
+            val activeBuild = prefs.getInt("active_build", 0)
+            val activeFile = File(otaDir(), "active_index.html")
+            val usingOta = activeFile.exists() && activeFile.length() > 200_000L && activeBuild > BUILTIN_WEB_BUILD
+            val webBuild = if (usingOta) activeBuild else BUILTIN_WEB_BUILD
+            val webVer = if (usingOta) (prefs.getString("active_version", BUILTIN_WEB_VERSION) ?: BUILTIN_WEB_VERSION) else BUILTIN_WEB_VERSION
+            return JSONObject().apply {
+                put("apkVersion", APK_VERSION)
+                put("webVersion", webVer)
+                put("webBuild", webBuild)
+                put("source", if (usingOta) "ota" else "builtin")
+                put("otaSupported", true)
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun markWebBootOk() {
+            try {
+                otaPrefs().edit()
+                    .putBoolean("pending_boot", false)
+                    .putInt("fail_count", 0)
+                    .apply()
+            } catch (_: Exception) {
+            }
+        }
+
+        @JavascriptInterface
+        fun checkWebUpdate(manual: Boolean) {
+            performOtaCheck(manual)
+        }
+
+        @JavascriptInterface
+        fun applyWebUpdateNow() {
+            runOnUiThread {
+                try {
+                    webView.clearCache(true)
+                    webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun rollbackWebUpdate() {
+            try {
+                File(otaDir(), "active_index.html").delete()
+                File(otaDir(), "prev_index.html").delete()
+                otaPrefs().edit()
+                    .putInt("active_build", 0)
+                    .putString("active_version", "")
+                    .putInt("prev_build", 0)
+                    .putInt("fail_count", 0)
+                    .putBoolean("pending_boot", false)
+                    .apply()
+            } catch (_: Exception) {
+            }
+            applyWebUpdateNow()
         }
 
         @JavascriptInterface

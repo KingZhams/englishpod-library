@@ -76,13 +76,12 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: "午后书桌 · IELTS Android v1.2.0"
+          tag_name: v1.3.0
+          name: "午后书桌 · IELTS Android v1.3.0（支持永久热更新）"
           body: |
-            独立 Android 原生安装包 v1.2.0：
-            - 重构「每日 10 句」右侧问 Gemini 栏，去掉 10 句表达芯片列表，仅保留简洁空白输入框与美观答案呈现框
-            - 升级 Gemini 接口鉴权路由，自动兼容 Google AI Studio (AIza) 与 Vertex AI Express Mode (AQ.) 官方端点
-            - 重写地道美式 (US) / 英式 (UK) 双口音朗读引擎（修复有道美音参数，接入稳定长句与 Android 原生 TextToSpeech 离线双语兜底），新增设置页一键切换与对比试听
-            - 「每日一句」新增「查看全部 / 全部句库」弹窗，支持关键词搜索、按未学/已学/收藏及场景筛选、直接试听与点击「练这句」切换
+            独立 Android 原生安装包 v1.3.0（最后一次需要安装包，以后点一下直接热更新）：
+            - 新增安全应用内热更新引擎（OTA）：支持 SHA-256 校验、多镜像加速与防白屏自动回滚，学习进度与 API 密钥完全保留
+            - 顶部新版本弹窗条 + 设置页「检查并一键更新」按钮，点击后 3 秒内自动下载切换新版
+            - 完整包含 v1.2.0 全部功能（口语极简 AI 栏、Vertex AI Express / AI Studio 双端点兼容、地道美英双口音朗读、158 句每日一句全库）
           files: WuhouShuzhuo-IELTS.apk
           make_latest: true
