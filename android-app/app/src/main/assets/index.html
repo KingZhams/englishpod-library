@@ -463,8 +463,14 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .speak-tabs{margin-bottom:14px}
 .expr-card{background:var(--paper-card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:11px;transition:.2s}
 .expr-card.practiced{border-color:var(--ok)}
+.expr-top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;margin-bottom:10px;border-bottom:1px dashed var(--line-2)}
+.expr-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;flex:1}
+.expr-idx{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--fill);color:var(--text-2);font-family:var(--font-en);font-size:11.5px;font-weight:700}
+.expr-top-ops{display:flex;align-items:center;gap:6px;flex:none}
+.expr-top-ops .icon-round{width:30px;height:30px;border-radius:9px}
 .expr-head{display:flex;align-items:flex-start;gap:10px}
-.expr-en{font-family:var(--font-en);font-size:17px;font-weight:600;line-height:1.45;flex:1}
+.expr-body{min-width:0}
+.expr-en{font-family:var(--font-en);font-size:18px;font-weight:600;line-height:1.45;color:var(--text);word-break:break-word}
 .expr-cn{font-size:13px;color:var(--text-2);margin-top:5px}
 .expr-ex{position:relative;font-family:var(--font-en);font-size:13.5px;color:var(--text-2);margin-top:9px;padding:9px 58px 9px 12px;background:var(--paper-left);border-radius:10px;line-height:1.6}
 .ex-cn-btn{position:absolute;top:8px;right:8px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--p-soft);color:var(--p2);border:none;cursor:pointer;line-height:1.5;white-space:nowrap}
@@ -517,7 +523,7 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .iac-msgs{flex:1;min-height:170px;max-height:360px;overflow:auto;padding:12px;background:var(--paper)}
 .iac-input-row{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--line);background:var(--paper-card);flex:none}
 .iac-input-row input{flex:1;min-width:0}
-.expr-cat-badge{background:var(--ok-soft)!important;color:var(--ok)!important;border:1px solid color-mix(in srgb,var(--ok) 25%,transparent);font-weight:600;white-space:nowrap}
+.expr-cat-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;line-height:1.3;background:var(--ok-soft)!important;color:var(--ok)!important;border:1px solid color-mix(in srgb,var(--ok) 25%,transparent);font-weight:600;white-space:nowrap;letter-spacing:.2px}
 .icon-round.danger-soft{color:var(--bad)}
 .icon-round.danger-soft:hover{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 .btn-sync-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper-card);color:var(--p2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s}
@@ -15767,8 +15773,16 @@ function exprCard(e, idx){
  const catId = (typeof effExprCat==='function') ? effExprCat(e) : (e.cat||'');
  const catNm = (typeof libCatName==='function' ? libCatName(catId) : '') || '未分类';
  return '<div class="expr-card'+(done?' practiced':'')+'" id="expr-'+idx+'">'+
-  '<div class="expr-head"><div style="flex:1;min-width:0">'+
-   '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag gray">'+(idx+1)+'</span><span class="tag expr-cat-badge">'+esc(catNm)+'</span><div class="expr-en en">'+esc(e.en)+'</div></div>'+
+  '<div class="expr-top-bar">'+
+   '<div class="expr-meta"><span class="expr-idx">'+(idx+1)+'</span><span class="tag expr-cat-badge">'+esc(catNm)+'</span></div>'+
+   '<div class="expr-top-ops">'+
+    '<button class="icon-round" onclick="replaceOne('+idx+')" title="换一个新表达"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></button>'+
+    '<button class="icon-round '+(fav?'faved':'')+'" onclick="toggleFav('+idx+')" title="收藏"><svg viewBox="0 0 24 24" fill="'+(fav?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 17.3-6.2 3.6 1.7-7L2 8.9l7.1-.6L12 2l2.9 6.3 7.1.6-5.5 5 1.7 7z"/></svg></button>'+
+    '<button class="icon-round danger-soft" onclick="deleteExprFromSpeak('+idx+')" title="从表达库彻底删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>'+
+   '</div>'+
+  '</div>'+
+  '<div class="expr-body">'+
+   '<div class="expr-en en">'+esc(e.en)+'</div>'+
    '<div class="expr-cn">'+aiTransSlot(e.en,'word',e.cn)+'</div>'+
    (e.ex?
     ('<div class="expr-ex en"><span class="ex-tag">例句 1</span>'+esc(e.ex)+'</div>'+
@@ -15777,10 +15791,7 @@ function exprCard(e, idx){
    (e.ex2?'<div class="expr-ex en"><span class="ex-tag">例句 2</span>'+esc(e.ex2)+'</div>'+
     '<div class="expr-ex-cn">'+aiTransSlot(e.ex2,'sent',e.exCn2)+'</div>'
     :'')+
-   '</div>'+
-   '<button class="icon-round" onclick="replaceOne('+idx+')" title="换一个新表达"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></button>'+
-   '<button class="icon-round '+(fav?'faved':'')+'" onclick="toggleFav('+idx+')" title="收藏"><svg viewBox="0 0 24 24" fill="'+(fav?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 17.3-6.2 3.6 1.7-7L2 8.9l7.1-.6L12 2l2.9 6.3 7.1.6-5.5 5 1.7 7z"/></svg></button>'+
-   '<button class="icon-round danger-soft" onclick="deleteExprFromSpeak('+idx+')" title="从表达库彻底删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button></div>'+
+  '</div>'+
   '<div class="expr-actions">'+
    '<button class="btn sm" onclick="speak(this.dataset.t,this)" data-t="'+esc(e.en)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 朗读表达</button>'+
    (e.ex?'<button class="btn sm" onclick="speak(this.dataset.t,this)" data-t="'+esc(e.ex)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19 12h.01M15.5 8.5a5 5 0 0 1 0 7"/></svg> 听例句 1</button>':'')+
@@ -17310,12 +17321,18 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeEpPop(); });
 window.addEventListener('scroll',closeEpPop,true);
 window.addEventListener('resize',closeEpPop);
 /* fpAskEp unified below */
+function dailyRemain(){
+ const ds=DAILY_LIST(); const excl=dailyExcludedSet();
+ return ds.filter(s=>!excl.has(s.en)).length;
+}
 function renderDaily(){
  const s=ensureDailySentence();
  if(!s){
   $('#daily-card').innerHTML='<div class="card" style="text-align:center;padding:36px 18px"><h3 style="margin:0 0 8px">每日一句已全部学完或收藏</h3><p class="muted" style="margin:0">已学和已收藏的句子不会再出现。若想重新学习，可在「收藏夹」取消对应收藏。</p></div>';
+  if(typeof renderInlineAiDock==='function') renderInlineAiDock('daily');
   return;
  }
+ const uses=Array.isArray(s.uses)?s.uses:[];
  const done=S.dailyDone[todayKey()];
  const dailyMicNote=(detectInApp()||!micApiOk())
   ? '<div class="tip-banner" style="background:#fdeeee;color:#a12b2b;border-color:#f5c6c6;text-align:left;margin-bottom:12px">手机跟读需要在系统 Safari/Chrome 打开线上版（当前环境麦克风被禁用）。<button class="btn sm primary" style="margin-left:6px" onclick="copyOnline()">复制线上版链接</button></div>'
@@ -17323,10 +17340,10 @@ function renderDaily(){
  const dailyFav=S.favDaily.some(f=>f.en===s.en);
  const dailyStar='<button class="icon-round '+(dailyFav?'faved':'')+'" title="收藏" onclick="toggleFavDaily()"><svg viewBox="0 0 24 24" fill="'+(dailyFav?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 17.3-6.2 3.6 1.7-7L2 8.9l7.1-.6L12 2l2.9 6.3 7.1.6-5.5 5 1.7 7z"/></svg></button>';
  $('#daily-card').innerHTML=dailyMicNote+
-  '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><div class="tag blue">随机一句 · 含 '+s.uses.length+' 个表达 · 本轮还剩 '+dailyRemain()+' 句</div>'+(s.scene?'<div class="tag green">'+esc(s.scene)+'</div>':'')+'</div>'+dailyStar+'</div>'+
-  '<div class="sentence-en en" id="sentence-en">'+highlight(s.en,s.uses)+'</div>'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><div class="tag blue">随机一句 · 含 '+uses.length+' 个表达 · 本轮还剩 '+dailyRemain()+' 句</div>'+(s.scene?'<div class="tag green">'+esc(s.scene)+'</div>':'')+'</div>'+dailyStar+'</div>'+
+  '<div class="sentence-en en" id="sentence-en">'+highlight(s.en,uses)+'</div>'+
   '<div class="sentence-cn">'+aiTransSlot(s.en,'sent',s.cn)+'</div>'+
-  '<div class="sentence-uses">'+s.uses.map(u=>'<span class="tag en ep-tag" data-ep="'+esc(u)+'" title="点击查看释义">'+esc(u)+'</span>').join('')+'</div>'+
+  '<div class="sentence-uses">'+uses.map(u=>'<span class="tag en ep-tag" data-ep="'+esc(u)+'" title="点击查看释义">'+esc(u)+'</span>').join('')+'</div>'+
   '<div class="sentence-actions">'+
    '<button class="btn primary" onclick="speak(this.dataset.t,this)" data-t="'+esc(s.en)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 朗读整句</button>'+
    '<button class="btn ghost" onclick="dailyRandom()">换一句</button>'+
@@ -17336,7 +17353,8 @@ function renderDaily(){
   '<div style="margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto"><input class="pp-input" style="width:100%" id="daily-input" placeholder="跟读不确定时，可以把句子打在这里自检"></div>'+
   '<div class="pp-feedback" id="daily-fb" style="max-width:520px;margin:10px auto 0;text-align:left"></div>'+
   '<div id="daily-rec-slot" style="max-width:520px;margin:10px auto 0;text-align:left"></div>';
- $('#daily-input').addEventListener('keydown',e=>{ if(e.key==='Enter') gradeDaily(e.target.value); });
+ const inp=$('#daily-input');
+ if(inp) inp.addEventListener('keydown',e=>{ if(e.key==='Enter') gradeDaily(e.target.value); });
  if(typeof renderInlineAiDock==='function') renderInlineAiDock('daily');
 }
 function gradeDaily(heard){
