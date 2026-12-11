@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10 18:03",
-  "count": 310,
+  "updated": "2026-12-11 11:13",
+  "count": 314,
   "fields": [
     "en",
     "zh",
@@ -2209,6 +2209,34 @@
       "ex": "I hate it when nosey relatives ask how much I make at family dinners—I'm always tempted to tell them it's none of their business.\n— Wait, why did you turn down that offer from the big consulting firm? — Honestly, Jake, it's none of your business, so let's just drop it.",
       "zh_ex": "我最烦家庭聚餐时爱打听的亲戚问我赚多少钱——每次都差点忍不住回一句这不关他们的事。\n— 等等，你干嘛拒了那家大咨询公司的 offer 啊？— 老实说杰克，这不关你的事，咱们翻篇吧。",
       "cat": "stance"
+    },
+    {
+      "en": "knock off (work / early)",
+      "zh": "下班、收工；早点结束手头工作（口语常用，常说 knock off at six「六点下班」或 knock off early「提前收工」；也可作及物动词 knock $10 off「减价/打折减掉十美元」；⚠️ 与表内 call it a day 区别：call it a day 偏「累了或告一段落今天就到这儿」，knock off 更常指具体的下班/收工时间点）",
+      "ex": "It's Friday afternoon and everything on my list is done, so I'm thinking of knocking off early around four.\n— What time do you usually knock off on weekdays? — Normally around six, unless a client drops a last-minute request.",
+      "zh_ex": "周五下午待办事项都搞定了，我打算四点左右提前收工下班。\n— 你工作日一般几点下班？ — 通常六点左右，除非客户临时提需求。",
+      "cat": "work_health"
+    },
+    {
+      "en": "in the middle of (doing) sth",
+      "zh": "正在做某事、忙到一半、正处在进行当中（口语拒绝打扰或解释走不开极高频，后接名词或动名词，如 in the middle of a call / cooking dinner；⚠️ 与表内 halfway through sth 区别：halfway through 强调进度刚好走到一半，in the middle of 更侧重「此时此刻正忙着，抽不开身」）",
+      "ex": "Sorry I missed your call earlier—I was right in the middle of cooking dinner and my hands were covered in flour.\n— Got a second to check this slide? — I'm in the middle of a meeting right now; can I swing by in ten minutes?",
+      "zh_ex": "抱歉刚才漏接你电话了，我那时正忙着做晚饭，满手都是面粉。\n— 有空帮我看下这页幻灯片吗？ — 我现在正在开会，十分钟后过去找你行吗？",
+      "cat": "plan"
+    },
+    {
+      "en": "get scammed / get tricked (into doing sth)",
+      "zh": "被骗、上当受骗、遭诈骗（口语最常用被动结构 get scammed/tricked；get scammed 侧重金钱/网购/虚假链接类诈骗，get tricked 侧重被耍、被忽悠或上套，常接 into doing sth「被骗去做了某事」）",
+      "ex": "My cousin almost got scammed out of two hundred dollars by a fake concert ticket seller online last week.\n— Wait, you actually paid for that \"free\" app? — Yeah, I totally got tricked into signing up for a yearly subscription.",
+      "zh_ex": "我表哥上周差点在网上买假演唱会门票被骗走两百美元。\n— 等等，你真给那个“免费”软件付钱了？ — 嗯，我完全被忽悠着开通了包年会员。",
+      "cat": "life"
+    },
+    {
+      "en": "(stuck in / escape) the rat race",
+      "zh": "内卷、无休止的职场激烈竞争、日复一日的忙碌奔波（雅思口语谈工作压力、城市生活高频高分表达；常搭配 be/feel stuck in the rat race「陷在内卷/忙碌循环里出不来」、escape / quit the rat race「逃离内卷」）",
+      "ex": "After five years of pulling endless overtime in the city, he started feeling completely stuck in the rat race.\n— Why did she move to a small coastal town? — She got tired of the rat race and wanted a slower pace of life.",
+      "zh_ex": "在城里无休止地加了五年班后，他开始觉得自己彻底陷在内卷的死循环里出不来了。\n— 她怎么搬去海边小镇了？ — 她受够了无休止的内卷竞争，想过慢一点的生活。",
+      "cat": "work_health"
     }
   ],
   "daily": [
