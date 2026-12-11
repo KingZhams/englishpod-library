@@ -56,12 +56,13 @@ class MainActivity : AppCompatActivity() {
     private var tts: TextToSpeech? = null
     private var ttsReady: Boolean = false
     private val otaExecutor: ExecutorService = Executors.newSingleThreadExecutor()
+    private val httpExecutor: ExecutorService = Executors.newCachedThreadPool()
     private val otaBusy = AtomicBoolean(false)
 
     companion object {
-        const val APK_VERSION = "1.3.0"
-        const val BUILTIN_WEB_VERSION = "1.3.0"
-        const val BUILTIN_WEB_BUILD = 1300
+        const val APK_VERSION = "1.3.1"
+        const val BUILTIN_WEB_VERSION = "1.3.1"
+        const val BUILTIN_WEB_BUILD = 1310
         const val PREFS_NAME = "wuhou_ota_prefs"
         const val REPO_SLUG = "KingZhams/englishpod-library"
     }
@@ -298,6 +299,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         otaExecutor.shutdownNow()
+        httpExecutor.shutdownNow()
         tts?.stop()
         tts?.shutdown()
         tts = null
@@ -387,13 +389,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun buildMirrorUrls(ref: String, relPath: String): List<String> {
+    private fun buildMirrorUrls(ref: String, relPath: String, blobSha: String = ""): List<String> {
         val ts = System.currentTimeMillis()
-        return listOf(
+        val list = mutableListOf(
             "https://fastly.jsdelivr.net/gh/$REPO_SLUG@$ref/$relPath",
             "https://cdn.jsdelivr.net/gh/$REPO_SLUG@$ref/$relPath",
             "https://raw.githubusercontent.com/$REPO_SLUG/$ref/$relPath?t=$ts"
         )
+        if (blobSha.length >= 20) {
+            list.add("https://api.github.com/repos/$REPO_SLUG/git/blobs/$blobSha")
+        } else {
+            list.add("https://api.github.com/repos/$REPO_SLUG/contents/$relPath?ref=$ref")
+        }
+        return list
     }
 
     private fun downloadBytesWithFallback(urls: List<String>, connectMs: Int, readMs: Int): ByteArray {
@@ -406,6 +414,9 @@ class MainActivity : AppCompatActivity() {
                     readTimeout = readMs
                     instanceFollowRedirects = true
                     setRequestProperty("User-Agent", "WuhouDeskJournal/$APK_VERSION")
+                    if (u.startsWith("https://api.github.com/repos/")) {
+                        setRequestProperty("Accept", "application/vnd.github.raw")
+                    }
                 }
                 if (conn.responseCode == 200) {
                     BufferedInputStream(conn.inputStream).use { input ->
@@ -482,6 +493,8 @@ class MainActivity : AppCompatActivity() {
                 val remoteBuild = meta.optInt("build", 0)
                 val remoteVersion = meta.optString("version", "").trim()
                 val expectedSha = meta.optString("sha256", "").trim().lowercase()
+                val remoteFile = meta.optString("file", "web/app.bundle.txt").trim().ifEmpty { "web/app.bundle.txt" }
+                val blobSha = meta.optString("blobSha", "").trim()
                 val notes = meta.optString("notes", "").trim()
 
                 val prefs = otaPrefs()
@@ -509,7 +522,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 emitOtaEvent("downloading", version = remoteVersion, notes = notes, manual = manual)
-                val htmlBytes = downloadBytesWithFallback(buildMirrorUrls(ref, "web/index.html"), 10000, 35000)
+                val htmlBytes = downloadBytesWithFallback(buildMirrorUrls(ref, remoteFile, blobSha), 10000, 35000)
                 if (htmlBytes.size < 300_000) {
                     throw IllegalStateException("更新包体积异常")
                 }
@@ -601,6 +614,80 @@ class MainActivity : AppCompatActivity() {
                         "保存文件失败：${e.message}",
                         Toast.LENGTH_LONG
                     ).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun hasNativeHttp(): Boolean = true
+
+        @JavascriptInterface
+        fun nativeHttpPost(reqId: String, url: String, headersJson: String, body: String, timeoutMs: Int) {
+            httpExecutor.execute {
+                var conn: HttpURLConnection? = null
+                val out = JSONObject()
+                try {
+                    if (!(url.startsWith("https://") || url.startsWith("http://"))) {
+                        throw IllegalArgumentException("Unsupported URL scheme")
+                    }
+                    val safeReadTimeout = timeoutMs.coerceIn(10000, 90000)
+                    conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                        requestMethod = "POST"
+                        doOutput = true
+                        connectTimeout = 15000
+                        readTimeout = safeReadTimeout
+                        instanceFollowRedirects = true
+                        setRequestProperty("User-Agent", "WuhouDeskJournal/$APK_VERSION")
+                    }
+                    var hasContentType = false
+                    if (headersJson.isNotBlank()) {
+                        val hObj = JSONObject(headersJson)
+                        val keys = hObj.keys()
+                        while (keys.hasNext()) {
+                            val k = keys.next()
+                            val v = hObj.optString(k, "")
+                            if (k.equals("Content-Type", ignoreCase = true)) hasContentType = true
+                            conn.setRequestProperty(k, v)
+                        }
+                    }
+                    if (!hasContentType) {
+                        conn.setRequestProperty("Content-Type", "application/json")
+                    }
+                    val reqBytes = body.toByteArray(Charsets.UTF_8)
+                    conn.outputStream.use { os ->
+                        os.write(reqBytes)
+                        os.flush()
+                    }
+                    val code = conn.responseCode
+                    val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                    val respText = if (stream != null) {
+                        stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    } else {
+                        ""
+                    }
+                    out.put("ok", code in 200..299)
+                    out.put("status", code)
+                    out.put("body", respText)
+                    out.put("error", "")
+                } catch (e: Exception) {
+                    out.put("ok", false)
+                    out.put("status", 0)
+                    out.put("body", "")
+                    out.put("error", "${e.javaClass.simpleName}: ${e.message ?: "network error"}")
+                } finally {
+                    conn?.disconnect()
+                }
+                val idLiteral = JSONObject.quote(reqId)
+                val payloadLiteral = out.toString()
+                runOnUiThread {
+                    if (!::webView.isInitialized) return@runOnUiThread
+                    try {
+                        webView.evaluateJavascript(
+                            "window.__onNativeHttpResp && window.__onNativeHttpResp($idLiteral, $payloadLiteral);",
+                            null
+                        )
+                    } catch (_: Exception) {
+                    }
                 }
             }
         }
