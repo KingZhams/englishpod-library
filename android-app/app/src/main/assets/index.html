@@ -1472,22 +1472,6 @@ input[type=checkbox]{accent-color:var(--p1)}
             <div id="auto-sync-body"></div>
           </div>
           <div class="card">
-            <h3>多设备学习进度同步</h3>
-            <div class="set-row" style="flex-wrap:wrap">
-              <div>
-                <div class="sr-label">同步码 / 扫码：把进度搬到另一台手机、平板或电脑</div>
-                <div class="sr-desc">无需注册账号、不经过任何服务器，压缩组件已离线内置，弱网也能用。只同步打卡、待办、收藏、跟读、每日一句等学习进度（不含导入的对话与文章素材）；记录较多时会自动切换成连续播放的动画二维码，另一台设备扫几秒即可。</div>
-              </div>
-              <div class="set-actions">
-                <button class="btn sm primary" id="btn-sync-out">生成同步码</button>
-                <button class="btn sm" id="btn-sync-in">扫码 / 粘贴接收</button>
-              </div>
-            </div>
-            <div class="small muted" style="line-height:1.9;margin-top:4px">
-              用法：两台设备都打开本工作台 → 设置；① 在进度较新的设备点「生成同步码」→「显示二维码」；② 在另一台设备点「扫码 / 粘贴接收」→「扫一扫」对准二维码（或复制同步码文字粘贴）；③ 选「智能合并」。两台设备来回各同步一次，进度即完全一致。二维码与同步码都只含你的学习数据，请只发到自己的设备。
-            </div>
-          </div>
-          <div class="card">
             <h3>关于</h3>
             <div class="small muted" style="line-height:2">
               午后书桌 · Desk Journal · 单文件离线应用，数据保存在本机浏览器 localStorage。<br>
@@ -14804,8 +14788,8 @@ $('#drawer-mask').addEventListener('click', closeDrawer);
 
 /* ==================== 朗读 TTS ==================== */
 let voices=[];
-function loadVoices(){ voices = speechSynthesis.getVoices() || []; }
-if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function loadVoices(){ try{ voices=(typeof speechSynthesis!=='undefined'&&speechSynthesis&&speechSynthesis.getVoices)?(speechSynthesis.getVoices()||[]):[]; }catch(e){ voices=[]; } }
+try{ if(typeof speechSynthesis!=='undefined'&&speechSynthesis){ loadVoices(); if('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged=loadVoices; } }catch(e){}
 /* 朗读前文本还原：把词典缩写 sb/sth… 读成完整词，省略号/破折号/斜杠转成自然停顿，避免逐字母拼读 */
 function normalizeForSpeak(raw){
  let t=String(raw==null?'':raw);
@@ -18602,7 +18586,7 @@ function renderSettings(){
  (function(){
    const sel=$('#sel-voice'); if(!sel) return;
    const cur=S.voiceId||'cloud:us';
-   const locs=localEnglishVoices();
+   let locs=[]; try{ locs=localEnglishVoices(); }catch(e){ locs=[]; }
    const us=locs.filter(v=>localVoiceAccent(v)==='us');
    const gb=locs.filter(v=>localVoiceAccent(v)==='gb');
    const opt=(v,label)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(label)+'</option>';
@@ -19589,8 +19573,8 @@ function syncApply(mode){
   '<div style="text-align:right;margin-top:12px"><button class="btn sm primary" onclick="closeModal();location.reload()">刷新页面</button></div>');
  window.__syncIncoming=null;
 }
-$('#btn-sync-out').addEventListener('click',openSyncOut);
-$('#btn-sync-in').addEventListener('click',openSyncIn);
+if($('#btn-sync-out')) $('#btn-sync-out').addEventListener('click',openSyncOut);
+if($('#btn-sync-in')) $('#btn-sync-in').addEventListener('click',openSyncIn);
 
 /* ==================== 跨设备一键同步（GitHub 私有 Gist · 永不过期 · 只加不减） ==================== */
 const GIST_TOKEN_KEY='ewb_gh_gist_token';

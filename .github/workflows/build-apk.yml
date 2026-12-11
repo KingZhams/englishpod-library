@@ -76,15 +76,12 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: "午后书桌 · IELTS Android v1.1.0"
+          tag_name: v1.1.1
+          name: "午后书桌 · IELTS Android v1.1.1"
           body: |
-            独立 Android 原生安装包 v1.1.0（支持 vivo / 一加等全品牌安卓手机与平板，重启不消失，不依赖谷歌服务）。
-            - Gemini AI 原生对接（支持 Gemini 2.5 Flash / Pro / 自定义反代）
-            - 每日 10 句、每日精读、每日一句旁直接常驻「问 Gemini」AI 栏
-            - 跨设备同步升级为 GitHub 私有 Gist 一键双向合并（只加不减、少往多靠）
-            - 每日 10 句每条旁直接显示具体分类 +「彻底删除」永久移除按钮
-            - 开屏动画默认正常展示，并精简设置页面
-            - 内置 310 条精选表达 + 158 句每日一句
+            独立 Android 原生安装包 v1.1.1：
+            - 修复 Android WebView 因缺少 speechSynthesis 导致设置页显示 0 条表达及云端链接空白的问题
+            - 移除冗余的「多设备学习进度同步（同步码）」卡片，保留稳定的 GitHub 私有 Gist 一键双向同步
+            - 内置 310 条精选表达 + 158 句每日一句，支持 Gemini 2.5 AI 伴学、三栏旁直显 AI 栏及彻底删除表达
           files: WuhouShuzhuo-IELTS.apk
           make_latest: true
