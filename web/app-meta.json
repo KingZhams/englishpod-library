@@ -1,10 +1,10 @@
 {
-  "version": "1.4.0",
-  "build": 1400,
+  "version": "1.4.1",
+  "build": 1410,
   "file": "web/app.bundle.txt",
-  "sha256": "4a07f011d1decbcf8da6cace99e39cdbda6efa35019b8eca77425395d3195383",
-  "blobSha": "111214b88d65f8398e0e62e7ad13c544a323b234",
-  "size": 1847118,
-  "notes": "v1.4.0：每日10句问AI仅载入表达+例句待提问；每日一句切句同步首页；我的收藏最新学过置顶；移除词汇卡片盒；每日精读重做为BBC每日新闻+DeepSeek出题与表达提炼",
-  "updatedAt": "2026-12-12T12:19:28Z"
+  "sha256": "5dc5b23a960d8884a02224d28fd0db86730df6fda1f59eeae270116e728cf0ad",
+  "blobSha": "6e9aeefccf1da5250b68df687fb92071ece17bf3",
+  "size": 1826826,
+  "notes": "v1.4.1：删内置阅读文章，每日只展示1篇BBC新闻（前天未学不动、点抓取才换新、已学自动存档入库）；每日精读与每日10句改造成左右独立滚动不连带整页",
+  "updatedAt": "2026-12-12T12:58:36Z"
 }

@@ -988,6 +988,26 @@ input[type=checkbox]{accent-color:var(--p1)}
   .set-row{flex-wrap:wrap}.skin-row{flex-direction:column;align-items:flex-start}
   .set-row select.sl,.set-row input[type=date]{width:100%}
 }
+/* ============ 独立分栏滚动（阅读文章 / 每日 10 句） ============ */
+.split-scroll-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;align-items:stretch}
+.split-main-pane,.split-side-pane{height:calc(100vh - 205px);min-height:400px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+.split-side-pane .inline-ai-card{position:static;max-height:none}
+.speak-help-fold{padding:11px 14px}
+.speak-help-fold summary{cursor:pointer;font-family:var(--font-serif);font-size:13.5px;font-weight:700;color:var(--p2);list-style:none;display:flex;align-items:center;justify-content:space-between}
+.speak-help-fold summary::after{content:'展开 ▾';font-size:11.5px;font-weight:500;color:var(--text-3)}
+.speak-help-fold[open] summary::after{content:'收起 ▴'}
+.speak-help-fold .shf-body{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--text-2);line-height:1.75}
+.read-archive-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--p-soft);border:1px solid color-mix(in srgb,var(--p1) 30%,transparent);border-radius:11px;padding:9px 13px;margin-bottom:12px;font-size:12.5px}
+.read-empty-box{text-align:center;padding:42px 20px}
+@media (min-width:721px) and (max-width:980px){
+  .split-scroll-layout{grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr)!important}
+  .split-main-pane,.split-side-pane{height:calc(100vh - var(--topbar-h) - var(--bottom-h) - 140px);min-height:360px}
+}
+@media (max-width:720px){
+  .split-scroll-layout{grid-template-columns:1fr!important}
+  .split-main-pane{height:auto;max-height:60vh;min-height:240px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .split-side-pane{height:auto;max-height:none;overflow:visible;padding-right:0}
+}
 </style></head>
 <body>
 <!-- YT-SIG: 56Ca55Sw5ou+6ZuFIHwgWWFudGlhblNoaXlhIHwg5Y6f5Yib5L2c5ZOBIHwg6aaW5Y+RIDIwMjYtMTAtMjYgfCBhcHBfMTdndG53Z3NrMXIgfCDlvZLlsZ7otKblj7cgQ2hhcm9uIHwg5oyH57q5IFlULTIwMjYtMzU0MS03YTkz -->
@@ -1305,18 +1325,18 @@ input[type=checkbox]{accent-color:var(--p1)}
             <button class="tab active" data-stab="today">今日 10 条</button>
             <button class="tab" data-stab="dialogue">情景对话</button>
           </div>
-          <div class="module-layout">
-            <div id="speak-main"></div>
-            <div class="speak-side">
-              <div class="card">
-                <h3>练习说明</h3>
-                <div class="small muted" style="line-height:1.8">
+          <div class="module-layout split-scroll-layout">
+            <div id="speak-main" class="split-main-pane"></div>
+            <div class="speak-side split-side-pane">
+              <details class="card speak-help-fold">
+                <summary>练习说明</summary>
+                <div class="shf-body">
                   ① 点喇叭听标准朗读，可在设置中切换美音/英音与语速；<br>
-                  ② 点「跟读」用麦克风朗读，系统按目标表达关键词识别打分（推荐 Chrome / Edge）；<br>
+                  ② 点「跟读」用麦克风朗读，系统按目标表达关键词识别打分；<br>
                   ③ 也可以直接在输入框打字提交；<br>
                   ④ 10 条全部练完自动勾选今日口语任务。
                 </div>
-              </div>
+              </details>
               <div class="card">
                 <h3>今日进度</h3>
                 <div class="mini-stat"><b id="speak-done-n">0</b><span>/ 10 条已跟读</span></div>
@@ -1331,24 +1351,23 @@ input[type=checkbox]{accent-color:var(--p1)}
         <!-- 阅读 -->
         <div class="home-sec" id="sec-read" style="display:none">
           <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-            <div><h1>每日精读 · BBC 新闻</h1><p>每日自动抓取难度适中的 BBC 英文外刊（国内免翻墙秒开），支持段落朗读、点词查音标释义，并可由 DeepSeek 一键出题与提炼地道表达。</p></div>
+            <div><h1>每日精读 · BBC 新闻</h1><p>每天只展示 1 篇难度适中的 BBC 外刊；前一天未学则保持不动，手动点「抓取今日」才换新篇，已学文章自动存档入库。</p></div>
             <div class="read-head-ops">
-              <button type="button" class="btn primary sm" id="btn-fetch-news" onclick="fetchLatestNews(true)">抓取今日 BBC 新闻</button>
-              <button type="button" class="btn ghost sm" onclick="nextPassage()">换一篇</button>
+              <button type="button" class="btn primary sm" id="btn-fetch-news" onclick="fetchTodayOneNews(true)">抓取今日 BBC 新闻</button>
+              <button type="button" class="btn ghost sm" id="btn-read-archive" onclick="openReadArchiveViewer()">已学存档（<span id="read-archive-n">0</span>）</button>
               <button type="button" class="btn ghost sm" onclick="openWizard('read')">＋ 粘贴文章</button>
             </div>
           </div>
-          <div class="passage-picker" id="passage-picker"></div>
-          <div class="module-layout">
-            <div class="card" id="read-passage-card"></div>
-            <div>
+          <div class="module-layout split-scroll-layout">
+            <div class="card split-main-pane" id="read-passage-card"></div>
+            <div class="split-side-pane read-side-col">
               <div class="card" id="read-side">
                 <h3>本篇信息</h3>
                 <div id="read-info"></div>
                 <div class="divider"></div>
-                <div class="small muted" style="line-height:1.8">精读用法：<br>· 点每段右侧 🔊 朗读本段，支持切换美/英音；<br>· 点任意英文单词查音标与中文释义，划词可直接提问；<br>· 文末支持 DeepSeek 一键出 3 道雅思题与提炼可收藏表达。</div>
+                <div class="small muted" style="line-height:1.75">· 点每段右侧 🔊 朗读；点单词查音标释义，划词问 AI；<br>· 文末支持 DeepSeek 一键出题与提炼收藏。</div>
                 <div class="divider"></div>
-                <button class="btn primary" style="width:100%" id="btn-read-done">读完，完成今日阅读任务</button>
+                <button class="btn primary" style="width:100%" id="btn-read-done">读完，打卡并存档入库</button>
               </div>
               <div id="ai-dock-read" style="margin-top:14px"></div>
             </div>
@@ -14466,8 +14485,8 @@ const SHOWS=[
 }
 ];
 
-/* 阅读 · 7 篇雅思难度文章（按日期轮换） */
-const PASSAGES = [{"title": "The Science of Sleep", "tag": "健康科学 · 睡眠", "text": ["For decades, sleep was regarded by researchers as an unproductive interval in which the brain simply switched off. Modern neuroscience has overturned that assumption entirely. During sleep the brain is remarkably active: it consolidates the day's memories, flushes out metabolic waste through a network known as the glymphatic system, and rebalances the chemicals that govern mood and concentration.", "Adults are generally advised to obtain between seven and nine hours each night, yet surveys in industrialised countries suggest that a substantial proportion of the population sleeps fewer than seven. Chronic sleep deprivation has been linked to a weakened immune response, impaired judgement and a higher likelihood of accidents. One striking study found that volunteers restricted to six hours a night for two weeks performed on attention tests as poorly as those who had stayed awake for a single night.", "Quality matters as much as quantity. Irregular bedtimes, late-night exposure to the blue light emitted by screens, and caffeine consumed late in the day can all fragment sleep cycles. The deepest, most restorative stages tend to occur in the first half of the night, while rapid eye movement (REM) sleep, which is associated with dreaming and creative problem-solving, dominates the early-morning hours.", "Researchers therefore recommend a consistent routine: going to bed and rising at similar times, dimming lights before bedtime and reserving the bedroom for rest. Such habits, they argue, are not a luxury but a precondition for learning — a message that students preparing for demanding examinations would do well to take seriously."], "gloss": {"regarded": ["v.", "认为、看作"], "unproductive": ["adj.", "没有产出的、无成效的"], "interval": ["n.", "间隔、期间"], "overturned": ["v.", "推翻（观点）"], "assumption": ["n.", "假定、设想"], "remarkably": ["adv.", "显著地、异常地"], "consolidates": ["v.", "巩固、使牢固"], "flushes out": ["phr.", "冲洗掉、排出"], "metabolic": ["adj.", "新陈代谢的"], "rebalances": ["v.", "重新平衡"], "govern": ["v.", "支配、调控"], "obtain": ["v.", "获得"], "surveys": ["n.", "调查"], "industrialised": ["adj.", "工业化的"], "substantial": ["adj.", "大量的、可观的"], "proportion": ["n.", "比例"], "chronic": ["adj.", "长期的、慢性的"], "deprivation": ["n.", "剥夺、匮乏"], "weakened": ["adj.", "被削弱的"], "immune": ["adj.", "免疫的"], "impaired": ["adj.", "受损的"], "judgement": ["n.", "判断力"], "likelihood": ["n.", "可能性"], "striking": ["adj.", "引人注目的、惊人的"], "restricted": ["v.", "被限制"], "irregular": ["adj.", "不规律的"], "exposure": ["n.", "暴露、接触"], "emitted": ["v.", "发出（光等）"], "fragment": ["v.", "使碎片化、打断"], "restorative": ["adj.", "恢复精力的"], "dominates": ["v.", "占主导地位"], "consistent": ["adj.", "一贯的、固定的"], "routine": ["n.", "常规、作息"], "dimming": ["v.", "调暗"], "reserving": ["v.", "保留、专用"], "precondition": ["n.", "前提条件"], "demanding": ["adj.", "要求高的、费力的"]}, "quiz": [{"q": "According to the passage, what does the brain do during sleep?", "opts": ["It rests in a state of complete inactivity.", "It consolidates memories and clears metabolic waste.", "It shuts down the glymphatic system.", "It processes only visual information."], "ans": 1, "ex": "第一段明确提到巩固记忆、排出代谢废物并重新平衡化学物质。"}, {"q": "What did the two-week, six-hour study find?", "opts": ["Six hours of sleep is sufficient for most adults.", "Participants needed twice as much caffeine as usual.", "Their attention was as poor as after one night without sleep.", "Their immune response became stronger."], "ans": 2, "ex": "第二段末句：连续两周每晚只睡 6 小时的人，注意力测试表现与整夜未睡者一样差。"}, {"q": "Which of the following is NOT mentioned as a factor that fragments sleep?", "opts": ["Caffeine consumed early in the morning.", "Irregular bedtimes.", "Late-night blue light from screens.", "Caffeine consumed late in the day."], "ans": 0, "ex": "第三段列举了不规律作息、夜间屏幕蓝光和晚间咖啡因，没有提到清晨咖啡因。"}]}, {"title": "The Placebo Puzzle", "tag": "医学 · 安慰剂效应", "text": ["A placebo is an inert treatment — a sugar pill, a saline injection, or even a reassuring consultation — that contains no active ingredient capable of acting on a disease. Yet when patients believe a treatment will work, their symptoms frequently improve. This phenomenon, called the placebo effect, has been documented in conditions ranging from chronic pain to Parkinson's disease, and it raises questions that go to the heart of medical science.", "The effect is not imaginary. In pain studies, placebos can trigger the release of endorphins, the body's natural painkillers; blocking endorphins with a drug called naloxone partially abolishes placebo relief. Expectation also modifies activity in brain regions associated with reward and discomfort, which is measurable on brain scans. Context matters too: injections tend to outperform pills, branded pills outperform unbranded ones, and warm, confident consultations amplify the response.", "Placebos pose an ethical dilemma. Deception is generally considered unacceptable, yet some trials suggest that patients can benefit even when told they are taking placebos, provided the treatment is presented honestly as a way of harnessing the mind's own capacity for healing. The ritual surrounding medicine — the white coat, the prescription, the price tag — is not decoration. It shapes expectations, adherence and, ultimately, outcomes.", "Critics caution against exaggeration. Placebos rarely shrink tumours or cure infections, and no responsible scientist suggests replacing antibiotics with sugar pills. Nevertheless, recognising the placebo response allows researchers to design better trials and reminds clinicians that compassion and biochemical therapy are partners rather than rivals."], "gloss": {"inert": ["adj.", "惰性的、无作用的"], "saline": ["n.", "生理盐水"], "reassuring": ["adj.", "令人安心的"], "consultation": ["n.", "问诊、咨询"], "ingredient": ["n.", "成分"], "phenomenon": ["n.", "现象"], "documented": ["v.", "记录、证实"], "endorphins": ["n.", "内啡肽"], "painkillers": ["n.", "止痛药"], "abolishes": ["v.", "消除、废止"], "expectation": ["n.", "期待、预期"], "modifies": ["v.", "改变、调节"], "measurable": ["adj.", "可测量的"], "outperform": ["v.", "胜过、表现优于"], "branded": ["adj.", "有品牌的"], "amplify": ["v.", "放大、增强"], "ethical": ["adj.", "伦理的"], "dilemma": ["n.", "两难困境"], "deception": ["n.", "欺骗"], "provided": ["conj.", "只要、假如"], "harnessing": ["v.", "利用、驾驭"], "capacity": ["n.", "能力"], "ritual": ["n.", "仪式、程式"], "prescription": ["n.", "处方"], "adherence": ["n.", "遵从（医嘱）"], "outcomes": ["n.", "结果、疗效"], "caution": ["v.", "告诫、提醒"], "exaggeration": ["n.", "夸大"], "tumours": ["n.", "肿瘤"], "infections": ["n.", "感染"], "antibiotics": ["n.", "抗生素"], "clinicians": ["n.", "临床医生"], "compassion": ["n.", "同理心、关怀"], "biochemical": ["adj.", "生物化学的"], "rivals": ["n.", "对手"]}, "quiz": [{"q": "What exactly is a placebo?", "opts": ["A newly developed painkilling drug.", "An inert treatment with no active ingredient.", "A type of brain scan.", "A brand of antibiotics."], "ans": 1, "ex": "第一段定义：安慰剂是不含任何有效成分的惰性治疗（糖丸、生理盐水注射等）。"}, {"q": "Which finding suggests the placebo effect has a physical basis?", "opts": ["Naloxone partly cancels placebo pain relief.", "Sugar pills cure infections.", "Placebos work only when patients are deceived.", "Branded pills are cheaper than unbranded ones."], "ans": 0, "ex": "第二段：纳洛酮阻断内啡肽后，安慰剂的止痛效果部分消失，说明效应有真实生理机制。"}, {"q": "What do critics warn against?", "opts": ["Using placebos in any clinical trial.", "Designing better trials.", "Exaggerating placebos or replacing real treatments with them.", "Telling patients the truth about their medicine."], "ans": 2, "ex": "第四段：安慰剂不能缩小肿瘤或治愈感染，不应取代抗生素等真正的治疗。"}]}, {"title": "Why Cities Run Hot", "tag": "环境 · 城市热岛", "text": ["On a summer evening, a city centre can be several degrees warmer than the surrounding countryside. This persistent difference, known as the urban heat island effect, arises largely from the materials cities are made of. Concrete, brick and asphalt absorb solar radiation during the day and release it slowly after dark, while the dense arrangement of buildings traps warm air and slows the wind that might carry it away.", "The absence of vegetation compounds the problem. Through a process called evapotranspiration, trees and soil release moisture that cools the surrounding air; a single mature tree can be compared to a modest air-conditioner running outdoors. When green cover is replaced by paving and parking lots, that natural cooling disappears, and rainwater is channelled underground instead of being recycled into the atmosphere.", "The consequences are uneven. Heat islands intensify heatwaves, raise demand for air conditioning, and worsen urban air pollution. Neighbourhoods with the least green space — often lower-income districts — suffer the highest temperatures, making the effect both an environmental and a social concern. Night-time matters most: unlike rural areas, cities rarely cool down sufficiently after sunset, depriving residents of recovery from daytime heat.", "Planners increasingly respond with straightforward measures: planting street trees, installing green roofs, choosing lighter-coloured paving that reflects rather than absorbs radiation, and designing streets to encourage ventilation. Studies suggest such interventions can lower peak neighbourhood temperatures by one to three degrees — a modest figure, but one that can prevent hundreds of heat-related deaths during an extreme summer."], "gloss": {"persistent": ["adj.", "持续存在的"], "arises": ["v.", "产生、出现"], "concrete": ["n.", "混凝土"], "asphalt": ["n.", "沥青"], "absorb": ["v.", "吸收"], "solar": ["adj.", "太阳的"], "radiation": ["n.", "辐射"], "dense": ["adj.", "密集的"], "traps": ["v.", "困住、截留"], "vegetation": ["n.", "植被"], "compounds": ["v.", "使加剧、使恶化"], "evapotranspiration": ["n.", "蒸散作用"], "moisture": ["n.", "水分、湿气"], "mature": ["adj.", "成熟的、长成的"], "modest": ["adj.", "适度的、不太大的"], "paving": ["n.", "路面、铺装"], "channelled": ["v.", "引导、导流"], "atmosphere": ["n.", "大气"], "uneven": ["adj.", "不均衡的"], "intensify": ["v.", "加剧"], "heatwaves": ["n.", "热浪"], "districts": ["n.", "区域、街区"], "sufficiently": ["adv.", "足够地"], "depriving": ["v.", "剥夺"], "residents": ["n.", "居民"], "recovery": ["n.", "恢复"], "straightforward": ["adj.", "简单直接的"], "installing": ["v.", "安装"], "green roofs": ["phr.", "绿色屋顶"], "reflects": ["v.", "反射"], "ventilation": ["n.", "通风"], "interventions": ["n.", "干预措施"], "peak": ["adj.", "峰值的"]}, "quiz": [{"q": "What is the primary cause of the urban heat island effect?", "opts": ["Factories burning coal at night.", "Building materials absorbing heat and releasing it slowly.", "Trees releasing too much moisture.", "Strong winds carrying warm air from the countryside."], "ans": 1, "ex": "第一段：混凝土、砖和沥青白天吸收太阳辐射、夜间缓慢释放，加上建筑困住暖空气。"}, {"q": "Why do trees help cool cities?", "opts": ["They block all sunlight from streets.", "They absorb heat through their roots only.", "Evapotranspiration releases cooling moisture into the air.", "They reflect solar radiation with their leaves."], "ans": 2, "ex": "第二段：树木和土壤通过蒸散作用释放水分，从而冷却周围空气。"}, {"q": "Why does the writer call the consequences 'uneven'?", "opts": ["Greener, wealthier districts stay cooler while poorer areas suffer most.", "Temperatures differ between day and night only.", "Rural areas are hotter than cities at night.", "All neighbourhoods are affected equally."], "ans": 0, "ex": "第三段：绿地最少的社区（往往是低收入街区）气温最高，因此这也是社会公平问题。"}]}, {"title": "The Bilingual Brain", "tag": "语言学 · 认知科学", "text": ["Around half the world's population routinely uses more than one language, and researchers once suspected that this juggling act might overburden children's developing minds. Mid-twentieth-century studies appeared to show that bilingual children scored lower on intelligence tests. Those results were later discredited: once poverty and unequal schooling were accounted for, the apparent disadvantage vanished, and a subtler advantage began to emerge.", "The bilingual brain cannot simply switch one language off. When a Russian–English speaker hears the word 'marker', both languages are briefly activated, because it resembles the Russian word for a postage stamp. To prevent the wrong language from intruding, a control system centred in the frontal lobes is constantly resolving conflict. Researchers believe this lifelong mental exercise strengthens what they term executive function — the ability to ignore distractions, switch between tasks and hold conflicting information in mind.", "The benefits are not unlimited. Bilingualism does not make people universally smarter, nor does it raise every measure of intelligence. Its effects are specific: enhanced attention control, a richer awareness of how language works, and, in older adults, an average delay of several years in the onset of dementia. The brain, it seems, copes with extra linguistic machinery by building reserves that sustain it when age begins to erode it.", "For language learners, the lesson is encouraging rather than intimidating. Mixing languages, hesitating and occasionally reaching for the wrong word are not signs of failure; they are visible evidence of a control system doing precisely the work that keeps the mind resilient."], "gloss": {"routinely": ["adv.", "日常地、通常"], "juggling": ["n.", "同时应对多件事"], "overburden": ["v.", "使负担过重"], "bilingual": ["adj.", "双语的"], "discredited": ["v.", "使不可信、推翻"], "accounted for": ["phr.", "考虑到、解释"], "apparent": ["adj.", "表面上的"], "vanished": ["v.", "消失"], "subtler": ["adj.", "更微妙的"], "emerge": ["v.", "显现"], "activated": ["v.", "被激活"], "resembles": ["v.", "与…相似"], "intruding": ["v.", "闯入、干扰"], "frontal lobes": ["phr.", "额叶"], "resolving": ["v.", "解决、化解"], "executive function": ["phr.", "执行功能"], "distractions": ["n.", "使人分心的事物"], "conflicting": ["adj.", "相冲突的"], "universally": ["adv.", "普遍地"], "measure": ["n.", "衡量标准"], "enhanced": ["adj.", "增强的"], "onset": ["n.", "开端、发病"], "dementia": ["n.", "痴呆症"], "reserves": ["n.", "储备"], "sustain": ["v.", "维持、支撑"], "erode": ["v.", "侵蚀、削弱"], "intimidating": ["adj.", "令人畏惧的"], "hesitating": ["v.", "犹豫"], "precisely": ["adv.", "恰恰、正是"], "resilient": ["adj.", "有韧性的、能恢复的"]}, "quiz": [{"q": "Why did early studies suggest bilingual children were less intelligent?", "opts": ["They tested only wealthy children.", "They were conducted in Russia.", "They failed to account for poverty and unequal schooling.", "They measured physical rather than mental skills."], "ans": 2, "ex": "第一段：把贫困和教育不平等因素纳入考虑后，所谓劣势就消失了。"}, {"q": "What does the 'marker' example demonstrate?", "opts": ["Russian speakers learn English slowly.", "Both languages are briefly activated at the same time.", "One language can be switched off completely.", "Similar words are never confusing."], "ans": 1, "ex": "第二段：听到 marker 时，英俄两种语言都会被短暂激活，因为它与俄语的「邮票」一词相似。"}, {"q": "Which benefit is supported by the passage?", "opts": ["An average delay of several years in dementia onset.", "Higher scores on every intelligence test.", "Perfect accents in both languages.", "Faster reading of scientific texts."], "ans": 0, "ex": "第三段：双语老年人痴呆症平均晚发数年，是文中明确给出的具体益处。"}]}, {"title": "The Anatomy of Procrastination", "tag": "心理学 · 行为", "text": ["Procrastination is often dismissed as laziness, but psychologists who study it insist the two are unrelated. A lazy person avoids effort because effort is unwelcome; the typical procrastinator genuinely wants to complete the task, believes it matters, and nevertheless cannot begin. The gap between intention and action is the defining feature of the phenomenon.", "According to one influential account, procrastination is an emotion-regulation problem. Tasks become aversive when they are attached to unpleasant feelings — anxiety about failure, boredom, resentment of authority, or the discomfort of imperfection. To soothe that feeling, the mind seeks immediate distraction: a message, a video, a snack. The relief is real but temporary, and it is purchased at the price of guilt, which makes the task still more aversive in a self-reinforcing loop.", "Chronic procrastination is costly. Students who delay writing essays tend to earn lower grades and report higher stress; workers who postpone unpleasant decisions expose their organisations to compounding risk. Health is affected too: people who put off seeing a doctor present later, when treatments are harsher and less effective.", "Practical countermeasures share a common logic: shrink the task until it no longer triggers avoidance. Writing one paragraph, opening the data file, or working for a mere five minutes lowers the emotional barrier, and starting usually proves easier than continuing. Fixed routines, removed distractions and self-imposed deadlines work better than vague resolutions to 'try harder' — a phrase that, researchers note, addresses motivation when motivation was never the missing ingredient."], "gloss": {"anatomy": ["n.", "剖析、解剖"], "dismissed": ["v.", "轻视、简单归结为"], "unrelated": ["adj.", "无关的"], "unwelcome": ["adj.", "不受欢迎的"], "genuinely": ["adv.", "真正地"], "nevertheless": ["adv.", "然而、仍然"], "defining": ["adj.", "标志性的、决定性的"], "feature": ["n.", "特征"], "influential": ["adj.", "有影响力的"], "aversive": ["adj.", "令人厌恶、想逃避的"], "anxiety": ["n.", "焦虑"], "boredom": ["n.", "无聊"], "resentment": ["n.", "怨恨、抵触"], "authority": ["n.", "权威"], "imperfection": ["n.", "不完美"], "soothe": ["v.", "安抚、缓解"], "temporary": ["adj.", "暂时的"], "guilt": ["n.", "内疚"], "self-reinforcing": ["adj.", "自我强化的"], "loop": ["n.", "循环"], "compounding": ["adj.", "不断累积的"], "present": ["v.", "就诊、出现"], "harsher": ["adj.", "更严酷的"], "countermeasures": ["n.", "对策"], "avoidance": ["n.", "回避"], "barrier": ["n.", "障碍"], "self-imposed": ["adj.", "自我设定的"], "vague": ["adj.", "模糊的"], "resolutions": ["n.", "决心"], "ingredient": ["n.", "要素、成分"]}, "quiz": [{"q": "How do psychologists distinguish procrastination from laziness?", "opts": ["Procrastinators want to do the task but cannot start.", "Lazy people always meet their deadlines.", "They are shown to be the same condition.", "Procrastinators do not believe tasks matter."], "ans": 0, "ex": "第一段：拖延者真心想完成任务、也认为它重要，却无法开始，这是与懒惰的关键区别。"}, {"q": "What forms the self-reinforcing loop described in paragraph 2?", "opts": ["Working harder each day until the task disappears.", "Distraction brings relief, then guilt makes the task even more aversive.", "Waiting for motivation that never arrives.", "Asking others to complete the task."], "ans": 1, "ex": "第二段：分心带来短暂轻松，随之而来的内疚让任务更令人抗拒，形成恶性循环。"}, {"q": "Why do five-minute starts work, according to the passage?", "opts": ["They finish most tasks within five minutes.", "They eliminate the need for deadlines.", "They lower the emotional barrier to beginning.", "They remove all anxiety permanently."], "ans": 2, "ex": "第四段：把任务缩小到五分钟可以降低情绪障碍，而一旦开始，继续往往比开始更容易。"}]}, {"title": "Microplastics, Everywhere", "tag": "环境 · 污染", "text": ["When plastic objects are exposed to sunlight, friction and waves, they do not truly disappear; they fragment. The resulting particles, less than five millimetres across, are termed microplastics, and surveys now find them virtually everywhere: in deep ocean sediments, Arctic sea ice, drinking water and the air of remote mountain ranges. Inevitably, they have also been found inside the human body.", "The routes of exposure are surprisingly ordinary. Synthetic clothing sheds thousands of fibres in every wash; tyres wear into dust on roads; and many personal-care products once included deliberately manufactured plastic beads. Food is contaminated at every stage, from seawater absorbed by shellfish to household dust settling on plates. Researchers estimate that an average person ingests tens of thousands of particles each year, though the figures remain approximate and fiercely debated.", "Whether this burden harms health is the central unresolved question. Larger particles mostly pass through the gut, but the smallest can cross into tissues and the bloodstream, carrying chemical additives and adhering microbes along with them. Laboratory studies link high concentrations to inflammation and cellular damage, yet concentrations in those experiments dwarf realistic exposure. Critics warn that alarm may outpace evidence; advocates reply that waiting for certainty before regulating a pollutant that accumulates permanently is itself a gamble.", "Regulators have begun to act anyway, banning plastic beads in cosmetics and pressing manufacturers to design packaging that breaks down safely. For scientists, microplastics illustrate a familiar pattern: a material valued for its durability becomes problematic precisely because durability never switches off."], "gloss": {"friction": ["n.", "摩擦"], "fragment": ["v.", "碎裂"], "particles": ["n.", "颗粒"], "millimetres": ["n.", "毫米"], "termed": ["v.", "被称为"], "virtually": ["adv.", "几乎"], "sediments": ["n.", "沉积物"], "remote": ["adj.", "偏远的"], "inevitably": ["adv.", "不可避免地"], "exposure": ["n.", "接触、暴露"], "synthetic": ["adj.", "合成的、化纤的"], "sheds": ["v.", "脱落"], "fibres": ["n.", "纤维"], "tyres": ["n.", "轮胎"], "deliberately": ["adv.", "故意地"], "beads": ["n.", "小珠"], "contaminated": ["v.", "污染"], "shellfish": ["n.", "贝类"], "ingests": ["v.", "摄入、吞下"], "approximate": ["adj.", "近似的、粗略的"], "fiercely": ["adv.", "激烈地"], "burden": ["n.", "负担"], "unresolved": ["adj.", "未解决的"], "tissues": ["n.", "组织"], "bloodstream": ["n.", "血液"], "additives": ["n.", "添加剂"], "adhering": ["v.", "附着"], "microbes": ["n.", "微生物"], "concentrations": ["n.", "浓度"], "inflammation": ["n.", "炎症"], "dwarf": ["v.", "使相形见绌、远超"], "outpace": ["v.", "超过"], "regulating": ["v.", "监管"], "accumulates": ["v.", "累积"], "gamble": ["n.", "赌博、冒险"], "cosmetics": ["n.", "化妆品"], "durability": ["n.", "耐用性"], "precisely": ["adv.", "恰恰"]}, "quiz": [{"q": "How are microplastics defined?", "opts": ["Plastic beads manufactured only for cosmetics.", "Plastic fragments smaller than five millimetres.", "A type of synthetic clothing fibre.", "Microbes found in seawater."], "ans": 1, "ex": "第一段：微塑料指直径小于 5 毫米的塑料颗粒。"}, {"q": "Why does the health impact remain uncertain?", "opts": ["No microplastics have ever been found in humans.", "Laboratory doses are far higher than real-world exposure.", "They are known to pass harmlessly through skin only.", "Researchers refuse to study the question."], "ans": 1, "ex": "第三段：实验中出现损伤的浓度远高于现实接触水平，因此难以直接外推。"}, {"q": "What is the irony identified in the final paragraph?", "opts": ["Plastic breaks down too quickly to be useful.", "Plastic's durability, its main virtue, is exactly what makes it persist and pollute.", "Manufacturers refuse to use durable materials.", "Cosmetics are the only source of microplastics."], "ans": 1, "ex": "最后一句：塑料因耐用而受青睐，而问题恰恰在于它的耐用性永不「关闭」、永久累积。"}]}, {"title": "Green Space as Urban Medicine", "tag": "公共健康 · 城市规划", "text": ["Public parks were once defended chiefly as places of leisure, but a growing body of research treats them as urban infrastructure with measurable effects on health. Residents living near accessible green space consistently report better wellbeing, and the association survives adjustment for income, smoking and other confounding variables — suggesting the relationship is more than a statistical coincidence.", "Several mechanisms are plausible. Green space encourages physical activity, and a thirty-minute walk in a park measurably lowers circulating stress hormones. Attention, curiously, also recovers: the so-called attention-restoration hypothesis proposes that natural scenes engage the mind effortlessly, allowing the fatigued concentration required for study and desk work to replenish. Children with more green space around their schools tend to perform better on working-memory tasks.", "The benefits extend to social and environmental domains. Mature trees filter pollutants and muffle traffic noise; parks moderate heat and absorb storm water; and neighbourhoods with well-maintained common spaces tend to show stronger social cohesion, as casual encounters between residents accumulate into trust.", "Access, however, is distributed unequally, and merely planting a lawn in a deprived district rarely suffices. Researchers stress quality and use: spaces must feel safe, be reachable on foot and offer something to do. Designed thoughtfully, urban green space is among the rare interventions that simultaneously serve public health, climate adaptation and social equity — which may explain why, in crowded cities, a patch of grass is increasingly regarded not as a luxury but as a necessity."], "gloss": {"defended": ["v.", "为…辩护、支持"], "leisure": ["n.", "休闲"], "a growing body of": ["phr.", "越来越多的"], "infrastructure": ["n.", "基础设施"], "measurable": ["adj.", "可测量的、显著的"], "accessible": ["adj.", "可方便到达的"], "wellbeing": ["n.", "幸福感、健康"], "association": ["n.", "关联"], "adjustment": ["n.", "调整、校正"], "confounding": ["adj.", "混杂的、干扰的"], "variables": ["n.", "变量"], "statistical": ["adj.", "统计上的"], "coincidence": ["n.", "巧合"], "mechanisms": ["n.", "机制"], "plausible": ["adj.", "合理的、说得通的"], "circulating": ["adj.", "循环中的"], "hormones": ["n.", "激素"], "hypothesis": ["n.", "假说"], "effortlessly": ["adv.", "不费力地"], "fatigued": ["adj.", "疲惫的"], "replenish": ["v.", "补充、恢复"], "domains": ["n.", "领域"], "muffle": ["v.", "减弱（声音）、消音"], "moderate": ["v.", "缓和、调节"], "well-maintained": ["adj.", "维护良好的"], "cohesion": ["n.", "凝聚力"], "casual": ["adj.", "偶然的、随意的"], "encounters": ["n.", "相遇、接触"], "accumulate": ["v.", "积累"], "deprived": ["adj.", "贫困的、条件差的"], "suffices": ["v.", "足够"], "simultaneously": ["adv.", "同时地"], "adaptation": ["n.", "适应"], "equity": ["n.", "公平"], "necessity": ["n.", "必需品、必要条件"]}, "quiz": [{"q": "What suggests the link between green space and health is not a coincidence?", "opts": ["Parks are popular only with wealthy residents.", "The association remains after adjusting for income and smoking.", "All city residents exercise daily.", "Statistical studies were conducted by park designers."], "ans": 1, "ex": "第一段：校正收入、吸烟等干扰变量后，关联仍然成立。"}, {"q": "What does the attention-restoration hypothesis propose?", "opts": ["Exercise permanently raises intelligence.", "Natural scenes effortlessly engage the mind, letting concentration recover.", "Children remember more when they study outdoors.", "Parks increase circulating stress hormones."], "ans": 1, "ex": "第二段：自然景色让大脑轻松投入，使疲惫的注意力得到恢复。"}, {"q": "Which condition must green space meet, according to the final paragraph?", "opts": ["It must feel safe, be reachable on foot and offer activities.", "It must consist only of large lawns.", "It should be placed outside the city.", "It must be designed without seating or paths."], "ans": 0, "ex": "第四段：研究者强调空间要安全、步行可达且有事可做，单纯铺一片草坪远远不够。"}]}];
+/* 内置文章已按用户要求移除，改为每日单篇 BBC 新闻 + 已学存档 + 自定义导入 */
+const PASSAGES = [];
 
 /* 每日学习任务 */
 const TASK_META = [
@@ -14498,6 +14517,7 @@ const DEFAULT_STATE = {
  wordPlan:{n:10,r:60}, wordCursor:0, wordProg:{}, wordDaily:null,
  wordBooks:[], wordBookId:ZHENJING_ID, wordCursors:{},
  nickname:'', customPassages:[], customShows:[], showAdditions:{}, readSelId:null,
+ readCurrent:null, readArchive:[], readPool:[], readSeenIds:[],
  newsFeed:[], newsUpdatedAt:'', newsDate:'', readAiCache:{}, favExprSorted:false,
  splash:{on:true,img:'',mode:'cover',dur:1.5},
  dailyPtr:0, dailyPtrDone:'',
@@ -16368,10 +16388,14 @@ function wizConfirmRead(){
  const tag=($('#wiz-tag').value||'').trim()||'自定义素材';
  if(!paras.length){ toast('正文不能为空'); return; }
  const cp={id:'cp-'+Date.now(), title, tag, text:paras, gloss:{}, quiz:[],
-  addedBy:S.nickname.trim()||'匿名同学', addedAt:todayKey(), source:WIZ.sourceLabel};
- S.customPassages.unshift(cp); S.readSelId=cp.id; save();
- closeModal(); goPage('read'); renderRead();
- toast('阅读素材已添加：'+title);
+  addedBy:S.nickname.trim()||'匿名同学', addedAt:todayKey(), fetchedDay:todayKey(), learned:false, source:WIZ.sourceLabel};
+ S.customPassages.unshift(cp);
+ S.readCurrent=cp;
+ S.readSelId=cp.id;
+ if(typeof viewingArchiveId!=='undefined') viewingArchiveId=null;
+ save();
+ closeModal(); goPage('home'); goModule('read');
+ toast('已替换为你的精读素材：'+title);
 }
 function wizResolveBv(){
  if(WIZ.bv) return true;
@@ -16524,38 +16548,165 @@ function lookupZhenjingWord(word){
  if(m&&dict.has(m[1]+m[2])) return dict.get(m[1]+m[2]);
  return null;
 }
+let viewingArchiveId=null;
+function migrateReadState(){
+ if(!Array.isArray(S.readArchive)) S.readArchive=[];
+ if(!Array.isArray(S.readPool)) S.readPool=[];
+ if(!Array.isArray(S.readSeenIds)) S.readSeenIds=[];
+ if(!Array.isArray(S.customPassages)) S.customPassages=[];
+ /* 丢弃已删除的旧内置文章占位 */
+ if(S.readCurrent && (S.readCurrent.builtin || !S.readCurrent.title || !Array.isArray(S.readCurrent.text) || !S.readCurrent.text.length)){
+  S.readCurrent=null;
+ }
+ /* 兼容 v1.4.0 旧 newsFeed：迁入候选池并在尚未有当前篇时选第 1 篇 */
+ if(Array.isArray(S.newsFeed)&&S.newsFeed.length){
+  const seenKey=new Set(S.readPool.map(x=>x&&(x.url||x.id)).filter(Boolean));
+  S.newsFeed.forEach(a=>{
+   if(!a||!a.title||!Array.isArray(a.text)||!a.text.length) return;
+   const k=a.url||a.id;
+   if(k&&!seenKey.has(k)){
+    seenKey.add(k);
+    S.readPool.push(Object.assign({isNews:true,builtin:false,tag:a.tag||'BBC News',source:a.source||'BBC News'},a));
+   }
+  });
+  if(!S.readCurrent){
+   const matched=(S.readSelId?S.readPool.find(x=>x.id===S.readSelId):null)||S.readPool[0];
+   if(matched){
+    S.readCurrent=Object.assign({fetchedDay:S.newsDate||todayKey(), learned:false}, matched);
+    const key=S.readCurrent.url||S.readCurrent.id;
+    if(key&&!S.readSeenIds.includes(key)) S.readSeenIds.push(key);
+   }
+  }
+  S.newsFeed=[];
+  save();
+ }
+}
 function ALL_PASSAGES(){
- const news=(Array.isArray(S.newsFeed)?S.newsFeed:[]).filter(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length).map((a,i)=>Object.assign({
-  id:a.id||('bbc-'+i),
-  isNews:true,
-  builtin:false,
-  tag:a.tag||'BBC News',
-  source:a.source||'BBC News'
- }, a));
- const custom=(Array.isArray(S.customPassages)?S.customPassages:[]).map((p,i)=>Object.assign({id:p.id||('c-'+i), builtin:false}, p));
- const b=PASSAGES.map((p,i)=>Object.assign({id:'b-'+i, builtin:true},p));
- return news.concat(custom).concat(b);
+ migrateReadState();
+ const map=new Map();
+ const add=(p)=>{ if(!p||!p.id) return; if(!map.has(p.id)) map.set(p.id,p); };
+ if(S.readCurrent) add(S.readCurrent);
+ S.readArchive.forEach(add);
+ S.customPassages.forEach(add);
+ return Array.from(map.values());
+}
+function allArchiveItems(){
+ migrateReadState();
+ const map=new Map();
+ const push=(p)=>{
+  if(!p||!p.title||!Array.isArray(p.text)||!p.text.length) return;
+  const key=p.id||p.url;
+  if(!key||map.has(key)) return;
+  map.set(key, p);
+ };
+ S.readArchive.forEach(push);
+ S.customPassages.forEach(push);
+ return Array.from(map.values());
 }
 function currentPassage(){
- const all=ALL_PASSAGES();
- let p=all.find(x=>x.id===S.readSelId);
- if(!p){
-  const hasNews=all.some(x=>x.isNews);
-  p=hasNews?all[0]:all[(Math.floor(Date.now()/86400000))%all.length];
-  if(p) S.readSelId=p.id;
+ migrateReadState();
+ if(viewingArchiveId){
+  const hit=allArchiveItems().find(x=>x.id===viewingArchiveId);
+  if(hit) return hit;
+  viewingArchiveId=null;
  }
- return p;
+ return S.readCurrent||null;
 }
-function selectPassage(id){ S.readSelId=id; save(); renderRead(); window.scrollTo({top:0,behavior:'smooth'}); }
-function nextPassage(){ const all=ALL_PASSAGES(); if(!all.length)return; const i=all.findIndex(x=>x.id===currentPassage().id); selectPassage(all[(i+1)%all.length].id); }
+function selectPassage(id){
+ viewingArchiveId=id||null;
+ const card=document.getElementById('read-passage-card'); if(card) card.scrollTop=0;
+ renderRead();
+}
+function nextPassage(){ fetchTodayOneNews(true); }
+function archiveReadArticle(art){
+ if(!art||!art.title||!Array.isArray(art.text)||!art.text.length) return;
+ migrateReadState();
+ const copy=JSON.parse(JSON.stringify(art));
+ copy.learned=true;
+ copy.learnedAt=copy.learnedAt||todayKey();
+ const k=copy.url||copy.id;
+ S.readArchive=S.readArchive.filter(x=>x&&x.id!==copy.id&&(!copy.url||x.url!==copy.url));
+ S.readArchive.unshift(copy);
+ if(k&&!S.readSeenIds.includes(k)) S.readSeenIds.push(k);
+ if(copy.id&&!S.readSeenIds.includes(copy.id)) S.readSeenIds.push(copy.id);
+}
+function pickNextFreshNews(pool, excludeId){
+ migrateReadState();
+ const excl=new Set(S.readSeenIds||[]);
+ S.readArchive.forEach(x=>{ if(x&&x.id) excl.add(x.id); if(x&&x.url) excl.add(x.url); });
+ if(S.readCurrent){
+  if(S.readCurrent.id) excl.add(S.readCurrent.id);
+  if(S.readCurrent.url) excl.add(S.readCurrent.url);
+ }
+ if(excludeId) excl.add(excludeId);
+ let pick=(pool||[]).find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&!excl.has(a.id)&&(!a.url||!excl.has(a.url)));
+ if(!pick){
+  pick=(pool||[]).find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&a.id!==excludeId);
+ }
+ return pick||null;
+}
+function openArchivedArticle(id){
+ viewingArchiveId=id;
+ closeModal();
+ renderRead();
+ const card=document.getElementById('read-passage-card'); if(card) card.scrollTop=0;
+}
+function backToTodayRead(){
+ viewingArchiveId=null;
+ renderRead();
+ const card=document.getElementById('read-passage-card'); if(card) card.scrollTop=0;
+}
+let archiveSearchQ='';
+function openReadArchiveViewer(){
+ const list=allArchiveItems();
+ modal('<div class="close-row"><h3>已学文章存档（共 '+list.length+' 篇）</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+
+  '<input class="field-input" id="archive-search-inp" placeholder="搜索文章标题、话题或来源" value="'+esc(archiveSearchQ)+'" oninput="archiveSearchQ=this.value;renderReadArchiveList()">'+
+  '<div id="read-archive-list" class="lib-view-list" style="margin-top:12px"></div>');
+ renderReadArchiveList();
+ setTimeout(()=>{ const i=document.getElementById('archive-search-inp'); if(i) i.focus(); }, 100);
+}
+function renderReadArchiveList(){
+ const box=document.getElementById('read-archive-list'); if(!box) return;
+ const list=allArchiveItems();
+ const q=String(archiveSearchQ||'').trim().toLowerCase();
+ const rows=list.filter(p=>{
+  if(!q) return true;
+  return (String(p.title||'')+' '+String(p.tag||'')+' '+String(p.source||'')).toLowerCase().indexOf(q)>=0;
+ });
+ if(!rows.length){
+  box.innerHTML='<div class="lib-empty">'+(list.length?'没有匹配的文章，换个关键词试试。':'还没有已学存档文章。读完今日文章点「打卡并存档入库」，就会永久存在这里。')+'</div>';
+  return;
+ }
+ box.innerHTML=rows.map(p=>{
+  const wc=(p.text||[]).join(' ').split(/\s+/).filter(x=>/[a-zA-Z]/.test(x)).length;
+  const qn=getReadQuiz(p).length;
+  const en=getReadExprs(p).length;
+  const isCustom=!p.isNews;
+  return '<div class="card daily-lib-item" style="margin:0">'+
+   '<div class="daily-lib-top"><div class="daily-lib-tags">'+
+    '<span class="tag '+(p.isNews?'blue':'amber')+'">'+(p.isNews?'BBC News':'自定义')+'</span>'+
+    '<span class="tag">'+esc(p.tag||'外刊')+'</span>'+
+    '<span class="tag gray">'+wc+' 词</span>'+
+    (p.learnedAt?'<span class="tag green">已学 '+esc(p.learnedAt)+'</span>':'')+
+   '</div></div>'+
+   '<div class="daily-lib-en en" style="font-size:15px">'+esc(p.title)+'</div>'+
+   ((qn||en)?'<div class="small muted">已缓存：'+(qn?(qn+' 道题'):'')+((qn&&en)?' · ':'')+(en?(en+' 条表达'):'')+'</div>':'')+
+   '<div class="daily-lib-ops">'+
+    '<button type="button" class="btn sm primary" onclick="openArchivedArticle(\''+esc(p.id)+'\')">重温此篇</button>'+
+    (isCustom?'<button type="button" class="btn sm ghost" onclick="delCustomPassage(\''+esc(p.id)+'\')">删除</button>':'')+
+   '</div></div>';
+ }).join('');
+}
 function delCustomPassage(id){
- modal('<h3>删除这篇自定义素材？</h3><p class="muted small" style="margin:10px 0;line-height:1.8">仅删除你在本机添加的素材，新闻与内置文章不受影响，删除后无法恢复。</p>'+
+ modal('<h3>删除这篇自定义素材？</h3><p class="muted small" style="margin:10px 0;line-height:1.8">仅删除你在本机添加的素材，BBC 新闻存档不受影响，删除后无法恢复。</p>'+
  '<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button>'+
  '<button class="btn danger" onclick="doDelPassage(\''+id+'\')">确认删除</button></div>');
 }
 function doDelPassage(id){
- S.customPassages=(S.customPassages||[]).filter(x=>x.id!==id);
- if(S.readSelId===id) S.readSelId=null;
+ S.customPassages=(S.customPassages||[]).filter(x=>x&&x.id!==id);
+ S.readArchive=(S.readArchive||[]).filter(x=>x&&x.id!==id);
+ if(S.readCurrent&&S.readCurrent.id===id) S.readCurrent=null;
+ if(viewingArchiveId===id) viewingArchiveId=null;
  save(); closeModal(); renderRead(); toast('素材已删除');
 }
 function lemma(w){ return w.toLowerCase().replace(/[^a-z'\-]/g,''); }
@@ -16580,45 +16731,71 @@ async function fetchJsonWithTimeout(url, timeoutMs){
  }
 }
 let _newsFetching=false;
-async function fetchLatestNews(manual){
+async function fetchTodayOneNews(manual){
+ migrateReadState();
+ if(!manual && S.readCurrent) return;
  if(_newsFetching) return;
  _newsFetching=true;
  const btn=document.getElementById('btn-fetch-news');
  const oldTxt=btn?btn.textContent:'抓取今日 BBC 新闻';
  if(btn){ btn.disabled=true; btn.textContent='正在抓取 BBC 新闻…'; }
  try{
+  const wasLearned=!!(S.readCurrent&&S.readCurrent.learned);
+  const prevId=S.readCurrent?S.readCurrent.id:'';
+  if(wasLearned) archiveReadArticle(S.readCurrent);
+
   let ref='main';
   try{
    const cm=await fetchJsonWithTimeout(NEWS_FEED_COMMIT_URL, 6000);
    if(cm&&cm.sha) ref=cm.sha;
   }catch(_){}
   const urls=buildNewsMirrorUrls(ref);
-  let data=null, lastErr=null;
+  let data=null;
   for(let i=0;i<urls.length;i++){
    try{
     const d=await fetchJsonWithTimeout(urls[i], 10000);
     if(d&&Array.isArray(d.articles)&&d.articles.length){ data=d; break; }
-   }catch(e){ lastErr=e; }
+   }catch(_){}
   }
-  if(!data){
+  const pool=(data&&Array.isArray(data.articles))
+   ? data.articles.filter(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length).map((a,i)=>Object.assign({
+      id:a.id||('bbc-'+i),
+      isNews:true,
+      builtin:false,
+      tag:a.tag||'BBC News',
+      source:a.source||'BBC News'
+     }, a))
+   : (S.readPool||[]);
+
+  if(!pool.length){
    if(manual) toast('暂无云端 BBC 新闻或网络不稳定，请稍后重试', 3200);
    return;
   }
-  const cleanArts=data.articles.filter(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length).slice(0,24);
-  if(!cleanArts.length){
-   if(manual) toast('今日新闻池暂时为空，请稍后重试', 3000);
+  S.readPool=pool;
+  S.newsDate=(data&&data.date)||todayKey();
+  S.newsUpdatedAt=typeof fmtSyncTime==='function'?fmtSyncTime(new Date()):todayKey();
+
+  const picked=pickNextFreshNews(pool, prevId);
+  if(!picked){
+   if(manual) toast('云端新闻库暂时只有当前这一篇，明日再来抓取', 3200);
    return;
   }
-  S.newsFeed=cleanArts;
-  S.newsDate=data.date||todayKey();
-  S.newsUpdatedAt=typeof fmtSyncTime==='function'?fmtSyncTime(new Date()):todayKey();
-  const firstId=cleanArts[0].id||'bbc-0';
-  if(manual||!S.readSelId||String(S.readSelId).indexOf('b-')===0){
-   S.readSelId=firstId;
-  }
+  const nextArt=JSON.parse(JSON.stringify(picked));
+  nextArt.fetchedDay=todayKey();
+  nextArt.learned=false;
+  S.readCurrent=nextArt;
+  S.readSelId=nextArt.id;
+  viewingArchiveId=null;
+  const k=nextArt.url||nextArt.id;
+  if(k&&!S.readSeenIds.includes(k)) S.readSeenIds.push(k);
+  if(nextArt.id&&!S.readSeenIds.includes(nextArt.id)) S.readSeenIds.push(nextArt.id);
   save();
-  if(curMod==='read'||manual) renderRead();
-  if(manual) toast('已更新 '+cleanArts.length+' 篇 BBC 每日新闻 ✓', 3000);
+
+  if(curMod==='read'||manual){
+   renderRead();
+   const card=document.getElementById('read-passage-card'); if(card) card.scrollTop=0;
+  }
+  if(manual) toast(wasLearned?'上一篇已存档入库，已更新今日 BBC 新闻（1 篇）✓':'已更新今日 BBC 新闻（1 篇）✓', 3000);
  }catch(e){
   if(manual) toast('抓取 BBC 新闻失败：'+(e&&e.message||'网络异常'), 3200);
  }finally{
@@ -16627,6 +16804,7 @@ async function fetchLatestNews(manual){
   if(b2){ b2.disabled=false; b2.textContent=oldTxt||'抓取今日 BBC 新闻'; }
  }
 }
+const fetchLatestNews=fetchTodayOneNews;
 function extractJsonArray(raw){
  let s=String(raw||'').trim();
  s=s.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/i,'').trim();
@@ -16761,38 +16939,64 @@ function collectReadExpr(idx){
  if(typeof renderHomeNotes==='function') renderHomeNotes();
  toast('已收藏到「我的收藏」最上方 ★');
 }
-function renderRead(){
- const all=ALL_PASSAGES();
+function markReadDone(){
  const p=currentPassage();
- const idx=all.findIndex(x=>x.id===p.id);
+ if(!p){ toast('请先抓取一篇今日 BBC 新闻'); return; }
+ p.learned=true;
+ p.learnedAt=p.learnedAt||todayKey();
+ if(S.readCurrent&&S.readCurrent.id===p.id){
+  S.readCurrent.learned=true;
+  S.readCurrent.learnedAt=p.learnedAt;
+ }
+ archiveReadArticle(p);
+ const k=todayKey();
+ S.readDone[k]=true;
+ save();
+ setTask('read',true);
+ renderRead();
+ toast('本篇已打卡并存档入库 ✓（下次点抓取再换新篇）', 3200);
+}
+function renderRead(){
+ migrateReadState();
+ const archList=allArchiveItems();
+ const archN=$('#read-archive-n'); if(archN) archN.textContent=archList.length;
+ const p=currentPassage();
+ if(!p){
+  if(!_newsFetching) setTimeout(()=>{ fetchTodayOneNews(false); }, 60);
+  $('#read-passage-card').innerHTML=
+   '<div class="read-empty-box">'+
+    '<h3 style="margin:0 0 8px">今日精读尚未加载新闻</h3>'+
+    '<p class="muted small" style="margin:0 0 16px;line-height:1.7">每天为你精选 1 篇难度适中的 BBC 外刊；点下方按钮立即抓取，已学文章会自动进入存档。</p>'+
+    '<button type="button" class="btn primary" onclick="fetchTodayOneNews(true)">抓取今日 BBC 新闻</button>'+
+   '</div>';
+  $('#read-info').innerHTML='<div class="small muted" style="line-height:1.9">当前篇数：暂无<br>已学存档：'+archList.length+' 篇</div>';
+  const doneBtn=$('#btn-read-done');
+  if(doneBtn){ doneBtn.textContent='读完，打卡并存档入库'; doneBtn.classList.remove('ghost'); }
+  if(typeof renderInlineAiDock==='function') renderInlineAiDock('read');
+  return;
+ }
  const words=(p.text.join(' ').split(/\s+/).filter(x=>/[a-zA-Z]/.test(x)).length);
  const readMins=Math.max(1, Math.round(words/160));
- const newsCount=all.filter(x=>x.isNews).length;
- if(!newsCount && !_newsFetching && S.newsDate!==todayKey()){
-  setTimeout(()=>{ fetchLatestNews(false); }, 60);
- }
+ const isViewingArch=!!(viewingArchiveId && (!S.readCurrent || viewingArchiveId!==S.readCurrent.id));
  if(fpStore&&fpStore.read&&(!fpStore.read.ctx||fpStore.read.ctx.label==='当前文章')){
   fpStore.read.ctx={kind:'read',label:'当前文章',text:p.title+'\n'+(p.summary||p.text[0]||'')};
  }
- $('#passage-picker').innerHTML=all.map(x=>{
-  const badge=x.isNews?'<span class="tag blue">BBC</span>':(x.builtin?'<span class="tag gray">内置</span>':'<span class="tag amber">自定义</span>');
-  const owner=x.isNews?((x.date?x.date+' · ':'')+esc(x.tag)):(x.builtin?('内置 · '+esc(x.tag)):('自定义 · '+esc(x.addedBy||'匿名同学')));
-  return '<button class="ppg-card'+(x.id===p.id?' active':'')+'" onclick="selectPassage(\''+esc(x.id)+'\')"><span class="pt">'+esc(x.title)+'</span>'+
-   '<span class="pmeta">'+badge+'</span>'+
-   '<span class="powner">'+owner+'</span></button>';
- }).join('');
- let html='<div class="read-meta">'+
+ let html='';
+ if(isViewingArch){
+  html+='<div class="read-archive-banner"><span>正在重温已学存档'+(p.learnedAt?'（'+esc(p.learnedAt)+' 学过）':'')+'</span>'+
+   '<button type="button" class="btn sm primary" onclick="backToTodayRead()">返回今日文章</button></div>';
+ }
+ html+='<div class="read-meta">'+
   (p.isNews?'<span class="tag blue">BBC News</span>':'')+
-  '<span class="tag">'+esc(p.tag)+'</span>'+
+  '<span class="tag">'+esc(p.tag||'外刊')+'</span>'+
   '<span class="tag gray">'+words+' 词 · 约 '+readMins+' 分钟</span>'+
   (p.date?'<span class="tag green">'+esc(p.date)+'</span>':'')+
-  '<span class="tag gray">第 '+(idx+1)+' / '+all.length+' 篇</span>'+
-  (!p.builtin&&!p.isNews?'<span class="custom-badge">'+esc(p.addedBy||'匿名同学')+' 添加 · '+esc(p.addedAt||'')+'</span>'+
-  '<button class="del-mini" title="删除这篇素材" onclick="delCustomPassage(\''+esc(p.id)+'\')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>':'')+'</div>';
+  (p.learned?'<span class="tag green">已学并存档 ✓</span>':'<span class="tag amber">今日待学</span>')+
+  (!p.isNews?'<button class="del-mini" title="删除这篇素材" onclick="delCustomPassage(\''+esc(p.id)+'\')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>':'')+'</div>';
  html+='<h2 style="font-family:var(--font-en);font-size:21px;margin:8px 0 10px">'+esc(p.title)+'</h2>';
  html+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">'+
   '<button type="button" class="btn sm" onclick="speak(currentPassage().text.join(\' \'),this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 朗读全文</button>'+
-  (p.url?'<a class="small muted" href="'+esc(p.url)+'" target="_blank" rel="noopener">原文出处 ↗</a>':(!p.builtin&&p.source?'<span class="small muted">来源：'+esc(p.source)+'</span>':''))+
+  (p.url?'<a class="small muted" href="'+esc(p.url)+'" target="_blank" rel="noopener">原文出处 ↗</a>':(!p.isNews&&p.source?'<span class="small muted">来源：'+esc(p.source)+'</span>':''))+
   '</div>';
  const paraSpkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
  html+='<div class="passage">'+p.text.map((par,pi)=>{
@@ -16840,9 +17044,12 @@ function renderRead(){
 
  $('#read-passage-card').innerHTML=html;
  $('#read-info').innerHTML=
-  '<div class="small" style="line-height:2">来源：'+esc(p.source||'内置雅思库')+'<br>话题：'+esc(p.tag)+'<br>词数：约 '+words+' 词（约 '+readMins+' 分钟）<br>素材库：BBC 新闻 '+newsCount+' 篇 · 自定义 '+(S.customPassages||[]).length+' 篇 · 内置 '+PASSAGES.length+' 篇'+(S.newsUpdatedAt?('<br>最近更新：'+esc(S.newsUpdatedAt)):'')+'</div>';
- $('#btn-read-done').textContent = (S.readDone[todayKey()])?'✓ 今日阅读已完成':'读完，完成今日阅读任务';
- $('#btn-read-done').classList.toggle('ghost', !!S.readDone[todayKey()]);
+  '<div class="small" style="line-height:2">模式：每日 1 篇（未学不动，手动抓取才换）<br>来源：'+esc(p.source||'BBC News')+'<br>话题：'+esc(p.tag||'外刊')+'<br>词数：约 '+words+' 词（约 '+readMins+' 分钟）<br>已学存档：'+archList.length+' 篇'+(S.newsUpdatedAt?('<br>最近更新：'+esc(S.newsUpdatedAt)):'')+'</div>';
+ const doneBtn=$('#btn-read-done');
+ if(doneBtn){
+  doneBtn.textContent = p.learned ? '✓ 本篇已学并已存档（下次点抓取换新）' : '读完，打卡并存档入库';
+  doneBtn.classList.toggle('ghost', !!p.learned);
+ }
  if(typeof renderInlineAiDock==='function') renderInlineAiDock('read');
 }
 function answerQuiz(qi, oi, btn){
@@ -16854,11 +17061,7 @@ function answerQuiz(qi, oi, btn){
  if(oi!==q.ans&&opts[oi]) opts[oi].classList.add('wrong');
  const qe=$('#qe-'+qi); if(qe) qe.classList.add('show');
 }
-$('#btn-read-done').addEventListener('click',()=>{
- const k=todayKey();
- if(S.readDone[k]){ toast('今天已经完成阅读任务啦'); return; }
- S.readDone[k]=true; save(); setTask('read',true); renderRead(); toast('阅读任务已打卡');
-});
+$('#btn-read-done').addEventListener('click', markReadDone);
 /* 单词弹窗（优先文章注释 → 离线真经词典音标释义 → 联网英英词典） */
 const wpop=$('#word-pop');
 document.addEventListener('click', e=>{
@@ -21277,10 +21480,18 @@ function fpState(m){ return fpStore[aiModKey(m)]; }
 function fpTruncate(s,n){ s=String(s==null?'':s); return s.length>n?s.slice(0,n)+'…':s; }
 function toggleFab(){ renderInlineAiDock(aiModKey()); scrollToAiDock(aiModKey()); }
 function scrollToAiDock(m){
- const mount=document.getElementById('ai-dock-'+aiModKey(m));
- if(mount){ try{ mount.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
- const inp=document.getElementById('fp-input-'+aiModKey(m));
- if(inp) setTimeout(()=>{ try{ inp.focus(); }catch(e){} },160);
+ const key=aiModKey(m);
+ const mount=document.getElementById('ai-dock-'+key);
+ if(mount){
+  const sidePane=mount.closest?mount.closest('.split-side-pane'):null;
+  if(sidePane && typeof window.innerWidth==='number' && window.innerWidth>720){
+   try{ sidePane.scrollTop=Math.max(0, mount.offsetTop-sidePane.offsetTop-8); }catch(e){}
+  }else{
+   try{ mount.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){}
+  }
+ }
+ const inp=document.getElementById('fp-input-'+key);
+ if(inp) setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){ try{ inp.focus(); }catch(_){} } },160);
 }
 function fpFocus(m){ const i=document.getElementById('fp-input-'+aiModKey(m)); if(i) i.focus(); }
 function askSpeakExprAi(idx){
@@ -21549,8 +21760,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.4.0';
-const WEB_APP_BUILD=1400;
+const WEB_APP_VERSION='1.4.1';
+const WEB_APP_BUILD=1410;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{
