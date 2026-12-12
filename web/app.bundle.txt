@@ -519,7 +519,27 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .iac-head b{font-family:var(--font-serif);font-size:14.5px;flex:1;letter-spacing:.4px}
 .iac-head .fp-mini{background:rgba(255,255,255,.22);color:var(--btn-ink);border:none;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.16s}
 .iac-head .fp-mini:hover{background:rgba(255,255,255,.35)}
-.iac-ctx{padding:10px 13px;border-bottom:1px solid var(--line-2);max-height:142px;overflow:auto;background:var(--paper-left);flex:none}
+.iac-ctx{padding:10px 13px;border-bottom:1px solid var(--line-2);max-height:175px;overflow:auto;background:var(--paper-left);flex:none}
+.speak-scan-card{background:var(--paper-card);border:1px solid var(--p-soft);border-left:3px solid var(--p1);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6}
+.speak-scan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.speak-scan-en{font-family:var(--font-en);font-weight:700;color:var(--p2);font-size:13px}
+.speak-scan-ex{font-family:var(--font-en);color:var(--text-2);font-size:11.5px;margin-top:3px;word-break:break-word}
+.read-head-ops{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.read-para-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.read-para-row p{flex:1;margin:0}
+.read-para-spk{flex:none;width:28px;height:28px;margin-top:4px;border-radius:50%;border:1px solid var(--line);background:var(--paper-left);color:var(--p2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.16s}
+.read-para-spk:hover,.read-para-spk.speaking{background:var(--p1);color:var(--btn-ink);border-color:var(--p1)}
+.read-ai-box{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper-left);border:1px dashed var(--line)}
+.read-ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.read-expr-list{display:grid;gap:10px;margin-top:10px}
+.read-expr-card{background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.read-expr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.read-expr-en{font-family:var(--font-en);font-weight:700;font-size:14.5px;color:var(--p2)}
+.read-expr-cn{font-size:13px;color:var(--text);margin-top:3px}
+.read-expr-ex{font-family:var(--font-en);font-size:12.5px;color:var(--text-2);margin-top:6px;line-height:1.55}
+.read-expr-excn{font-size:12px;color:var(--text-3);margin-top:2px;line-height:1.5}
+.read-expr-ops{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.quiz-type-badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;background:var(--p-soft);color:var(--p2);margin-right:6px;font-weight:600}
 .iac-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 13px 4px;background:var(--paper);flex:none}
 .iac-qbtn{border:1px solid var(--line);background:var(--fill);color:var(--p2);border-radius:999px;padding:4px 11px;font-size:11.5px;cursor:pointer;transition:all .15s}
 .iac-qbtn:hover{border-color:var(--p1);background:var(--p-soft)}
@@ -1168,10 +1188,6 @@ input[type=checkbox]{accent-color:var(--p1)}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             <span class="nav-text">口语 10 句</span>
           </button>
-          <button class="jn-tab side-item" data-mod="show">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="16" rx="2.5"/><path d="M7 9h6M7 13h4"/><path d="M17 8h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"/></svg>
-            <span class="nav-text">词汇卡片盒</span>
-          </button>
           <button class="jn-tab side-item" data-mod="read">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             <span class="nav-text">每日精读</span>
@@ -1206,8 +1222,7 @@ input[type=checkbox]{accent-color:var(--p1)}
             <div class="teaser-cn" id="dash-sentence-cn"></div>
             <div class="quick-links">
               <button class="quick-pill" onclick="goModule('speak')">开始口语 10 句 →</button>
-              <button class="quick-pill" onclick="goModule('show')">打开词汇卡片盒 →</button>
-              <button class="quick-pill" onclick="goModule('read')">今日雅思精读 →</button>
+              <button class="quick-pill" onclick="goModule('read')">BBC 每日精读 →</button>
               <button class="quick-pill" onclick="goModule('listen')">精听训练 →</button>
             </div>
           </div>
@@ -1315,7 +1330,14 @@ input[type=checkbox]{accent-color:var(--p1)}
 
         <!-- 阅读 -->
         <div class="home-sec" id="sec-read" style="display:none">
-          <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h1>每日精读</h1><p>内置雅思难度文章，也可以自己添加感兴趣的素材（网址 / PDF / Word）。点击文中任意单词查看释义，读完完成小题并打卡。</p></div><button class="btn primary" onclick="openWizard('read')">＋ 添加我的素材</button></div>
+          <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+            <div><h1>每日精读 · BBC 新闻</h1><p>每日自动抓取难度适中的 BBC 英文外刊（国内免翻墙秒开），支持段落朗读、点词查音标释义，并可由 DeepSeek 一键出题与提炼地道表达。</p></div>
+            <div class="read-head-ops">
+              <button type="button" class="btn primary sm" id="btn-fetch-news" onclick="fetchLatestNews(true)">抓取今日 BBC 新闻</button>
+              <button type="button" class="btn ghost sm" onclick="nextPassage()">换一篇</button>
+              <button type="button" class="btn ghost sm" onclick="openWizard('read')">＋ 粘贴文章</button>
+            </div>
+          </div>
           <div class="passage-picker" id="passage-picker"></div>
           <div class="module-layout">
             <div class="card" id="read-passage-card"></div>
@@ -1324,19 +1346,13 @@ input[type=checkbox]{accent-color:var(--p1)}
                 <h3>本篇信息</h3>
                 <div id="read-info"></div>
                 <div class="divider"></div>
-                <div class="small muted" style="line-height:1.8">点击单词后：<br>· 虚线标注词为内置雅思释义，可离线使用；<br>· 其他单词联网查询英文释义，可点链接查中文；<br>· 喇叭图标朗读单词。</div>
+                <div class="small muted" style="line-height:1.8">精读用法：<br>· 点每段右侧 🔊 朗读本段，支持切换美/英音；<br>· 点任意英文单词查音标与中文释义，划词可直接提问；<br>· 文末支持 DeepSeek 一键出 3 道雅思题与提炼可收藏表达。</div>
                 <div class="divider"></div>
                 <button class="btn primary" style="width:100%" id="btn-read-done">读完，完成今日阅读任务</button>
               </div>
               <div id="ai-dock-read" style="margin-top:14px"></div>
             </div>
           </div>
-        </div>
-
-        <!-- 词汇 -->
-        <div class="home-sec" id="sec-show" style="display:none">
-          <div class="page-head"><h1>词汇卡片盒</h1><p id="word-subtitle">《雅思词汇真经》3541 词（含音标、释义与书中例句），按遗忘曲线在第 1 / 2 / 4 / 7 / 15 / 30 天安排复习。默认只显示英文，点开卡片看释义和例句，按「认识 / 熟悉 / 不认识」打分（桌面支持空格翻面、1/2/3 打分）。</p></div>
-          <div id="word-app"></div>
         </div>
 
         <!-- 每日一句 -->
@@ -14457,9 +14473,8 @@ const PASSAGES = [{"title": "The Science of Sleep", "tag": "健康科学 · 睡�
 const TASK_META = [
  {id:'listen', t:'听力精听 15 分钟', d:'播客或 TED 任选其一', go:'listen'},
  {id:'speak',  t:'完成今日 10 条口语表达', d:'听读 + 跟读打分', go:'speak'},
- {id:'read',   t:'读完今日阅读并完成小题', d:'雅思难度文章一篇', go:'read'},
- {id:'chat',   t:'与豆包对话练习', d:'口语对话 / AI 答疑', go:'speak'},
- {id:'show',   t:'完成今日单词打卡', d:'每日单词积累', go:'show'},
+ {id:'read',   t:'读完今日 BBC 新闻并完成小题', d:'外刊精读一篇', go:'read'},
+ {id:'chat',   t:'与 DeepSeek 对话练习', d:'口语对话 / AI 答疑', go:'speak'},
  {id:'daily',  t:'跟读每日一句', d:'听读 + 口头复述', go:'daily'}
 ];
 
@@ -14483,6 +14498,7 @@ const DEFAULT_STATE = {
  wordPlan:{n:10,r:60}, wordCursor:0, wordProg:{}, wordDaily:null,
  wordBooks:[], wordBookId:ZHENJING_ID, wordCursors:{},
  nickname:'', customPassages:[], customShows:[], showAdditions:{}, readSelId:null,
+ newsFeed:[], newsUpdatedAt:'', newsDate:'', readAiCache:{}, favExprSorted:false,
  splash:{on:true,img:'',mode:'cover',dur:1.5},
  dailyPtr:0, dailyPtrDone:'',
  dailySeen:[], dailyCurEn:'', dailySeenInit:false, dailyDay:'', dailyCurAt:0, dailyCycle:1, libAlignVersion:0,
@@ -14800,14 +14816,15 @@ function goPage(p){
  window.scrollTo(0,0);
 }
 function goModule(m){
+ if(m==='show') m='dashboard';
  curMod=m;
  $$('.home-sec').forEach(s=>s.style.display='none');
  const sec=$('#sec-'+m); if(sec) sec.style.display='block';
  $$('.side-item').forEach(b=>b.classList.toggle('active', b.dataset.mod===m));
+ if(m==='dashboard'&&typeof renderDashSentence==='function') renderDashSentence();
  if(m==='listen') renderListen();
  if(m==='speak') renderSpeak();
  if(m==='read') renderRead();
- if(m==='show') renderShow();
  if(m==='daily') renderDaily();
  if(m==='favorites') renderFavorites();
  if(m==='speak'||m==='read'||m==='daily'){ renderInlineAiDock(m); }
@@ -14952,16 +14969,12 @@ function prefetchSpeak(text){
   }
  }catch(e){}
 }
-/* 重绘后预取当前可见内容：前几个朗读按钮 + 单词页当前词 */
+/* 重绘后预取当前可见内容：前几个朗读按钮 */
 function schedulePrefetchVisible(){
  setTimeout(()=>{
   try{
    const btns=document.querySelectorAll('[data-t]');
    for(let i=0,n=Math.min(btns.length,4);i<n;i++) prefetchSpeak(btns[i].dataset.t);
-   if(curMod==='show'&&window.__wq&&window.__wq.length&&window.__wi<window.__wq.length){
-    const c=window.__wq[window.__wi], e=activeWords()[c.i];
-    if(e&&e[0]) prefetchSpeak(e[0]);
-   }
   }catch(e){}
  },60);
 }
@@ -15512,7 +15525,8 @@ loadWeather();
 
 /* ==================== 学习任务 ==================== */
 function getTaskMeta(){
- return (Array.isArray(S.taskMeta) && S.taskMeta.length) ? S.taskMeta : TASK_META;
+ const list=(Array.isArray(S.taskMeta) && S.taskMeta.length) ? S.taskMeta : TASK_META;
+ return list.filter(m=>m && m.id!=='show' && m.go!=='show');
 }
 /* 定位「对话/练」任务：优先固定 id chat，否则按名称匹配用户自定义任务，返回任务 id 或 null */
 function findChatTaskId(){
@@ -15895,12 +15909,16 @@ function submitExpr(i){
 function toggleFav(i){
  const en = today10()[i].en;
  const p=S.fav.indexOf(en);
- if(p>=0) S.fav.splice(p,1); else S.fav.push(en);
- save(); renderSpeak(); toast(p>=0?'已取消收藏':'已加入收藏');
+ if(p>=0) S.fav.splice(p,1); else S.fav.unshift(en);
+ save(); renderSpeak();
+ if(typeof renderHomeNotes==='function') renderHomeNotes();
+ toast(p>=0?'已取消收藏':'已加入收藏');
 }
 function markPracticed(en){
  const set=practicedSet();
- if(!set.includes(en)){ set.push(en); save(); }
+ if(!set.includes(en)){ set.push(en); }
+ if(typeof bumpFavExpr==='function') bumpFavExpr(en);
+ save();
  const ten=today10();
  $('#speak-done-n').textContent=set.filter(x=>ten.some(t=>t.en===x)).length;
  const n=ten.filter(t=>set.includes(t.en)).length;
@@ -16451,93 +16469,397 @@ function renderWizard(){
  if(u) u.addEventListener('keydown',e=>{ if(e.key==='Enter') wizProcessUrl(); });
 }
 
-/* ==================== 阅读模块 ==================== */
+/* ==================== 阅读模块（BBC 每日新闻精读 + DeepSeek 出题/表达提炼） ==================== */
+const NEWS_FEED_COMMIT_URL='https://api.github.com/repos/KingZhams/englishpod-library/commits/main';
+function buildNewsMirrorUrls(ref){
+ const r=encodeURIComponent(ref||'main');
+ return [
+  'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@'+r+'/web/news-feed.json',
+  'https://cdn.jsdelivr.net/gh/KingZhams/englishpod-library@'+r+'/web/news-feed.json',
+  'https://raw.githubusercontent.com/KingZhams/englishpod-library/'+r+'/web/news-feed.json'
+ ];
+}
+function getReadAiCache(){
+ if(!S.readAiCache||typeof S.readAiCache!=='object') S.readAiCache={};
+ return S.readAiCache;
+}
+function readAiEntry(id){
+ const cache=getReadAiCache();
+ if(!cache[id]||typeof cache[id]!=='object') cache[id]={};
+ return cache[id];
+}
+function getReadQuiz(p){
+ if(!p) return [];
+ const c=getReadAiCache()[p.id];
+ if(c&&Array.isArray(c.quiz)&&c.quiz.length) return c.quiz;
+ return Array.isArray(p.quiz)?p.quiz:[];
+}
+function getReadExprs(p){
+ if(!p) return [];
+ const c=getReadAiCache()[p.id];
+ return (c&&Array.isArray(c.exprs))?c.exprs:[];
+}
+let _zjDictMap=null;
+function zhenjingDictMap(){
+ if(_zjDictMap) return _zjDictMap;
+ const m=new Map();
+ if(Array.isArray(ZHENJING_WORDS)){
+  ZHENJING_WORDS.forEach(item=>{
+   if(!Array.isArray(item)||!item[0]) return;
+   const k=String(item[0]).trim().toLowerCase();
+   if(k&&!m.has(k)) m.set(k, item);
+  });
+ }
+ _zjDictMap=m;
+ return m;
+}
+function lookupZhenjingWord(word){
+ const w=lemma(word); if(!w) return null;
+ const dict=zhenjingDictMap();
+ const cands=[w, w.replace(/ies$/,'y'), w.replace(/(ses|xes|zes|ches|shes)$/,'').replace(/s$/,''), w.replace(/ing$/,''),
+  w.replace(/ed$/,''), w.replace(/ly$/,''), w.replace(/er$/,''), w.replace(/s$/,'')];
+ for(const c of cands){ if(dict.has(c)) return dict.get(c); }
+ const m=w.match(/^(.+?)([bcdfgmnprtz])\2(ing|ed)$/);
+ if(m&&dict.has(m[1]+m[2]+'e')) return dict.get(m[1]+m[2]+'e');
+ if(m&&dict.has(m[1]+m[2])) return dict.get(m[1]+m[2]);
+ return null;
+}
 function ALL_PASSAGES(){
+ const news=(Array.isArray(S.newsFeed)?S.newsFeed:[]).filter(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length).map((a,i)=>Object.assign({
+  id:a.id||('bbc-'+i),
+  isNews:true,
+  builtin:false,
+  tag:a.tag||'BBC News',
+  source:a.source||'BBC News'
+ }, a));
+ const custom=(Array.isArray(S.customPassages)?S.customPassages:[]).map((p,i)=>Object.assign({id:p.id||('c-'+i), builtin:false}, p));
  const b=PASSAGES.map((p,i)=>Object.assign({id:'b-'+i, builtin:true},p));
- return b.concat(S.customPassages||[]);
+ return news.concat(custom).concat(b);
 }
 function currentPassage(){
  const all=ALL_PASSAGES();
  let p=all.find(x=>x.id===S.readSelId);
- if(!p){ p=all[(Math.floor(Date.now()/86400000))%PASSAGES.length]; S.readSelId=p.id; }
+ if(!p){
+  const hasNews=all.some(x=>x.isNews);
+  p=hasNews?all[0]:all[(Math.floor(Date.now()/86400000))%all.length];
+  if(p) S.readSelId=p.id;
+ }
  return p;
 }
 function selectPassage(id){ S.readSelId=id; save(); renderRead(); window.scrollTo({top:0,behavior:'smooth'}); }
-function nextPassage(){ const all=ALL_PASSAGES(); const i=all.findIndex(x=>x.id===currentPassage().id); selectPassage(all[(i+1)%all.length].id); }
+function nextPassage(){ const all=ALL_PASSAGES(); if(!all.length)return; const i=all.findIndex(x=>x.id===currentPassage().id); selectPassage(all[(i+1)%all.length].id); }
 function delCustomPassage(id){
- modal('<h3>删除这篇自定义素材？</h3><p class="muted small" style="margin:10px 0;line-height:1.8">仅删除你在本机添加的素材，内置文章不受影响，且删除后无法恢复。</p>'+
+ modal('<h3>删除这篇自定义素材？</h3><p class="muted small" style="margin:10px 0;line-height:1.8">仅删除你在本机添加的素材，新闻与内置文章不受影响，删除后无法恢复。</p>'+
  '<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button>'+
  '<button class="btn danger" onclick="doDelPassage(\''+id+'\')">确认删除</button></div>');
 }
 function doDelPassage(id){
- S.customPassages=S.customPassages.filter(x=>x.id!==id);
+ S.customPassages=(S.customPassages||[]).filter(x=>x.id!==id);
  if(S.readSelId===id) S.readSelId=null;
  save(); closeModal(); renderRead(); toast('素材已删除');
 }
 function lemma(w){ return w.toLowerCase().replace(/[^a-z'\-]/g,''); }
 function lookupGloss(passage, word){
- const g=passage.gloss||{}; const w=lemma(word); if(!w) return null;
+ const g=(passage&&passage.gloss)||{}; const w=lemma(word); if(!w) return null;
  const cands=[w, w.replace(/ies$/,'y'), w.replace(/(ses|xes|zes|ches|shes)$/,'').replace(/s$/,''), w.replace(/ing$/,''),
   w.replace(/ed$/,''), w.replace(/ly$/,''), w.replace(/er$/,''), w.replace(/s$/,'')];
  for(const c of cands){ if(g[c]) return {key:c, v:g[c]}; }
- // 双写辅音去 ing/ed
  const m=w.match(/^(.+?)([bcdfgmnprtz])\2(ing|ed)$/); if(m&&g[m[1]+m[2]+'e']) return {v:g[m[1]+m[2]+'e']};
  if(m&&g[m[1]+m[2]]) return {v:g[m[1]+m[2]]};
  return null;
+}
+async function fetchJsonWithTimeout(url, timeoutMs){
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(), timeoutMs||9000):0;
+ try{
+  const res=await fetch(url, ctrl?{signal:ctrl.signal, cache:'no-store'}:{cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return await res.json();
+ }finally{
+  if(timer) clearTimeout(timer);
+ }
+}
+let _newsFetching=false;
+async function fetchLatestNews(manual){
+ if(_newsFetching) return;
+ _newsFetching=true;
+ const btn=document.getElementById('btn-fetch-news');
+ const oldTxt=btn?btn.textContent:'抓取今日 BBC 新闻';
+ if(btn){ btn.disabled=true; btn.textContent='正在抓取 BBC 新闻…'; }
+ try{
+  let ref='main';
+  try{
+   const cm=await fetchJsonWithTimeout(NEWS_FEED_COMMIT_URL, 6000);
+   if(cm&&cm.sha) ref=cm.sha;
+  }catch(_){}
+  const urls=buildNewsMirrorUrls(ref);
+  let data=null, lastErr=null;
+  for(let i=0;i<urls.length;i++){
+   try{
+    const d=await fetchJsonWithTimeout(urls[i], 10000);
+    if(d&&Array.isArray(d.articles)&&d.articles.length){ data=d; break; }
+   }catch(e){ lastErr=e; }
+  }
+  if(!data){
+   if(manual) toast('暂无云端 BBC 新闻或网络不稳定，请稍后重试', 3200);
+   return;
+  }
+  const cleanArts=data.articles.filter(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length).slice(0,24);
+  if(!cleanArts.length){
+   if(manual) toast('今日新闻池暂时为空，请稍后重试', 3000);
+   return;
+  }
+  S.newsFeed=cleanArts;
+  S.newsDate=data.date||todayKey();
+  S.newsUpdatedAt=typeof fmtSyncTime==='function'?fmtSyncTime(new Date()):todayKey();
+  const firstId=cleanArts[0].id||'bbc-0';
+  if(manual||!S.readSelId||String(S.readSelId).indexOf('b-')===0){
+   S.readSelId=firstId;
+  }
+  save();
+  if(curMod==='read'||manual) renderRead();
+  if(manual) toast('已更新 '+cleanArts.length+' 篇 BBC 每日新闻 ✓', 3000);
+ }catch(e){
+  if(manual) toast('抓取 BBC 新闻失败：'+(e&&e.message||'网络异常'), 3200);
+ }finally{
+  _newsFetching=false;
+  const b2=document.getElementById('btn-fetch-news');
+  if(b2){ b2.disabled=false; b2.textContent=oldTxt||'抓取今日 BBC 新闻'; }
+ }
+}
+function extractJsonArray(raw){
+ let s=String(raw||'').trim();
+ s=s.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/i,'').trim();
+ const st=s.indexOf('['), ed=s.lastIndexOf(']');
+ if(st>=0&&ed>st) s=s.slice(st, ed+1);
+ return JSON.parse(s);
+}
+function ensureAiKeyOrGuide(){
+ const a=getAI();
+ if(a&&a.key) return true;
+ toast('请先在「书房设置 · AI 助手接口」填写 DeepSeek API Key', 3200);
+ goPage('settings');
+ setTimeout(()=>{
+  const c=document.getElementById('ai-config-card'); if(c){ c.classList.remove('collapsed'); c.scrollIntoView({behavior:'smooth',block:'center'}); }
+  const k=document.getElementById('ai-key'); if(k) k.focus();
+ },120);
+ return false;
+}
+let _readQuizBusy=false;
+async function genReadQuizAi(){
+ if(_readQuizBusy) return;
+ if(!ensureAiKeyOrGuide()) return;
+ const p=currentPassage(); if(!p) return;
+ _readQuizBusy=true;
+ const btn=document.getElementById('btn-gen-read-quiz');
+ if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在出题…'; }
+ try{
+  const body=p.text.join('\n\n').slice(0,3800);
+  const sys='你是资深雅思阅读教研老师。请严格输出一个包含3道阅读理解题的 JSON 数组（只输出纯 JSON，不要任何 markdown 标记或额外说明）。';
+  const q='基于下面这篇英文文章，出 3 道难度适中的雅思风格阅读理解题（前2道为单选题，第3道为判断题 True / False / Not Given）。\n'+
+   '每题格式：{"type":"单选"|"T/F/NG","q":"英文题干","opts":["选项A","选项B","选项C","选项D"]（判断题固定为["True","False","Not Given"]）,"ans":正确选项0基索引数字,"ex":"简洁准确的中文解析，说明原文依据"}。\n\n'+
+   '标题：'+p.title+'\n正文：\n'+body;
+  const raw=await runAIStream({question:q,systemPrompt:sys,history:[],botEl:document.createElement('div'),scrollEl:null});
+  const arr=extractJsonArray(raw);
+  if(!Array.isArray(arr)||!arr.length) throw new Error('AI 未返回有效题目数组');
+  const cleaned=arr.slice(0,3).map(it=>{
+   const opts=Array.isArray(it.opts)?it.opts.map(x=>String(x||'').trim()).filter(Boolean):[];
+   let ans=Number(it.ans);
+   if(!Number.isInteger(ans)||ans<0||ans>=opts.length) ans=0;
+   return {
+    type:String(it.type||(opts.length===3?'T/F/NG':'单选')),
+    q:String(it.q||'').trim(),
+    opts:opts,
+    ans:ans,
+    ex:String(it.ex||'').trim()
+   };
+  }).filter(it=>it.q&&it.opts.length>=2);
+  if(!cleaned.length) throw new Error('题目格式解析失败');
+  readAiEntry(p.id).quiz=cleaned;
+  save();
+  renderRead();
+  toast('已生成 '+cleaned.length+' 道雅思阅读题 ✓');
+ }catch(e){
+  toast('生成阅读题失败：'+(e&&e.message||'请重试'), 3600);
+ }finally{
+  _readQuizBusy=false;
+  const b2=document.getElementById('btn-gen-read-quiz');
+  if(b2){ b2.disabled=false; }
+ }
+}
+let _readExprBusy=false;
+async function genReadExprAi(){
+ if(_readExprBusy) return;
+ if(!ensureAiKeyOrGuide()) return;
+ const p=currentPassage(); if(!p) return;
+ _readExprBusy=true;
+ const btn=document.getElementById('btn-gen-read-expr');
+ if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在提炼表达…'; }
+ try{
+  const body=p.text.join('\n\n').slice(0,3800);
+  const sys='你是资深雅思写作与口语教练。请严格输出纯 JSON 数组，不要任何 markdown 代码块或额外文字。';
+  const q='从下面这篇 BBC / 英文阅读文章中，提炼 5 个最值得雅思学习者积累的地道表达、动词搭配或高分短语。\n'+
+   '每项格式：{"en":"地道英文短语或固定搭配（通用原型）","cn":"简洁准确的中文释义","ex":"包含该表达的一句地道英文例句（可改写或源自文章）","exCn":"该例句的流畅中文翻译"}。\n\n'+
+   '标题：'+p.title+'\n正文：\n'+body;
+  const raw=await runAIStream({question:q,systemPrompt:sys,history:[],botEl:document.createElement('div'),scrollEl:null});
+  const arr=extractJsonArray(raw);
+  if(!Array.isArray(arr)||!arr.length) throw new Error('AI 未返回有效表达数组');
+  const cleaned=arr.slice(0,6).map(it=>({
+   en:String(it.en||'').trim(),
+   cn:String(it.cn||it.zh||'').trim(),
+   ex:String(it.ex||'').trim(),
+   exCn:String(it.exCn||it.zh_ex||'').trim()
+  })).filter(it=>it.en&&it.cn);
+  if(!cleaned.length) throw new Error('表达格式解析失败');
+  readAiEntry(p.id).exprs=cleaned;
+  save();
+  renderRead();
+  toast('已提炼 '+cleaned.length+' 条地道表达 ✓');
+ }catch(e){
+  toast('提炼表达失败：'+(e&&e.message||'请重试'), 3600);
+ }finally{
+  _readExprBusy=false;
+  const b2=document.getElementById('btn-gen-read-expr');
+  if(b2){ b2.disabled=false; }
+ }
+}
+function collectReadExpr(idx){
+ const p=currentPassage(); if(!p) return;
+ const list=getReadExprs(p); const it=list[idx];
+ if(!it||!it.en) return;
+ const en=String(it.en).trim();
+ const key=en.toLowerCase();
+ if(!Array.isArray(S.addedExprs)) S.addedExprs=[];
+ const existsInLib=EXPRS().some(x=>String(x.en||'').trim().toLowerCase()===key);
+ if(!existsInLib){
+  S.addedExprs.unshift({
+   id:'read-'+exprHash(en),
+   en:en,
+   cn:it.cn||'',
+   ex:it.ex||'',
+   exCn:it.exCn||'',
+   ex2:'',
+   exCn2:'',
+   cat:'read',
+   at:todayKey(),
+   source:'bbc-read'
+  });
+ }else{
+  const addIdx=S.addedExprs.findIndex(x=>String(x.en||'').trim().toLowerCase()===key);
+  if(addIdx>=0){
+   if(!S.addedExprs[addIdx].cn&&it.cn) S.addedExprs[addIdx].cn=it.cn;
+   if(!S.addedExprs[addIdx].ex&&it.ex) S.addedExprs[addIdx].ex=it.ex;
+   if(!S.addedExprs[addIdx].exCn&&it.exCn) S.addedExprs[addIdx].exCn=it.exCn;
+  }
+ }
+ if(!Array.isArray(S.fav)) S.fav=[];
+ const fp=S.fav.findIndex(x=>String(x||'').trim().toLowerCase()===key);
+ if(fp>=0) S.fav.splice(fp,1);
+ S.fav.unshift(en);
+ save();
+ renderRead();
+ if(typeof renderHomeNotes==='function') renderHomeNotes();
+ toast('已收藏到「我的收藏」最上方 ★');
 }
 function renderRead(){
  const all=ALL_PASSAGES();
  const p=currentPassage();
  const idx=all.findIndex(x=>x.id===p.id);
  const words=(p.text.join(' ').split(/\s+/).filter(x=>/[a-zA-Z]/.test(x)).length);
- $('#passage-picker').innerHTML=all.map(x=>
-  '<button class="ppg-card'+(x.id===p.id?' active':'')+'" onclick="selectPassage(\''+x.id+'\')"><span class="pt">'+esc(x.title)+'</span>'+
-  '<span class="pmeta"><span class="tag '+(x.builtin?'gray':'amber')+'">'+(x.builtin?'内置':'自定义')+'</span></span>'+
-  '<span class="powner">'+esc(x.builtin?('内置 · '+x.tag):('自定义 · '+(x.addedBy||'匿名同学')))+'</span></button>').join('');
- let html='<div class="read-meta"><span class="tag">'+esc(p.tag)+'</span><span class="tag gray">'+words+' words</span><span class="tag blue">第 '+(idx+1)+' / '+all.length+' 篇</span>'+
-  (p.builtin?'':'<span class="custom-badge">'+esc(p.addedBy||'匿名同学')+' 添加 · '+esc(p.addedAt||'')+'</span>'+
-  '<button class="del-mini" title="删除这篇素材" onclick="delCustomPassage(\''+p.id+'\')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>')+'</div>';
- html+='<h2 style="font-family:var(--font-en);font-size:21px;margin:8px 0 14px">'+esc(p.title)+'</h2>';
- if(!p.builtin&&p.source) html+='<div class="small muted" style="margin:-6px 0 12px">素材来源：'+esc(p.source)+'</div>';
- html+='<div class="passage">'+p.text.map(par=>{
+ const readMins=Math.max(1, Math.round(words/160));
+ const newsCount=all.filter(x=>x.isNews).length;
+ if(!newsCount && !_newsFetching && S.newsDate!==todayKey()){
+  setTimeout(()=>{ fetchLatestNews(false); }, 60);
+ }
+ if(fpStore&&fpStore.read&&(!fpStore.read.ctx||fpStore.read.ctx.label==='当前文章')){
+  fpStore.read.ctx={kind:'read',label:'当前文章',text:p.title+'\n'+(p.summary||p.text[0]||'')};
+ }
+ $('#passage-picker').innerHTML=all.map(x=>{
+  const badge=x.isNews?'<span class="tag blue">BBC</span>':(x.builtin?'<span class="tag gray">内置</span>':'<span class="tag amber">自定义</span>');
+  const owner=x.isNews?((x.date?x.date+' · ':'')+esc(x.tag)):(x.builtin?('内置 · '+esc(x.tag)):('自定义 · '+esc(x.addedBy||'匿名同学')));
+  return '<button class="ppg-card'+(x.id===p.id?' active':'')+'" onclick="selectPassage(\''+esc(x.id)+'\')"><span class="pt">'+esc(x.title)+'</span>'+
+   '<span class="pmeta">'+badge+'</span>'+
+   '<span class="powner">'+owner+'</span></button>';
+ }).join('');
+ let html='<div class="read-meta">'+
+  (p.isNews?'<span class="tag blue">BBC News</span>':'')+
+  '<span class="tag">'+esc(p.tag)+'</span>'+
+  '<span class="tag gray">'+words+' 词 · 约 '+readMins+' 分钟</span>'+
+  (p.date?'<span class="tag green">'+esc(p.date)+'</span>':'')+
+  '<span class="tag gray">第 '+(idx+1)+' / '+all.length+' 篇</span>'+
+  (!p.builtin&&!p.isNews?'<span class="custom-badge">'+esc(p.addedBy||'匿名同学')+' 添加 · '+esc(p.addedAt||'')+'</span>'+
+  '<button class="del-mini" title="删除这篇素材" onclick="delCustomPassage(\''+esc(p.id)+'\')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>':'')+'</div>';
+ html+='<h2 style="font-family:var(--font-en);font-size:21px;margin:8px 0 10px">'+esc(p.title)+'</h2>';
+ html+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">'+
+  '<button type="button" class="btn sm" onclick="speak(currentPassage().text.join(\' \'),this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 朗读全文</button>'+
+  (p.url?'<a class="small muted" href="'+esc(p.url)+'" target="_blank" rel="noopener">原文出处 ↗</a>':(!p.builtin&&p.source?'<span class="small muted">来源：'+esc(p.source)+'</span>':''))+
+  '</div>';
+ const paraSpkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+ html+='<div class="passage">'+p.text.map((par,pi)=>{
   const h=par.replace(/[A-Za-z][A-Za-z'\-]*/g,m=>{
    const hit=lookupGloss(p,m);
    return '<span class="w'+(hit?' gloss':'')+'" data-w="'+lemma(m)+'">'+m+'</span>';
   });
-  return '<p>'+h+'</p>';
+  return '<div class="read-para-row"><p>'+h+'</p><button type="button" class="read-para-spk" title="朗读本段" data-t="'+esc(par)+'" onclick="speak(this.dataset.t,this)">'+paraSpkIcon+'</button></div>';
  }).join('')+'</div>';
- html+='<div class="divider"></div><h3 style="font-size:15px;margin-bottom:10px">Comprehension Questions</h3>';
- if(Array.isArray(p.quiz)&&p.quiz.length){
-  p.quiz.forEach((q,qi)=>{
-   html+='<div class="quiz-q" id="q-'+qi+'"><div class="q">'+(qi+1)+'. '+esc(q.q)+'</div>'+
+
+ const quiz=getReadQuiz(p);
+ html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">雅思阅读理解题</h3>'+
+  '<button type="button" class="btn sm '+(quiz.length?'ghost':'primary')+'" id="btn-gen-read-quiz" onclick="genReadQuizAi()">'+(quiz.length?'重新出题':'✨ DeepSeek 生成 3 道雅思题')+'</button></div>';
+ if(quiz.length){
+  quiz.forEach((q,qi)=>{
+   html+='<div class="quiz-q" id="q-'+qi+'"><div class="q">'+(q.type?'<span class="quiz-type-badge">'+esc(q.type)+'</span>':'')+(qi+1)+'. '+esc(q.q)+'</div>'+
     q.opts.map((o,oi)=>'<button class="quiz-opt" onclick="answerQuiz('+qi+','+oi+',this)">'+String.fromCharCode(65+oi)+'. '+esc(o)+'</button>').join('')+
     '<div class="quiz-explain" id="qe-'+qi+'">答案：'+String.fromCharCode(65+q.ans)+'。'+esc(q.ex)+'</div></div>';
   });
  }else{
-  html+='<div class="wiz-note">这是自定义素材，没有预置理解题：点任意单词可查词、点喇叭听朗读，读完直接点右侧按钮打卡即可。</div>';
+  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 为这篇新闻生成 3 道雅思阅读理解题（含单选与 T/F/NG 判断题）。</div>';
  }
+ html+='</div>';
+
+ const readExprs=getReadExprs(p);
+ const favSet=new Set((S.fav||[]).map(x=>String(x||'').trim().toLowerCase()));
+ html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">文中地道表达提炼</h3>'+
+  '<button type="button" class="btn sm '+(readExprs.length?'ghost':'primary')+'" id="btn-gen-read-expr" onclick="genReadExprAi()">'+(readExprs.length?'重新提炼':'✨ DeepSeek 提炼核心表达')+'</button></div>';
+ if(readExprs.length){
+  html+='<div class="read-expr-list">'+readExprs.map((it,ei)=>{
+   const faved=favSet.has(String(it.en||'').trim().toLowerCase());
+   return '<div class="read-expr-card">'+
+    '<div class="read-expr-top"><div><div class="read-expr-en">'+esc(it.en)+'</div><div class="read-expr-cn">'+esc(it.cn)+'</div></div>'+
+    '<button type="button" class="btn sm '+(faved?'ghost':'primary')+'" onclick="collectReadExpr('+ei+')">'+(faved?'已收藏 ★':'★ 收藏')+'</button></div>'+
+    (it.ex?'<div class="read-expr-ex">'+esc(it.ex)+'</div>':'')+
+    (it.exCn?'<div class="read-expr-excn">'+esc(it.exCn)+'</div>':'')+
+    '<div class="read-expr-ops"><button type="button" class="btn sm" data-t="'+esc(it.en)+'" onclick="speak(this.dataset.t,this)">🔊 读表达</button>'+
+    (it.ex?'<button type="button" class="btn sm" data-t="'+esc(it.ex)+'" onclick="speak(this.dataset.t,this)">🔊 读例句</button>':'')+
+    '</div></div>';
+  }).join('')+'</div>';
+ }else{
+  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 提炼文中 5 个值得积累的地道搭配，支持一键存入「我的收藏」。</div>';
+ }
+ html+='</div>';
+
  $('#read-passage-card').innerHTML=html;
  $('#read-info').innerHTML=
-  '<div class="small" style="line-height:2">话题：'+esc(p.tag)+'<br>词数：约 '+words+' 词<br>素材库：共 '+all.length+' 篇<br>（内置 '+PASSAGES.length+' 篇 + 自定义 '+S.customPassages.length+' 篇）</div>';
+  '<div class="small" style="line-height:2">来源：'+esc(p.source||'内置雅思库')+'<br>话题：'+esc(p.tag)+'<br>词数：约 '+words+' 词（约 '+readMins+' 分钟）<br>素材库：BBC 新闻 '+newsCount+' 篇 · 自定义 '+(S.customPassages||[]).length+' 篇 · 内置 '+PASSAGES.length+' 篇'+(S.newsUpdatedAt?('<br>最近更新：'+esc(S.newsUpdatedAt)):'')+'</div>';
  $('#btn-read-done').textContent = (S.readDone[todayKey()])?'✓ 今日阅读已完成':'读完，完成今日阅读任务';
  $('#btn-read-done').classList.toggle('ghost', !!S.readDone[todayKey()]);
  if(typeof renderInlineAiDock==='function') renderInlineAiDock('read');
 }
 function answerQuiz(qi, oi, btn){
- const wrap=$('#q-'+qi); if(wrap.dataset.done) return; wrap.dataset.done='1';
- const q=currentPassage().quiz[qi];
+ const wrap=$('#q-'+qi); if(!wrap||wrap.dataset.done) return; wrap.dataset.done='1';
+ const quiz=getReadQuiz(currentPassage());
+ const q=quiz[qi]; if(!q) return;
  const opts=wrap.querySelectorAll('.quiz-opt');
- opts[q.ans].classList.add('right');
- if(oi!==q.ans) opts[oi].classList.add('wrong');
- $('#qe-'+qi).classList.add('show');
+ if(opts[q.ans]) opts[q.ans].classList.add('right');
+ if(oi!==q.ans&&opts[oi]) opts[oi].classList.add('wrong');
+ const qe=$('#qe-'+qi); if(qe) qe.classList.add('show');
 }
 $('#btn-read-done').addEventListener('click',()=>{
  const k=todayKey();
  if(S.readDone[k]){ toast('今天已经完成阅读任务啦'); return; }
  S.readDone[k]=true; save(); setTask('read',true); renderRead(); toast('阅读任务已打卡');
 });
-$('#read-side').insertAdjacentHTML('beforeend','<button class="btn primary sm" style="width:100%;margin-top:10px" onclick="openWizard(\'read\')">＋ 添加我的素材</button><button class="btn ghost sm" style="width:100%;margin-top:8px" onclick="nextPassage()">换一篇阅读</button>');
-/* 单词弹窗 */
+/* 单词弹窗（优先文章注释 → 离线真经词典音标释义 → 联网英英词典） */
 const wpop=$('#word-pop');
 document.addEventListener('click', e=>{
  const w=e.target.closest('.passage .w');
@@ -16545,21 +16867,30 @@ document.addEventListener('click', e=>{
  if(passageSelection()) return;
  const word=w.dataset.w; const p=currentPassage();
  const hit=lookupGloss(p,word);
+ const zj=lookupZhenjingWord(word);
  wpop.innerHTML='<div class="wp-word"><span class="en">'+esc(word)+'</span>'+
+   (zj&&zj[1]?'<span class="small muted en">/'+esc(zj[1])+'/</span>':'')+
    '<button class="icon-round" style="margin-left:auto" onclick="speak(\''+word.replace(/'/g,"\\'")+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>'+
    '<div id="wp-body" style="margin-top:6px"><span class="muted small">查询中…</span></div>'+
    '<div style="margin-top:8px"><a class="small" target="_blank" rel="noopener" href="https://dict.youdao.com/result?word='+encodeURIComponent(word)+'&lang=en">在有道词典中查看中文释义 →</a></div>'+
    '<div style="margin-top:8px"><button class="btn sm primary" style="width:100%" onclick="fpAskWord(\''+word.replace(/'/g,"\\'")+'\')">问 AI：用法、搭配与例句</button></div>';
  let body='';
- if(hit){ body='<div class="wp-pos">'+esc(hit.v[0])+'</div><div class="wp-cn">'+esc(hit.v[1])+'</div>'; finishPop(body); }
- else{
+ if(hit){
+  body='<div class="wp-pos">'+esc(hit.v[0])+'</div><div class="wp-cn">'+esc(hit.v[1])+'</div>';
+  if(zj&&zj[3]) body+='<div class="wp-en" style="margin-top:6px">'+esc(zj[3])+'</div>';
+  finishPop(body);
+ }else if(zj){
+  body='<div class="wp-pos">离线雅思词典</div><div class="wp-cn">'+esc(zj[2])+'</div>'+
+   (zj[3]?'<div class="wp-en">'+esc(zj[3])+(zj[4]?'<br><span class="muted">'+esc(zj[4])+'</span>':'')+'</div>':'');
+  finishPop(body);
+ }else{
   fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word))
    .then(r=>r.json()).then(j=>{
-    if(!Array.isArray(j)){ finishPop('<div class="wp-cn muted">内置词库未收录该词，可点击下方链接查看中文释义。</div>'); return; }
+    if(!Array.isArray(j)){ finishPop('<div class="wp-cn muted">离线词库未收录该词，可点下方「问 AI」或有道词典查中文。</div>'); return; }
     const mean=j[0].meanings&&j[0].meanings[0]; if(!mean){ finishPop('<div class="wp-cn muted">未找到释义。</div>'); return; }
     const defs=mean.definitions.slice(0,2).map(d=>'· '+d.definition).join('<br>');
     finishPop('<div class="wp-pos">'+esc(mean.partOfSpeech)+'</div><div class="wp-en">'+defs+'</div>');
-   }).catch(()=>finishPop('<div class="wp-cn muted">联网查询失败，请检查网络后重试，或点击下方链接。</div>'));
+   }).catch(()=>finishPop('<div class="wp-cn muted">联网查询失败，请点下方「问 AI」解析该词。</div>'));
  }
  function finishPop(b){ const b2=$('#wp-body'); if(b2) b2.innerHTML=b; }
  const r=w.getBoundingClientRect();
@@ -17172,7 +17503,13 @@ function doDelEp(n,epId){
  save(); closeModal(); renderShow(); toast('剧本已删除');
 }
 function getEp(s,n,k){ const se=s.seasons.find(z=>z.n===n); if(!se) return {k}; return se.eps?Object.assign({k},se.eps[k-1]||{}):{k}; }
-function favExpr(en){ if(!S.fav.includes(en)){ S.fav.push(en); save(); toast('已加入口语页收藏夹'); } else toast('这条已在收藏夹中'); }
+function favExpr(en){
+ if(!en) return;
+ if(S.fav.includes(en)){ if(typeof bumpFavExpr==='function') bumpFavExpr(en); save(); toast('已在收藏夹并已置顶'); return; }
+ S.fav.unshift(en); save();
+ if(typeof renderHomeNotes==='function') renderHomeNotes();
+ toast('已加入口语页收藏夹');
+}
 function openEpModal(n,k){
  const s=ALL_SHOWS()[showIdx]; const ep=getEp(s,n,k);
  const title='S'+n+' E'+k+(ep.t?' · '+ep.t:'')+(ep.cn?'（'+ep.cn+'）':'');
@@ -17308,6 +17645,7 @@ function dailyRandom(){
  S.dailyCurAt=Date.now();
  dailyIdx=ds.indexOf(cur);
  save(); renderDaily();
+ if(typeof renderDashSentence==='function') renderDashSentence();
 }
 function highlight(sentence, uses){
  const sorted=(uses||[]).slice().sort((a,b)=>b.length-a.length);
@@ -17440,6 +17778,7 @@ function renderDaily(){
   '<div id="daily-rec-slot" style="max-width:520px;margin:10px auto 0;text-align:left"></div>';
  const inp=$('#daily-input');
  if(inp) inp.addEventListener('keydown',e=>{ if(e.key==='Enter') gradeDaily(e.target.value); });
+ if(typeof renderDashSentence==='function') renderDashSentence();
  if(typeof renderInlineAiDock==='function') renderInlineAiDock('daily');
 }
 /* ==================== 查看全部每日一句弹窗（搜索、按状态/场景筛选、朗读/收藏/切换练习） ==================== */
@@ -17537,6 +17876,7 @@ function pickDailyFromLib(idx){
  const ds=DAILY_LIST(); const s=ds[idx]; if(!s) return;
  S.dailyCurEn=s.en; S.dailyDay=todayKey(); S.dailyCurAt=Date.now(); dailyIdx=idx;
  save(); closeModal(); renderDaily();
+ if(typeof renderDashSentence==='function') renderDashSentence();
  toast('已切换为第 '+(idx+1)+' 句');
 }
 function gradeDaily(heard){
@@ -17551,6 +17891,16 @@ function gradeDaily(heard){
   fb.className='pp-feedback show mid'; fb.innerHTML='命中 '+hit.length+'/'+s.uses.length+'，缺少：<span class="en">'+s.uses.filter(u=>!hit.includes(u)).map(esc).join('；')+'</span>，再跟一遍试试。';
  }
 }
+function bumpFavExpr(en){
+ if(!en||!Array.isArray(S.fav)) return;
+ const p=S.fav.indexOf(en);
+ if(p>0){ S.fav.splice(p,1); S.fav.unshift(en); }
+}
+function bumpFavDaily(en){
+ if(!en||!Array.isArray(S.favDaily)) return;
+ const p=S.favDaily.findIndex(f=>f&&f.en===en);
+ if(p>0){ const it=S.favDaily.splice(p,1)[0]; S.favDaily.unshift(it); }
+}
 function markDailyDone(silent){
  const k=todayKey();
  if(!S.dailyDone[k]){ S.dailyDone[k]=true; }
@@ -17559,6 +17909,7 @@ function markDailyDone(silent){
  if(cur){
   if(!Array.isArray(S.dailySeen)) S.dailySeen=[];
   if(!S.dailySeen.includes(cur)) S.dailySeen.push(cur);
+  bumpFavDaily(cur);
  }
  S.dailyDay=k;   /* 保持当日锁定，不清空当前句，界面不跳 */
  save();
@@ -17569,6 +17920,10 @@ function markDailyDone(silent){
   if(!S.favDailySorted){
    if(Array.isArray(S.favDaily) && S.favDaily.length) S.favDaily.reverse();
    S.favDailySorted=true; save();
+  }
+  if(!S.favExprSorted){
+   if(Array.isArray(S.fav) && S.fav.length) S.fav.reverse();
+   S.favExprSorted=true; save();
   }
  }catch(e){}
 })();
@@ -17638,7 +17993,7 @@ function renderFavorites(){
    : '<div class="card fav-empty">还没有收藏每日一句，去「每日一句」点右上角的星星收藏。</div>';
  h+='<div class="fav-group-head"><h3>口语表达</h3><span class="tag">'+exprItems.length+'</span></div>';
  h+= exprItems.length
-   ? '<div class="fav-list">'+exprItems.slice().reverse().map((e)=>favExprCard(e)).join('')+'</div>'
+   ? '<div class="fav-list">'+exprItems.map((e)=>favExprCard(e)).join('')+'</div>'
    : '<div class="card fav-empty">还没有收藏口语表达，点表达卡片右上角的星星即可收藏。</div>';
  $('#favorites-mount').innerHTML=h;
 }
@@ -19144,9 +19499,10 @@ function renderExam(){
  $('#exam-body').innerHTML='<div class="exam-big">'+days+' <span style="font-size:12px;font-weight:500">天</span></div><div class="exam-set">'+S.examDate+'</div>';
 }
 function renderDashSentence(){
- const _dl=DAILY_LIST(); const s=_dl[(Math.floor(Date.now()/86400000))%_dl.length];
- $('#dash-sentence').innerHTML=highlight(s.en,s.uses);
- $('#dash-sentence-cn').textContent=s.cn;
+ const s=ensureDailySentence();
+ if(!s){ $('#dash-sentence').textContent='句库已全部学完，点击去句库挑一句'; $('#dash-sentence-cn').textContent=''; return; }
+ $('#dash-sentence').innerHTML=highlight(s.en,s.uses||[]);
+ $('#dash-sentence-cn').textContent=s.cn||'';
 }
 
 /* ==================== PWA：安装到桌面 + 离线缓存（仅线上生效） ==================== */
@@ -19809,7 +20165,6 @@ function refreshCurrentView(){
     case 'listen':renderListen();break;
     case 'speak':renderSpeak();break;
     case 'read':renderRead();break;
-    case 'show':renderShow();break;
     case 'daily':renderDaily();break;
     case 'favorites':renderFavorites();break;
    }
@@ -20296,7 +20651,7 @@ function renderHomeAchieve(){
 }
 function renderHomeNotes(){
  const box=$('#hm-notes'); if(!box) return;
- const favs=(S.fav||[]).slice(-3).reverse();
+ const favs=(S.fav||[]).slice(0,3);
  let html='';
  favs.forEach(function(en){
   const e=EXPRS().find(function(x){return x.en===en;});
@@ -20930,10 +21285,22 @@ function scrollToAiDock(m){
 function fpFocus(m){ const i=document.getElementById('fp-input-'+aiModKey(m)); if(i) i.focus(); }
 function askSpeakExprAi(idx){
  const e=today10()[idx]; if(!e) return;
- fpStore.speak.ctx={kind:'speak',idx:idx,label:'第'+(idx+1)+'句',text:e.en};
+ const lines=['表达：'+e.en+(e.cn?('（'+e.cn+'）'):'')];
+ if(e.ex) lines.push('例句1：'+e.ex+(e.exCn?('（'+e.exCn+'）'):''));
+ if(e.ex2) lines.push('例句2：'+e.ex2+(e.exCn2?('（'+e.exCn2+'）'):''));
+ fpStore.speak.ctx={
+  kind:'speak',
+  idx:idx,
+  label:'第'+(idx+1)+'条表达及例句',
+  en:e.en,
+  cn:e.cn||'',
+  ex:e.ex||'',
+  ex2:e.ex2||'',
+  text:lines.join('\n')
+ };
  renderInlineAiDock('speak');
  scrollToAiDock('speak');
- fpSendWith('请讲解表达「'+e.en+'」：地道含义、日常使用场景、常见搭配，并给一个生活化口语对话示例。','speak');
+ toast('已扫描表达与例句，请在下方输入你的问题');
 }
 function fpPickSpeak(i){
  const st=fpStore.speak;
@@ -20998,10 +21365,24 @@ function fpExpandFromInline(text){
 }
 function renderDockCtx(m){
  m=aiModKey(m);
- if(m==='speak') return;
  const box=document.getElementById('fp-context-'+m); if(!box) return;
  const st=fpState(m);
  if(m==='speak'){
+  if(!st.ctx||!st.ctx.text){ box.style.display='none'; box.innerHTML=''; return; }
+  box.style.display='block';
+  const exCnt=(st.ctx.ex?1:0)+(st.ctx.ex2?1:0);
+  box.innerHTML=
+   '<div class="speak-scan-card">'+
+    '<div class="speak-scan-head">'+
+     '<span class="tag blue">已扫入 · 第 '+((st.ctx.idx||0)+1)+' 条'+(exCnt?(' + '+exCnt+' 条例句'):'')+'</span>'+
+     '<button type="button" class="fp-mini" style="background:var(--fill);color:var(--text-2);border:none;border-radius:99px;padding:2px 8px;cursor:pointer;font-size:11px" onclick="fpStore.speak.ctx=null;renderDockCtx(\'speak\')">清除 ×</button>'+
+    '</div>'+
+    '<div class="speak-scan-en">'+esc(st.ctx.en||st.ctx.text)+'</div>'+
+    (st.ctx.ex?'<div class="speak-scan-ex">1. '+esc(fpTruncate(st.ctx.ex,96))+'</div>':'')+
+    (st.ctx.ex2?'<div class="speak-scan-ex">2. '+esc(fpTruncate(st.ctx.ex2,96))+'</div>':'')+
+   '</div>';
+  return;
+ }else if(m==='read'){
   const ten=today10();
   let h='<div class="fp-ctx-label">点选今天 10 句作为上下文（再点取消）</div>';
   h+=ten.map((e,i)=>{
@@ -21081,11 +21462,12 @@ function renderInlineAiDock(m){
    mount.innerHTML=
     '<div class="inline-ai-card minimal">'+
      '<div class="iac-head"><b id="fp-title-speak">问 DeepSeek · 口语助手</b><button type="button" class="fp-mini" id="fp-clear-speak">清空</button></div>'+
+     '<div class="iac-ctx" id="fp-context-speak" style="display:none"></div>'+
      '<div class="iac-msgs" id="fp-msgs-speak"></div>'+
-     '<div class="iac-input-row"><input class="pp-input" id="fp-input-speak" placeholder="输入英语表达、用法对比或造句问题…"><button type="button" class="btn sm primary" id="fp-send-speak">提问</button></div>'+
+     '<div class="iac-input-row"><input class="pp-input" id="fp-input-speak" placeholder="输入你想问的问题（已扫描的表达/例句会自动带入）…"><button type="button" class="btn sm primary" id="fp-send-speak">提问</button></div>'+
     '</div>';
    document.getElementById('fp-clear-speak').addEventListener('click',()=>{
-    const st=fpState('speak'); st.chat=[]; st.view=[]; st.ctx=null; renderDockMsgs('speak');
+    const st=fpState('speak'); st.chat=[]; st.view=[]; st.ctx=null; renderDockCtx('speak'); renderDockMsgs('speak');
    });
    document.getElementById('fp-send-speak').addEventListener('click',()=>fpSend('speak'));
    document.getElementById('fp-input-speak').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); fpSend('speak'); } });
@@ -21167,8 +21549,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.3.5';
-const WEB_APP_BUILD=1350;
+const WEB_APP_VERSION='1.4.0';
+const WEB_APP_BUILD=1400;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{

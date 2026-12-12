@@ -1,10 +1,10 @@
 {
-  "version": "1.3.5",
-  "build": 1350,
+  "version": "1.4.0",
+  "build": 1400,
   "file": "web/app.bundle.txt",
-  "sha256": "02be75f1541ca7c4ab69d505493ba9361876fafef744a52070d6939faff8eb7a",
-  "blobSha": "a9ebd17c7c93d107f4cafe77325a3431795ae9b7",
-  "size": 1828827,
-  "notes": "修复例句总提示离线问题：去除来源 Referer 恢复地道美/英式长句朗读，提升整句连贯度与语速调节",
-  "updatedAt": "2026-12-12T05:58:55Z"
+  "sha256": "4a07f011d1decbcf8da6cace99e39cdbda6efa35019b8eca77425395d3195383",
+  "blobSha": "111214b88d65f8398e0e62e7ad13c544a323b234",
+  "size": 1847118,
+  "notes": "v1.4.0：每日10句问AI仅载入表达+例句待提问；每日一句切句同步首页；我的收藏最新学过置顶；移除词汇卡片盒；每日精读重做为BBC每日新闻+DeepSeek出题与表达提炼",
+  "updatedAt": "2026-12-12T12:19:28Z"
 }

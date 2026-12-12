@@ -1,0 +1,42 @@
+name: Fetch Daily BBC News
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch BBC News feed
+        run: |
+          python3 scripts/fetch_bbc_news.py
+          python3 -c "import json; d=json.load(open('web/news-feed.json', encoding='utf-8')); assert int(d.get('count',0)) >= 1; print('Validated feed count:', d['count'])"
+
+      - name: Commit and push updated news feed
+        run: |
+          if [ -n "$(git status --porcelain web/news-feed.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add web/news-feed.json
+            git commit -m "chore(news): update daily BBC news feed"
+            git push
+          else
+            echo "No changes to web/news-feed.json"
+          fi
+
+      - name: Purge jsDelivr CDN cache
+        run: |
+          curl -sS "https://purge.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/news-feed.json" || true
