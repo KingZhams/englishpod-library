@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head><meta property="og:title" content="午后书桌 · IELTS 学习手账"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/6.svg">
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>午后书桌 · Desk Journal</title>
 <meta name="theme-color" content="#e6ded0" media="(prefers-color-scheme: light)">
@@ -1431,17 +1432,15 @@ input[type=checkbox]{accent-color:var(--p1)}
           <div class="card">
             <h3>朗读与考试</h3>
             <div class="set-row" style="flex-wrap:wrap">
-              <div><div class="sr-label">朗读发音（美式 / 英式）</div><div class="sr-desc">单词与表达采用真人词典音，长句自动选用清晰地道英美朗读并支持本机原生语音离线兜底</div></div>
+              <div><div class="sr-label">朗读发音（美式 / 英式）</div><div class="sr-desc">单词与短语采用真人词典音，例句与长句自动选用地道美式或英式自然朗读（断网时自动切本机语音兜底）</div></div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:210px">
                 <div class="voice-accent-pills" id="voice-accent-pills">
                   <button type="button" class="voice-pill" data-accent="us" onclick="quickSetVoiceAccent('us')">美式发音 (US)</button>
                   <button type="button" class="voice-pill" data-accent="gb" onclick="quickSetVoiceAccent('gb')">英式发音 (UK)</button>
                 </div>
                 <select class="sl" id="sel-voice">
-                  <option value="pro:us">地道美式 · 云端自然音（推荐）</option>
-                  <option value="pro:gb">地道英式 · 云端自然音（推荐）</option>
-                  <option value="native:us">本机系统 · 美式发音（纯离线）</option>
-                  <option value="native:gb">本机系统 · 英式发音（纯离线）</option>
+                  <option value="pro:us">地道美式 · 自然真人音（US · 推荐）</option>
+                  <option value="pro:gb">地道英式 · 自然真人音（UK · 推荐）</option>
                 </select>
               </div>
             </div>
@@ -14837,9 +14836,12 @@ $('#drawer-mask').addEventListener('click', closeDrawer);
 let voices=[];
 function loadVoices(){ try{ voices=(typeof speechSynthesis!=='undefined'&&speechSynthesis&&speechSynthesis.getVoices)?(speechSynthesis.getVoices()||[]):[]; }catch(e){ voices=[]; } }
 try{ if(typeof speechSynthesis!=='undefined'&&speechSynthesis){ loadVoices(); if('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged=loadVoices; } }catch(e){}
-/* 朗读前文本还原：把词典缩写 sb/sth… 读成完整词，省略号/破折号/斜杠转成自然停顿，避免逐字母拼读 */
+/* 朗读前文本还原：过滤中文备注与换行，把词典缩写 sb/sth… 读成完整词，省略号/破折号/斜杠转成自然停顿 */
 function normalizeForSpeak(raw){
  let t=String(raw==null?'':raw);
+ t=t.replace(/[（(][^）)]*[\u4e00-\u9fa5][^）)]*[）)]/g,' '); // 去掉括号内中文备注
+ t=t.replace(/[\u4e00-\u9fa5]+/g,' ');                       // 过滤残余中文字符
+ t=t.replace(/\r?\n+/g,'. ');                                 // 多行对话转为句间自然停顿
  const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
  const ABBR=[
   [/\bsmb\b/gi,'somebody'],
@@ -14852,18 +14854,15 @@ function normalizeForSpeak(raw){
  t=t.replace(/\.{3,}|…/g, ', ');                 // 省略号 -> 短停顿
  t=t.replace(/\s*[—–]\s*/g, ', ');               // 对话破折号 -> 停顿（不影响连字符词）
  t=t.replace(/\s*\/\s*/g, ', or, ');             // 短语标题里 A / B 同义变体
- t=t.replace(/\s{2,}/g,' ').trim();
+ t=t.replace(/^[,.\s]+/,'').replace(/\s{2,}/g,' ').trim();
  return t;
 }
-/* 多引擎 TTS：地道美式/英式（短表达走有道真人词典音，长句走百度自然英美朗读，离线自动切 Android 原生 TTS / speechSynthesis） */
+/* 多引擎 TTS：统一使用地道美式(pro:us)/英式(pro:gb)，将旧本地离线选项自动迁回在线自然音，仅在断网兜底时走本机系统语音 */
 function normalizeVoiceId(raw){
- const v=String(raw||'').trim();
- if(v==='pro:us'||v==='pro:gb'||v==='native:us'||v==='native:gb') return v;
- if(v==='cloud:gb'||v==='youdao:gb') return 'pro:gb';
- if(v==='cloud:us'||v==='youdao:us'||!v) return 'pro:us';
+ const v=String(raw||'').trim().toLowerCase();
+ if(v==='pro:gb'||v==='native:gb'||v==='cloud:gb'||v==='youdao:gb') return 'pro:gb';
  if(v.indexOf('local:')===0){
-  const lower=v.toLowerCase();
-  return (lower.indexOf('gb')>=0||lower.indexOf('uk')>=0||lower.indexOf('british')>=0)?'native:gb':'native:us';
+  return (v.indexOf('gb')>=0||v.indexOf('uk')>=0||v.indexOf('british')>=0)?'pro:gb':'pro:us';
  }
  return 'pro:us';
 }
@@ -14898,13 +14897,24 @@ function voiceScore(x, want){
  if(/Zira|Mark|Huihui|Kangkang|Desktop/i.test(name)) s-=15;
  return s;
 }
-/* 长句按 ≤110 字符切分，优先在句末/从句标点、其次空格处断开，保证百度 TTS 停顿自然且不断词 */
+/* 长句按 ≤200 字符切分，优先在句末标点(.?!)处断开，其次从句标点(;,)与空格，让绝大多数例句一次完整连贯读完 */
 function splitForTts(text){
- const t=String(text||'').trim(); const LIMIT=110; const out=[]; let i=0;
+ const t=String(text||'').trim(); const LIMIT=200; const out=[]; let i=0;
  while(i<t.length){
   if(t.length-i<=LIMIT){ out.push(t.slice(i).trim()); break; }
-  const j=i+LIMIT; let cut=-1; const seg=t.slice(i,j); const marks=seg.match(/[.?!;,]\s/g);
-  if(marks){ const last=marks[marks.length-1]; cut=i+seg.lastIndexOf(last)+last.length; }
+  const j=i+LIMIT; let cut=-1; const seg=t.slice(i,j);
+  const sentMarks=seg.match(/[.?!](\s|$)/g);
+  if(sentMarks){
+   const m=sentMarks[sentMarks.length-1];
+   cut=i+seg.lastIndexOf(m)+1;
+  }
+  if(cut<=i){
+   const clauseMarks=seg.match(/[;,](\s|$)/g);
+   if(clauseMarks){
+    const m=clauseMarks[clauseMarks.length-1];
+    cut=i+seg.lastIndexOf(m)+1;
+   }
+  }
   if(cut<=i){ const sp=seg.lastIndexOf(' '); if(sp>0) cut=i+sp; }
   if(cut<=i||cut>j) cut=j;
   out.push(t.slice(i,cut).trim()); i=cut;
@@ -14914,20 +14924,20 @@ function splitForTts(text){
 }
 function isShortPhraseForYoudao(clean){
  if(!clean) return false;
- if(/[.?!;].*[A-Za-z]/.test(clean)) return false;
- return clean.split(/\s+/).filter(Boolean).length<=4 && clean.length<=32;
+ if(/[.?!;,]/.test(clean)) return false;
+ return clean.split(/\s+/).filter(Boolean).length<=4 && clean.length<=24;
 }
 function buildYoudaoTtsUrl(text, accent){
  return YOUDAO_URL+'?audio='+encodeURIComponent(text)+'&type='+(accent==='gb'?1:2);
 }
 function buildBaiduTtsUrl(segment, accent){
- return BAIDU_TTS_URL+'?lan='+(accent==='gb'?'uk':'en')+'&text='+encodeURIComponent(segment)+'&spd=4&source=web';
+ return BAIDU_TTS_URL+'?lan='+(accent==='gb'?'uk':'en')+'&text='+encodeURIComponent(segment)+'&spd=3&source=web';
 }
 /* 轻量预热短表达发音，保证点击瞬间响应 */
 const preloadedUrls={};
 function warmMedia(url){
  if(!url||preloadedUrls[url])return; preloadedUrls[url]=true;
- try{ const a=new Audio(); a.preload='auto'; a.src=url; }catch(e){}
+ try{ const a=new Audio(); a.preload='auto'; try{a.referrerPolicy='no-referrer';}catch(e){} a.src=url; }catch(e){}
 }
 function prefetchSpeak(text){
  try{
@@ -14955,8 +14965,15 @@ function schedulePrefetchVisible(){
   }catch(e){}
  },60);
 }
-/* 全局复用的播放器单例 + 首次手势解锁 */
+/* 全局复用的播放器单例 + 首次手势解锁 + 语速锁定（Chromium 切换 src 会重置 playbackRate） */
 const audioEl=new Audio(); audioEl.preload='auto';
+try{ audioEl.referrerPolicy='no-referrer'; }catch(e){}
+let curAudioRate=1;
+function applyAudioRate(rate){
+ const r=Number(rate)||1;
+ curAudioRate=r;
+ try{ audioEl.defaultPlaybackRate=r; audioEl.playbackRate=r; }catch(e){}
+}
 let audioUnlocked=false;
 const SILENCE_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 function unlockAudio(){
@@ -14970,43 +14987,66 @@ function unlockAudio(){
 let cloudToken=0;
 function stopSpeak(){
  cloudToken++;
- try{ audioEl.pause(); audioEl.onended=null; audioEl.onerror=null; }catch(e){}
+ try{ audioEl.pause(); audioEl.onloadedmetadata=null; audioEl.onended=null; audioEl.onerror=null; audioEl.onplaying=null; }catch(e){}
  try{ if(window.AndroidNative && typeof window.AndroidNative.stopTts==='function') window.AndroidNative.stopTts(); }catch(e){}
  if(typeof speechSynthesis!=='undefined'&&speechSynthesis){ try{speechSynthesis.cancel();}catch(e){} }
  document.querySelectorAll('.speaking').forEach(el=>el.classList.remove('speaking'));
 }
-/* 百度长句顺序播放：地道美式(lan=en)/英式(lan=uk)，失败自动无感降级本机系统语音 */
+/* 百度长句顺序播放：地道美式(lan=en)/英式(lan=uk)。
+   注意：百度会对带 appassets 来源 Referer 的请求返回空页面，故全局 <meta name="referrer" content="no-referrer">；
+   每段失败/8 秒未开播自动重试 1 次，仍失败才降级本机系统语音 */
 function speakBaiduSegments(segments, accent, btn, fullText){
  const token=cloudToken; const rate=Number(S.voiceRate)||1; let idx=0;
+ let fellBack=false;
  function fallbackLocal(){
+  if(token!==cloudToken||fellBack) return;
+  fellBack=true;
+  speakLocal(fullText||segments.join(' '), btn, accent, true);
+ }
+ function playSeg(seg, retry){
   if(token!==cloudToken) return;
-  speakLocal(fullText||segments.join(' '), btn, accent);
+  let started=false, settled=false;
+  const fail=function(){
+   if(settled||token!==cloudToken) return; settled=true;
+   if(!retry){ playSeg(seg, true); return; }
+   fallbackLocal();
+  };
+  const url=buildBaiduTtsUrl(seg, accent)+(retry?('&_r='+Date.now()):'');
+  audioEl.onloadedmetadata=function(){ applyAudioRate(rate); };
+  audioEl.onplaying=function(){ started=true; applyAudioRate(rate); };
+  audioEl.onended=function(){ if(settled) return; settled=true; playNext(); };
+  audioEl.onerror=fail;
+  audioEl.src=url;
+  applyAudioRate(rate);
+  const p=audioEl.play();
+  if(p&&p.catch) p.catch(fail);
+  setTimeout(function(){ if(!started&&!settled&&token===cloudToken) fail(); }, 8000);
  }
  function playNext(){
   if(token!==cloudToken) return;
   if(idx>=segments.length){ if(btn)btn.classList.remove('speaking'); return; }
-  const seg=segments[idx++];
-  const url=buildBaiduTtsUrl(seg, accent);
-  audioEl.playbackRate=rate;
-  audioEl.onended=playNext;
-  audioEl.onerror=fallbackLocal;
-  audioEl.src=url;
-  const p=audioEl.play();
-  if(p&&p.catch) p.catch(fallbackLocal);
+  playSeg(segments[idx++], false);
  }
  playNext();
 }
-/* 有道真人词典音：美式 type=2 / 英式 type=1，失败自动转百度对应口音再转本机 */
+/* 有道真人词典音：美式 type=2 / 英式 type=1，失败/6 秒未开播自动转百度对应口音再转本机 */
 function speakYoudao(text, accent, btn){
- const t=String(text||'').trim(); const token=cloudToken;
+ const t=String(text||'').trim(); const token=cloudToken; const rate=Number(S.voiceRate)||1;
  if(!isShortPhraseForYoudao(t)){ speakBaiduSegments(splitForTts(t),accent,btn,t); return; }
- const fb=function(){ if(token===cloudToken) speakBaiduSegments(splitForTts(t),accent,btn,t); };
- audioEl.playbackRate=Number(S.voiceRate)||1;
- audioEl.onended=()=>{ if(btn)btn.classList.remove('speaking'); };
+ let started=false, settled=false;
+ const fb=function(){
+  if(settled||token!==cloudToken) return; settled=true;
+  speakBaiduSegments(splitForTts(t),accent,btn,t);
+ };
+ audioEl.onloadedmetadata=function(){ applyAudioRate(rate); };
+ audioEl.onplaying=function(){ started=true; applyAudioRate(rate); };
+ audioEl.onended=()=>{ if(settled) return; settled=true; if(btn)btn.classList.remove('speaking'); };
  audioEl.onerror=fb;
  audioEl.src=buildYoudaoTtsUrl(t, accent);
+ applyAudioRate(rate);
  const p=audioEl.play();
  if(p&&p.catch) p.catch(fb);
+ setTimeout(function(){ if(!started&&!settled&&token===cloudToken) fb(); }, 6000);
 }
 /* 构造一条本地朗读 utterance（含发音人选择）；重试时需要新建，已用过的 utterance 不能重复 speak */
 function makeUtterance(text, info, btn){
@@ -15019,7 +15059,7 @@ function makeUtterance(text, info, btn){
  return u;
 }
 /* 本地系统播放（离线可用）：Android WebView 走原生 AndroidNative.speakTts，桌面走 speechSynthesis */
-function speakLocal(text, btn, accentOverride){
+function speakLocal(text, btn, accentOverride, fromCloud){
  const info=parseVoiceId();
  const accent=(accentOverride==='gb'||accentOverride==='us')?accentOverride:info.accent;
  const rate=Number(S.voiceRate)||1;
@@ -15036,7 +15076,7 @@ function speakLocal(text, btn, accentOverride){
  }
  if(typeof speechSynthesis==='undefined'||!speechSynthesis){
   if(btn) btn.classList.remove('speaking');
-  toast('离线语音未就绪，请检查网络连接使用云端发音');
+  toast(fromCloud?'云端真人发音暂时没连上，请检查网络后再点一次 🔊':'本机系统语音不可用，已建议切回「云端真人发音」', 3200);
   return;
  }
  const token=cloudToken;
@@ -15069,7 +15109,11 @@ function speak(text, btn){
  lastSpeakKey=key; lastSpeakAt=now;
  stopSpeak();
  if(btn)btn.classList.add('speaking');
- if(info.engine==='native'){ speakLocal(clean,btn,info.accent); return; }
+ if(info.engine==='native'){
+  const localOk=hasNativeBridgeTts()||(typeof speechSynthesis!=='undefined'&&!!speechSynthesis);
+  if(localOk){ speakLocal(clean,btn,info.accent); return; }
+  /* 本机无可用英文引擎：自动改走云端真人发音，不再报“离线不可用” */
+ }
  if(isShortPhraseForYoudao(clean)){ speakYoudao(clean,info.accent,btn); return; }
  speakBaiduSegments(splitForTts(clean),info.accent,btn,clean);
 }
@@ -18747,10 +18791,8 @@ function renderSettings(){
    if(!sel) return;
    const opt=(v,label)=>'<option value="'+v+'"'+(v===info.id?' selected':'')+'>'+label+'</option>';
    sel.innerHTML=
-    opt('pro:us','地道美式 · 云端自然音（推荐）')+
-    opt('pro:gb','地道英式 · 云端自然音（推荐）')+
-    opt('native:us','本机系统 · 美式发音（纯离线）')+
-    opt('native:gb','本机系统 · 英式发音（纯离线）');
+    opt('pro:us','地道美式 · 自然真人音（US · 推荐）')+
+    opt('pro:gb','地道英式 · 自然真人音（UK · 推荐）');
    sel.value=info.id;
  })();
  $('#sel-rate').value=S.voiceRate; $('#rate-val').textContent=Number(S.voiceRate).toFixed(2)+'×';
@@ -18827,9 +18869,7 @@ function playVoiceDemo(){
  speak("I'll schedule a quick water break before we check the afternoon project.");
 }
 function quickSetVoiceAccent(accent){
- const info=parseVoiceId();
- const eng=info.engine==='native'?'native':'pro';
- S.voiceId=eng+':'+(accent==='gb'?'gb':'us');
+ S.voiceId=(accent==='gb'?'pro:gb':'pro:us');
  save();
  document.querySelectorAll('#voice-accent-pills .voice-pill').forEach(btn=>{
   btn.classList.toggle('active', btn.dataset.accent===accent);
@@ -21127,8 +21167,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.3.4';
-const WEB_APP_BUILD=1340;
+const WEB_APP_VERSION='1.3.5';
+const WEB_APP_BUILD=1350;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{
