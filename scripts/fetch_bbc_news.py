@@ -247,9 +247,9 @@ def trim_paragraphs_for_ielts(paras: list[str]) -> tuple[list[str], int]:
     return kept, acc
 
 
-def parse_rss_items(xml_text: str, topic_label: str, topic_id: str, limit: int = 8) -> list[dict[str, str]]:
+def parse_rss_items(xml_text: str, topic_label: str, topic_id: str, limit: int = 10) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
-    items = []
+    items: list[dict[str, Any]] = []
     for item in root.findall(".//item"):
         title = clean_text(item.findtext("title") or "")
         link = (item.findtext("link") or "").strip()
@@ -269,13 +269,13 @@ def parse_rss_items(xml_text: str, topic_label: str, topic_id: str, limit: int =
                 "url": clean_url,
                 "summary": desc,
                 "pubDate": pub_date,
+                "pubTs": parse_pub_ts(pub_date),
                 "tag": topic_label,
                 "topic": topic_id,
             }
         )
-        if len(items) >= limit:
-            break
-    return items
+    items.sort(key=lambda x: int(x.get("pubTs") or 0), reverse=True)
+    return items[:limit]
 
 
 def format_pub_date(pub_raw: str, fallback_date: str) -> str:
@@ -295,6 +295,16 @@ def email_date_to_dt(pub_raw: str) -> datetime.datetime:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=datetime.timezone.utc)
     return dt.astimezone(datetime.timezone(datetime.timedelta(hours=8)))
+
+
+def parse_pub_ts(pub_raw: str) -> int:
+    if not pub_raw:
+        return 0
+    try:
+        dt = email_date_to_dt(pub_raw)
+        return int(dt.astimezone(datetime.timezone.utc).timestamp())
+    except Exception:
+        return 0
 
 
 def make_article_id(url: str) -> str:
@@ -319,13 +329,14 @@ def fetch_daily_feed(repo_root: str) -> dict[str, Any]:
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     now_cn = now_utc.astimezone(datetime.timezone(datetime.timedelta(hours=8)))
     today_cn = now_cn.strftime("%Y-%m-%d")
+    now_ts = int(now_utc.timestamp())
 
-    topic_buckets: list[list[dict[str, str]]] = []
+    topic_buckets: list[list[dict[str, Any]]] = []
     seen_urls: set[str] = set()
     for rss_url, topic_label, topic_id in FEEDS:
         try:
             xml_text = http_get(rss_url, timeout=18)
-            raw_items = parse_rss_items(xml_text, topic_label, topic_id, limit=7)
+            raw_items = parse_rss_items(xml_text, topic_label, topic_id, limit=10)
             deduped = []
             for it in raw_items:
                 if it["url"] not in seen_urls:
@@ -337,17 +348,29 @@ def fetch_daily_feed(repo_root: str) -> dict[str, Any]:
             print(f"[RSS_WARN] {topic_id}: {e}", flush=True)
             topic_buckets.append([])
 
-    # Round-robin across topics for balanced daily pool
-    candidates: list[dict[str, str]] = []
+    # Round-robin across topics for balanced daily pool, prioritizing fresh articles first
+    candidates: list[dict[str, Any]] = []
     max_len = max((len(b) for b in topic_buckets), default=0)
     for idx in range(max_len):
         for bucket in topic_buckets:
             if idx < len(bucket):
                 candidates.append(bucket[idx])
 
-    new_articles: list[dict[str, Any]] = []
+    fresh_cutoff = now_ts - 36 * 3600
+    fresh_candidates: list[dict[str, Any]] = []
+    older_candidates: list[dict[str, Any]] = []
     for cand in candidates:
-        if len(new_articles) >= 8:
+        pub_ts = int(cand.get("pubTs") or 0)
+        art_day = format_pub_date(str(cand.get("pubDate") or ""), today_cn)
+        if pub_ts >= fresh_cutoff or art_day == today_cn:
+            fresh_candidates.append(cand)
+        else:
+            older_candidates.append(cand)
+    ordered_candidates = fresh_candidates + older_candidates
+
+    new_articles: list[dict[str, Any]] = []
+    for cand in ordered_candidates:
+        if len(new_articles) >= 10:
             break
         try:
             page_html = http_get(cand["url"], timeout=20)
@@ -356,7 +379,7 @@ def fetch_daily_feed(repo_root: str) -> dict[str, Any]:
             if not kept:
                 print(f"[SKIP] {cand['url']} (paras={len(paras)}, wc={wc})", flush=True)
                 continue
-            art_date = format_pub_date(cand["pubDate"], today_cn)
+            art_date = format_pub_date(str(cand.get("pubDate") or ""), today_cn)
             art = {
                 "id": make_article_id(cand["url"]),
                 "title": cand["title"],
@@ -365,12 +388,13 @@ def fetch_daily_feed(repo_root: str) -> dict[str, Any]:
                 "source": "BBC News",
                 "url": cand["url"],
                 "date": art_date,
+                "pubTs": int(cand.get("pubTs") or 0),
                 "words": wc,
                 "summary": cand["summary"],
                 "text": kept,
             }
             new_articles.append(art)
-            print(f"[OK] {art['topic']} | {wc}w | {art['title']}", flush=True)
+            print(f"[OK] {art['topic']} | {art['date']} | {wc}w | {art['title']}", flush=True)
         except Exception as e:
             print(f"[ARTICLE_WARN] {cand['url']}: {e}", flush=True)
 
@@ -385,8 +409,9 @@ def fetch_daily_feed(repo_root: str) -> dict[str, Any]:
             continue
         seen_keys.add(k)
         merged.append(art)
-        if len(merged) >= 24:
-            break
+
+    merged.sort(key=lambda a: (str(a.get("date") or ""), int(a.get("pubTs") or 0)), reverse=True)
+    merged = merged[:24]
 
     if not merged:
         raise RuntimeError("No BBC News articles could be fetched or retained")
