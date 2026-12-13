@@ -16496,12 +16496,12 @@ function renderWizard(){
 /* ==================== 阅读模块（BBC 每日新闻精读 + DeepSeek 出题/表达提炼） ==================== */
 const NEWS_FEED_COMMIT_URL='https://api.github.com/repos/KingZhams/englishpod-library/commits/main';
 function buildNewsMirrorUrls(ref){
- const r=encodeURIComponent(ref||'main');
- return [
-  'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@'+r+'/web/news-feed.json',
-  'https://cdn.jsdelivr.net/gh/KingZhams/englishpod-library@'+r+'/web/news-feed.json',
-  'https://raw.githubusercontent.com/KingZhams/englishpod-library/'+r+'/web/news-feed.json'
- ];
+ const rawRef=String(ref||'main').trim()||'main';
+ const r=encodeURIComponent(rawRef);
+ const cdn='https://cdn.jsdelivr.net/gh/KingZhams/englishpod-library@'+r+'/web/news-feed.json';
+ const fastly='https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@'+r+'/web/news-feed.json';
+ const raw='https://raw.githubusercontent.com/KingZhams/englishpod-library/'+r+'/web/news-feed.json';
+ return rawRef==='main'?[cdn,fastly,raw]:[fastly,cdn,raw];
 }
 function getReadAiCache(){
  if(!S.readAiCache||typeof S.readAiCache!=='object') S.readAiCache={};
@@ -16639,9 +16639,14 @@ function pickNextFreshNews(pool, excludeId){
   if(S.readCurrent.url) excl.add(S.readCurrent.url);
  }
  if(excludeId) excl.add(excludeId);
- let pick=(pool||[]).find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&!excl.has(a.id)&&(!a.url||!excl.has(a.url)));
+ const sortedPool=(pool||[]).slice().sort((a,b)=>{
+  const da=String((a&&a.date)||''), db=String((b&&b.date)||'');
+  if(da!==db) return db.localeCompare(da);
+  return Number((b&&b.pubTs)||0)-Number((a&&a.pubTs)||0);
+ });
+ let pick=sortedPool.find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&!excl.has(a.id)&&(!a.url||!excl.has(a.url)));
  if(!pick){
-  pick=(pool||[]).find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&a.id!==excludeId);
+  pick=sortedPool.find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&a.id!==excludeId);
  }
  return pick||null;
 }
@@ -16730,6 +16735,13 @@ async function fetchJsonWithTimeout(url, timeoutMs){
   if(timer) clearTimeout(timer);
  }
 }
+function isNewerNewsFeed(cand, cur){
+ if(!cand||!Array.isArray(cand.articles)||!cand.articles.length) return false;
+ if(!cur) return true;
+ const cd=String(cand.date||''), od=String(cur.date||'');
+ if(cd!==od) return cd>od;
+ return String(cand.updatedAt||'')>String(cur.updatedAt||'');
+}
 let _newsFetching=false;
 async function fetchTodayOneNews(manual){
  migrateReadState();
@@ -16750,11 +16762,13 @@ async function fetchTodayOneNews(manual){
    if(cm&&cm.sha) ref=cm.sha;
   }catch(_){}
   const urls=buildNewsMirrorUrls(ref);
+  const todayStr=todayKey();
   let data=null;
   for(let i=0;i<urls.length;i++){
    try{
     const d=await fetchJsonWithTimeout(urls[i], 10000);
-    if(d&&Array.isArray(d.articles)&&d.articles.length){ data=d; break; }
+    if(isNewerNewsFeed(d, data)) data=d;
+    if(data && (ref!=='main' || String(data.date||'')>=todayStr)) break;
    }catch(_){}
   }
   const pool=(data&&Array.isArray(data.articles))
@@ -21760,8 +21774,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.4.1';
-const WEB_APP_BUILD=1410;
+const WEB_APP_VERSION='1.4.2';
+const WEB_APP_BUILD=1420;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{
