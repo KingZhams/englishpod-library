@@ -1,4 +1,4 @@
-name: Fetch Daily BBC News
+name: Fetch Daily IELTS Academic Reading
 
 on:
   schedule:
@@ -26,10 +26,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch BBC News feed
+      - name: Fetch academic IELTS reading feed
         run: |
-          python3 scripts/fetch_bbc_news.py
-          python3 -c "import json; d=json.load(open('web/news-feed.json', encoding='utf-8')); assert int(d.get('count',0)) >= 1; print('Validated feed count:', d['count'])"
+          python3 scripts/fetch_academic_reading.py
+          python3 -c "import json; d=json.load(open('web/news-feed.json', encoding='utf-8')); arts=d.get('articles',[]); assert int(d.get('count',0)) >= 6; assert all(a.get('source') != 'BBC News' and int(a.get('words',0)) >= 450 for a in arts); print('Validated academic feed count:', d['count'])"
 
       - name: Commit and push updated news feed
         run: |
