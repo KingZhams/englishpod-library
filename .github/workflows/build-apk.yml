@@ -65,23 +65,23 @@ jobs:
           SIZE=$(wc -c < "$APK_SRC")
           echo "Built APK size: $SIZE bytes"
           test "$SIZE" -gt 512000
-          cp "$APK_SRC" WuhouShuzhuo-IELTS.apk
+          cp "$APK_SRC" FolioDesk-IELTS.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WuhouShuzhuo-IELTS-APK
-          path: WuhouShuzhuo-IELTS.apk
+          name: FolioDesk-IELTS-APK
+          path: FolioDesk-IELTS.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.1
-          name: "午后书桌 · IELTS Android v1.3.1（免重装永久热更新 + 原生直连 Gemini）"
+          tag_name: v1.6.0
+          name: "Folio Desk · IELTS Android v1.6.0（全新品牌与图标 + 书页轻翻开屏 + 雅思学术外刊工作台）"
           body: |
-            独立 Android 原生安装包 v1.3.1（真正最后一次重装，以后全部点一下秒更新）：
-            - 修复 jsDelivr 对 .html 跳转问题，热更新切换为 web/app.bundle.txt + SHA-256 严格校验，国内免代理也可直连秒更新
-            - 新增 Android 原生无 CORS HTTP 通道，彻底绕过 WebView 跨域拦截，自动适配并轮询 Vertex AI Express (AQ.) 与 Google AI Studio 官方端点
-            - 完整保留学习记录、打卡热力、收藏夹、GitHub 同步 Token 与 Gemini Key，支持防白屏自动回滚与美英双口音地道朗读
-          files: WuhouShuzhuo-IELTS.apk
+            独立 Android 原生安装包 Folio Desk v1.6.0（免重装应用内 OTA 热更新 + 原生无跨域直连）：
+            - 全新品牌焕新：应用更名为 Folio Desk，换用极简书页层叠图标与 1.1s 书页轻翻开屏动画
+            - 每日精读升级为雅思学术外刊（6 大高频学术题材 650–900 词长文、A/B/C 段落号、3541 真经词高亮、5 题真题型测试与 3 句长难句精拆）
+            - 完整支持 GitHub Gist 跨设备学习进度备份恢复与 DeepSeek 直连答疑
+          files: FolioDesk-IELTS.apk
           make_latest: true

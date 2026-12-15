@@ -1,10 +1,10 @@
 {
-  "version": "1.5.0",
-  "build": 1500,
+  "version": "1.6.0",
+  "build": 1600,
   "file": "web/app.bundle.txt",
-  "sha256": "8ee73f3e536edd6c53fcd5f28a798f4b1d016bc22872976c743ec0920cc67ccb",
-  "blobSha": "ce02409f9f5d875fd34142bd25921581b0fffcb8",
-  "size": 1841549,
-  "notes": "v1.5.0：每日精读全面升级为雅思学术外刊（650–900词，6大雅思题材切换），新增A/B/C段落标号、真经核心词可开关高亮、5题真题型测试、3句长难句精拆与同义替换收藏",
-  "updatedAt": "2026-12-15T05:47:28Z"
+  "sha256": "b6bce4f141910ec9042108a9bc9560a049c188233c06a9a442a744dfa030280b",
+  "blobSha": "f2ed34dab53bef45ddc0156d708027b397ed5512",
+  "size": 1930672,
+  "notes": "v1.6.0：全面焕新为 Folio Desk（全新图标与 1.1s 书页轻翻开屏动画 + 雅思学术外刊工作台）",
+  "updatedAt": "2026-12-15T06:12:40Z"
 }

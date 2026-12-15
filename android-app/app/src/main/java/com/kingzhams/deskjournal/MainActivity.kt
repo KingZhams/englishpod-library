@@ -60,9 +60,9 @@ class MainActivity : AppCompatActivity() {
     private val otaBusy = AtomicBoolean(false)
 
     companion object {
-        const val APK_VERSION = "1.3.1"
-        const val BUILTIN_WEB_VERSION = "1.3.1"
-        const val BUILTIN_WEB_BUILD = 1310
+        const val APK_VERSION = "1.6.0"
+        const val BUILTIN_WEB_VERSION = "1.6.0"
+        const val BUILTIN_WEB_BUILD = 1600
         const val PREFS_NAME = "wuhou_ota_prefs"
         const val REPO_SLUG = "KingZhams/englishpod-library"
     }
@@ -413,7 +413,7 @@ class MainActivity : AppCompatActivity() {
                     connectTimeout = connectMs
                     readTimeout = readMs
                     instanceFollowRedirects = true
-                    setRequestProperty("User-Agent", "WuhouDeskJournal/$APK_VERSION")
+                    setRequestProperty("User-Agent", "FolioDesk/$APK_VERSION")
                     if (u.startsWith("https://api.github.com/repos/")) {
                         setRequestProperty("Accept", "application/vnd.github.raw")
                     }
@@ -528,7 +528,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 val headCheck = String(htmlBytes, 0, minOf(4096, htmlBytes.size), Charsets.UTF_8)
                 val fullText = String(htmlBytes, Charsets.UTF_8)
-                if (!headCheck.contains("<!DOCTYPE html>", ignoreCase = true) || !fullText.contains("午后书桌")) {
+                if (!headCheck.contains("<!DOCTYPE html>", ignoreCase = true) || (!fullText.contains("Folio Desk") && !fullText.contains("午后书桌"))) {
                     throw IllegalStateException("更新包内容校验失败")
                 }
                 val actualSha = sha256Hex(htmlBytes)
@@ -637,7 +637,7 @@ class MainActivity : AppCompatActivity() {
                         connectTimeout = 15000
                         readTimeout = safeReadTimeout
                         instanceFollowRedirects = true
-                        setRequestProperty("User-Agent", "WuhouDeskJournal/$APK_VERSION")
+                        setRequestProperty("User-Agent", "FolioDesk/$APK_VERSION")
                     }
                     var hasContentType = false
                     if (headersJson.isNotBlank()) {
