@@ -525,7 +525,10 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .speak-scan-en{font-family:var(--font-en);font-weight:700;color:var(--p2);font-size:13px}
 .speak-scan-ex{font-family:var(--font-en);color:var(--text-2);font-size:11.5px;margin-top:3px;word-break:break-word}
 .read-head-ops{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.read-topic-sel{height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-card);color:var(--text);font-size:12.5px;font-weight:600;width:auto;min-width:144px;cursor:pointer;outline:none;transition:.16s}
+.read-topic-sel:hover,.read-topic-sel:focus{border-color:var(--p1);color:var(--p2)}
 .read-para-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.read-para-badge{flex:none;width:24px;height:24px;margin-top:4px;border-radius:7px;background:var(--p-soft);color:var(--p2);font-family:var(--font-en);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}
 .read-para-row p{flex:1;margin:0}
 .read-para-spk{flex:none;width:28px;height:28px;margin-top:4px;border-radius:50%;border:1px solid var(--line);background:var(--paper-left);color:var(--p2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.16s}
 .read-para-spk:hover,.read-para-spk.speaking{background:var(--p1);color:var(--btn-ink);border-color:var(--p1)}
@@ -539,6 +542,12 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .read-expr-ex{font-family:var(--font-en);font-size:12.5px;color:var(--text-2);margin-top:6px;line-height:1.55}
 .read-expr-excn{font-size:12px;color:var(--text-3);margin-top:2px;line-height:1.5}
 .read-expr-ops{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.read-syn-wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.read-syn-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--p-soft);color:var(--p2);font-family:var(--font-en);font-size:11.5px;font-weight:600}
+.read-sent-card{background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:7px}
+.read-sent-orig{font-family:var(--font-en);font-size:13.5px;line-height:1.65;color:var(--text);font-weight:600}
+.read-sent-row{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.6;color:var(--text-2)}
+.read-sent-label{flex:none;display:inline-block;padding:1px 7px;border-radius:6px;background:var(--fill);color:var(--p2);font-size:11px;font-weight:700}
 .quiz-type-badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;background:var(--p-soft);color:var(--p2);margin-right:6px;font-weight:600}
 .iac-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 13px 4px;background:var(--paper);flex:none}
 .iac-qbtn{border:1px solid var(--line);background:var(--fill);color:var(--p2);border-radius:999px;padding:4px 11px;font-size:11.5px;cursor:pointer;transition:all .15s}
@@ -655,6 +664,7 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .passage .w{border-radius:4px;cursor:pointer;transition:background .15s}
 .passage .w:hover{background:var(--p-soft)}
 .passage .w.gloss{border-bottom:1.5px dashed var(--p1)}
+.passage .w.zj-hl{border-bottom:1.5px dotted color-mix(in srgb,var(--p1) 70%,transparent);background:color-mix(in srgb,var(--p-soft) 55%,transparent);padding:0 1px}
 .inline-bar{position:fixed;z-index:190;display:none;gap:6px;background:var(--paper-card);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 8px 24px rgba(54,66,63,.14)}
 .inline-bar.show{display:flex}
 .ib-btn{border:none;background:var(--p1);color:var(--btn-ink);font-size:13px;padding:6px 14px;border-radius:7px;cursor:pointer}
@@ -681,7 +691,8 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 .quiz-opt:hover{border-color:var(--p1)}
 .quiz-opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .quiz-opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.quiz-explain{font-size:12px;color:var(--text-2);margin-top:4px;display:none}.quiz-explain.show{display:block}
+.quiz-explain{font-size:12.5px;color:var(--text-2);margin-top:6px;line-height:1.65;display:none}.quiz-explain.show{display:block}
+.quiz-para-box{margin:5px 0;padding:6px 10px;border-radius:8px;background:var(--p-soft2);border-left:3px solid var(--p1);font-family:var(--font-en);font-size:12px;color:var(--p2)}
 
 /* ============ 词汇卡片盒（真 3D 翻卡） ============ */
 .word-wrap{max-width:740px;margin:0 auto}
@@ -1242,7 +1253,7 @@ input[type=checkbox]{accent-color:var(--p1)}
             <div class="teaser-cn" id="dash-sentence-cn"></div>
             <div class="quick-links">
               <button class="quick-pill" onclick="goModule('speak')">开始口语 10 句 →</button>
-              <button class="quick-pill" onclick="goModule('read')">BBC 每日精读 →</button>
+              <button class="quick-pill" onclick="goModule('read')">雅思外刊精读 →</button>
               <button class="quick-pill" onclick="goModule('listen')">精听训练 →</button>
             </div>
           </div>
@@ -1351,9 +1362,18 @@ input[type=checkbox]{accent-color:var(--p1)}
         <!-- 阅读 -->
         <div class="home-sec" id="sec-read" style="display:none">
           <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-            <div><h1>每日精读 · BBC 新闻</h1><p>每天只展示 1 篇难度适中的 BBC 外刊；前一天未学则保持不动，手动点「抓取今日」才换新篇，已学文章自动存档入库。</p></div>
+            <div><h1>每日精读 · 雅思学术外刊</h1><p>每日 1 篇 650–900 词学者深度长文（The Conversation / Aeon / Quanta / Nature 等）；未学不动，手动抓取换新篇。</p></div>
             <div class="read-head-ops">
-              <button type="button" class="btn primary sm" id="btn-fetch-news" onclick="fetchTodayOneNews(true)">抓取今日 BBC 新闻</button>
+              <select class="read-topic-sel" id="read-topic-filter" aria-label="选择学术话题" onchange="onReadTopicChange(this.value)">
+                <option value="all">全部话题（自动轮换）</option>
+                <option value="biology">生物与生态</option>
+                <option value="psychology">心理与认知</option>
+                <option value="tech">科技与工程</option>
+                <option value="environment">环境与气候</option>
+                <option value="history">历史与社会</option>
+                <option value="health">医疗与健康</option>
+              </select>
+              <button type="button" class="btn primary sm" id="btn-fetch-news" onclick="fetchTodayOneNews(true)">抓取今日学术外刊</button>
               <button type="button" class="btn ghost sm" id="btn-read-archive" onclick="openReadArchiveViewer()">已学存档（<span id="read-archive-n">0</span>）</button>
               <button type="button" class="btn ghost sm" onclick="openWizard('read')">＋ 粘贴文章</button>
             </div>
@@ -1365,7 +1385,7 @@ input[type=checkbox]{accent-color:var(--p1)}
                 <h3>本篇信息</h3>
                 <div id="read-info"></div>
                 <div class="divider"></div>
-                <div class="small muted" style="line-height:1.75">· 点每段右侧 🔊 朗读；点单词查音标释义，划词问 AI；<br>· 文末支持 DeepSeek 一键出题与提炼收藏。</div>
+                <div class="small muted" style="line-height:1.75">· 自动标 A/B/C 段落号并高亮真经核心词（可开关）；<br>· 点每段右侧 🔊 朗读；点词查音标，划词问 AI；<br>· 文末支持 5 题真题型测试、长难句精拆与同义替换收藏。</div>
                 <div class="divider"></div>
                 <button class="btn primary" style="width:100%" id="btn-read-done">读完，打卡并存档入库</button>
               </div>
@@ -14485,14 +14505,14 @@ const SHOWS=[
 }
 ];
 
-/* 内置文章已按用户要求移除，改为每日单篇 BBC 新闻 + 已学存档 + 自定义导入 */
+/* 内置文章已移除，改为每日单篇雅思学术外刊 + 已学存档 + 自定义导入 */
 const PASSAGES = [];
 
 /* 每日学习任务 */
 const TASK_META = [
  {id:'listen', t:'听力精听 15 分钟', d:'播客或 TED 任选其一', go:'listen'},
  {id:'speak',  t:'完成今日 10 条口语表达', d:'听读 + 跟读打分', go:'speak'},
- {id:'read',   t:'读完今日 BBC 新闻并完成小题', d:'外刊精读一篇', go:'read'},
+ {id:'read',   t:'完成今日雅思学术外刊精读与小题', d:'学术外刊一篇', go:'read'},
  {id:'chat',   t:'与 DeepSeek 对话练习', d:'口语对话 / AI 答疑', go:'speak'},
  {id:'daily',  t:'跟读每日一句', d:'听读 + 口头复述', go:'daily'}
 ];
@@ -14517,7 +14537,7 @@ const DEFAULT_STATE = {
  wordPlan:{n:10,r:60}, wordCursor:0, wordProg:{}, wordDaily:null,
  wordBooks:[], wordBookId:ZHENJING_ID, wordCursors:{},
  nickname:'', customPassages:[], customShows:[], showAdditions:{}, readSelId:null,
- readCurrent:null, readArchive:[], readPool:[], readSeenIds:[],
+ readCurrent:null, readArchive:[], readPool:[], readSeenIds:[], readTopic:'all', readZjHighlight:true,
  newsFeed:[], newsUpdatedAt:'', newsDate:'', readAiCache:{}, favExprSorted:false,
  splash:{on:true,img:'',mode:'cover',dur:1.5},
  dailyPtr:0, dailyPtrDone:'',
@@ -16493,7 +16513,7 @@ function renderWizard(){
  if(u) u.addEventListener('keydown',e=>{ if(e.key==='Enter') wizProcessUrl(); });
 }
 
-/* ==================== 阅读模块（BBC 每日新闻精读 + DeepSeek 出题/表达提炼） ==================== */
+/* ==================== 阅读模块（雅思学术外刊精读 + 真题/长难句/同义替换） ==================== */
 const NEWS_FEED_COMMIT_URL='https://api.github.com/repos/KingZhams/englishpod-library/commits/main';
 function buildNewsMirrorUrls(ref){
  const rawRef=String(ref||'main').trim()||'main';
@@ -16518,10 +16538,21 @@ function getReadQuiz(p){
  if(c&&Array.isArray(c.quiz)&&c.quiz.length) return c.quiz;
  return Array.isArray(p.quiz)?p.quiz:[];
 }
+function getReadSentences(p){
+ if(!p) return [];
+ const c=getReadAiCache()[p.id];
+ return (c&&Array.isArray(c.sentences))?c.sentences:[];
+}
 function getReadExprs(p){
  if(!p) return [];
  const c=getReadAiCache()[p.id];
  return (c&&Array.isArray(c.exprs))?c.exprs:[];
+}
+function isLegacyBbcArticle(a){
+ if(!a||typeof a!=='object') return false;
+ const src=String(a.source||'').trim().toLowerCase();
+ const id=String(a.id||'').trim().toLowerCase();
+ return src==='bbc news'||id.indexOf('bbc-')===0;
 }
 let _zjDictMap=null;
 function zhenjingDictMap(){
@@ -16548,28 +16579,83 @@ function lookupZhenjingWord(word){
  if(m&&dict.has(m[1]+m[2])) return dict.get(m[1]+m[2]);
  return null;
 }
+const ZJ_COMMON_STOPWORDS=new Set([
+ 'about','above','across','after','again','against','almost','alone','along','already','always','among','another','answer',
+ 'around','asked','asking','began','begin','being','below','between','beyond','black','board','books','bring','brought',
+ 'build','built','called','cannot','carry','cause','change','check','child','clean','clear','close','comes','coming',
+ 'could','count','country','course','cover','cross','daily','doing','doors','dream','drink','drive','early','earth',
+ 'eight','either','enough','enter','every','example','family','father','fields','fifth','first','floor','follow',
+ 'found','fourth','frame','friend','front','fully','funny','given','gives','going','great','green','group','happy',
+ 'heard','heart','heavy','hello','helps','house','human','hundred','ideas','inside','instead','island','known','knows',
+ 'large','later','laugh','learn','least','leave','letter','light','liked','lines','little','lived','lives','local',
+ 'looks','lower','making','maybe','means','might','miles','money','month','months','morning','mother','mouth','moved',
+ 'music','names','nearly','never','night','north','nothing','number','often','order','other','others','outside','paper',
+ 'parts','party','passed','people','person','phone','photo','piece','place','plain','plans','plant','plants','played',
+ 'point','points','power','pretty','price','quick','quiet','quite','rather','reach','ready','really','right','river',
+ 'rooms','round','rules','school','second','seems','sense','seven','shall','share','short','shown','shows','sides',
+ 'since','sixty','sleep','small','smile','sound','south','space','speak','spend','spent','stand','start','state','stays',
+ 'still','stood','story','study','stuff','sweet','table','taken','takes','taking','teach','teeth','tells','thank','their',
+ 'there','these','thing','things','think','third','those','three','through','times','today','together','total','touch',
+ 'towns','train','trees','tried','tries','truck','truly','under','until','using','usually','visit','voice','wants','water',
+ 'weeks','where','which','while','white','whole','whose','woman','women','words','works','world','would','write','wrong',
+ 'wrote','years','young'
+]);
+function isZjHighlightWord(rawWord){
+ const w=lemma(rawWord);
+ if(!w||w.length<5||ZJ_COMMON_STOPWORDS.has(w)) return false;
+ return !!lookupZhenjingWord(w);
+}
+function paraLetter(idx){
+ let n=Number(idx)||0;
+ let out='';
+ do{
+  out=String.fromCharCode(65+(n%26))+out;
+  n=Math.floor(n/26)-1;
+ }while(n>=0);
+ return out;
+}
+function toggleReadZjHighlight(){
+ S.readZjHighlight=(S.readZjHighlight===false);
+ save();
+ renderRead();
+}
+function onReadTopicChange(val){
+ S.readTopic=val||'all';
+ save();
+}
 let viewingArchiveId=null;
 function migrateReadState(){
  if(!Array.isArray(S.readArchive)) S.readArchive=[];
  if(!Array.isArray(S.readPool)) S.readPool=[];
  if(!Array.isArray(S.readSeenIds)) S.readSeenIds=[];
  if(!Array.isArray(S.customPassages)) S.customPassages=[];
+ if(typeof S.readZjHighlight!=='boolean') S.readZjHighlight=true;
+ if(!S.readTopic) S.readTopic='all';
+ let changed=false;
  /* 丢弃已删除的旧内置文章占位 */
  if(S.readCurrent && (S.readCurrent.builtin || !S.readCurrent.title || !Array.isArray(S.readCurrent.text) || !S.readCurrent.text.length)){
-  S.readCurrent=null;
+  S.readCurrent=null; changed=true;
  }
- /* 兼容 v1.4.0 旧 newsFeed：迁入候选池并在尚未有当前篇时选第 1 篇 */
+ /* 升级为学术外刊后：已学存档保留；未学完的旧 BBC 当前篇和候选池自动清理并换学术外刊 */
+ if(S.readCurrent && !S.readCurrent.learned && isLegacyBbcArticle(S.readCurrent)){
+  S.readCurrent=null; changed=true;
+ }
+ const cleanPool=S.readPool.filter(a=>a&&!isLegacyBbcArticle(a)&&a.title&&Array.isArray(a.text)&&a.text.length);
+ if(cleanPool.length!==S.readPool.length){
+  S.readPool=cleanPool; changed=true;
+ }
+ /* 兼容 v1.4.0 旧 newsFeed：过滤旧 BBC 后迁入候选池 */
  if(Array.isArray(S.newsFeed)&&S.newsFeed.length){
   const seenKey=new Set(S.readPool.map(x=>x&&(x.url||x.id)).filter(Boolean));
   S.newsFeed.forEach(a=>{
-   if(!a||!a.title||!Array.isArray(a.text)||!a.text.length) return;
+   if(!a||isLegacyBbcArticle(a)||!a.title||!Array.isArray(a.text)||!a.text.length) return;
    const k=a.url||a.id;
    if(k&&!seenKey.has(k)){
     seenKey.add(k);
-    S.readPool.push(Object.assign({isNews:true,builtin:false,tag:a.tag||'BBC News',source:a.source||'BBC News'},a));
+    S.readPool.push(Object.assign({isNews:true,builtin:false,tag:a.tag||'学术外刊',source:a.source||'IELTS Academic'},a));
    }
   });
-  if(!S.readCurrent){
+  if(!S.readCurrent && S.readPool.length){
    const matched=(S.readSelId?S.readPool.find(x=>x.id===S.readSelId):null)||S.readPool[0];
    if(matched){
     S.readCurrent=Object.assign({fetchedDay:S.newsDate||todayKey(), learned:false}, matched);
@@ -16578,8 +16664,9 @@ function migrateReadState(){
    }
   }
   S.newsFeed=[];
-  save();
+  changed=true;
  }
+ if(changed) save();
 }
 function ALL_PASSAGES(){
  migrateReadState();
@@ -16630,25 +16717,37 @@ function archiveReadArticle(art){
  if(k&&!S.readSeenIds.includes(k)) S.readSeenIds.push(k);
  if(copy.id&&!S.readSeenIds.includes(copy.id)) S.readSeenIds.push(copy.id);
 }
-function pickNextFreshNews(pool, excludeId){
+function pickNextFreshNews(pool, excludeId, topic){
  migrateReadState();
  const excl=new Set(S.readSeenIds||[]);
  S.readArchive.forEach(x=>{ if(x&&x.id) excl.add(x.id); if(x&&x.url) excl.add(x.url); });
+ const curTopic=S.readCurrent?(S.readCurrent.topic||''):'';
  if(S.readCurrent){
   if(S.readCurrent.id) excl.add(S.readCurrent.id);
   if(S.readCurrent.url) excl.add(S.readCurrent.url);
  }
  if(excludeId) excl.add(excludeId);
- const sortedPool=(pool||[]).slice().sort((a,b)=>{
+ const sortedPool=(pool||[]).filter(a=>a&&!isLegacyBbcArticle(a)&&a.title&&Array.isArray(a.text)&&a.text.length).slice().sort((a,b)=>{
   const da=String((a&&a.date)||''), db=String((b&&b.date)||'');
   if(da!==db) return db.localeCompare(da);
   return Number((b&&b.pubTs)||0)-Number((a&&a.pubTs)||0);
  });
- let pick=sortedPool.find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&!excl.has(a.id)&&(!a.url||!excl.has(a.url)));
- if(!pick){
-  pick=sortedPool.find(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length&&a.id!==excludeId);
+ const isFresh=a=>!excl.has(a.id)&&(!a.url||!excl.has(a.url));
+ const isNotCur=a=>a.id!==excludeId;
+ const wantTopic=topic&&topic!=='all'?topic:'';
+ if(wantTopic){
+  const tPool=sortedPool.filter(a=>a.topic===wantTopic);
+  let pick=tPool.find(isFresh)||tPool.find(isNotCur);
+  if(pick) return {article:pick, fallback:false};
+  let fb=sortedPool.find(isFresh)||sortedPool.find(isNotCur)||null;
+  return {article:fb, fallback:!!fb};
  }
- return pick||null;
+ let pick=null;
+ if(curTopic) pick=sortedPool.find(a=>isFresh(a)&&a.topic!==curTopic);
+ if(!pick) pick=sortedPool.find(isFresh);
+ if(!pick && curTopic) pick=sortedPool.find(a=>isNotCur(a)&&a.topic!==curTopic);
+ if(!pick) pick=sortedPool.find(isNotCur);
+ return {article:pick||null, fallback:false};
 }
 function openArchivedArticle(id){
  viewingArchiveId=id;
@@ -16685,17 +16784,24 @@ function renderReadArchiveList(){
  box.innerHTML=rows.map(p=>{
   const wc=(p.text||[]).join(' ').split(/\s+/).filter(x=>/[a-zA-Z]/.test(x)).length;
   const qn=getReadQuiz(p).length;
+  const sn=getReadSentences(p).length;
   const en=getReadExprs(p).length;
   const isCustom=!p.isNews;
+  const srcLabel=p.source||(p.isNews?'学术外刊':'自定义');
+  const cacheParts=[];
+  if(qn) cacheParts.push(qn+' 道题');
+  if(sn) cacheParts.push(sn+' 句长难句');
+  if(en) cacheParts.push(en+' 条表达');
   return '<div class="card daily-lib-item" style="margin:0">'+
    '<div class="daily-lib-top"><div class="daily-lib-tags">'+
-    '<span class="tag '+(p.isNews?'blue':'amber')+'">'+(p.isNews?'BBC News':'自定义')+'</span>'+
+    '<span class="tag '+(p.isNews?'blue':'amber')+'">'+esc(srcLabel)+'</span>'+
     '<span class="tag">'+esc(p.tag||'外刊')+'</span>'+
+    (p.band?'<span class="tag gray">Band '+esc(p.band)+'</span>':'')+
     '<span class="tag gray">'+wc+' 词</span>'+
     (p.learnedAt?'<span class="tag green">已学 '+esc(p.learnedAt)+'</span>':'')+
    '</div></div>'+
    '<div class="daily-lib-en en" style="font-size:15px">'+esc(p.title)+'</div>'+
-   ((qn||en)?'<div class="small muted">已缓存：'+(qn?(qn+' 道题'):'')+((qn&&en)?' · ':'')+(en?(en+' 条表达'):'')+'</div>':'')+
+   (cacheParts.length?'<div class="small muted">已缓存：'+cacheParts.join(' · ')+'</div>':'')+
    '<div class="daily-lib-ops">'+
     '<button type="button" class="btn sm primary" onclick="openArchivedArticle(\''+esc(p.id)+'\')">重温此篇</button>'+
     (isCustom?'<button type="button" class="btn sm ghost" onclick="delCustomPassage(\''+esc(p.id)+'\')">删除</button>':'')+
@@ -16703,7 +16809,7 @@ function renderReadArchiveList(){
  }).join('');
 }
 function delCustomPassage(id){
- modal('<h3>删除这篇自定义素材？</h3><p class="muted small" style="margin:10px 0;line-height:1.8">仅删除你在本机添加的素材，BBC 新闻存档不受影响，删除后无法恢复。</p>'+
+ modal('<h3>删除这篇自定义素材？</h3><p class="muted small" style="margin:10px 0;line-height:1.8">仅删除你在本机添加的素材，外刊已学存档不受影响，删除后无法恢复。</p>'+
  '<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button>'+
  '<button class="btn danger" onclick="doDelPassage(\''+id+'\')">确认删除</button></div>');
 }
@@ -16749,8 +16855,8 @@ async function fetchTodayOneNews(manual){
  if(_newsFetching) return;
  _newsFetching=true;
  const btn=document.getElementById('btn-fetch-news');
- const oldTxt=btn?btn.textContent:'抓取今日 BBC 新闻';
- if(btn){ btn.disabled=true; btn.textContent='正在抓取 BBC 新闻…'; }
+ const oldTxt=btn?btn.textContent:'抓取今日学术外刊';
+ if(btn){ btn.disabled=true; btn.textContent='正在抓取学术外刊…'; }
  try{
   const wasLearned=!!(S.readCurrent&&S.readCurrent.learned);
   const prevId=S.readCurrent?S.readCurrent.id:'';
@@ -16772,26 +16878,27 @@ async function fetchTodayOneNews(manual){
    }catch(_){}
   }
   const pool=(data&&Array.isArray(data.articles))
-   ? data.articles.filter(a=>a&&a.title&&Array.isArray(a.text)&&a.text.length).map((a,i)=>Object.assign({
-      id:a.id||('bbc-'+i),
+   ? data.articles.filter(a=>a&&!isLegacyBbcArticle(a)&&a.title&&Array.isArray(a.text)&&a.text.length).map((a,i)=>Object.assign({
+      id:a.id||('acad-'+i),
       isNews:true,
       builtin:false,
-      tag:a.tag||'BBC News',
-      source:a.source||'BBC News'
+      tag:a.tag||'学术外刊',
+      source:a.source||'IELTS Academic'
      }, a))
    : (S.readPool||[]);
 
   if(!pool.length){
-   if(manual) toast('暂无云端 BBC 新闻或网络不稳定，请稍后重试', 3200);
+   if(manual) toast('暂无云端学术外刊或网络不稳定，请稍后重试', 3200);
    return;
   }
   S.readPool=pool;
   S.newsDate=(data&&data.date)||todayKey();
   S.newsUpdatedAt=typeof fmtSyncTime==='function'?fmtSyncTime(new Date()):todayKey();
 
-  const picked=pickNextFreshNews(pool, prevId);
+  const pickedRes=pickNextFreshNews(pool, prevId, S.readTopic||'all');
+  const picked=pickedRes&&pickedRes.article;
   if(!picked){
-   if(manual) toast('云端新闻库暂时只有当前这一篇，明日再来抓取', 3200);
+   if(manual) toast('云端学术外刊池暂时没有更多未读篇，明日再来抓取', 3200);
    return;
   }
   const nextArt=JSON.parse(JSON.stringify(picked));
@@ -16809,13 +16916,17 @@ async function fetchTodayOneNews(manual){
    renderRead();
    const card=document.getElementById('read-passage-card'); if(card) card.scrollTop=0;
   }
-  if(manual) toast(wasLearned?'上一篇已存档入库，已更新今日 BBC 新闻（1 篇）✓':'已更新今日 BBC 新闻（1 篇）✓', 3000);
+  if(manual){
+   const desc=(nextArt.source||'学术外刊')+' · '+(nextArt.tag||'雅思')+(nextArt.words?('（'+nextArt.words+' 词）'):'');
+   if(pickedRes.fallback) toast('所选话题暂无更多未读，已切至：'+desc+' ✓', 3400);
+   else toast((wasLearned?'上篇已存档，':'')+'已更新今日学术外刊：'+desc+' ✓', 3200);
+  }
  }catch(e){
-  if(manual) toast('抓取 BBC 新闻失败：'+(e&&e.message||'网络异常'), 3200);
+  if(manual) toast('抓取学术外刊失败：'+(e&&e.message||'网络异常'), 3200);
  }finally{
   _newsFetching=false;
   const b2=document.getElementById('btn-fetch-news');
-  if(b2){ b2.disabled=false; b2.textContent=oldTxt||'抓取今日 BBC 新闻'; }
+  if(b2){ b2.disabled=false; b2.textContent=oldTxt||'抓取今日学术外刊'; }
  }
 }
 const fetchLatestNews=fetchTodayOneNews;
@@ -16837,6 +16948,10 @@ function ensureAiKeyOrGuide(){
  },120);
  return false;
 }
+function formatNumberedPassage(p){
+ if(!p||!Array.isArray(p.text)) return '';
+ return p.text.map((par,i)=>'Paragraph '+paraLetter(i)+':\n'+par).join('\n\n').slice(0,6500);
+}
 let _readQuizBusy=false;
 async function genReadQuizAi(){
  if(_readQuizBusy) return;
@@ -16844,17 +16959,21 @@ async function genReadQuizAi(){
  const p=currentPassage(); if(!p) return;
  _readQuizBusy=true;
  const btn=document.getElementById('btn-gen-read-quiz');
- if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在出题…'; }
+ if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在命制 5 道雅思真题…'; }
  try{
-  const body=p.text.join('\n\n').slice(0,3800);
-  const sys='你是资深雅思阅读教研老师。请严格输出一个包含3道阅读理解题的 JSON 数组（只输出纯 JSON，不要任何 markdown 标记或额外说明）。';
-  const q='基于下面这篇英文文章，出 3 道难度适中的雅思风格阅读理解题（前2道为单选题，第3道为判断题 True / False / Not Given）。\n'+
-   '每题格式：{"type":"单选"|"T/F/NG","q":"英文题干","opts":["选项A","选项B","选项C","选项D"]（判断题固定为["True","False","Not Given"]）,"ans":正确选项0基索引数字,"ex":"简洁准确的中文解析，说明原文依据"}。\n\n'+
+  const body=formatNumberedPassage(p);
+  const paraHints=p.text.map((_,i)=>'Paragraph '+paraLetter(i)).slice(0,4).join('", "');
+  const sys='你是资深雅思阅读教研老师。请严格输出一个包含5道剑桥雅思阅读真题风格的 JSON 数组（只输出纯 JSON，不要任何 markdown 标记或额外文字）。';
+  const q='基于下面已标注 Paragraph A/B/C... 段落号的英文学术文章，严格命制 5 道雅思 Passage 2-3 标准阅读题：\n'+
+   '1. 第1–2题（type="T/F/NG"）：判断题，opts 固定为 ["True","False","Not Given"]，考查精细同义改写与逻辑反转或无中生有；\n'+
+   '2. 第3–4题（type="段落配对"）：Which paragraph contains the following information? 风格信息配对题，题干用英文陈述一条核心细节，opts 从文章现有段落中给出 4 个选项（如 ["'+paraHints+'"]）；\n'+
+   '3. 第5题（type="单选"）：4 选项学术细节/作者态度/主旨推理单选题。\n'+
+   '每题严格 JSON 字段：{"type":"T/F/NG"|"段落配对"|"单选","q":"英文题干","opts":[...],"ans":正确选项0基索引数字,"loc":"Paragraph X（准确原文定位段）","para":"题干关键词 ↔ 原文同义替换短语（用 <-> 或 ↔ 简明对照）","ex":"简洁准确的中文解析，说明判断或定位依据"}。\n\n'+
    '标题：'+p.title+'\n正文：\n'+body;
   const raw=await runAIStream({question:q,systemPrompt:sys,history:[],botEl:document.createElement('div'),scrollEl:null});
   const arr=extractJsonArray(raw);
   if(!Array.isArray(arr)||!arr.length) throw new Error('AI 未返回有效题目数组');
-  const cleaned=arr.slice(0,3).map(it=>{
+  const cleaned=arr.slice(0,5).map(it=>{
    const opts=Array.isArray(it.opts)?it.opts.map(x=>String(x||'').trim()).filter(Boolean):[];
    let ans=Number(it.ans);
    if(!Number.isInteger(ans)||ans<0||ans>=opts.length) ans=0;
@@ -16863,6 +16982,8 @@ async function genReadQuizAi(){
     q:String(it.q||'').trim(),
     opts:opts,
     ans:ans,
+    loc:String(it.loc||'').trim(),
+    para:String(it.para||'').trim(),
     ex:String(it.ex||'').trim()
    };
   }).filter(it=>it.q&&it.opts.length>=2);
@@ -16870,12 +16991,50 @@ async function genReadQuizAi(){
   readAiEntry(p.id).quiz=cleaned;
   save();
   renderRead();
-  toast('已生成 '+cleaned.length+' 道雅思阅读题 ✓');
+  toast('已生成 '+cleaned.length+' 道雅思真题型阅读题 ✓');
  }catch(e){
   toast('生成阅读题失败：'+(e&&e.message||'请重试'), 3600);
  }finally{
   _readQuizBusy=false;
   const b2=document.getElementById('btn-gen-read-quiz');
+  if(b2){ b2.disabled=false; }
+ }
+}
+let _readSentBusy=false;
+async function genReadSentencesAi(){
+ if(_readSentBusy) return;
+ if(!ensureAiKeyOrGuide()) return;
+ const p=currentPassage(); if(!p) return;
+ _readSentBusy=true;
+ const btn=document.getElementById('btn-gen-read-sent');
+ if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在拆解长难句…'; }
+ try{
+  const body=formatNumberedPassage(p);
+  const sys='你是资深雅思阅读与写作语法名师。请严格输出纯 JSON 数组，不要任何 markdown 代码块或额外文字。';
+  const q='从下面这篇学术文章中，挑选 3 句语法结构最复杂、含多重从句、倒装、非谓语或插入语的经典长难句，进行逐句精拆与雅思大作文仿写。\n'+
+   '每项严格 JSON 格式：{"loc":"Paragraph X","orig":"原文完整英文长难句","skeleton":"用简明英文提取的主干句（主谓宾/主系表核心骨架）","structure":"中文句法结构拆解（指出核心从句/非谓语/修饰成分作用）","cn":"流畅准确的中文精译","imitation":"1 句可直接套用于雅思 Task 2 大作文的高分仿写英文例句（沿用相似高级句式）"}。\n\n'+
+   '标题：'+p.title+'\n正文：\n'+body;
+  const raw=await runAIStream({question:q,systemPrompt:sys,history:[],botEl:document.createElement('div'),scrollEl:null});
+  const arr=extractJsonArray(raw);
+  if(!Array.isArray(arr)||!arr.length) throw new Error('AI 未返回有效长难句数组');
+  const cleaned=arr.slice(0,3).map(it=>({
+   loc:String(it.loc||'').trim(),
+   orig:String(it.orig||it.sentence||'').trim(),
+   skeleton:String(it.skeleton||'').trim(),
+   structure:String(it.structure||'').trim(),
+   cn:String(it.cn||it.zh||'').trim(),
+   imitation:String(it.imitation||'').trim()
+  })).filter(it=>it.orig&&it.cn);
+  if(!cleaned.length) throw new Error('长难句格式解析失败');
+  readAiEntry(p.id).sentences=cleaned;
+  save();
+  renderRead();
+  toast('已完成 '+cleaned.length+' 句长难句精拆 ✓');
+ }catch(e){
+  toast('长难句拆解失败：'+(e&&e.message||'请重试'), 3600);
+ }finally{
+  _readSentBusy=false;
+  const b2=document.getElementById('btn-gen-read-sent');
   if(b2){ b2.disabled=false; }
  }
 }
@@ -16886,12 +17045,12 @@ async function genReadExprAi(){
  const p=currentPassage(); if(!p) return;
  _readExprBusy=true;
  const btn=document.getElementById('btn-gen-read-expr');
- if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在提炼表达…'; }
+ if(btn){ btn.disabled=true; btn.textContent='DeepSeek 正在提炼学术搭配…'; }
  try{
-  const body=p.text.join('\n\n').slice(0,3800);
-  const sys='你是资深雅思写作与口语教练。请严格输出纯 JSON 数组，不要任何 markdown 代码块或额外文字。';
-  const q='从下面这篇 BBC / 英文阅读文章中，提炼 5 个最值得雅思学习者积累的地道表达、动词搭配或高分短语。\n'+
-   '每项格式：{"en":"地道英文短语或固定搭配（通用原型）","cn":"简洁准确的中文释义","ex":"包含该表达的一句地道英文例句（可改写或源自文章）","exCn":"该例句的流畅中文翻译"}。\n\n'+
+  const body=formatNumberedPassage(p);
+  const sys='你是资深雅思阅读与写作教研专家。请严格输出纯 JSON 数组，不要任何 markdown 代码块或额外文字。';
+  const q='从下面这篇学术文章中，提炼 6 个最值得雅思阅读与写作积累的高频学术搭配、研究动词短语或论证词块，并给出它们的雅思常见同义替换词组。\n'+
+   '每项严格 JSON 格式：{"en":"高频学术表达/搭配（通用原型）","cn":"简洁准确的中文释义","syns":["同义替换1","同义替换2","同义替换3"],"ex":"包含该表达的一句地道学术英文例句","exCn":"该例句的流畅中文翻译"}。\n\n'+
    '标题：'+p.title+'\n正文：\n'+body;
   const raw=await runAIStream({question:q,systemPrompt:sys,history:[],botEl:document.createElement('div'),scrollEl:null});
   const arr=extractJsonArray(raw);
@@ -16899,6 +17058,7 @@ async function genReadExprAi(){
   const cleaned=arr.slice(0,6).map(it=>({
    en:String(it.en||'').trim(),
    cn:String(it.cn||it.zh||'').trim(),
+   syns:Array.isArray(it.syns)?it.syns.map(x=>String(x||'').trim()).filter(Boolean).slice(0,4):[],
    ex:String(it.ex||'').trim(),
    exCn:String(it.exCn||it.zh_ex||'').trim()
   })).filter(it=>it.en&&it.cn);
@@ -16906,7 +17066,7 @@ async function genReadExprAi(){
   readAiEntry(p.id).exprs=cleaned;
   save();
   renderRead();
-  toast('已提炼 '+cleaned.length+' 条地道表达 ✓');
+  toast('已提炼 '+cleaned.length+' 组学术搭配与同义替换 ✓');
  }catch(e){
   toast('提炼表达失败：'+(e&&e.message||'请重试'), 3600);
  }finally{
@@ -16921,25 +17081,27 @@ function collectReadExpr(idx){
  if(!it||!it.en) return;
  const en=String(it.en).trim();
  const key=en.toLowerCase();
+ const synText=(Array.isArray(it.syns)&&it.syns.length)?('（同义：'+it.syns.join(' / ')+'）'):'';
+ const fullCn=(it.cn||'')+synText;
  if(!Array.isArray(S.addedExprs)) S.addedExprs=[];
  const existsInLib=EXPRS().some(x=>String(x.en||'').trim().toLowerCase()===key);
  if(!existsInLib){
   S.addedExprs.unshift({
    id:'read-'+exprHash(en),
    en:en,
-   cn:it.cn||'',
+   cn:fullCn,
    ex:it.ex||'',
    exCn:it.exCn||'',
    ex2:'',
    exCn2:'',
    cat:'read',
    at:todayKey(),
-   source:'bbc-read'
+   source:'academic-read'
   });
  }else{
   const addIdx=S.addedExprs.findIndex(x=>String(x.en||'').trim().toLowerCase()===key);
   if(addIdx>=0){
-   if(!S.addedExprs[addIdx].cn&&it.cn) S.addedExprs[addIdx].cn=it.cn;
+   if(fullCn && (!S.addedExprs[addIdx].cn || (synText && S.addedExprs[addIdx].cn.indexOf('同义：')<0))) S.addedExprs[addIdx].cn=fullCn;
    if(!S.addedExprs[addIdx].ex&&it.ex) S.addedExprs[addIdx].ex=it.ex;
    if(!S.addedExprs[addIdx].exCn&&it.exCn) S.addedExprs[addIdx].exCn=it.exCn;
   }
@@ -16955,7 +17117,7 @@ function collectReadExpr(idx){
 }
 function markReadDone(){
  const p=currentPassage();
- if(!p){ toast('请先抓取一篇今日 BBC 新闻'); return; }
+ if(!p){ toast('请先抓取一篇今日学术外刊'); return; }
  p.learned=true;
  p.learnedAt=p.learnedAt||todayKey();
  if(S.readCurrent&&S.readCurrent.id===p.id){
@@ -16974,14 +17136,15 @@ function renderRead(){
  migrateReadState();
  const archList=allArchiveItems();
  const archN=$('#read-archive-n'); if(archN) archN.textContent=archList.length;
+ const topicSel=$('#read-topic-filter'); if(topicSel) topicSel.value=S.readTopic||'all';
  const p=currentPassage();
  if(!p){
   if(!_newsFetching) setTimeout(()=>{ fetchTodayOneNews(false); }, 60);
   $('#read-passage-card').innerHTML=
    '<div class="read-empty-box">'+
-    '<h3 style="margin:0 0 8px">今日精读尚未加载新闻</h3>'+
-    '<p class="muted small" style="margin:0 0 16px;line-height:1.7">每天为你精选 1 篇难度适中的 BBC 外刊；点下方按钮立即抓取，已学文章会自动进入存档。</p>'+
-    '<button type="button" class="btn primary" onclick="fetchTodayOneNews(true)">抓取今日 BBC 新闻</button>'+
+    '<h3 style="margin:0 0 8px">今日雅思学术精读尚未加载</h3>'+
+    '<p class="muted small" style="margin:0 0 16px;line-height:1.7">每日精选 1 篇 650–900 词开放学术外刊（生物/心理/科技/环境/历史/医疗）；点下方按钮立即抓取。</p>'+
+    '<button type="button" class="btn primary" onclick="fetchTodayOneNews(true)">抓取今日学术外刊</button>'+
    '</div>';
   $('#read-info').innerHTML='<div class="small muted" style="line-height:1.9">当前篇数：暂无<br>已学存档：'+archList.length+' 篇</div>';
   const doneBtn=$('#btn-read-done');
@@ -16995,14 +17158,30 @@ function renderRead(){
  if(fpStore&&fpStore.read&&(!fpStore.read.ctx||fpStore.read.ctx.label==='当前文章')){
   fpStore.read.ctx={kind:'read',label:'当前文章',text:p.title+'\n'+(p.summary||p.text[0]||'')};
  }
+ const zjOn=(S.readZjHighlight!==false);
+ const zjHitSet=new Set();
+ const paraSpkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+ const passageHtml=p.text.map((par,pi)=>{
+  const h=par.replace(/[A-Za-z][A-Za-z'\-]*/g,m=>{
+   const hit=lookupGloss(p,m);
+   const isZj=isZjHighlightWord(m);
+   const lw=lemma(m);
+   if(isZj&&lw) zjHitSet.add(lw);
+   const cls='w'+(hit?' gloss':'')+((zjOn&&isZj)?' zj-hl':'');
+   return '<span class="'+cls+'" data-w="'+lw+'">'+m+'</span>';
+  });
+  return '<div class="read-para-row"><span class="read-para-badge">'+paraLetter(pi)+'</span><p>'+h+'</p><button type="button" class="read-para-spk" title="朗读 '+paraLetter(pi)+' 段" data-t="'+esc(par)+'" onclick="speak(this.dataset.t,this)">'+paraSpkIcon+'</button></div>';
+ }).join('');
+
  let html='';
  if(isViewingArch){
   html+='<div class="read-archive-banner"><span>正在重温已学存档'+(p.learnedAt?'（'+esc(p.learnedAt)+' 学过）':'')+'</span>'+
    '<button type="button" class="btn sm primary" onclick="backToTodayRead()">返回今日文章</button></div>';
  }
  html+='<div class="read-meta">'+
-  (p.isNews?'<span class="tag blue">BBC News</span>':'')+
-  '<span class="tag">'+esc(p.tag||'外刊')+'</span>'+
+  (p.source?'<span class="tag blue">'+esc(p.source)+'</span>':'')+
+  '<span class="tag">'+esc(p.tag||'学术外刊')+'</span>'+
+  (p.band?'<span class="tag">Band '+esc(p.band)+'</span>':'')+
   '<span class="tag gray">'+words+' 词 · 约 '+readMins+' 分钟</span>'+
   (p.date?'<span class="tag green">'+esc(p.date)+'</span>':'')+
   (p.learned?'<span class="tag green">已学并存档 ✓</span>':'<span class="tag amber">今日待学</span>')+
@@ -17010,41 +17189,61 @@ function renderRead(){
  html+='<h2 style="font-family:var(--font-en);font-size:21px;margin:8px 0 10px">'+esc(p.title)+'</h2>';
  html+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">'+
   '<button type="button" class="btn sm" onclick="speak(currentPassage().text.join(\' \'),this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> 朗读全文</button>'+
-  (p.url?'<a class="small muted" href="'+esc(p.url)+'" target="_blank" rel="noopener">原文出处 ↗</a>':(!p.isNews&&p.source?'<span class="small muted">来源：'+esc(p.source)+'</span>':''))+
+  '<button type="button" class="btn sm '+(zjOn?'primary':'ghost')+'" onclick="toggleReadZjHighlight()">'+(zjOn?('真经词高亮：开（'+zjHitSet.size+' 词）'):'真经词高亮：关')+'</button>'+
+  (p.trimmed?'<span class="small muted">已精选前 '+p.text.length+' 段</span>':'')+
+  (p.url?'<a class="small muted" href="'+esc(p.url)+'" target="_blank" rel="noopener">原文出处 ↗</a>':'')+
   '</div>';
- const paraSpkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
- html+='<div class="passage">'+p.text.map((par,pi)=>{
-  const h=par.replace(/[A-Za-z][A-Za-z'\-]*/g,m=>{
-   const hit=lookupGloss(p,m);
-   return '<span class="w'+(hit?' gloss':'')+'" data-w="'+lemma(m)+'">'+m+'</span>';
-  });
-  return '<div class="read-para-row"><p>'+h+'</p><button type="button" class="read-para-spk" title="朗读本段" data-t="'+esc(par)+'" onclick="speak(this.dataset.t,this)">'+paraSpkIcon+'</button></div>';
- }).join('')+'</div>';
+ html+='<div class="passage">'+passageHtml+'</div>';
 
  const quiz=getReadQuiz(p);
- html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">雅思阅读理解题</h3>'+
-  '<button type="button" class="btn sm '+(quiz.length?'ghost':'primary')+'" id="btn-gen-read-quiz" onclick="genReadQuizAi()">'+(quiz.length?'重新出题':'✨ DeepSeek 生成 3 道雅思题')+'</button></div>';
+ html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">雅思真题型阅读测试（5 题）</h3>'+
+  '<button type="button" class="btn sm '+(quiz.length?'ghost':'primary')+'" id="btn-gen-read-quiz" onclick="genReadQuizAi()">'+(quiz.length?'重新出题':'✨ DeepSeek 生成 5 道雅思题')+'</button></div>';
  if(quiz.length){
   quiz.forEach((q,qi)=>{
    html+='<div class="quiz-q" id="q-'+qi+'"><div class="q">'+(q.type?'<span class="quiz-type-badge">'+esc(q.type)+'</span>':'')+(qi+1)+'. '+esc(q.q)+'</div>'+
     q.opts.map((o,oi)=>'<button class="quiz-opt" onclick="answerQuiz('+qi+','+oi+',this)">'+String.fromCharCode(65+oi)+'. '+esc(o)+'</button>').join('')+
-    '<div class="quiz-explain" id="qe-'+qi+'">答案：'+String.fromCharCode(65+q.ans)+'。'+esc(q.ex)+'</div></div>';
+    '<div class="quiz-explain" id="qe-'+qi+'"><div><b>答案：'+String.fromCharCode(65+q.ans)+'</b>'+(q.loc?' <span class="tag green" style="margin-left:6px">定位：'+esc(q.loc)+'</span>':'')+'</div>'+
+    (q.para?'<div class="quiz-para-box">同义替换：'+esc(q.para)+'</div>':'')+
+    '<div>'+esc(q.ex)+'</div></div></div>';
   });
  }else{
-  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 为这篇新闻生成 3 道雅思阅读理解题（含单选与 T/F/NG 判断题）。</div>';
+  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 命制 5 道剑雅 Passage 2–3 标准题（2 题 T/F/NG + 2 题段落配对 + 1 题单选），解析必附定位段与同义替换对照。</div>';
+ }
+ html+='</div>';
+
+ const sents=getReadSentences(p);
+ html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">长难句精拆（3 句）</h3>'+
+  '<button type="button" class="btn sm '+(sents.length?'ghost':'primary')+'" id="btn-gen-read-sent" onclick="genReadSentencesAi()">'+(sents.length?'重新拆解':'✨ DeepSeek 精拆 3 句长难句')+'</button></div>';
+ if(sents.length){
+  html+='<div class="read-expr-list">'+sents.map((s,si)=>{
+   return '<div class="read-sent-card">'+
+    (s.loc?'<div><span class="tag green">'+esc(s.loc)+'</span></div>':'')+
+    '<div class="read-sent-orig">'+esc(s.orig)+'</div>'+
+    (s.skeleton?'<div class="read-sent-row"><span class="read-sent-label">主干</span><span class="en">'+esc(s.skeleton)+'</span></div>':'')+
+    (s.structure?'<div class="read-sent-row"><span class="read-sent-label">结构</span><span>'+esc(s.structure)+'</span></div>':'')+
+    '<div class="read-sent-row"><span class="read-sent-label">精译</span><span>'+esc(s.cn)+'</span></div>'+
+    (s.imitation?'<div class="read-sent-row"><span class="read-sent-label">仿写</span><span class="en">'+esc(s.imitation)+'</span></div>':'')+
+    '<div class="read-expr-ops"><button type="button" class="btn sm" data-t="'+esc(s.orig)+'" onclick="speak(this.dataset.t,this)">🔊 读原句</button>'+
+    (s.imitation?'<button type="button" class="btn sm" data-t="'+esc(s.imitation)+'" onclick="speak(this.dataset.t,this)">🔊 读仿写</button>':'')+
+    '</div></div>';
+  }).join('')+'</div>';
+ }else{
+  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 挑出本文最难的 3 句长难句，拆解主干/从句/精译并附 1 句雅思大作文高分仿写。</div>';
  }
  html+='</div>';
 
  const readExprs=getReadExprs(p);
  const favSet=new Set((S.fav||[]).map(x=>String(x||'').trim().toLowerCase()));
- html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">文中地道表达提炼</h3>'+
-  '<button type="button" class="btn sm '+(readExprs.length?'ghost':'primary')+'" id="btn-gen-read-expr" onclick="genReadExprAi()">'+(readExprs.length?'重新提炼':'✨ DeepSeek 提炼核心表达')+'</button></div>';
+ html+='<div class="read-ai-box"><div class="read-ai-head"><h3 style="font-size:15px;margin:0">学术搭配与同义替换（6 组）</h3>'+
+  '<button type="button" class="btn sm '+(readExprs.length?'ghost':'primary')+'" id="btn-gen-read-expr" onclick="genReadExprAi()">'+(readExprs.length?'重新提炼':'✨ DeepSeek 提炼搭配与同义替换')+'</button></div>';
  if(readExprs.length){
   html+='<div class="read-expr-list">'+readExprs.map((it,ei)=>{
    const faved=favSet.has(String(it.en||'').trim().toLowerCase());
+   const syns=Array.isArray(it.syns)?it.syns:[];
    return '<div class="read-expr-card">'+
     '<div class="read-expr-top"><div><div class="read-expr-en">'+esc(it.en)+'</div><div class="read-expr-cn">'+esc(it.cn)+'</div></div>'+
     '<button type="button" class="btn sm '+(faved?'ghost':'primary')+'" onclick="collectReadExpr('+ei+')">'+(faved?'已收藏 ★':'★ 收藏')+'</button></div>'+
+    (syns.length?'<div class="read-syn-wrap"><span class="small muted">同义替换：</span>'+syns.map(sy=>'<span class="read-syn-chip">'+esc(sy)+'</span>').join('')+'</div>':'')+
     (it.ex?'<div class="read-expr-ex">'+esc(it.ex)+'</div>':'')+
     (it.exCn?'<div class="read-expr-excn">'+esc(it.exCn)+'</div>':'')+
     '<div class="read-expr-ops"><button type="button" class="btn sm" data-t="'+esc(it.en)+'" onclick="speak(this.dataset.t,this)">🔊 读表达</button>'+
@@ -17052,13 +17251,13 @@ function renderRead(){
     '</div></div>';
   }).join('')+'</div>';
  }else{
-  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 提炼文中 5 个值得积累的地道搭配，支持一键存入「我的收藏」。</div>';
+  html+='<div class="small muted">点击右上角按钮，让 DeepSeek 提炼文中 6 个高频学术搭配并附雅思常见同义替换词组，支持一键置顶收藏。</div>';
  }
  html+='</div>';
 
  $('#read-passage-card').innerHTML=html;
  $('#read-info').innerHTML=
-  '<div class="small" style="line-height:2">模式：每日 1 篇（未学不动，手动抓取才换）<br>来源：'+esc(p.source||'BBC News')+'<br>话题：'+esc(p.tag||'外刊')+'<br>词数：约 '+words+' 词（约 '+readMins+' 分钟）<br>已学存档：'+archList.length+' 篇'+(S.newsUpdatedAt?('<br>最近更新：'+esc(S.newsUpdatedAt)):'')+'</div>';
+  '<div class="small" style="line-height:2">模式：每日 1 篇（未学不动，手动抓取才换）<br>刊物：'+esc(p.source||'学术外刊')+'<br>话题：'+esc(p.tag||'学术外刊')+(p.band?('<br>难度：Band '+esc(p.band)):'')+'<br>词数：约 '+words+' 词（约 '+readMins+' 分钟）<br>真经词：命中 '+zjHitSet.size+' 个<br>已学存档：'+archList.length+' 篇'+(S.newsUpdatedAt?('<br>最近更新：'+esc(S.newsUpdatedAt)):'')+'</div>';
  const doneBtn=$('#btn-read-done');
  if(doneBtn){
   doneBtn.textContent = p.learned ? '✓ 本篇已学并已存档（下次点抓取换新）' : '读完，打卡并存档入库';
@@ -21774,8 +21973,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.4.2';
-const WEB_APP_BUILD=1420;
+const WEB_APP_VERSION='1.5.0';
+const WEB_APP_BUILD=1500;
 function getOtaInfo(){
  const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
  try{
