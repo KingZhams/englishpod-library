@@ -1,19 +1,47 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T09:51:20Z",
+  "updatedAt": "2026-12-16T11:49:18Z",
   "date": "2026-12-16",
   "source": "IELTS Academic Journals",
   "topics": {
     "biology": 6,
-    "psychology": 6,
+    "psychology": 7,
     "tech": 3,
     "environment": 5,
     "history": 4,
-    "health": 7
+    "health": 8
   },
-  "count": 31,
+  "count": 33,
   "freshCount": 18,
   "articles": [
+    {
+      "id": "acad-fe2465461f68",
+      "title": "How to become dirtbag rich",
+      "source": "Psyche",
+      "topic": "psychology",
+      "tag": "心理与认知",
+      "band": "6.5–7.5",
+      "url": "https://psyche.co/guides/how-to-become-dirtbag-rich",
+      "date": "2026-12-16",
+      "pubTs": 1797418800,
+      "words": 850,
+      "trimmed": true,
+      "summary": "Want to wake up excited for what you get to do, rather than have to do? You can, by pursuing a different kind of wealth - by Blake Boles Read on Psyche",
+      "text": [
+        "As a child, the concept of adulthood offended me. So many adults were tired, serious, slow and grumpy. So many were obsessed with money, addicted to coffee, and always upset about something.",
+        "The primary phrase in their lexicon seemed to be: ‘I have to.’ I have to go to work. I have to pick up the kids. I have to go on a diet.",
+        "Where were adults who remained fully alive and retained some sense of child-like joy? The ones who recognise that, yes, there are a few things you must do in life – be kind, keep your word, clean up your messes – but otherwise, even if you’re dealt a hard hand, it’s mostly up to you? Where were the adults who woke up most days and said: I get to live this life, rather than: I have to?",
+        "When I started going to wilderness summer camp at age 11, I met a few such people: talented, enthusiastic and charismatic women and men who loved waking up in sleeping bags, teaching kids all day under the sun and, when the summer ended, taking their own big adventures. They’d stretch their meagre pay for multiple months in shoestring adventures across the Western United States, Mexico, Southeast Asia and farther abroad, and then come back and tell us about it next summer. They called themselves ‘dirtbags’, a term of endearment in the outdoor community for someone who’s so passionate about their chosen activities (usually outdoor activities, but also travel, writing, art and other creative endeavours) that they would happily subsist on very little – even sleeping in a bag, in the dirt – to make their freewheeling lives possible.",
+        "Back home in suburban California in the 1990s, I continued my search for role models in books, movies and the early internet. Scientists, artists, builders, writers, activists and entrepreneurs all seemed to hold a piece of the puzzle. But it was the romantic philosophers who really seemed to see things clearly. Henry David Thoreau told me that I could become rich in proportion to the number of things I could ‘afford to let alone’. Ralph Waldo Emerson proposed that ‘money often costs too much’. And Friedrich Nietzsche commanded from on high: ‘blessed be moderate poverty!’",
+        "Those who embraced life most passionately also seemed the least worried about money: not because they came from wealth, but rather they’d figured out a way to make money doing what they love, could save much of what they earned, and then enjoy meaningful chunks of free time to follow their bliss. They’d struck a magical balance of time, money and purpose: one that let them live with the passion of a ‘dirtbag’, minus the constant financial precarity and rejection of adult responsibilities. Much later, I’d call this mode of living ‘dirtbag rich’, adopting a term coined by the author Tim Mathis.",
+        "My own path toward dirtbag riches was bumpy. After college, I worked in outdoor science schools until they began feeling like factory lines, started a through-hike of the Pacific Crest Trail, quit after three weeks, became a snowboard instructor, and quit after three days. Eventually, I ran away to South America with a one-way ticket to figure out why nothing seemed to be working.",
+        "At age 25, I finally found a path that worked. Combining my outdoor education and alternative education backgrounds, I started a little travel company for teenagers who don’t go to school (they call themselves ‘unschoolers’ ). I worked hard leading teen trips for a few months and then I spent the rest of my year visiting friends and family, taking adventures in nature, and doing my own travels. My total income was never high, but I saved much of what I earned and happily lived on a shoestring budget, so my savings grew. The path proved sustainable.",
+        "Eventually, I became curious about how others with similar ideals and neuroses were living their own versions of high freedom, low income and deep purpose. I took a break from alternative education to study alternative livelihoods, interviewing dozens of adults who worked as guides, sailors, artists, nurses, teachers, speakers, consultants, photographers, programmers, event organisers, writers and public-school employees. What emerged was a rough blueprint for building a dirtbag rich existence: one overflowing with experiences, relationships, flexibility and value-alignment.",
+        "Attempting to live dirtbag rich isn’t for everybody, nor should it be. But if you, like me, struggle to conform to traditional expectations around career and consumption, are a diehard romantic idealist, and strongly believe that it’s possible (even essential) to wake up most days and say ‘I get to’ rather than ‘I have to’ – then it might just be for you.",
+        "Should you invest in real estate or become a digital nomad? Should you go to graduate school or drop out of college? Should you work for yourself or search for the ideal employer? Should you have kids or remain child-free?",
+        "Becoming dirtbag rich isn’t about specific tactics or aligning to some magic formula. My interview subjects have taken all these paths and more. Rather, transitioning toward this way of living involves the tricky act of juggling three balls at once:"
+      ]
+    },
     {
       "id": "acad-2340d0592693",
       "title": "Fish, chicken, or beef? One is linked to a 17% lower risk of depression",
@@ -114,6 +142,39 @@
         "State and federal governments need to allow more dam water to be released to fill rivers and inundate wetlands. This is only possible if current management rules are modified to allow water to safely spill out of river channels and across floodplains.",
         "Thousands of kilometres of raised roads, railways, levee banks and canals stop water from reaching wetlands. The government must redesign and manage infrastructure to support natural water flows, such as by enabling water to flow under key sections of roads.",
         "Roughly 40% of basin wetlands have not been properly flooded in the past 36 years. It may be too late to revive these ecosystems. But by reforming the Basin Plan, the federal government has the opportunity to save the remaining wetlands – before they dry out forever."
+      ]
+    },
+    {
+      "id": "acad-e7f3ebdc0837",
+      "title": "How the oil crisis is reshaping the electric-vehicle transition",
+      "source": "Nature",
+      "topic": "health",
+      "tag": "医疗与健康",
+      "band": "7.0–8.0",
+      "url": "https://www.nature.com/articles/d41586-026-04032-9",
+      "date": "2026-12-16",
+      "pubTs": 1797379200,
+      "words": 844,
+      "trimmed": true,
+      "summary": "",
+      "text": [
+        "The past year has been tumultuous for the clean-energy transition. Disruptions to trade flows through the Strait of Hormuz reminded us how dependent we are on oil. Diesel, petrol and gas prices skyrocketed as fossil fuels became harder to obtain. And these cost rises are still rippling through the global economy.",
+        "Affordable mobility for all: why we need smaller, cheaper electric vehicles",
+        "But this oil crisis differs from those before it. In the 1970s, disruptions of oil supplies from the Middle East meant that governments had no choice but to reduce demand and stockpile oil. They set fuel-efficiency standards and speed limits for cars, created strategic petroleum reserves and tried to diversify where they got their oil from1–4.",
+        "Today, consumers have another choice: they can stop buying petrol and diesel cars and switch to electric vehicles (EVs), including battery EVs and plug-in hybrid EVs. But switching entails making political choices about where the technology comes from.",
+        "When it comes to EVs, China is the dominant player, producing three-quarters of the world’s supply — 16 million vehicles in 2025. It produced 20% more than it needed to meet domestic demand in 2025, pushing its EV exports to a record high of more than 2.5 million vehicles. China is also the world’s largest manufacturer of batteries.",
+        "As they respond to the global energy crisis, governments around the world are also choosing how to engage with China, whether through importing its EVs or batteries, establishing technology partnerships and seeking investment from it, or developing alternative supply chains (see ‘Three strategies’).",
+        "For example, since the Strait of Hormuz closed in late February, purchases of Chinese EVs have surged in Europe, Latin America, Oceania and Southeast Asia (see Supplementary Information). But EV sales have slumped in the United States — by 24% in the first half of 2026 relative to the same period in 2025 — mostly owing to changes in domestic EV incentives and trade policies.",
+        "Together, these evolving strategies are shaping the EV revolution and will determine the rate, cost and availability of clean technologies worldwide. Here, we highlight three strategies that nations have followed and examine how industrial policies being decided now will affect the energy transition to come.",
+        "Most countries that choose to import EVs do so because they lack a competitive automotive manufacturing sector. Their governments focus on bringing down the costs of imported EVs to expand their use, as part of a strategy to strengthen energy security and support emissions reductions.",
+        "Chinese EVs fit the bill because they tend to be more affordable than those made in other countries. China’s domestic EV market is also more mature than elsewhere. Although sales in China have been strong in recent years, with 13 million EVs sold in 2025 alone5, purchases of new electric cars have tailed off as government subsidies have been reduced, with 10 million EVs sold domestically from January to November 2026, a 12% year-on-year decrease (although overall sales have increased if exports are included). In the meantime, local factories produce more than the domestic market needs. Both factors leave millions of surplus EVs available to be exported, and at reasonable cost — just as the oil crisis is boosting demand around the world.",
+        "Governments are using various policy instruments to support EV expansion. Australia, for example, introduced progressively tightening vehicle-efficiency standards in 2025 that penalize carmakers for exceeding average-unit carbon dioxide fleet limits (the annual average CO2 emissions per kilometre across the vehicles they sell). It has also offered tax incentives for EV buyers and invested in the development of motorway and urban charging networks.",
+        "In Uruguay, high petrol prices, tax incentives and charging-infrastructure development have also made EVs more economically attractive. In Argentina, EV imports are booming, after the government introduced a 50,000-unit annual quota of electric cars that are exempt from the standard 35% import duties.",
+        "Speed is the main advantage of the ‘import’ approach. Countries can reduce oil dependence without having to build a domestic car industry from scratch. However, import dependence can create vulnerabilities, particularly when vehicle supply, batteries and other crucial technologies are concentrated in a small number of foreign producers.",
+        "For example, as the world experienced during the COVID-19 pandemic, disruptions to global trade can quickly lead to shortages that exacerbate inflation in the absence of local production. Individual countries that dominate exports (such as China in the case of EVs) can use that dependency as a point of political or economic leverage.",
+        "A few countries, notably the United States and India, are meeting EV demand through local carmakers and imports from non-Chinese suppliers, such as those in Japan, South Korea, Mexico and the European Union. This strategy might be driven by concerns of national security, technological dependence, supply-chain resilience and geopolitical alignment.",
+        "Countries adopting an ‘isolation’ approach develop or maintain domestic EV manufacturing capabilities while reducing dependence on Chinese EV supply networks.",
+        "For example, since 2024, the United States has protected its domestic car industry by imposing barriers to imports of Chinese EVs, including tariffs of more than 100% at times. It has also proposed legislation to ban such imports altogether. A patchwork of regulations also hobbles Chinese and foreign investment in the US auto market."
       ]
     },
     {
