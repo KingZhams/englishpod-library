@@ -65,23 +65,23 @@ jobs:
           SIZE=$(wc -c < "$APK_SRC")
           echo "Built APK size: $SIZE bytes"
           test "$SIZE" -gt 512000
-          cp "$APK_SRC" FolioDesk-IELTS.apk
+          cp "$APK_SRC" KJDesk-IELTS.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FolioDesk-IELTS-APK
-          path: FolioDesk-IELTS.apk
+          name: KJDesk-IELTS-APK
+          path: KJDesk-IELTS.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.0
-          name: "Folio Desk · IELTS Android v1.6.0（全新品牌与图标 + 书页轻翻开屏 + 雅思学术外刊工作台）"
+          tag_name: v1.7.0
+          name: "KJ Desk · King James IELTS Studio v1.7.0（KJ 专属图标与个人品牌焕新）"
           body: |
-            独立 Android 原生安装包 Folio Desk v1.6.0（免重装应用内 OTA 热更新 + 原生无跨域直连）：
-            - 全新品牌焕新：应用更名为 Folio Desk，换用极简书页层叠图标与 1.1s 书页轻翻开屏动画
-            - 每日精读升级为雅思学术外刊（6 大高频学术题材 650–900 词长文、A/B/C 段落号、3541 真经词高亮、5 题真题型测试与 3 句长难句精拆）
-            - 完整支持 GitHub Gist 跨设备学习进度备份恢复与 DeepSeek 直连答疑
-          files: FolioDesk-IELTS.apk
+            独立 Android 原生安装包 KJ Desk v1.7.0（King James 专属品牌标识，支持应用内一键 OTA 热更新）：
+            - 全新品牌与桌面图标：应用正式更名为 KJ Desk，换装「抹茶松青 · 书页叠层 KJ + 皇冠」专属图标（同步更新开屏与顶栏 Logo）
+            - 开屏动画升级：1.1 秒极简书页轻翻 + 暖光浮现，副标显示 King James · IELTS Studio
+            - 完整保留 GitHub Gist 跨设备同步恢复、DeepSeek 雅思出题/长难句精拆及每日学术外刊精读体系
+          files: KJDesk-IELTS.apk
           make_latest: true

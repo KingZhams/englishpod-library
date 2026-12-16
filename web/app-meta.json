@@ -1,10 +1,10 @@
 {
-  "version": "1.6.0",
-  "build": 1600,
+  "version": "1.7.0",
+  "build": 1700,
   "file": "web/app.bundle.txt",
-  "sha256": "b6bce4f141910ec9042108a9bc9560a049c188233c06a9a442a744dfa030280b",
-  "blobSha": "f2ed34dab53bef45ddc0156d708027b397ed5512",
-  "size": 1930672,
-  "notes": "v1.6.0：全面焕新为 Folio Desk（全新图标与 1.1s 书页轻翻开屏动画 + 雅思学术外刊工作台）",
-  "updatedAt": "2026-12-15T06:12:40Z"
+  "sha256": "610656edc271599f36bdb3e301cfa823904319d37d78203a8c3a5712db0abad1",
+  "blobSha": "a7d9a89c7eeab177592f9b0c041c42af68526f12",
+  "size": 1926920,
+  "notes": "v1.7.0：全面焕新为 KJ Desk（King James 专属书页叠层 KJ + 皇冠图标与品牌名称同步更新）",
+  "updatedAt": "2026-12-16T06:02:03Z"
 }
