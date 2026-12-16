@@ -969,7 +969,7 @@ input[type=checkbox]{accent-color:var(--p1)}
 #bottomnav{display:none}
 #drawer-mask{display:none;position:fixed;inset:0;background:var(--mask);z-index:85;backdrop-filter:blur(2px)}
 @media (max-width:980px){
-  #app{padding:0 0 calc(var(--bottom-h) + 12px)}
+  #app{padding:0 0 calc(var(--bottom-h) + env(safe-area-inset-bottom) + 12px)}
   #topbar{padding:0 14px}
   .top-pages,.brand-sub{display:none}
   .jn-book{border-radius:0;border:none;box-shadow:none;min-height:calc(100vh - var(--topbar-h) - var(--bottom-h))}
@@ -986,9 +986,9 @@ input[type=checkbox]{accent-color:var(--p1)}
   .hm-seal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .res-list{max-height:none}
   #bottomnav{
-    position:fixed;bottom:0;left:0;right:0;height:var(--bottom-h);z-index:82;
+    position:fixed;bottom:0;left:0;right:0;height:calc(var(--bottom-h) + env(safe-area-inset-bottom));z-index:82;
     display:flex;background:color-mix(in srgb,var(--paper) 94%,transparent);
-    backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
   }
   .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text-3);font-size:11.5px;font-weight:500;position:relative}
   .bn-item svg{width:20px;height:20px}
@@ -1475,11 +1475,11 @@ input[type=checkbox]{accent-color:var(--p1)}
         <div class="page-head"><h1>书房设置</h1><p>个性化偏好与数据管理，所有更改自动保存。</p></div>
         <div class="settings-layout">
           <div class="card" id="ota-settings-card">
-            <h3>应用更新（免重下安装包）</h3>
+            <h3>应用更新（免重装自动同步）</h3>
             <div class="set-row" style="flex-wrap:wrap">
               <div>
-                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.3.3</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
-                <div class="sr-desc" id="ota-status-desc">以后改界面、加功能无需卸载重装 APK，点一下即可完成热更新，学习记录与 API 密钥全部保留</div>
+                <div class="sr-label">当前版本：<span id="ota-ver-label" style="color:var(--p2)">v1.7.1</span> <span class="tag green" id="ota-src-tag">内置稳定版</span></div>
+                <div class="sr-desc" id="ota-status-desc">以后改界面、加功能无需重装（安卓端一键热更、苹果独立版自动拉新），学习记录与 API 密钥全部保留</div>
               </div>
               <div class="set-actions">
                 <button type="button" class="btn sm primary" id="btn-ota-check" onclick="triggerOtaCheck(true)">检查并一键更新</button>
@@ -19611,6 +19611,9 @@ function renderSettings(){
  renderSplashSetting();
  renderAISettings();
  if(typeof renderOtaPanel==='function') renderOtaPanel();
+if(!hasNativeOta() && isHttpWebApp()){
+ setTimeout(()=>{ checkBrowserOta(false); }, 2500);
+}
 }
 /* ==================== 开屏画面（默认开启，不在设置页展示） ==================== */
 function getSplash(){ return {on:true,img:'',mode:'cover',dur:1.5}; }
@@ -19952,10 +19955,12 @@ function renderDashSentence(){
   let steps='';
   if(isI){
    steps='<div class="small" style="line-height:2;color:var(--text)">'+
-    '<b>① 用系统 Safari 打开本链接</b>（微信、豆包等内置浏览器不行）。<br>'+
-    '<b>② 点底部「分享」图标（方框+向上箭头）</b>。<br>'+
-    '<b>③ 下滑选「添加到主屏幕」→ 右上角「添加」</b>。<br>'+
-    '回到桌面即出现「KJ Desk」图标，点开全屏、无地址栏。</div>';
+    '<b>方式一（推荐 · 权限最全）：</b><br>'+
+    '① 用苹果自带 <b>Safari</b> 打开本页面（微信/QQ 等内置浏览器不行）；<br>'+
+    '② 点底部「分享」图标（方框+向上箭头）→ <b>「添加到主屏幕」</b> → 右上角「添加」。<br>'+
+    '<b>方式二（描述文件一键直装）：</b><br>'+
+    '<a class="btn sm ghost" style="margin-top:6px;display:inline-flex" href="KJDesk.mobileconfig">下载苹果安装描述文件（KJDesk.mobileconfig）</a><br>'+
+    '点「允许」后到 iPhone <b>设置 → 已下载描述文件 → 安装</b>，桌面即出现「KJ Desk」全屏图标。</div>';
   }else if(isAndroid){
    steps='<div class="small" style="line-height:2;color:var(--text)">'+
     '<b>想立刻整屏（最快，不用装）：</b>点页面右上角「⛶」全屏按钮，地址栏立即隐藏，整屏只显示 App（横滑/下拉可退出）。<br>'+
@@ -19984,7 +19989,7 @@ function renderDashSentence(){
   }
  });
  if(!isHttp) return;
- const base=(location.pathname.endsWith('/')?location.pathname:location.pathname+'/');
+ const base=location.pathname.replace(/\/[^\/]*$/, '/');
  window.APP_BASE=base;
  const ati=document.querySelector('link[rel="apple-touch-icon"]'); if(ati) ati.href=base+'assets/icon-180.png';
  {
@@ -21986,11 +21991,19 @@ function fpSend(m){
  fpSendWith(q, m);
 }
 
-/* ==================== 应用内一键热更新（OTA，免重下 APK） ==================== */
-const WEB_APP_VERSION='1.7.0';
-const WEB_APP_BUILD=1700;
+/* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
+const WEB_APP_VERSION='1.7.1';
+const WEB_APP_BUILD=1710;
+function hasNativeOta(){
+ return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
+}
+function isHttpWebApp(){
+ return location.protocol==='http:' || location.protocol==='https:';
+}
 function getOtaInfo(){
- const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:'builtin',otaSupported:false};
+ const browserMode=!hasNativeOta() && isHttpWebApp();
+ const src=browserMode ? (isStandalone()?'ios-pwa':'web') : 'builtin';
+ const fallback={apkVersion:WEB_APP_VERSION,webVersion:WEB_APP_VERSION,webBuild:WEB_APP_BUILD,source:src,otaSupported:hasNativeOta()||browserMode};
  try{
   if(window.AndroidNative && typeof window.AndroidNative.getWebVersionInfo==='function'){
    const info=JSON.parse(window.AndroidNative.getWebVersionInfo()||'{}');
@@ -22005,11 +22018,15 @@ function renderOtaPanel(){
  if(verEl) verEl.textContent='v'+(info.webVersion||WEB_APP_VERSION)+'（build '+(info.webBuild||WEB_APP_BUILD)+'）';
  const tagEl=document.getElementById('ota-src-tag');
  if(tagEl){
-  tagEl.textContent=info.source==='ota'?'热更最新版':'内置版';
-  tagEl.className='tag '+(info.source==='ota'?'blue':'green');
+  let label='内置版', cls='green';
+  if(info.source==='ota'){ label='热更最新版'; cls='blue'; }
+  else if(info.source==='ios-pwa'){ label='苹果独立版'; cls='blue'; }
+  else if(info.source==='web'){ label='网页云端版'; cls='blue'; }
+  tagEl.textContent=label;
+  tagEl.className='tag '+cls;
  }
  const rb=document.getElementById('btn-ota-rollback');
- if(rb) rb.style.display=(info.otaSupported&&info.source==='ota')?'inline-flex':'none';
+ if(rb) rb.style.display=(hasNativeOta()&&info.source==='ota')?'inline-flex':'none';
 }
 function setOtaBtnState(busy, label){
  const btn=document.getElementById('btn-ota-check');
@@ -22021,16 +22038,77 @@ function dismissOtaBanner(){
  const b=document.getElementById('ota-banner');
  if(b) b.classList.remove('show');
 }
+async function clearSwCaches(){
+ try{
+  if('serviceWorker' in navigator){
+   const reg=await navigator.serviceWorker.getRegistration(window.APP_BASE||'./');
+   if(reg){
+    const target=reg.active||reg.waiting||reg.installing;
+    if(target) target.postMessage({type:'CLEAR_AND_UPDATE'});
+    await reg.update().catch(()=>{});
+   }
+  }
+  if(typeof caches!=='undefined'&&caches.keys){
+   const ks=await caches.keys();
+   await Promise.all(ks.map(k=>caches.delete(k)));
+  }
+ }catch(_){}
+}
+async function applyBrowserOtaUpdate(){
+ toast('正在拉取最新版本…', 1800);
+ await clearSwCaches();
+ const u=new URL(location.href);
+ u.searchParams.set('_ota', String(Date.now()));
+ location.replace(u.toString());
+}
 function applyOtaUpdateNow(){
  if(window.AndroidNative && typeof window.AndroidNative.applyWebUpdateNow==='function'){
   window.AndroidNative.applyWebUpdateNow();
  }else{
-  location.reload();
+  applyBrowserOtaUpdate();
+ }
+}
+async function checkBrowserOta(manual){
+ if(!isHttpWebApp()){
+  if(manual) toast('当前为本地文件打开模式，无法在线检测更新');
+  return;
+ }
+ try{
+  if(manual) window.__onOtaEvent({status:'checking', manual:true});
+  const base=window.APP_BASE||'./';
+  const urls=[
+   base+'app-meta.json?_t='+Date.now(),
+   'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/app-meta.json?_t='+Date.now()
+  ];
+  let meta=null;
+  for(let i=0;i<urls.length;i++){
+   try{
+    const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    const t=ctrl?setTimeout(()=>ctrl.abort(),7000):0;
+    const r=await fetch(urls[i], ctrl?{signal:ctrl.signal,cache:'no-store'}:{cache:'no-store'});
+    if(t) clearTimeout(t);
+    if(r.ok){
+     const j=await r.json();
+     if(j&&j.build){ meta=j; break; }
+    }
+   }catch(_){}
+  }
+  if(!meta){
+   if(manual) window.__onOtaEvent({status:'error', manual:true, message:'暂未连上版本清单'});
+   return;
+  }
+  if(Number(meta.build||0) > WEB_APP_BUILD){
+   window.__onOtaEvent({status:'ready', version:meta.version||'', notes:meta.notes||'', manual:!!manual});
+  }else if(manual){
+   window.__onOtaEvent({status:'up_to_date', version:WEB_APP_VERSION, manual:true});
+  }
+ }catch(e){
+  if(manual) window.__onOtaEvent({status:'error', manual:true, message:(e&&e.message)||'检查失败'});
  }
 }
 function triggerOtaCheck(manual){
- if(!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function')){
-  if(manual) toast('当前在浏览器环境中运行，请直接刷新页面获取最新版本');
+ if(!hasNativeOta()){
+  checkBrowserOta(!!manual);
   return;
  }
  setOtaBtnState(true, '检查中…');
@@ -22081,6 +22159,9 @@ try{
  }
 }catch(e){}
 renderOtaPanel();
+if(!hasNativeOta() && isHttpWebApp()){
+ setTimeout(()=>{ checkBrowserOta(false); }, 2500);
+}
 
 </script>
 <script>

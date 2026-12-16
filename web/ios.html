@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KJ Desk">
+<title>KJ Desk · 苹果 iPhone / iPad 安装中心</title>
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-180.png">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --desk:#e6ded0; --paper:#fbf8f1; --card:#fffdf8; --ink:#27241d;
+    --muted:#686154; --line:#e3dccf; --p1:#4f806b; --p2:#2e5444; --soft:#e8f0eb;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --desk:#151412; --paper:#1e1c18; --card:#26231e; --ink:#efe9dd;
+      --muted:#a69e8e; --line:#38332a; --p1:#6ca58b; --p2:#84bda3; --soft:rgba(108,165,139,.16);
+    }
+  }
+  body{
+    margin:0; padding:max(24px,env(safe-area-inset-top)) 16px max(36px,env(safe-area-inset-bottom));
+    background:var(--desk); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:560px; margin:0 auto; display:grid; gap:16px}
+  .hero{
+    background:var(--paper); border:1px solid var(--line); border-radius:22px;
+    padding:26px 22px; text-align:center; box-shadow:0 12px 32px rgba(20,24,20,.08);
+  }
+  .icon{width:84px; height:84px; border-radius:21px; box-shadow:0 10px 26px rgba(32,58,46,.22); margin-bottom:12px}
+  h1{margin:0; font-size:23px; letter-spacing:.3px}
+  .sub{margin:4px 0 0; font-size:12.5px; color:var(--muted); letter-spacing:1.2px; text-transform:uppercase}
+  .lead{margin:14px auto 0; font-size:13.5px; color:var(--muted); max-width:420px}
+  .warn{
+    display:none; background:#fff3e6; color:#8f4a14; border:1px solid #f0cfb0;
+    border-radius:16px; padding:14px 16px; font-size:13.5px; line-height:1.7;
+  }
+  .warn.show{display:block}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:20px 18px; box-shadow:0 6px 20px rgba(20,24,20,.05);
+  }
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; padding:3px 10px;
+    border-radius:999px; background:var(--soft); color:var(--p2); margin-bottom:8px;
+  }
+  h2{margin:0 0 8px; font-size:17px}
+  p{margin:0 0 12px; font-size:13.5px; color:var(--muted)}
+  .steps{margin:0 0 14px; padding-left:18px; font-size:13.5px; line-height:1.85}
+  .btn{
+    display:flex; align-items:center; justify-content:center; width:100%;
+    padding:12px 16px; border-radius:12px; font-size:14.5px; font-weight:650;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+  }
+  .btn.primary{background:linear-gradient(135deg,#4f806b 0%,#2e5444 100%); color:#fffdf8}
+  .btn.ghost{background:var(--soft); color:var(--p2); border-color:var(--line)}
+  .note{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <img class="icon" src="assets/icon-180.png" alt="KJ Desk">
+    <h1>KJ Desk</h1>
+    <div class="sub">King James · IELTS Studio</div>
+    <p class="lead">苹果 iPhone / iPad 专属独立版：桌面直接呈现 <b>KJ 皇冠图标</b>，点开全屏无地址栏、离线秒开、云端更新自动生效、永不 7 天掉签。</p>
+  </section>
+
+  <section class="warn" id="inapp-warn">
+    <b>请用系统 Safari 打开本页面！</b><br>
+    检测到你正在微信 / QQ / 其它 App 内置浏览器中查看，内置浏览器无法安装桌面应用或描述文件。请点右上角 <b>「···」→「在 Safari 中打开」</b>，或点击下方按钮复制链接后粘贴到 Safari。
+    <div style="margin-top:10px">
+      <button type="button" class="btn primary" onclick="copyHere()">复制安装页链接</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag">方式一 · 最推荐（完整支持麦克风跟读与离线热更新）</span>
+    <h2>1 分钟 Safari 直装到桌面</h2>
+    <p>通过 Apple 原生 WebApp 机制装到主屏幕，拥有完整独立存储、学术外刊离线缓存以及口语跟读录音权限：</p>
+    <ol class="steps">
+      <li>点击下方按钮进入 <b>KJ Desk 主程序</b>（确认当前是苹果自带 Safari 浏览器）。</li>
+      <li>点 Safari 底部（iPad 为右上角）<b>「分享」</b> 图标（方框带向上箭头）。</li>
+      <li>下滑选择 <b>「添加到主屏幕」</b> → 点右上角 <b>「添加」</b>，桌面即刻生成 <b>KJ Desk</b>。</li>
+    </ol>
+    <a class="btn primary" href="./">立即打开 KJ Desk 并添加到主屏幕 →</a>
+  </section>
+
+  <section class="card">
+    <span class="tag">方式二 · 描述文件一键安装（无需找分享菜单）</span>
+    <h2>通过苹果描述文件直接安装桌面图标</h2>
+    <p>如果不想在 Safari 里手动找「添加到主屏幕」，可直接安装苹果 WebClip 描述文件：</p>
+    <ol class="steps">
+      <li>在 Safari 点下方按钮 → 弹出提示后点 <b>「允许」</b>。</li>
+      <li>打开 iPhone <b>设置 → 已下载描述文件</b>（或 设置 → 通用 → VPN与设备管理）。</li>
+      <li>点右上角 <b>「安装」</b>（输一次锁屏密码），桌面上即自动出现 <b>KJ Desk</b>。</li>
+    </ol>
+    <a class="btn ghost" href="KJDesk.mobileconfig">下载描述文件一键安装（KJDesk.mobileconfig）</a>
+    <div class="note">注：部分 iOS 17+ 系统中，通过描述文件安装的独立容器对网页麦克风权限限制较严；若苹果端常用口语录音，优先用「方式一」体验最佳。</div>
+  </section>
+
+  <section class="card">
+    <span class="tag">无缝同步 · 保留安卓全部记录</span>
+    <h2>如何把安卓进度一键带到苹果？</h2>
+    <p>安装好苹果桌面版并打开后，进入 <b>书房设置 → 跨设备一键同步</b>，填入你之前的 <b>GitHub 同步 Token</b> 点一下同步，所有口语进度、每日一句、收藏夹与学术外刊存档会立即自动同步过来；AI 对话与出题只需再填回你的 DeepSeek Key 即可。</p>
+  </section>
+</main>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  if (/MicroMessenger|QQ\/|MQQBrowser|Doubao|DingTalk|Feishu|Lark|Alipay|Weibo/i.test(ua)) {
+    document.getElementById('inapp-warn').classList.add('show');
+  }
+})();
+function copyHere(){
+  var u = location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(function(){ alert('已复制链接，请打开苹果 Safari 浏览器粘贴访问'); });
+  } else {
+    prompt('请长按全选复制下方链接，在 Safari 中打开：', u);
+  }
+}
+</script>
+</body>
+</html>

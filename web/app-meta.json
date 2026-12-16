@@ -1,10 +1,10 @@
 {
-  "version": "1.7.0",
-  "build": 1700,
+  "version": "1.7.1",
+  "build": 1710,
   "file": "web/app.bundle.txt",
-  "sha256": "610656edc271599f36bdb3e301cfa823904319d37d78203a8c3a5712db0abad1",
-  "blobSha": "a7d9a89c7eeab177592f9b0c041c42af68526f12",
-  "size": 1926920,
-  "notes": "v1.7.0：全面焕新为 KJ Desk（King James 专属书页叠层 KJ + 皇冠图标与品牌名称同步更新）",
-  "updatedAt": "2026-12-16T06:02:03Z"
+  "sha256": "f9602b4cce02f42fbf84961f9059c8f69dec7972b4936da4f21c4580d5079bed",
+  "blobSha": "e63fbf27891d21f974736a45fa49e71368555492",
+  "size": 1930080,
+  "notes": "v1.7.1：新增苹果 iPhone / iPad 全屏安装支持（Safari PWA + 一键描述文件）、底部安全区适配与浏览器自动检查热更",
+  "updatedAt": "2026-12-16T10:03:43Z"
 }
