@@ -14547,7 +14547,7 @@ const ZHENJING_WORDS=[["knowledge","ˈnɑːlɪdʒ","知识，学识；知悉","T
 const LS_KEY = 'ielts_workbench_v1';
 const DEFAULT_STATE = {
  theme:'light', accent:'qing', voiceId:'cloud:us', voiceAccent:'us', voiceName:'', voiceRate:1, examDate:'',
- addedExprs:[], deletedExprs:[], fav:[], favDaily:[], favCustom:[], doubaoChats:[], sleep:{}, tasks:{}, speakPracticed:{}, reshuffle:{}, readDone:{}, dailyDone:{}, customSeed:null, taskMeta:null, tasksAt:0, rotation:null, exampleCnShown:false,
+ addedExprs:[], deletedExprs:[], fav:[], favDaily:[], favLog:{}, favDailyLog:{}, favCustom:[], doubaoChats:[], sleep:{}, tasks:{}, speakPracticed:{}, reshuffle:{}, readDone:{}, dailyDone:{}, customSeed:null, taskMeta:null, tasksAt:0, rotation:null, exampleCnShown:false,
  wordPlan:{n:10,r:60}, wordCursor:0, wordProg:{}, wordDaily:null,
  wordBooks:[], wordBookId:ZHENJING_ID, wordCursors:{},
  nickname:'', customPassages:[], customShows:[], showAdditions:{}, readSelId:null,
@@ -14580,6 +14580,11 @@ function loadState(){
  return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){ toast('本地存储失败：浏览器可能禁用了 localStorage'); } scheduleAutoPush(); }
+function setFavLog(field, key, on){
+ const k=String(key||'').trim(); if(!k) return;
+ if(!S[field]||typeof S[field]!=='object'||Array.isArray(S[field])) S[field]={};
+ S[field][k]={on:on?1:0, at:Date.now()};
+}
 /* 表达库：内置 143 条（EnglishPod），用户在设置中添加的表达排在其后，自动并入轮转 */
 const ADDED_EXPRS = () => (Array.isArray(S.addedExprs) ? S.addedExprs : []);
 /* 云端表达补丁：云端导出只给「例句1」且无中文，这里按 en 为云端独有表达补「例句1中文 + 例句2及其中文」，渲染时附加，不改写本地数据 */
@@ -15963,7 +15968,8 @@ function submitExpr(i){
 function toggleFav(i){
  const en = today10()[i].en;
  const p=S.fav.indexOf(en);
- if(p>=0) S.fav.splice(p,1); else S.fav.unshift(en);
+ if(p>=0){ S.fav.splice(p,1); setFavLog('favLog',en,false); }
+ else{ S.fav.unshift(en); setFavLog('favLog',en,true); }
  save(); renderSpeak();
  if(typeof renderHomeNotes==='function') renderHomeNotes();
  toast(p>=0?'已取消收藏':'已加入收藏');
@@ -17124,6 +17130,7 @@ function collectReadExpr(idx){
  const fp=S.fav.findIndex(x=>String(x||'').trim().toLowerCase()===key);
  if(fp>=0) S.fav.splice(fp,1);
  S.fav.unshift(en);
+ setFavLog('favLog',en,true);
  save();
  renderRead();
  if(typeof renderHomeNotes==='function') renderHomeNotes();
@@ -17935,8 +17942,8 @@ function doDelEp(n,epId){
 function getEp(s,n,k){ const se=s.seasons.find(z=>z.n===n); if(!se) return {k}; return se.eps?Object.assign({k},se.eps[k-1]||{}):{k}; }
 function favExpr(en){
  if(!en) return;
- if(S.fav.includes(en)){ if(typeof bumpFavExpr==='function') bumpFavExpr(en); save(); toast('已在收藏夹并已置顶'); return; }
- S.fav.unshift(en); save();
+ if(S.fav.includes(en)){ if(typeof bumpFavExpr==='function') bumpFavExpr(en); setFavLog('favLog',en,true); save(); toast('已在收藏夹并已置顶'); return; }
+ S.fav.unshift(en); setFavLog('favLog',en,true); save();
  if(typeof renderHomeNotes==='function') renderHomeNotes();
  toast('已加入口语页收藏夹');
 }
@@ -18298,8 +18305,8 @@ function renderDailyLibList(){
 function toggleFavDailyFromLib(idx){
  const s=DAILY_LIST()[idx]; if(!s) return;
  const p=S.favDaily.findIndex(f=>f.en===s.en);
- if(p>=0){ S.favDaily.splice(p,1); toast('已取消收藏'); }
- else{ S.favDaily.unshift({en:s.en,cn:s.cn,uses:(s.uses||[]).slice()}); toast('已加入收藏'); }
+ if(p>=0){ S.favDaily.splice(p,1); setFavLog('favDailyLog',s.en,false); toast('已取消收藏'); }
+ else{ S.favDaily.unshift({en:s.en,cn:s.cn,uses:(s.uses||[]).slice()}); setFavLog('favDailyLog',s.en,true); toast('已加入收藏'); }
  save(); renderDailyLibFilters(); renderDailyLibList(); renderDaily();
 }
 function pickDailyFromLib(idx){
@@ -18360,8 +18367,8 @@ function markDailyDone(silent){
 function toggleFavDaily(){
  const s=DAILY_LIST()[dailyIdx];
  const p=S.favDaily.findIndex(f=>f.en===s.en);
- if(p>=0){ S.favDaily.splice(p,1); toast('已取消收藏'); }
- else { S.favDaily.unshift({en:s.en, cn:s.cn, uses:(s.uses||[]).slice()}); toast('已加入我的收藏'); }
+ if(p>=0){ S.favDaily.splice(p,1); setFavLog('favDailyLog',s.en,false); toast('已取消收藏'); }
+ else { S.favDaily.unshift({en:s.en, cn:s.cn, uses:(s.uses||[]).slice()}); setFavLog('favDailyLog',s.en,true); toast('已加入我的收藏'); }
  save(); renderDaily();
 }
 
@@ -18427,8 +18434,8 @@ function renderFavorites(){
    : '<div class="card fav-empty">还没有收藏口语表达，点表达卡片右上角的星星即可收藏。</div>';
  $('#favorites-mount').innerHTML=h;
 }
-function removeFavDaily(i){ S.favDaily.splice(i,1); save(); renderFavorites(); toast('已取消收藏'); }
-function unstarExpr(i){ S.fav.splice(i,1); save(); renderFavorites(); toast('已取消收藏'); }
+function removeFavDaily(i){ const it=S.favDaily[i]; if(it&&it.en) setFavLog('favDailyLog',it.en,false); S.favDaily.splice(i,1); save(); renderFavorites(); toast('已取消收藏'); }
+function unstarExpr(i){ const en=S.fav[i]; if(en) setFavLog('favLog',en,false); S.fav.splice(i,1); save(); renderFavorites(); toast('已取消收藏'); }
 
 /* ==================== 表达库查看器（中英文模糊搜索 · 点击展开例句） ==================== */
 function libCloseSvg(){
@@ -19520,7 +19527,8 @@ function mergeEpLibrary(lib){
    try{ if(typeof renderExprLibList==='function') renderExprLibList(); if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak(); }catch(e){}
   }
  }
- save();
+ _gistSuppressAuto=true;
+ try{ save(); }finally{ _gistSuppressAuto=false; }
  return {added:added, updated:updated, total:EXPRS().length};
 }
 async function syncEpLibrary(opts){
@@ -20090,7 +20098,7 @@ function syncDeviceName(){
 function progressState(s){
  s=s||S;
  const o={
-  fav:s.fav||[], favDaily:s.favDaily||[], favCustom:s.favCustom||[],
+  fav:s.fav||[], favDaily:s.favDaily||[], favLog:(s.favLog&&typeof s.favLog==='object')?s.favLog:{}, favDailyLog:(s.favDailyLog&&typeof s.favDailyLog==='object')?s.favDailyLog:{}, favCustom:s.favCustom||[],
   sleep:s.sleep||{}, tasks:s.tasks||{}, speakPracticed:s.speakPracticed||{},
   readDone:s.readDone||{}, dailyDone:s.dailyDone||{}, reshuffle:s.reshuffle||{},
   addedExprs:s.addedExprs||[], deletedExprs:s.deletedExprs||[],
@@ -20224,12 +20232,32 @@ function mergeWordBooks(a,b){
  });
  return Array.from(map.values());
 }
+/* 按时间日志合并收藏/取消收藏状态，兼容旧版无日志档案 */
+function mergeTimestampLog(la,lb){
+ const a=(la&&typeof la==='object')?la:{}, b=(lb&&typeof lb==='object')?lb:{}, out={};
+ Object.keys(Object.assign({},a,b)).forEach(k=>{
+  const x=a[k], y=b[k];
+  if(x&&y) out[k]=(Number(y.at)||0)>(Number(x.at)||0)?Object.assign({},y):Object.assign({},x);
+  else out[k]=Object.assign({},x||y);
+ });
+ return out;
+}
+function filterFavByLog(list,log,getKey){
+ if(!log||typeof log!=='object') return list;
+ return list.filter(item=>{
+  const k=String(getKey(item)||'').trim();
+  const op=log[k]||log[k.toLowerCase()];
+  return !op||!!op.on;
+ });
+}
 function mergeStates(lo,lb){
  const a=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_STATE)),lo||{});
  const b=lb||{};
  const o=JSON.parse(JSON.stringify(a)); /* 以本机为底：主题/发音偏好保留本机；rotation 按“当天优先/发送方”单独选取 */
- o.fav=uniqStrings(a.fav,b.fav);
- o.favDaily=mergeValue(a.favDaily,b.favDaily);
+ o.favLog=mergeTimestampLog(a.favLog,b.favLog);
+ o.favDailyLog=mergeTimestampLog(a.favDailyLog,b.favDailyLog);
+ o.fav=filterFavByLog(uniqStrings(a.fav,b.fav),o.favLog,x=>x);
+ o.favDaily=filterFavByLog(mergeValue(a.favDaily,b.favDaily),o.favDailyLog,x=>x&&x.en);
  o.favCustom=mergeById(a.favCustom||[],b.favCustom||[],'id');
  o.doubaoChats=mergeById(a.doubaoChats||[],b.doubaoChats||[],'id');
  o.sleep=mergeMap(a.sleep,b.sleep);
@@ -20326,6 +20354,7 @@ function syncDiff(a,b){
  const fcid=new Set((a.favCustom||[]).map(f=>f.id)); n=(b.favCustom||[]).filter(f=>!fcid.has(f.id)).length; if(n) L.push('手动添加的句子 '+n+' 条');
  const dbid=new Set((a.doubaoChats||[]).map(f=>f.id)); n=(b.doubaoChats||[]).filter(f=>!dbid.has(f.id)).length; if(n) L.push('豆包对话 '+n+' 段');
  const aen=new Set((a.addedExprs||[]).map(f=>String(f.en||'').toLowerCase())); n=(b.addedExprs||[]).filter(f=>!aen.has(String(f.en||'').toLowerCase())).length; if(n) L.push('添加的表达 '+n+' 条');
+ {const da=new Set((a.deletedExprs||[]).map(x=>String(x||'').trim().toLowerCase())); n=(b.deletedExprs||[]).filter(x=>!da.has(String(x||'').trim().toLowerCase())).length; if(n) L.push('彻底删除表达 '+n+' 条');}
  n=Object.keys(b.exprCatMap||{}).filter(k=>!Object.prototype.hasOwnProperty.call(a.exprCatMap||{},k)).length; if(n) L.push('表达分类 '+n+' 条');
  n=Object.keys(b.exprAiCat||{}).filter(k=>!Object.prototype.hasOwnProperty.call(a.exprAiCat||{},k)).length; if(n) L.push('AI 归类 '+n+' 条');
  const merged=mergeStates(a,b);
@@ -20612,12 +20641,56 @@ const GIST_META_KEY='ewb_gh_gist_meta';
 const GIST_MARKER='[WuhouDeskJournalSync]';
 const GIST_FILENAME='wuhou-sync-state.json';
 let _gistBusy=false;
+let _autoPushTimer=0;
+let _autoSyncArmed=false;
+let _gistSuppressAuto=false;
+let _gistPendingAuto=false;
 function getGistToken(){ try{return (localStorage.getItem(GIST_TOKEN_KEY)||'').trim();}catch(e){return '';} }
 function getGistId(){ try{return (localStorage.getItem(GIST_ID_KEY)||'').trim();}catch(e){return '';} }
 function gistMeta(){ try{return JSON.parse(localStorage.getItem(GIST_META_KEY)||'{}')||{};}catch(e){return {};} }
 function saveGistMeta(p){ const m=Object.assign(gistMeta(),p); try{localStorage.setItem(GIST_META_KEY,JSON.stringify(m));}catch(e){} return m; }
-function scheduleAutoPush(){}
-function bootAutoSync(){ renderAutoSyncPanel(); }
+function syncStateDigest(st){
+ const str=JSON.stringify(progressState(st||S));
+ let h=2166136261;
+ for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+ return (h>>>0).toString(36)+':'+str.length;
+}
+function scheduleAutoPush(delayMs){
+ if(!_autoSyncArmed || _gistSuppressAuto) return;
+ if(!autoEnabled()){
+  if(_autoPushTimer){ clearTimeout(_autoPushTimer); _autoPushTimer=0; }
+  return;
+ }
+ const dig=syncStateDigest();
+ const m=gistMeta();
+ if(m.syncedDigest && dig===m.syncedDigest && !m.dirtyAt) return;
+ saveGistMeta({dirtyAt:Date.now()});
+ if(_gistBusy){ _gistPendingAuto=true; return; }
+ if(_autoPushTimer) clearTimeout(_autoPushTimer);
+ _autoPushTimer=setTimeout(()=>{
+  _autoPushTimer=0;
+  gistSyncNow({silent:true}).catch(()=>{});
+ }, typeof delayMs==='number'?delayMs:3500);
+}
+function flushPendingAutoPush(){
+ if(_autoPushTimer && autoEnabled()){
+  clearTimeout(_autoPushTimer);
+  _autoPushTimer=0;
+  gistSyncNow({silent:true}).catch(()=>{});
+ }
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushPendingAutoPush(); });
+window.addEventListener('pagehide',flushPendingAutoPush);
+function bootAutoSync(){
+ renderAutoSyncPanel();
+ _autoSyncArmed=true;
+ if(autoEnabled()){
+  setTimeout(()=>{
+   const m=gistMeta();
+   gistSyncNow({silent:true, bootPull:!(m&&m.dirtyAt)}).catch(()=>{});
+  },1400);
+ }
+}
 function autoEnabled(){ return !!getGistToken(); }
 function refreshCurrentView(){
  try{
@@ -20705,23 +20778,32 @@ function clearGistConfig(){
  renderAutoSyncPanel();
  toast('已解除同步绑定');
 }
-async function gistSyncNow(){
- if(_gistBusy){ toast('正在同步中，请稍候…'); return; }
+async function gistSyncNow(opts){
+ const silent=!!(opts&&opts.silent);
+ const bootPull=!!(opts&&opts.bootPull);
+ if(_gistBusy){
+  if(silent) _gistPendingAuto=true;
+  else toast('正在同步中，请稍候…');
+  return;
+ }
+ if(_autoPushTimer){ clearTimeout(_autoPushTimer); _autoPushTimer=0; }
  const tok=getGistToken();
  if(!tok){
-  toast('请先配置一次 GitHub Token（仅需 gist 权限）即可永久一键同步',3200);
-  goPage('settings');
-  setTimeout(()=>{
-   const el=$('#auto-sync-card'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
-   const inp=$('#gist-token-inp'); if(inp) inp.focus();
-  },120);
+  if(!silent){
+   toast('请先配置一次 GitHub Token（仅需 gist 权限）即可永久一键同步',3200);
+   goPage('settings');
+   setTimeout(()=>{
+    const el=$('#auto-sync-card'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+    const inp=$('#gist-token-inp'); if(inp) inp.focus();
+   },120);
+  }
   return;
  }
  _gistBusy=true;
  const qbtn=$('#btn-quick-sync');
  if(qbtn){ qbtn.classList.add('syncing'); qbtn.disabled=true; }
  const sbtn=$('#btn-gist-sync');
- if(sbtn){ sbtn.disabled=true; sbtn.textContent='双向同步中…'; }
+ if(sbtn){ sbtn.disabled=true; sbtn.textContent=silent?'自动同步中…':'双向同步中…'; }
  try{
   const remoteGist=await findSyncGist(tok);
   let remotePack=null;
@@ -20732,34 +20814,45 @@ async function gistSyncNow(){
    diff=syncDiff(before, remotePack.state);
    S=mergeStates(before, remotePack.state);
    try{ rotationInit(); }catch(e){}
-   save();
+   _gistSuppressAuto=true;
+   try{ save(); }finally{ _gistSuppressAuto=false; }
    refreshCurrentView();
   }
-  const mergedPack=syncPack();
-  const payload={
-   description:GIST_MARKER+' KJ Desk · 跨设备学习进度存档（只加不减）',
-   files:{[GIST_FILENAME]:{content:JSON.stringify(mergedPack)}}
-  };
-  let savedGist;
-  if(remoteGist&&remoteGist.id){
-   savedGist=await ghApi('/gists/'+encodeURIComponent(remoteGist.id),'PATCH',tok,payload);
-  }else{
-   payload.public=false;
-   savedGist=await ghApi('/gists','POST',tok,payload);
+  const mergedDigest=syncStateDigest(S);
+  const needPush=!remoteGist||!remotePack||!remotePack.state||!bootPull||(syncStateDigest(remotePack.state)!==mergedDigest);
+  let savedGist=remoteGist;
+  if(needPush){
+   const mergedPack=syncPack();
+   const payload={
+    description:GIST_MARKER+' KJ Desk · 跨设备学习进度存档（只加不减）',
+    files:{[GIST_FILENAME]:{content:JSON.stringify(mergedPack)}}
+   };
+   if(remoteGist&&remoteGist.id){
+    savedGist=await ghApi('/gists/'+encodeURIComponent(remoteGist.id),'PATCH',tok,payload);
+   }else{
+    payload.public=false;
+    savedGist=await ghApi('/gists','POST',tok,payload);
+   }
   }
   if(savedGist&&savedGist.id) localStorage.setItem(GIST_ID_KEY, savedGist.id);
   const ts=fmtSyncTime(new Date());
   const fromDev=remotePack&&remotePack.dev&&remotePack.dev.id!==syncDeviceId() ? (remotePack.dev.name||'云端设备') : '';
-  const summary=diff.length ? ('已合并新进度：'+diff.join('、')) : (remotePack?'双端进度已完全一致，已最新存档':'已创建云端私有存档并上传本机进度');
-  saveGistMeta({lastAt:ts, summary:summary, fromDev:fromDev, gistId:(savedGist&&savedGist.id)||getGistId()});
+  const summary=diff.length ? ('已合并新进度：'+diff.join('、')) : (remotePack?(needPush?'已自动存档并保持双端一致':'云端与本机已同步一致'):'已创建云端私有存档并上传本机进度');
+  saveGistMeta({lastAt:ts, summary:summary, fromDev:fromDev, gistId:(savedGist&&savedGist.id)||getGistId(), dirtyAt:0, syncedDigest:mergedDigest});
   renderAutoSyncPanel();
-  toast(diff.length ? ('同步成功！'+summary) : summary, 3600);
+  if(!silent){
+   toast(diff.length ? ('同步成功！'+summary) : summary, 3600);
+  }else if(diff.length){
+   toast('已自动同步云端变更：'+diff.join('、'), 2600);
+  }
  }catch(e){
-  toast('同步失败：'+(e.message||'网络异常'), 4000);
+  if(!silent) toast('同步失败：'+(e.message||'网络异常'), 4000);
+  else console.warn('auto gist sync:', e&&e.message?e.message:e);
  }finally{
   _gistBusy=false;
   if(qbtn){ qbtn.classList.remove('syncing'); qbtn.disabled=false; }
   if(sbtn){ sbtn.disabled=false; sbtn.textContent='保存并一键双向同步'; }
+  if(_gistPendingAuto){ _gistPendingAuto=false; scheduleAutoPush(800); }
  }
 }
 function renderAutoSyncPanel(){
@@ -20769,7 +20862,7 @@ function renderAutoSyncPanel(){
   '<div class="set-row" style="flex-wrap:wrap;gap:10px">'+
    '<div style="flex:1;min-width:220px">'+
     '<div class="sr-label">GitHub 私有 Gist Token（仅需勾选 <code>gist</code> 权限）</div>'+
-    '<div class="sr-desc" style="margin-top:4px;line-height:1.8">手机和平板填入同一个 GitHub Token 后，点顶部或下方<b>「同步」</b>即双向拉取并按<b>「只加不减、少往多靠」</b>原则合并（打卡/词汇/表达/彻底删除记录均永不丢失，Token 绝不上传）。</div>'+
+    '<div class="sr-desc" style="margin-top:4px;line-height:1.8">手机、平板、苹果端填入同一个 GitHub Token 后，每次<b>删除、收藏或打卡会在约 3.5 秒后自动静默同步</b>到云端，打开软件也会自动拉取最新进度；仍可随时点顶部或下方<b>「同步」</b>立即合并。</div>'+
    '</div>'+
    '<div class="ai-key-row" style="width:100%;max-width:460px">'+
     '<input class="pp-input" id="gist-token-inp" type="password" value="'+esc(tok)+'" placeholder="粘贴 ghp_ 或 github_pat_ 开头的 Token" autocomplete="off" style="flex:1">'+
@@ -22021,8 +22114,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.2';
-const WEB_APP_BUILD=1720;
+const WEB_APP_VERSION='1.7.3';
+const WEB_APP_BUILD=1730;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
