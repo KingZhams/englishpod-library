@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11 11:13",
-  "count": 314,
+  "updated": "2026-12-17 09:18",
+  "count": 322,
   "fields": [
     "en",
     "zh",
@@ -39,6 +39,11 @@
     }
   ],
   "dailyCount": 158,
+  "deleted": [
+    "step on it",
+    "do you have a second?",
+    "it sounds like something we should consider."
+  ],
   "items": [
     {
       "en": "Sorry to bother you / I don't mean to bother you",
@@ -776,13 +781,6 @@
       "cat": "plan"
     },
     {
-      "en": "It sounds like something we should consider.",
-      "zh": "听起来像是值得考虑的事（委婉表达「这事可以想想」）",
-      "ex": "Moving the meeting to the morning sounds like something we should consider before booking the room.\n— What if we just skip the printer and email it? — It sounds like something we should consider.",
-      "zh_ex": "把会挪到上午听起来是个值得考虑的办法，订会议室之前可以先想想。\n— 要不干脆不打印，直接发邮件？—— 听起来像是个该考虑的方案。",
-      "cat": "stance"
-    },
-    {
       "en": "It'll never fly.",
       "zh": "这行不通、根本没人买账（fly 口语指「行得通、被接受」）",
       "ex": "Suggesting that everyone skip lunch to hit the quarterly target will never fly with this team, especially after last month's crunch.\n— What if we ask guests to pay fifty yuan just to attend the opening party? — Forget it, that'll never fly—nobody's going to pay to walk into a store.",
@@ -1385,13 +1383,6 @@
       "cat": "emotion"
     },
     {
-      "en": "step on it",
-      "zh": "踩油门；快点、赶紧（口语催人加快，开车场景最常见）",
-      "ex": "The boarding gate closes in twelve minutes and we still have to clear security, so tell the driver to step on it if it's safe!\n— Hey, any chance we'll catch the start of the wedding before noon? — Hop in—if I step on it through the tunnel, we should make it with ten minutes to spare.",
-      "zh_ex": "还有十二分钟就关登机口了，咱们还没过安检呢，赶紧跟司机说安全的前提下开快点！\n—— 哎，十二点前还能赶上婚礼开场吗？—— 快上车——穿过前面隧道我踩脚油门赶过去，应该还能富余十分钟。",
-      "cat": "life"
-    },
-    {
       "en": "have a fit",
       "zh": "大发雷霆、抓狂（口语，多指为小事暴怒；字面另指身体抽搐，看语境）",
       "ex": "My mother would have a fit if she saw how messy this kitchen is.\n— Did your boss see the report? — Not yet, he'll have a fit when he does.",
@@ -1775,13 +1766,6 @@
       "ex": "Around Lunar New Year, if you don't reserve window seats at least two weeks in advance, you're stuck standing by the train doors.\n— Hey, can we just pay the camping entry fee when we drive up to the gate? — Better not—they require everyone to book and pay online a few days in advance.",
       "zh_ex": "快过年那几天，高铁靠窗票要是不提前起码两周抢，最后就只能站车门旁边了。\n—— 哎，露营入场费咱们开到大门口再现场付行不行？—— 最好别这样，人家要求必须提前几天在网上预约付款。",
       "cat": "plan"
-    },
-    {
-      "en": "Do you have a second?",
-      "zh": "你有点时间吗、方便说两句吗（second = 一小会儿；比 Do you have a moment? 更随意）",
-      "ex": "Hey, do you have a second before you pack up? I just need your quick gut check on the cover design before I hit send.\n— Sorry to interrupt—do you have a second to sign off on this courier slip? — Sure, hand me the pen, what's it for?",
-      "zh_ex": "嗨，收拾东西前能借你一分钟不？发邮件前我想让你快速瞄一眼封面设计感觉对不对。\n—— 不好意思打断一下，方便花几秒签个快递单吗？—— 可以呀，把笔递我，是什么件？",
-      "cat": "greet"
     },
     {
       "en": "I'm fine / OK with that.",
@@ -2237,6 +2221,83 @@
       "ex": "After five years of pulling endless overtime in the city, he started feeling completely stuck in the rat race.\n— Why did she move to a small coastal town? — She got tired of the rat race and wanted a slower pace of life.",
       "zh_ex": "在城里无休止地加了五年班后，他开始觉得自己彻底陷在内卷的死循环里出不来了。\n— 她怎么搬去海边小镇了？ — 她受够了无休止的内卷竞争，想过慢一点的生活。",
       "cat": "work_health"
+    },
+    {
+      "en": "nonstop / non-stop",
+      "zh": "接连不断地、一刻不停地；直达的（可作副词修饰 talk / work / rain nonstop「说个不停 / 连轴转 / 下个不停」，也可作形容词如 a nonstop flight「直飞航班」）",
+      "ex": "I've been answering emails and hopping between meetings nonstop since nine this morning, so my brain feels completely fried.\n— Did you fly straight to London or transfer somewhere? — We grabbed a nonstop flight from Shanghai—ten hours in the air, but way less hassle.",
+      "zh_ex": "从今早九点到现在我一直在回邮件、连轴开会没停过，脑子都快转不动了。\n— 你们是直飞伦敦还是在中途转机了？— 我们订了上海直飞的航班——虽然要在天上待十小时，但省事多了。",
+      "cat": "phrasal"
+    },
+    {
+      "en": "speak up",
+      "zh": "1. 说话大声点（电话里或嘈杂环境中请对方提高音量）；2. 敢于发声、大胆说出想法（常用 speak up for sb/yourself「为某人/自己发声」；⚠️ 与表内 keep it down 区别：keep it down 是请别人小声点、降音量，speak up 则是叫对方大声点，或引申为公开表态不沉默）",
+      "ex": "If you feel the workload is split unfairly, don't just bottle it up—speak up during tomorrow's team check-in.\n— Sorry, the street outside is super loud—could you speak up a bit? — Oh, my bad! I'm asking if you still need me to pick up milk on the way home.",
+      "zh_ex": "如果你觉得工作量分配得不公平，别光闷在心里——明天的团队例会上大胆说出来。\n— 不好意思，外面马路太吵了——你能大声点吗？— 哦，不好意思！我是问你还需要我顺路带瓶牛奶回家吗。",
+      "cat": "phrasal"
+    },
+    {
+      "en": "work for me / work for sb",
+      "zh": "对我有用、适合我、我这边行得通（评价作息、学习方法、软件或时间安排等合不合适、管不管用，如 That method really works for me；⚠️ 与表内 Thursday is perfect. 区别：Thursday is perfect. 专指具体某一天正好，work for me 适用面更广，涵盖习惯、办法、工具或安排是否契合自己）",
+      "ex": "Doing a twenty-minute review right before bed really works for me—I remember phrases way better than cramming at dawn.\n— Does splitting the reading into three timed chunks work for you, or do you prefer finishing it in one go? — Splitting it up actually works for me; I lose focus after forty minutes.",
+      "zh_ex": "睡前复习二十分钟这个方法对我特别管用——比大清早突击背短语记得牢多了。\n— 把阅读拆成三段限时做对你有帮助吗，还是你更喜欢一口气做完？— 拆开确实更适合我，我超过四十分钟就容易走神。",
+      "cat": "stance"
+    },
+    {
+      "en": "happen to (do sth)",
+      "zh": "1. 碰巧、恰好（做某事）；2. 用于疑问句使语气更委婉客气（如 Do you happen to know / have ...?「请问您知道/恰好带了……吗？」；⚠️ 与表内 it happens to sb all the time 及 by coincidence 区别：it happens to sb 指「某事老发生在某人身上」；by coincidence 作状语修饰整句；happen to 后接动词原形，既表巧合也常作礼貌询问的缓冲）",
+      "ex": "I happened to walk past a tiny second-hand bookshop on my lunch break and found the exact grammar guide I'd been hunting for.\n— Excuse me, do you happen to know whether the campus library stays open past ten during exam week? — Yes, it runs until midnight all week long.",
+      "zh_ex": "午休时我碰巧路过一家小二手书店，居然淘到了我一直想找的那本语法书。\n— 打扰一下，请问您知不知道考试周期间学校图书馆十点以后还开不开？— 开的，这整周都会开到半夜十二点。",
+      "cat": "greet"
+    },
+    {
+      "en": "die of embarrassment",
+      "zh": "尴尬得想找个地缝钻进去、羞愧死了（地道夸张口语，常搭配 I nearly / almost died of embarrassment 或 I could have died of embarrassment「当时差点尬死」）",
+      "ex": "I nearly died of embarrassment when I accidentally sent a meme criticizing the meeting straight into the company group chat.\n— Wait, did you really call the interviewer by the wrong name twice? — Don't remind me—when she gently corrected me, I just wanted to die of embarrassment.",
+      "zh_ex": "我不小心把吐槽开会的表情包直接发到公司大群里，当时尴尬得差点想找个地缝钻进去。\n— 等等，你真把面试官名字叫错两次啊？— 别提了——她温柔地纠正我时，我简直尬得想原地消失。",
+      "cat": "emotion"
+    },
+    {
+      "en": "shoulda, woulda, coulda",
+      "zh": "早知道就……、事后诸葛亮（口语连读俗语，源自 should have / would have / could have，也常写成 shoulda woulda coulda，用来劝自己或别人别再陷入无意义的懊悔和假设）",
+      "ex": "I kept thinking I should've bought that apartment three years ago, until my friend laughed and said, \"Shoulda, woulda, coulda—move on already.\"\n— If only I'd booked the earlier flight, we wouldn't be stuck at the airport now! — Hey, shoulda, woulda, coulda—let's just grab dinner and wait it out.",
+      "zh_ex": "我一直念叨要是三年前买下那套房就好了，直到朋友笑着回了我一句：“早知道当初怎么样、事后诸葛亮没意义——往前看吧。”\n— 要是我当初订早一班飞机，我们现在就不会被困在机场了！— 哎呀，别再“早知道就怎样”地反复后悔了——咱先去吃顿晚饭等通知吧。",
+      "cat": "stance"
+    },
+    {
+      "en": "humblebrag",
+      "zh": "凡尔赛、假装谦虚或抱怨实则炫耀（可作名词或动词；指用表面自嘲、嫌麻烦的方式暗暗抬高自己，口语吐槽同事、朋友圈极常见）",
+      "ex": "Saying \"Ugh, I'm so exhausted from picking between three top job offers\" is the ultimate humblebrag.\n— Did you see Mark complain about his suitcase being too heavy from all the luxury gifts his clients gave him? — Haha, classic humblebrag—he just wanted everyone to notice.",
+      "zh_ex": "说“哎呀，在三家顶尖大厂的 offer 里挑来挑去真是太累人了”，简直是终极版凡尔赛。\n— 你看到马克抱怨说客户送的奢侈品礼物太多把行李箱都压重了吗？— 哈哈，典型凡尔赛——他就是想让大家看到而已。",
+      "cat": "stance"
+    },
+    {
+      "en": "keep it under the radar / fly under the radar",
+      "zh": "低调行事、先别声张、尽量不引人注意（keep sth under the radar 指刻意保密、低调推进以免过早走漏风声；fly under the radar 指默默无闻、不露锋芒）",
+      "ex": "We're keeping the product redesign under the radar for another month so competitors don't rush out a copycat feature.\n— Are you announcing your move to London at the farewell party? — Not yet—I'd rather keep it under the radar until the visa clears.",
+      "zh_ex": "这次产品改版我们先低调保密一个月，免得竞争对手抢先山寨这个功能。\n— 你打算在告别派对上宣布要去伦敦的事吗？— 先不了——等签证批下来之前我还是想低调一点、先不声张。",
+      "cat": "plan"
+    },
+    {
+      "en": "grab the popcorn",
+      "zh": "搬好小板凳吃瓜、坐等看好戏（幽默口语俚语，看到大八卦或双方即将开撕时常说 Let me grab the popcorn / Grab the popcorn!「快去拿爆米花，有好戏看了」）",
+      "ex": "Whenever two stubborn department heads start replying-all on a heated email thread, the rest of the office basically grabs the popcorn.\n— Wait, Jake and the landlord are both joining the homeowners' group call tonight? — Oh boy, grab the popcorn—this meeting is going to be wild.",
+      "zh_ex": "每当两位固执的部门主管在火药味十足的群发邮件里互相“回复全部”，全办公室的人基本就准备吃瓜看戏了。\n— 等等，杰克和房东今晚都要进业主群语音会？— 好家伙，快搬好小板凳备好瓜子——今晚这场会绝对精彩。",
+      "cat": "greet"
+    },
+    {
+      "en": "I'm speechless.",
+      "zh": "我无话可说了、惊讶得说不出话（可表达被礼物/成绩感动惊喜得说不出话，也可表达被奇葩操作雷到完全无语）",
+      "ex": "When my friends surprised me with a handmade scrapbook and plane tickets for my birthday, I stood there completely speechless.\n— He forgot the slides, showed up thirty minutes late, and still asked for a bonus? — Honestly, I'm speechless—I don't even know where to start.",
+      "zh_ex": "朋友们在我生日时偷偷准备了一本手工相册和机票当惊喜，我站在那儿惊喜得一句话都说不出来。\n— 他忘带幻灯片、迟到半小时，居然还开口要奖金？— 说真的，我彻底无语了——我都不知道该从哪儿吐槽起了。",
+      "cat": "emotion"
+    },
+    {
+      "en": "take it blind / go in blind",
+      "zh": "不事先查清楚就盲目接下、闭眼盲入；毫无准备硬上（take/buy it blind 指没看实物/细节就信了、接了或买了；go in blind 指对背景、考情毫无了解就直接上场；注意区别于表内 blind as a bat「视力极差」）",
+      "ex": "The jacket only came with two blurry photos, yet hundreds of buyers raved about it, so I decided to take it blind.\n— Wait, you didn't even look up the mock test format before signing up? — Nope, I figured I'd go in blind once just to test my real baseline.",
+      "zh_ex": "这件外套商品页只有两张糊掉的照片，但几百个买家都在狂夸，我就决定闭眼盲入了一件。\n— 等等，你报名之前连模考题型都没先看一眼？— 没看，我想先完全裸考盲做一次，摸摸自己的真实底分。",
+      "cat": "plan"
     }
   ],
   "daily": [

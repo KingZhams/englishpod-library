@@ -43,7 +43,20 @@ def load_lib():
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ValueError("expressions.json 格式无效：缺少 items 列表")
+    if not isinstance(data.get("deleted"), list):
+        data["deleted"] = []
     return data
+
+
+def normalize_deleted(keys):
+    seen = set()
+    out = []
+    for k in keys or []:
+        nk = norm_en(k)
+        if nk and nk not in seen:
+            seen.add(nk)
+            out.append(nk)
+    return out
 
 
 def load_daily():
@@ -55,9 +68,12 @@ def load_daily():
     return data
 
 
-def save_outputs(items, updated=None):
+def save_outputs(items, updated=None, deleted=None):
     if updated is None:
         updated = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    if deleted is None:
+        deleted = load_lib().get("deleted", []) if JSON_PATH.exists() else []
+    deleted = normalize_deleted(deleted)
     daily_data = load_daily()
     daily_items = daily_data.get("items", [])
 
@@ -67,6 +83,7 @@ def save_outputs(items, updated=None):
         "fields": list(REQUIRED_FIELDS),
         "categories": CATEGORIES,
         "dailyCount": len(daily_items),
+        "deleted": deleted,
         "items": items,
         "daily": daily_items,
     }
@@ -261,14 +278,17 @@ def cmd_add(args):
 
     lib = load_lib()
     items = list(lib["items"])
+    deleted = normalize_deleted(lib.get("deleted", []))
     index_by_key = {norm_en(it["en"]): i for i, it in enumerate(items)}
 
     added = []
     updated_list = []
     skipped = []
+    re_added_keys = set()
 
     for entry in validated:
         key = norm_en(entry["en"])
+        re_added_keys.add(key)
         if key in index_by_key:
             pos = index_by_key[key]
             if args.update:
@@ -281,11 +301,12 @@ def cmd_add(args):
             items.append(entry)
             added.append(entry["en"])
 
-    if not added and not updated_list:
+    deleted_after = [k for k in deleted if k not in re_added_keys]
+    if not added and not updated_list and deleted_after == deleted:
         print(f"无新增或更新（已跳过重复 {len(skipped)} 条：{', '.join(skipped)}），当前共 {len(items)} 条。")
         return
 
-    lib_obj = save_outputs(items)
+    lib_obj = save_outputs(items, deleted=deleted_after)
     print(
         f"写入完成：新增 {len(added)} 条，更新 {len(updated_list)} 条，跳过重复 {len(skipped)} 条；"
         f"当前总计 {lib_obj['count']} 条（更新时间：{lib_obj['updated']}）。"
@@ -303,10 +324,130 @@ def cmd_add(args):
         cmd_push(push_args)
 
 
+def remove_by_keys(target_keys):
+    """从主库中移除指定表达（大小写无关），同步记入 deleted 清单以屏蔽云端回流。"""
+    lib = load_lib()
+    items = list(lib["items"])
+    deleted = normalize_deleted(lib.get("deleted", []))
+    del_targets = set(normalize_deleted(target_keys))
+    if not del_targets:
+        return [], items, deleted
+
+    kept = []
+    removed = []
+    for it in items:
+        if norm_en(it.get("en", "")) in del_targets:
+            removed.append(it["en"])
+        else:
+            kept.append(it)
+
+    merged_deleted = normalize_deleted(deleted + list(del_targets))
+    return removed, kept, merged_deleted
+
+
+def cmd_remove(args):
+    targets = list(args.en or [])
+    if args.json_file:
+        p = Path(args.json_file)
+        if not p.exists():
+            print(f"文件不存在：{p}", file=sys.stderr)
+            sys.exit(1)
+        loaded = json.loads(p.read_text(encoding="utf-8-sig"))
+        if not isinstance(loaded, list):
+            print("删除 JSON 文件根元素必须是字符串数组", file=sys.stderr)
+            sys.exit(1)
+        targets.extend(str(x) for x in loaded)
+
+    if not targets:
+        print("请至少提供一个 --en 或 --json-file", file=sys.stderr)
+        sys.exit(1)
+
+    lib = load_lib()
+    prev_deleted = normalize_deleted(lib.get("deleted", []))
+    removed, kept, merged_deleted = remove_by_keys(targets)
+    if not removed and merged_deleted == prev_deleted:
+        print(f"未在主库中找到待删除表达，当前共 {len(kept)} 条。")
+        return
+
+    lib_obj = save_outputs(kept, deleted=merged_deleted)
+    print(f"删除同步完成：从主库移除 {len(removed)} 条（{' | '.join(removed) if removed else '无命中条目，已更新屏蔽清单'}），当前共 {lib_obj['count']} 条。")
+    if args.push:
+        summary = f"remove: -{len(removed)} ({lib_obj['count']} total)"
+        cmd_push(argparse.Namespace(message=args.message or summary))
+
+
+def get_github_token_from_git():
+    proc = subprocess.run(
+        ["git", "credential", "fill"],
+        input="protocol=https\nhost=github.com\n\n",
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=15,
+    )
+    for line in proc.stdout.splitlines():
+        if line.startswith("password="):
+            return line.split("=", 1)[1].strip()
+    return ""
+
+
+def fetch_gist_deleted_exprs(token):
+    headers = {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "Antigravity-EP-Sync/1.0",
+    }
+    req = urllib.request.Request("https://api.github.com/gists?per_page=100", headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        gists = json.loads(resp.read().decode("utf-8"))
+    target = None
+    for g in gists:
+        files = g.get("files") or {}
+        desc = str(g.get("description") or "")
+        if "[WuhouDeskJournalSync]" in desc or "wuhou-sync-state.json" in files:
+            target = g
+            break
+    if not target:
+        raise RuntimeError("未在当前 GitHub 账号下找到工作台同步 Gist（[WuhouDeskJournalSync]）")
+
+    req2 = urllib.request.Request(f"https://api.github.com/gists/{target['id']}", headers=headers)
+    with urllib.request.urlopen(req2, timeout=20) as resp2:
+        detail = json.loads(resp2.read().decode("utf-8"))
+    fobj = (detail.get("files") or {}).get("wuhou-sync-state.json")
+    if not fobj:
+        raise RuntimeError("同步 Gist 中缺少 wuhou-sync-state.json")
+    pack = json.loads(fobj.get("content") or "{}")
+    st = pack.get("state") or {}
+    return normalize_deleted(st.get("deletedExprs", [])), detail.get("updated_at", "")
+
+
+def cmd_sync_gist(args):
+    token = get_github_token_from_git()
+    if not token:
+        print("未能从 git credential 获取 GitHub Token", file=sys.stderr)
+        sys.exit(1)
+    gist_deleted, updated_at = fetch_gist_deleted_exprs(token)
+    lib = load_lib()
+    prev_deleted = normalize_deleted(lib.get("deleted", []))
+    removed, kept, merged_deleted = remove_by_keys(gist_deleted)
+    print(f"Gist 删除清单（最新存档 {updated_at}）：共 {len(gist_deleted)} 条 -> {gist_deleted}")
+    if not removed and merged_deleted == prev_deleted:
+        print(f"主库已与 Gist 删除清单完全一致，无需变更（当前共 {len(kept)} 条）。")
+        return
+
+    lib_obj = save_outputs(kept, deleted=merged_deleted)
+    print(f"已同步移除 {len(removed)} 条：{' | '.join(removed) if removed else '无主库残留'}；当前共 {lib_obj['count']} 条。")
+    if args.push:
+        summary = f"sync-deleted: -{len(removed)} ({lib_obj['count']} total)"
+        cmd_push(argparse.Namespace(message=args.message or summary))
+
+
 def cmd_build(_args):
     lib = load_lib()
     items = [validate_entry(it, allow_empty_zh_ex=True) for it in lib["items"]]
-    lib_obj = save_outputs(items)
+    lib_obj = save_outputs(items, deleted=lib.get("deleted", []))
     print(f"已重建 expressions.json / expressions.js / expressions.csv：共 {lib_obj['count']} 表达 / {lib_obj['dailyCount']} 每日一句（{lib_obj['updated']}）")
 
 
@@ -426,6 +567,18 @@ def main():
     p_add.add_argument("--push", action="store_true", help="写入后自动 commit + push + 刷新 CDN")
     p_add.add_argument("--message", "-m", help="自定义 commit message")
     p_add.set_defaults(func=cmd_add)
+
+    p_remove = sub.add_parser("remove", help="从主库删除指定表达并记录屏蔽清单")
+    p_remove.add_argument("--en", action="append", help="待删除的英文表达（可多次传入）")
+    p_remove.add_argument("--json-file", help="包含待删除英文表达数组的 JSON 文件")
+    p_remove.add_argument("--push", action="store_true", help="删除后自动 commit + push + 刷新 CDN")
+    p_remove.add_argument("--message", "-m", help="自定义 commit message")
+    p_remove.set_defaults(func=cmd_remove)
+
+    p_sync_gist = sub.add_parser("sync-gist", help="读取工作台 Gist 中的 deletedExprs 并同步从主库移除")
+    p_sync_gist.add_argument("--push", action="store_true", help="同步后自动 commit + push + 刷新 CDN")
+    p_sync_gist.add_argument("--message", "-m", help="自定义 commit message")
+    p_sync_gist.set_defaults(func=cmd_sync_gist)
 
     p_build = sub.add_parser("build", help="从 expressions.json 重建 expressions.js 与 expressions.csv")
     p_build.set_defaults(func=cmd_build)
