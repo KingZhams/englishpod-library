@@ -1,0 +1,11 @@
+/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
+ * 常用 CSS 变量（:root）：
+ *   --desk（桌面背景）, --paper（主纸张底色）, --paper-card / --card（卡片底色）
+ *   --text / --text-2 / --text-3（主/次/弱文字色）, --line（边框线）
+ *   --ok（抹茶主绿）, --seal / --accent（朱砂点缀）, --warn, --bad, --info
+ *   --radius（14px 大圆角）, --radius-sm（10px 小圆角）, --topbar-h, --bottom-h
+ * 常用容器 ID：
+ *   #topbar, #main, #view-home, #side-nav, #speak-main,
+ *   #read-passage-card, #read-side, #view-checkin, #view-settings,
+ *   #bottomnav, #modal-mask, #modal-box
+ */

@@ -1,9 +1,10 @@
 """工作台与表达库云端自动同步脚本。
 
-供 GitHub Actions 在检测到表达库或工作台前端源文件变更时自动运行：
-1. 数据同步：校验 daily_sentences.json 并调用 manage_lib.py 重建 expressions.js 与 expressions.csv；
-2. 前端同步：当 web/index.html 变更时，自动同步到 web/app.bundle.txt 与 Android 内置资产，
-   并更新 web/app-meta.json（含 sha256、blobSha、size、build）及 web/sw.js 缓存版本号。
+供 GitHub Actions 在检测到表达库、inbox 投递包或工作台前端文件变更时自动运行：
+1. inbox 合并与数据同步：自动读取 inbox/*.json 新增表达或每日一句，查重并合并入主库，
+   清理已处理投递文件，并调用 manage_lib.py 重建 expressions.js 与 expressions.csv；
+2. 前端同步：把 web/custom.css 与 web/custom.js 内联注入 web/index.html，同步生成
+   web/app.bundle.txt 与 Android 内置资产，并更新 web/app-meta.json 与 web/sw.js。
 """
 
 import argparse
@@ -20,7 +21,10 @@ sys.path.insert(0, str(ROOT_DIR))
 
 import manage_lib  # noqa: E402
 
+INBOX_DIR = ROOT_DIR / "inbox"
 WEB_INDEX_PATH = ROOT_DIR / "web" / "index.html"
+WEB_CUSTOM_CSS_PATH = ROOT_DIR / "web" / "custom.css"
+WEB_CUSTOM_JS_PATH = ROOT_DIR / "web" / "custom.js"
 WEB_BUNDLE_PATH = ROOT_DIR / "web" / "app.bundle.txt"
 WEB_META_PATH = ROOT_DIR / "web" / "app-meta.json"
 WEB_SW_PATH = ROOT_DIR / "web" / "sw.js"
@@ -29,6 +33,8 @@ ANDROID_INDEX_PATH = ROOT_DIR / "android-app" / "app" / "src" / "main" / "assets
 VERSION_RE = re.compile(r"(const\s+WEB_APP_VERSION\s*=\s*['\"])([^'\"]+)(['\"]\s*;)")
 BUILD_RE = re.compile(r"(const\s+WEB_APP_BUILD\s*=\s*)(\d+)(\s*;)")
 SW_CACHE_RE = re.compile(r"(const\s+CACHE_NAME\s*=\s*['\"])([^'\"]+)(['\"]\s*;)")
+CUSTOM_CSS_BLOCK_RE = re.compile(r"<!-- CUSTOM_CSS_START -->.*?<!-- CUSTOM_CSS_END -->", re.DOTALL)
+CUSTOM_JS_BLOCK_RE = re.compile(r"<!-- CUSTOM_JS_START -->.*?<!-- CUSTOM_JS_END -->", re.DOTALL)
 
 
 def now_cn_str():
@@ -43,7 +49,7 @@ def now_utc_iso():
 
 
 def bump_semver_patch(version_str):
-    """递增三段式语义版本号的末位补丁号；非标准格式则回退加 +1 后缀。"""
+    """递增三段式语义版本号的末位补丁号；非标准格式则回退加 .1 后缀。"""
     parts = str(version_str or "").strip().split(".")
     if len(parts) == 3 and all(p.isdigit() for p in parts):
         return f"{parts[0]}.{parts[1]}.{int(parts[2]) + 1}"
@@ -74,8 +80,101 @@ def validate_workbench_html(html_text):
         raise ValueError("web/index.html 缺少工作台品牌标识，已中止同步")
 
 
+def _parse_inbox_payload(raw_data):
+    """把 inbox JSON 解析为 (kind_hint, update_flag, records)。"""
+    if isinstance(raw_data, list):
+        return None, False, raw_data
+    if isinstance(raw_data, dict):
+        if isinstance(raw_data.get("items"), list):
+            return raw_data.get("type"), bool(raw_data.get("update")), raw_data["items"]
+        return raw_data.get("type"), bool(raw_data.get("update")), [raw_data]
+    raise ValueError("inbox JSON 必须是对象或对象数组")
+
+
+def _is_daily_record(item, kind_hint):
+    """判断一条 inbox 记录属于每日一句还是表达词条。"""
+    if kind_hint == "daily":
+        return True
+    if kind_hint == "expressions":
+        return False
+    return isinstance(item, dict) and ("cn" in item or "scene" in item or "uses" in item)
+
+
+def process_inbox():
+    """读取并合并 inbox/*.json 到主库，处理完成后删除已合并的投递文件。"""
+    if not INBOX_DIR.exists():
+        return 0, 0
+
+    inbox_files = sorted(p for p in INBOX_DIR.rglob("*.json") if p.is_file())
+    if not inbox_files:
+        return 0, 0
+
+    lib = manage_lib.load_lib()
+    expr_items = list(lib["items"])
+    expr_index = {manage_lib.norm_en(it.get("en")): idx for idx, it in enumerate(expr_items)}
+    deleted_set = set(manage_lib.normalize_deleted(lib.get("deleted", [])))
+
+    daily_data = manage_lib.load_daily()
+    daily_items = list(daily_data.get("items", []))
+    daily_index = {manage_lib.norm_en(it.get("en")): idx for idx, it in enumerate(daily_items)}
+
+    added_expr = 0
+    added_daily = 0
+    processed_files = []
+
+    for fpath in inbox_files:
+        raw_data = json.loads(fpath.read_text(encoding="utf-8"))
+        kind_hint, allow_update, records = _parse_inbox_payload(raw_data)
+        for rec in records:
+            if _is_daily_record(rec, kind_hint):
+                entry = manage_lib.validate_daily_entry(rec)
+                key = manage_lib.norm_en(entry["en"])
+                if key in daily_index:
+                    if allow_update:
+                        daily_items[daily_index[key]] = entry
+                        added_daily += 1
+                else:
+                    daily_index[key] = len(daily_items)
+                    daily_items.append(entry)
+                    added_daily += 1
+            else:
+                entry = manage_lib.validate_entry(rec, allow_empty_zh_ex=True)
+                key = manage_lib.norm_en(entry["en"])
+                deleted_set.discard(key)
+                if key in expr_index:
+                    if allow_update:
+                        expr_items[expr_index[key]] = entry
+                        added_expr += 1
+                else:
+                    expr_index[key] = len(expr_items)
+                    expr_items.append(entry)
+                    added_expr += 1
+        processed_files.append(fpath)
+
+    if added_daily > 0:
+        updated_daily = {
+            "updated": now_cn_str(),
+            "count": len(daily_items),
+            "items": daily_items,
+        }
+        manage_lib.DAILY_JSON_PATH.write_text(
+            json.dumps(updated_daily, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    if added_expr > 0 or added_daily > 0:
+        manage_lib.save_outputs(expr_items, updated=now_cn_str(), deleted=sorted(deleted_set))
+
+    for fpath in processed_files:
+        fpath.unlink()
+
+    print(f"已处理 inbox 投递 {len(processed_files)} 个文件：新增/更新表达 {added_expr} 条、每日一句 {added_daily} 条。")
+    return added_expr, added_daily
+
+
 def sync_data():
-    """校验每日一句与表达主库，并重建 expressions.js 与 expressions.csv。"""
+    """处理 inbox 增量投递并重建 expressions.json / expressions.js / expressions.csv。"""
+    process_inbox()
     daily_data = manage_lib.load_daily()
     daily_items = [manage_lib.validate_daily_entry(it) for it in daily_data.get("items", [])]
     if daily_items != daily_data.get("items", []) or daily_data.get("count") != len(daily_items):
@@ -93,13 +192,50 @@ def sync_data():
     return True
 
 
+def _strip_comment_only_banner(text):
+    """若内容仅剩空白则视为空，否则保留原始文本。"""
+    return text.strip()
+
+
+def inject_custom_assets(html_text):
+    """把 web/custom.css 与 web/custom.js 内联注入 web/index.html 的标记区域。"""
+    css_code = ""
+    if WEB_CUSTOM_CSS_PATH.exists():
+        css_code = _strip_comment_only_banner(
+            WEB_CUSTOM_CSS_PATH.read_text(encoding="utf-8").replace("\r\n", "\n")
+        ).replace("</style", "<\\/style")
+
+    js_code = ""
+    if WEB_CUSTOM_JS_PATH.exists():
+        js_code = _strip_comment_only_banner(
+            WEB_CUSTOM_JS_PATH.read_text(encoding="utf-8").replace("\r\n", "\n")
+        ).replace("</script", "<\\/script")
+
+    css_block = f"<!-- CUSTOM_CSS_START --><style id=\"kj-custom-css\">{css_code}</style><!-- CUSTOM_CSS_END -->"
+    js_block = f"<!-- CUSTOM_JS_START --><script id=\"kj-custom-js\">{js_code}</script><!-- CUSTOM_JS_END -->"
+
+    if CUSTOM_CSS_BLOCK_RE.search(html_text):
+        html_text = CUSTOM_CSS_BLOCK_RE.sub(lambda _: css_block, html_text, count=1)
+    elif "</head>" in html_text:
+        html_text = html_text.replace("</head>", css_block + "</head>", 1)
+
+    if CUSTOM_JS_BLOCK_RE.search(html_text):
+        html_text = CUSTOM_JS_BLOCK_RE.sub(lambda _: js_block, html_text, count=1)
+    else:
+        pos = html_text.rfind("</body>")
+        if pos != -1:
+            html_text = html_text[:pos] + js_block + html_text[pos:]
+
+    return html_text
+
+
 def sync_web(notes=None):
-    """同步 web/index.html 到 OTA bundle、Android 资产、app-meta.json 与 sw.js。"""
+    """注入 custom.css/js 并同步 web/index.html 到 OTA bundle、Android 资产、app-meta.json 与 sw.js。"""
     if not WEB_INDEX_PATH.exists():
         raise FileNotFoundError(f"未找到前端入口文件：{WEB_INDEX_PATH}")
 
-    # 统一按 LF 换行处理，保证 SHA-256 与 Git/CDN 返回字节完全一致
     html_text = WEB_INDEX_PATH.read_text(encoding="utf-8").replace("\r\n", "\n")
+    html_text = inject_custom_assets(html_text)
     validate_workbench_html(html_text)
 
     meta = {}
@@ -119,7 +255,6 @@ def sync_web(notes=None):
     current_bytes = html_text.encode("utf-8")
     current_sha = hashlib.sha256(current_bytes).hexdigest()
 
-    # 若 bundle 与 meta 均已与 web/index.html 一致，则无需重复递增版本号
     if current_bytes == bundle_bytes and current_sha == meta_sha and html_build == meta_build:
         print(f"工作台前端已是最新同步状态（v{meta_ver} build {meta_build}），跳过。")
         return False
