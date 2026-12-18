@@ -1,10 +1,10 @@
 {
-  "version": "1.7.4",
-  "build": 1731,
+  "version": "1.7.5",
+  "build": 1732,
   "file": "web/app.bundle.txt",
-  "sha256": "5492e810ed3690ec2c9e81c5e4418d57230b0b26911955fc13b5b6b2cddb308b",
-  "blobSha": "618d6507141f11a26c4c2ec9f38462379f23305c",
-  "size": 1911774,
-  "notes": "feat(mobile): support inbox incremental additions and custom.css/js OTA injection",
-  "updatedAt": "2026-12-18T02:08:05Z"
+  "sha256": "a6f7fb25cfa678a70b453ee2710172670da09b0d174bf00555fa274f0f4b74c4",
+  "blobSha": "58d4020bc4a2cf45e6a168b7c9a165e25b6d74dd",
+  "size": 1917715,
+  "notes": "Remove situational dialogue section in speaking practice via custom.js",
+  "updatedAt": "2026-12-18T07:43:34Z"
 }
