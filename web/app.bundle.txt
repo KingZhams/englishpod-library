@@ -22124,8 +22124,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.5';
-const WEB_APP_BUILD=1732;
+const WEB_APP_VERSION='1.7.6';
+const WEB_APP_BUILD=1733;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
@@ -22365,12 +22365,13 @@ if(window.AndroidNative){
  * 建议把 DOM 调整放在 DOMContentLoaded 或安全的异步检查中，避免阻塞首屏渲染。
  */
 (function () {
-  var EXACT_RE = /^[^\u4e00-\u9fa5a-zA-Z0-9]*情景对话[^\u4e00-\u9fa5a-zA-Z0-9]*$/;
+  var KEYWORD = '情景对话';
   var PROTECTED_IDS = {
     topbar: 1,
     main: 1,
     'view-home': 1,
     'view-speak': 1,
+    'view-read': 1,
     'side-nav': 1,
     'speak-main': 1,
     'read-passage-card': 1,
@@ -22383,155 +22384,245 @@ if(window.AndroidNative){
   };
 
   function isProtected(el) {
-    if (!el || el === document.body || el === document.documentElement) return true;
-    return !!(el.id && PROTECTED_IDS[el.id]);
+    if (!el || el.nodeType !== 1) return true;
+    if (el === document.body || el === document.documentElement) return true;
+    if (el.id && PROTECTED_IDS[el.id]) return true;
+    return false;
+  }
+
+  function isHidden(el) {
+    if (!el || el.nodeType !== 1) return true;
+    return (
+      el.getAttribute('data-kj-hidden-dialogue') === '1' ||
+      (el.style && el.style.display === 'none')
+    );
   }
 
   function hideEl(el) {
-    if (!el || isProtected(el)) return;
-    if (el.getAttribute('data-kj-hidden-dialogue') === '1') return;
+    if (!el || isProtected(el)) return false;
+    if (el.getAttribute('data-kj-hidden-dialogue') === '1' && el.style.display === 'none') {
+      return false;
+    }
     el.setAttribute('data-kj-hidden-dialogue', '1');
     el.style.setProperty('display', 'none', 'important');
+    return true;
   }
 
-  function isActiveTab(el) {
+  function isActiveItem(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var cls = typeof el.className === 'string' ? el.className : '';
     return (
-      el.classList.contains('active') ||
-      el.classList.contains('on') ||
-      el.classList.contains('selected') ||
-      el.getAttribute('aria-selected') === 'true'
+      /(^|\s)(active|on|selected|current|is-active)(\s|$)/i.test(cls) ||
+      el.getAttribute('aria-selected') === 'true' ||
+      el.getAttribute('aria-current') === 'page'
     );
   }
 
   function activateFallbackSibling(el) {
-    var parent = el.parentElement;
+    var parent = el && el.parentElement;
     if (!parent) return;
     var siblings = parent.children;
     for (var i = 0; i < siblings.length; i++) {
       var sib = siblings[i];
-      if (sib === el) continue;
-      if (sib.getAttribute('data-kj-hidden-dialogue') === '1') continue;
-      if (sib.style && sib.style.display === 'none') continue;
+      if (sib === el || isHidden(sib)) continue;
+      if ((sib.textContent || '').indexOf(KEYWORD) !== -1) continue;
       if (typeof sib.click === 'function') {
-        sib.click();
+        try {
+          sib.click();
+        } catch (e) {}
         return;
       }
     }
   }
 
   function hideLinkedPanel(el) {
-    var target =
-      el.getAttribute('aria-controls') ||
-      el.getAttribute('data-target') ||
-      el.getAttribute('data-panel') ||
-      el.getAttribute('href');
-    if (!target) return;
-    var id = target.replace(/^#/, '');
-    if (id && !PROTECTED_IDS[id]) {
+    if (!el || el.nodeType !== 1) return;
+    var attrs = ['aria-controls', 'data-target', 'data-panel', 'data-view', 'data-tab', 'href'];
+    for (var i = 0; i < attrs.length; i++) {
+      var val = el.getAttribute(attrs[i]);
+      if (!val) continue;
+      var id = val.replace(/^#/, '').trim();
+      if (!id || PROTECTED_IDS[id]) continue;
       var panel = document.getElementById(id);
-      if (panel) hideEl(panel);
+      if (panel && !isProtected(panel)) {
+        hideEl(panel);
+      }
     }
   }
 
-  function findSectionContainer(labelEl, scopeRoot) {
-    var cur = labelEl;
-    var cardMatch = null;
-    while (cur && cur !== scopeRoot && !isProtected(cur)) {
+  function findClosestInteractive(el) {
+    var cur = el;
+    var depth = 0;
+    while (cur && !isProtected(cur) && depth < 6) {
       var tag = cur.tagName;
       var cls = typeof cur.className === 'string' ? cur.className : '';
+      var hasClick =
+        tag === 'BUTTON' ||
+        tag === 'A' ||
+        cur.getAttribute('role') === 'tab' ||
+        cur.getAttribute('role') === 'button' ||
+        cur.hasAttribute('onclick') ||
+        cur.hasAttribute('data-tab') ||
+        cur.hasAttribute('data-mode') ||
+        cur.hasAttribute('data-speak') ||
+        cur.hasAttribute('data-sub') ||
+        /(^|\s)(tab|tab-btn|nav-item|side-item|menu-item|pill|chip|seg-btn|sub-tab|mode-btn|speak-tab)(\s|$)/i.test(cls);
+      if (hasClick) {
+        var txt = (cur.textContent || '').trim();
+        if (txt.length <= 60) return cur;
+      }
+      cur = cur.parentElement;
+      depth++;
+    }
+    return null;
+  }
+
+  function findSectionCard(el) {
+    var cur = el;
+    var best = null;
+    var depth = 0;
+    while (cur && !isProtected(cur) && depth < 8) {
+      var tag = cur.tagName;
+      var cls = typeof cur.className === 'string' ? cur.className : '';
+      var id = cur.id || '';
+
+      // 明确命中带 dialogue/scenario/roleplay 的容器
+      if (/(dialogue|dialog|scenario|roleplay|scene|convo|chat)/i.test(id + ' ' + cls)) {
+        return cur;
+      }
+
+      // 命中常见的卡片/板块容器（排除包含多个主模块的大容器）
       if (
         tag === 'SECTION' ||
         tag === 'ARTICLE' ||
         tag === 'DETAILS' ||
-        /(^|\s)(card|panel|box|section|block|mode-card|speak-card|feature-card|tile|item)(\s|$)/i.test(cls) ||
-        /(card|panel|section|dialogue|scenario)/i.test(cls)
+        tag === 'LI' ||
+        /(^|\s)(card|panel|box|section|block|tile|item|mode-card|speak-card|feature-card|sub-card)(\s|$)/i.test(cls) ||
+        /(card|panel|section|block)/i.test(cls)
       ) {
-        cardMatch = cur;
-        break;
-      }
-      cur = cur.parentElement;
-    }
-    if (cardMatch && !isProtected(cardMatch)) return cardMatch;
-
-    // 若未命中语义类名，则回退到 scopeRoot 的直接子块（前提是该子块不包含其他标题）
-    cur = labelEl;
-    while (cur && cur.parentElement && cur.parentElement !== scopeRoot && !isProtected(cur.parentElement)) {
-      cur = cur.parentElement;
-    }
-    if (cur && cur !== scopeRoot && !isProtected(cur)) {
-      var headings = cur.querySelectorAll('h1,h2,h3,h4,.card-title,.sec-title,.section-title,.panel-title');
-      if (headings.length <= 1) return cur;
-    }
-    return labelEl;
-  }
-
-  function removeDialogueSection() {
-    // 1. 隐藏口语练习相关导航/标签页按钮（#speak-main、#side-nav 及含 speak 的容器）
-    var scopes = [];
-    var speakMain = document.getElementById('speak-main');
-    var viewSpeak = document.getElementById('view-speak');
-    var sideNav = document.getElementById('side-nav');
-    if (speakMain) scopes.push(speakMain);
-    if (viewSpeak && viewSpeak !== speakMain) scopes.push(viewSpeak);
-    if (sideNav) scopes.push(sideNav);
-    if (!scopes.length) {
-      var main = document.getElementById('main');
-      if (main) scopes.push(main);
-    }
-
-    for (var s = 0; s < scopes.length; s++) {
-      var root = scopes[s];
-
-      // 1a. 精确匹配按钮 / Tab / 导航项
-      var clickables = root.querySelectorAll('button, a, [role="tab"], .tab, .tab-btn, .nav-item, .pill, .chip');
-      for (var i = 0; i < clickables.length; i++) {
-        var btn = clickables[i];
-        var txt = (btn.textContent || '').trim();
-        if (txt.length <= 20 && EXACT_RE.test(txt)) {
-          var wasActive = isActiveTab(btn);
-          hideLinkedPanel(btn);
-          hideEl(btn);
-          if (wasActive) activateFallbackSibling(btn);
+        // 确保不是整个视图容器（避免把整个口语页都隐藏了）
+        var childCards = cur.querySelectorAll('.card, .panel, section, article');
+        var navBtns = cur.querySelectorAll('button, [role="tab"]');
+        if (childCards.length <= 2 && navBtns.length <= 6) {
+          best = cur;
+          break;
         }
       }
+      cur = cur.parentElement;
+      depth++;
+    }
+    return best;
+  }
 
-      // 1b. 隐藏口语练习区内的“情景对话”卡片/板块
-      if (root.id === 'side-nav') continue;
-      var candidates = root.querySelectorAll(
-        'h1, h2, h3, h4, h5, summary, legend, .card-title, .sec-title, .section-title, .panel-title, .title, div, span, strong, b, p'
-      );
-      for (var j = 0; j < candidates.length; j++) {
-        var el = candidates[j];
-        if (el.getAttribute('data-kj-hidden-dialogue') === '1') continue;
-        // 对通用标签只检查叶子节点，避免误伤大容器
-        var tag = el.tagName;
-        if ((tag === 'DIV' || tag === 'SPAN' || tag === 'P') && el.children.length > 0) continue;
-        var text = (el.textContent || '').trim();
-        if (text.length <= 20 && EXACT_RE.test(text)) {
-          var box = findSectionContainer(el, root);
-          hideEl(box);
-        }
+  function hideDialogueNodes() {
+    if (!document.body || !document.createTreeWalker) return;
+
+    // 1. 先按 ID / class 直接隐藏明确命名了情景对话的区块（若存在）
+    var named = document.querySelectorAll(
+      '[id*="dialogue" i], [id*="scenario" i], [id*="roleplay" i], [data-mode*="dialogue" i], [data-tab*="dialogue" i], [data-sub*="dialogue" i], [data-mode*="scenario" i], [data-tab*="scenario" i], [data-mode*="roleplay" i]'
+    );
+    for (var n = 0; n < named.length; n++) {
+      var node = named[n];
+      if (isProtected(node)) continue;
+      var wasActive = isActiveItem(node);
+      hideLinkedPanel(node);
+      hideEl(node);
+      if (wasActive) activateFallbackSibling(node);
+    }
+
+    // 2. 用 TreeWalker 遍历所有包含“情景对话”的文本节点，确保不漏任何标签结构
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var hits = [];
+    var t;
+    while ((t = walker.nextNode())) {
+      if (!t.nodeValue || t.nodeValue.indexOf(KEYWORD) === -1) continue;
+      var p = t.parentElement;
+      if (!p) continue;
+      var pTag = p.tagName;
+      if (pTag === 'SCRIPT' || pTag === 'STYLE' || pTag === 'NOSCRIPT' || pTag === 'TEXTAREA') continue;
+      // 跳过纯长文说明段落，只处理标题、标签、按钮、短卡片文案
+      if ((t.nodeValue || '').trim().length > 40) continue;
+      hits.push(p);
+    }
+
+    for (var i = 0; i < hits.length; i++) {
+      var el = hits[i];
+      if (!el || !el.isConnected) continue;
+
+      // 情况 A：可点击的导航项 / Tab / 按钮（含侧边栏、顶部二级栏、口语模式切换按钮）
+      var interactive = findClosestInteractive(el);
+      if (interactive) {
+        var active = isActiveItem(interactive);
+        hideLinkedPanel(interactive);
+        hideEl(interactive);
+        if (active) activateFallbackSibling(interactive);
+        continue;
       }
+
+      // 情况 B：板块 / 卡片容器
+      var card = findSectionCard(el);
+      if (card) {
+        hideEl(card);
+        continue;
+      }
+
+      // 情况 C：兜底——隐藏自身所在的小行/标题元素
+      var fallback = el;
+      if (
+        fallback.parentElement &&
+        !isProtected(fallback.parentElement) &&
+        (fallback.parentElement.textContent || '').trim().length <= 50
+      ) {
+        fallback = fallback.parentElement;
+      }
+      hideEl(fallback);
     }
   }
 
-  var scheduled = false;
+  var timer = null;
   function scheduleClean() {
-    if (scheduled) return;
-    scheduled = true;
-    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
-    raf(function () {
-      scheduled = false;
-      removeDialogueSection();
-    });
+    if (timer) return;
+    timer = setTimeout(function () {
+      timer = null;
+      hideDialogueNodes();
+    }, 30);
   }
 
   function init() {
-    removeDialogueSection();
-    var target = document.getElementById('main') || document.body;
-    if (target && typeof MutationObserver !== 'undefined') {
-      var observer = new MutationObserver(scheduleClean);
-      observer.observe(target, { childList: true, subtree: true });
+    hideDialogueNodes();
+    setTimeout(hideDialogueNodes, 120);
+    setTimeout(hideDialogueNodes, 500);
+    setTimeout(hideDialogueNodes, 1500);
+
+    document.addEventListener(
+      'click',
+      function () {
+        scheduleClean();
+        setTimeout(hideDialogueNodes, 120);
+      },
+      true
+    );
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var m = mutations[i];
+          if (m.type === 'childList') {
+            scheduleClean();
+            return;
+          }
+          if (m.type === 'attributes' && m.target && m.target.getAttribute('data-kj-hidden-dialogue') !== '1') {
+            scheduleClean();
+            return;
+          }
+        }
+      });
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style', 'hidden']
+      });
     }
   }
 
