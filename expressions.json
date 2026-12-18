@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18 10:19",
-  "count": 323,
+  "updated": "2026-12-18 15:40",
+  "count": 324,
   "fields": [
     "en",
     "zh",
@@ -2305,6 +2305,13 @@
       "ex": "I decided to switch to a standing desk because sitting all day hurts my back.\n— Have you thought about switching to the morning shift?\n— Yeah, I'm trying it out next week.",
       "zh_ex": "我决定换用升降桌，因为坐一整天背疼。\n— 你考虑过换成早班吗？\n— 嗯，下周我就先试试。",
       "cat": "phrasal"
+    },
+    {
+      "en": "Nothing beats",
+      "zh": "没有什么比得上；……是最棒的",
+      "ex": "Nothing beats a hot cup of coffee on a cold morning.\nWhen it comes to learning a language, nothing beats speaking it every day.",
+      "zh_ex": "在寒冷的早晨，没有什么比得上一杯热咖啡。\n说到学语言，没有什么比每天开口说更有效的了。",
+      "cat": "stance"
     }
   ],
   "daily": [
