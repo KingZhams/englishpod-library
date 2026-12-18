@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-17 09:18",
-  "count": 322,
+  "updated": "2026-12-18 10:08",
+  "count": 323,
   "fields": [
     "en",
     "zh",
@@ -40,9 +40,9 @@
   ],
   "dailyCount": 158,
   "deleted": [
-    "step on it",
     "do you have a second?",
-    "it sounds like something we should consider."
+    "it sounds like something we should consider.",
+    "step on it"
   ],
   "items": [
     {
@@ -2298,6 +2298,13 @@
       "ex": "The jacket only came with two blurry photos, yet hundreds of buyers raved about it, so I decided to take it blind.\n— Wait, you didn't even look up the mock test format before signing up? — Nope, I figured I'd go in blind once just to test my real baseline.",
       "zh_ex": "这件外套商品页只有两张糊掉的照片，但几百个买家都在狂夸，我就决定闭眼盲入了一件。\n— 等等，你报名之前连模考题型都没先看一眼？— 没看，我想先完全裸考盲做一次，摸摸自己的真实底分。",
       "cat": "plan"
+    },
+    {
+      "en": "switch to",
+      "zh": "切换到；改用；换用（常接名词或动名词）",
+      "ex": "I decided to switch to a standing desk because sitting all day hurts my back.\n— Have you thought about switching to the morning shift?\n— Yeah, I'm trying it out next week.",
+      "zh_ex": "我决定换用升降桌，因为坐一整天背疼。\n— 你考虑过换成早班吗？\n— 嗯，下周我就先试试。",
+      "cat": "phrasal"
     }
   ],
   "daily": [

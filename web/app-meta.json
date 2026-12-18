@@ -1,10 +1,10 @@
 {
-  "version": "1.7.3",
-  "build": 1730,
+  "version": "1.7.4",
+  "build": 1731,
   "file": "web/app.bundle.txt",
-  "sha256": "5462555c5bd2a1382fb80f87db49cb50d4e9f884a2f0e099fedb8a12b174bb1f",
-  "blobSha": "6d1960c6f2e0696a402272cdec6859e21e11eca1",
-  "size": 1910500,
-  "notes": "v1.7.3：每次删除、收藏、取消收藏或打卡后约 3.5 秒自动静默双向同步 Gist，启动也会自动拉取跨端进度",
-  "updatedAt": "2026-12-17T01:30:57Z"
+  "sha256": "5492e810ed3690ec2c9e81c5e4418d57230b0b26911955fc13b5b6b2cddb308b",
+  "blobSha": "618d6507141f11a26c4c2ec9f38462379f23305c",
+  "size": 1911774,
+  "notes": "feat(mobile): support inbox incremental additions and custom.css/js OTA injection",
+  "updatedAt": "2026-12-18T02:08:05Z"
 }

@@ -1028,7 +1028,17 @@ input[type=checkbox]{accent-color:var(--p1)}
   .split-main-pane{height:auto;max-height:60vh;min-height:240px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .split-side-pane{height:auto;max-height:none;overflow:visible;padding-right:0}
 }
-</style><!-- CUSTOM_CSS_START --><style id="kj-custom-css"></style><!-- CUSTOM_CSS_END --></head>
+</style><!-- CUSTOM_CSS_START --><style id="kj-custom-css">/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
+ * 常用 CSS 变量（:root）：
+ *   --desk（桌面背景）, --paper（主纸张底色）, --paper-card / --card（卡片底色）
+ *   --text / --text-2 / --text-3（主/次/弱文字色）, --line（边框线）
+ *   --ok（抹茶主绿）, --seal / --accent（朱砂点缀）, --warn, --bad, --info
+ *   --radius（14px 大圆角）, --radius-sm（10px 小圆角）, --topbar-h, --bottom-h
+ * 常用容器 ID：
+ *   #topbar, #main, #view-home, #side-nav, #speak-main,
+ *   #read-passage-card, #read-side, #view-checkin, #view-settings,
+ *   #bottomnav, #modal-mask, #modal-box
+ */</style><!-- CUSTOM_CSS_END --></head>
 <body>
 <!-- YT-SIG: 56Ca55Sw5ou+6ZuFIHwgWWFudGlhblNoaXlhIHwg5Y6f5Yib5L2c5ZOBIHwg6aaW5Y+RIDIwMjYtMTAtMjYgfCBhcHBfMTdndG53Z3NrMXIgfCDlvZLlsZ7otKblj7cgQ2hhcm9uIHwg5oyH57q5IFlULTIwMjYtMzU0MS03YTkz -->
 <script>
@@ -22114,8 +22124,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.3';
-const WEB_APP_BUILD=1730;
+const WEB_APP_VERSION='1.7.4';
+const WEB_APP_BUILD=1731;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
@@ -22348,5 +22358,10 @@ if(window.AndroidNative){
  });
 }
 </script>
-<!-- CUSTOM_JS_START --><script id="kj-custom-js"></script><!-- CUSTOM_JS_END --></body>
+<!-- CUSTOM_JS_START --><script id="kj-custom-js">/* KJ Desk 工作台自定义脚本补丁（云端构建时会自动内联注入 web/index.html 底部）
+ * 常用容器 ID：#topbar, #main, #view-home, #side-nav, #speak-main,
+ *   #read-passage-card, #read-side, #view-checkin, #view-settings, #bottomnav, #modal-box
+ * 常用全局提示函数：toast(msg, ms)
+ * 建议把 DOM 调整放在 DOMContentLoaded 或安全的异步检查中，避免阻塞首屏渲染。
+ */</script><!-- CUSTOM_JS_END --></body>
 </html>
