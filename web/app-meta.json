@@ -1,10 +1,10 @@
 {
-  "version": "1.7.9",
-  "build": 1736,
+  "version": "1.7.10",
+  "build": 1737,
   "file": "web/app.bundle.txt",
-  "sha256": "56018f4720ff0751e28cfcc3934d7590360913a3be63997ac3dc144b89c29889",
-  "blobSha": "97a46706cb3abf3201ea1525adb983b5ab8d6965",
-  "size": 1945466,
-  "notes": "Hide ability radar section on homepage via custom.js",
-  "updatedAt": "2026-12-19T04:24:47Z"
+  "sha256": "c47cad778691866040911008a537417e16a12e3a997fd4369915ef0c8eca0a7e",
+  "blobSha": "921d94fd2db115b5caf15e3979b3ef30580bde7b",
+  "size": 1945399,
+  "notes": "Ensure homepage ability radar hiding scans full #view-home container",
+  "updatedAt": "2026-12-19T04:25:53Z"
 }

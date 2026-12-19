@@ -22124,8 +22124,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.9';
-const WEB_APP_BUILD=1736;
+const WEB_APP_VERSION='1.7.10';
+const WEB_APP_BUILD=1737;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
@@ -23100,11 +23100,7 @@ if(window.AndroidNative){
   }
 
   function hideHomeRadar() {
-    var root =
-      document.getElementById('sec-dashboard') ||
-      document.getElementById('view-home') ||
-      document.getElementById('main') ||
-      document.body;
+    var root = document.getElementById('view-home') || document.getElementById('main') || document.body;
     if (!root || !document.createTreeWalker) return;
 
     var excludedSelector = '#sec-speak, #sec-read, #sec-daily, #sec-listen, #sec-favorites, #view-checkin, #view-settings';
