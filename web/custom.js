@@ -740,11 +740,7 @@
   }
 
   function hideHomeRadar() {
-    var root =
-      document.getElementById('sec-dashboard') ||
-      document.getElementById('view-home') ||
-      document.getElementById('main') ||
-      document.body;
+    var root = document.getElementById('view-home') || document.getElementById('main') || document.body;
     if (!root || !document.createTreeWalker) return;
 
     var excludedSelector = '#sec-speak, #sec-read, #sec-daily, #sec-listen, #sec-favorites, #view-checkin, #view-settings';
