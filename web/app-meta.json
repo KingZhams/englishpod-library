@@ -1,10 +1,10 @@
 {
-  "version": "1.7.7",
-  "build": 1734,
+  "version": "1.7.8",
+  "build": 1735,
   "file": "web/app.bundle.txt",
-  "sha256": "b5314f263ca29464ae2e48a5018624bd519b81686ed2a5d7e92c0a8f5fa5e01f",
-  "blobSha": "a503274693e20746264e000d3cdf21101f8f4987",
-  "size": 1933739,
-  "notes": "Expand home page daily quotes pool with 36 curated bilingual quotes via custom.js",
-  "updatedAt": "2026-12-19T04:18:37Z"
+  "sha256": "edac03e1529f6aaf5ef4e5016af392c8ed3c204180c5083980a3702ff03e4a42",
+  "blobSha": "ab220ace41478b1a5b8dac1e9f17a68d85af6037",
+  "size": 1939688,
+  "notes": "Expand homepage daily motto pool to 60 bilingual quotes with shuffle persistence via custom.js",
+  "updatedAt": "2026-12-19T04:20:29Z"
 }
