@@ -22124,8 +22124,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.8';
-const WEB_APP_BUILD=1735;
+const WEB_APP_VERSION='1.7.9';
+const WEB_APP_BUILD=1736;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
@@ -23000,6 +23000,202 @@ if(window.AndroidNative){
     document.addEventListener('DOMContentLoaded', initQuotes);
   } else {
     initQuotes();
+  }
+})();
+
+/* ==================== 首页「能力雷达」板块隐藏补丁 ==================== */
+(function () {
+  var KEYWORDS = ['能力雷达', '能力雷达图', '英语能力雷达'];
+  var PROTECTED_IDS = {
+    topbar: 1,
+    main: 1,
+    'view-home': 1,
+    'sec-dashboard': 1,
+    'view-speak': 1,
+    'view-read': 1,
+    'side-nav': 1,
+    'speak-main': 1,
+    'read-passage-card': 1,
+    'read-side': 1,
+    'view-checkin': 1,
+    'view-settings': 1,
+    bottomnav: 1,
+    'modal-mask': 1,
+    'modal-box': 1
+  };
+  var OTHER_MODULE_MARKERS = ['今日格言', '今日一句', '今日任务', '学习任务', '最近收藏', '我的收藏'];
+
+  function isProtected(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (el === document.body || el === document.documentElement) return true;
+    if (el.id && PROTECTED_IDS[el.id]) return true;
+    return false;
+  }
+
+  function containsOtherModules(el) {
+    if (!el) return false;
+    if (el.querySelector('#dash-sentence, #hm-notes, #exam-body, #hm-quote, #home-quote')) {
+      return true;
+    }
+    var txt = el.textContent || '';
+    for (var i = 0; i < OTHER_MODULE_MARKERS.length; i++) {
+      if (txt.indexOf(OTHER_MODULE_MARKERS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function hideEl(el) {
+    if (!el || isProtected(el)) return;
+    if (el.getAttribute('data-kj-hidden-radar') === '1' && el.style.display === 'none') return;
+    el.setAttribute('data-kj-hidden-radar', '1');
+    el.style.setProperty('display', 'none', 'important');
+  }
+
+  function findRadarCard(startEl, scopeRoot) {
+    var cur = startEl;
+    var best = null;
+    var depth = 0;
+    while (cur && cur !== scopeRoot && !isProtected(cur) && depth < 8) {
+      if (containsOtherModules(cur)) break;
+
+      var tag = cur.tagName;
+      var cls = typeof cur.className === 'string' ? cur.className : '';
+      var id = cur.id || '';
+
+      if (best && cur.children.length > 1 && /(grid|row|col|wrap|layout|list)/i.test(cls)) {
+        break;
+      }
+
+      var nestedCards = cur.querySelectorAll('.card, .hm-card, section, article');
+      if (nestedCards.length > 1) {
+        break;
+      }
+
+      if (
+        /(radar)/i.test(id + ' ' + cls) ||
+        tag === 'SECTION' ||
+        tag === 'ARTICLE' ||
+        /(^|\s)(card|hm-card|panel|box|section|block|tile|widget|bento-card|bento-item|dash-card)(\s|$)/i.test(cls) ||
+        /(card|panel|section|widget|hm-box|hm-mod|bento)/i.test(cls)
+      ) {
+        best = cur;
+      }
+
+      cur = cur.parentElement;
+      depth++;
+    }
+
+    if (
+      best &&
+      best.parentElement &&
+      !isProtected(best.parentElement) &&
+      !containsOtherModules(best.parentElement) &&
+      best.parentElement !== scopeRoot &&
+      best.parentElement.children.length === 1
+    ) {
+      best = best.parentElement;
+    }
+
+    return best;
+  }
+
+  function hideHomeRadar() {
+    var root =
+      document.getElementById('sec-dashboard') ||
+      document.getElementById('view-home') ||
+      document.getElementById('main') ||
+      document.body;
+    if (!root || !document.createTreeWalker) return;
+
+    var excludedSelector = '#sec-speak, #sec-read, #sec-daily, #sec-listen, #sec-favorites, #view-checkin, #view-settings';
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var hits = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      var val = (node.nodeValue || '').trim();
+      if (!val || val.length > 30) continue;
+      var matched = false;
+      for (var k = 0; k < KEYWORDS.length; k++) {
+        if (val.indexOf(KEYWORDS[k]) !== -1) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) continue;
+      var p = node.parentElement;
+      if (!p) continue;
+      var tag = p.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
+      if (p.closest && p.closest(excludedSelector)) continue;
+      hits.push(p);
+    }
+
+    for (var i = 0; i < hits.length; i++) {
+      var card = findRadarCard(hits[i], root);
+      if (card) {
+        hideEl(card);
+      } else if (!isProtected(hits[i])) {
+        hideEl(hits[i]);
+      }
+    }
+
+    var named = root.querySelectorAll('[id*="radar" i], [class*="radar" i]');
+    for (var j = 0; j < named.length; j++) {
+      var el = named[j];
+      if (isProtected(el)) continue;
+      if (el.closest && el.closest(excludedSelector)) continue;
+      var box = findRadarCard(el, root) || el;
+      if (!containsOtherModules(box)) {
+        hideEl(box);
+      }
+    }
+  }
+
+  var rTimer = null;
+  function scheduleHideRadar() {
+    if (rTimer) return;
+    rTimer = setTimeout(function () {
+      rTimer = null;
+      hideHomeRadar();
+    }, 40);
+  }
+
+  function initRadarHide() {
+    hideHomeRadar();
+    setTimeout(hideHomeRadar, 120);
+    setTimeout(hideHomeRadar, 500);
+    setTimeout(hideHomeRadar, 1500);
+
+    document.addEventListener('click', scheduleHideRadar, true);
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var m = mutations[i];
+          if (m.type === 'childList') {
+            scheduleHideRadar();
+            return;
+          }
+          if (m.type === 'attributes' && m.target && m.target.getAttribute('data-kj-hidden-radar') !== '1') {
+            scheduleHideRadar();
+            return;
+          }
+        }
+      });
+      obs.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style', 'hidden']
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRadarHide);
+  } else {
+    initRadarHide();
   }
 })();</script><!-- CUSTOM_JS_END --></body>
 </html>

@@ -1,10 +1,10 @@
 {
-  "version": "1.7.8",
-  "build": 1735,
+  "version": "1.7.9",
+  "build": 1736,
   "file": "web/app.bundle.txt",
-  "sha256": "edac03e1529f6aaf5ef4e5016af392c8ed3c204180c5083980a3702ff03e4a42",
-  "blobSha": "ab220ace41478b1a5b8dac1e9f17a68d85af6037",
-  "size": 1939688,
-  "notes": "Expand homepage daily motto pool to 60 bilingual quotes with shuffle persistence via custom.js",
-  "updatedAt": "2026-12-19T04:20:29Z"
+  "sha256": "56018f4720ff0751e28cfcc3934d7590360913a3be63997ac3dc144b89c29889",
+  "blobSha": "97a46706cb3abf3201ea1525adb983b5ab8d6965",
+  "size": 1945466,
+  "notes": "Hide ability radar section on homepage via custom.js",
+  "updatedAt": "2026-12-19T04:24:47Z"
 }
