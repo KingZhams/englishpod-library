@@ -1,10 +1,10 @@
 {
-  "version": "1.7.6",
-  "build": 1733,
+  "version": "1.7.7",
+  "build": 1734,
   "file": "web/app.bundle.txt",
-  "sha256": "83b9b05b4ab63d483c712ba2da69c2542d1ca576972a561fd873838d9730bbf2",
-  "blobSha": "d75aa9fbc80526b12977d452faeed8d6045f867d",
-  "size": 1920198,
-  "notes": "Improve custom.js to reliably hide situational dialogue section across all DOM structures",
-  "updatedAt": "2026-12-18T07:47:52Z"
+  "sha256": "b5314f263ca29464ae2e48a5018624bd519b81686ed2a5d7e92c0a8f5fa5e01f",
+  "blobSha": "a503274693e20746264e000d3cdf21101f8f4987",
+  "size": 1933739,
+  "notes": "Expand home page daily quotes pool with 36 curated bilingual quotes via custom.js",
+  "updatedAt": "2026-12-19T04:18:37Z"
 }
