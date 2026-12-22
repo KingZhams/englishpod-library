@@ -1,10 +1,10 @@
 {
-  "version": "1.7.6",
-  "build": 1751,
+  "version": "1.7.7",
+  "build": 1752,
   "file": "web/app.bundle.txt",
-  "sha256": "c7b3fcfee355a38b7f34c0b6eacdac61437fe0c12edb192ad0c0341c7ba9a0a1",
-  "blobSha": "403c7aabcf07c8bc9abaee3db0f99111138ca664",
-  "size": 1961219,
-  "notes": "feat(ui): mobile full-page scroll + floating AI sheet, sticky tabs, back-to-top, and upgraded library drawer (OTA v1.7.5)",
-  "updatedAt": "2026-12-22T11:42:28Z"
+  "sha256": "55ca00630bd1fad593127376532a50c7a0132ab78edf54cf5c66dbc9ec4856f9",
+  "blobSha": "4b2b5cb265c8a7f50ac35d8345ebab362ebbbcff",
+  "size": 1961267,
+  "notes": "fix(mobile): fix sticky tabs 58px gap and overlap caused by overflow:hidden on .jn-book",
+  "updatedAt": "2026-12-22T11:51:43Z"
 }

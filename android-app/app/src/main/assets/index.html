@@ -114,7 +114,7 @@
 [data-theme="dark"][data-accent="xuan"]{--p1:#d6cfc2;--p2:#ebe4d7;--p-soft:rgba(235,228,215,.14);--p-soft2:rgba(235,228,215,.06);--accent-grad:linear-gradient(135deg,#e5dec9 0%,#bfb6a4 100%);--shadow-active:0 6px 18px rgba(0,0,0,.35);--btn-ink:#1e1b17}
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;overflow-x:hidden}
+html,body{min-height:100%;overflow-x:clip}
 body{
   font-family:var(--font-ui);color:var(--text);
   background:var(--desk-glow),var(--desk);background-attachment:fixed;
@@ -973,7 +973,7 @@ input[type=checkbox]{accent-color:var(--p1)}
   #app{padding:0 0 calc(var(--bottom-h) + env(safe-area-inset-bottom) + 12px)}
   #topbar{padding:0 14px}
   .top-pages,.brand-sub{display:none}
-  .jn-book{border-radius:0;border:none;box-shadow:none;min-height:calc(100vh - var(--topbar-h) - var(--bottom-h))}
+  .jn-book{border-radius:0;border:none;box-shadow:none;overflow:visible;min-height:calc(100vh - var(--topbar-h) - var(--bottom-h))}
   #sidebar{
     position:fixed;top:0;left:0;bottom:0;max-height:none;width:308px;max-width:86vw;z-index:90;
     transform:translateX(-105%);box-shadow:0 0 40px rgba(0,0,0,.28);transition:transform .28s var(--ease);
@@ -15000,8 +15000,8 @@ function goModule(m){
  $$('.home-sec').forEach(s=>s.style.display='none');
  const sec=$('#sec-'+m); if(sec) sec.style.display='block';
  $$('.side-item').forEach(b=>b.classList.toggle('active', b.dataset.mod===m));
- const actTab=document.querySelector('#side-nav .side-item.active');
- if(actTab && typeof actTab.scrollIntoView==='function'){ try{ actTab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }catch(_){} }
+ const nav=$('#side-nav'), actTab=document.querySelector('#side-nav .side-item.active');
+ if(nav && actTab){ try{ const left=Math.max(0, actTab.offsetLeft-(nav.clientWidth-actTab.offsetWidth)/2); nav.scrollTo({left:left,behavior:'smooth'}); }catch(_){} }
  if(m==='dashboard'&&typeof renderDashSentence==='function') renderDashSentence();
  if(m==='listen') renderListen();
  if(m==='speak') renderSpeak();
@@ -22371,8 +22371,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.6';
-const WEB_APP_BUILD=1751;
+const WEB_APP_VERSION='1.7.7';
+const WEB_APP_BUILD=1752;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
