@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kj-desk-v1737';
+const CACHE_NAME = 'kj-desk-v1750';
 const PRECACHE_URLS = [
   './',
   './index.html',
