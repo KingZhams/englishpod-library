@@ -260,8 +260,9 @@ body.sidebar-collapsed #sidebar{width:0;padding:0;border-right:none;overflow:hid
 #main.full{padding-top:22px}
 .jn-tabs{
   display:flex;align-items:flex-end;gap:7px;padding:16px 0 0;margin-bottom:22px;
-  border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;
+  border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
+.jn-tabs::-webkit-scrollbar{display:none}
 .jn-tab{
   display:inline-flex;align-items:center;gap:7px;padding:9px 16px;
   border-radius:11px 11px 0 0;font-size:13px;font-weight:550;color:var(--text-2);
@@ -981,6 +982,13 @@ input[type=checkbox]{accent-color:var(--p1)}
   #sidebar.drawer-open{transform:none}
   #drawer-mask.show{display:block}
   #main{padding:0 16px 26px}
+  .jn-tabs{
+    position:sticky;top:var(--topbar-h);z-index:75;
+    margin:0 -16px 16px;padding:10px 16px 0;
+    background:color-mix(in srgb,var(--paper) 94%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    flex-wrap:nowrap;
+  }
   .module-layout,.checkin-layout,.hm-row{grid-template-columns:1fr}
   .gf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-seal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1025,8 +1033,92 @@ input[type=checkbox]{accent-color:var(--p1)}
 }
 @media (max-width:720px){
   .split-scroll-layout{grid-template-columns:1fr!important}
-  .split-main-pane{height:auto;max-height:60vh;min-height:240px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .split-side-pane{height:auto;max-height:none;overflow:visible;padding-right:0}
+  .split-main-pane{height:auto;max-height:none;min-height:0;overflow:visible;padding-right:0}
+  .split-side-pane{height:auto;max-height:none;min-height:0;overflow:visible;padding-right:0}
+  .mob-ai-fab.show{display:inline-flex}
+  .back-top-btn.above-ai{bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom) + 68px)}
+  .ai-sheet-close{display:inline-flex!important;align-items:center}
+  .ai-dock-slot{
+    position:fixed!important;left:0;right:0;bottom:0;z-index:165;margin:0!important;padding:0!important;
+    transform:translateY(105%);opacity:0;pointer-events:none;
+    transition:transform .28s var(--ease),opacity .2s ease;
+  }
+  .ai-dock-slot.sheet-open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .ai-dock-slot .inline-ai-card{
+    margin:0!important;border-radius:20px 20px 0 0;border-bottom:none;
+    height:min(70vh,560px);max-height:80vh;
+    box-shadow:0 -14px 42px rgba(15,24,20,.28);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .ai-dock-slot .iac-msgs,.ai-dock-slot .inline-ai-card.minimal .iac-msgs{
+    flex:1;min-height:130px;max-height:none;
+  }
+}
+/* ============ v1.7.4：手机端悬浮 AI 抽屉 / 智能回顶 / 表达库大屏查看器 ============ */
+.speak-top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.speak-top-bar .tabs{margin-bottom:0}
+.ai-sheet-mask{position:fixed;inset:0;background:var(--mask);z-index:160;display:none;opacity:0;transition:opacity .22s ease;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ai-sheet-mask.show{display:block;opacity:1}
+.ai-sheet-close{display:none}
+.mob-ai-fab{
+  display:none;position:fixed;right:14px;bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom) + 14px);z-index:135;
+  align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:none;
+  background:var(--accent-grad);color:var(--btn-ink);font-size:13.5px;font-weight:650;
+  box-shadow:0 8px 24px rgba(32,58,46,.32);cursor:pointer;transition:transform .2s var(--ease),opacity .2s ease;
+}
+.mob-ai-fab:active{transform:scale(.95)}
+.mob-ai-fab svg{width:17px;height:17px;flex:none}
+.mob-ai-fab .mob-ai-dot{width:7px;height:7px;border-radius:50%;background:#ffe082;display:none;box-shadow:0 0 0 3px rgba(255,224,130,.28)}
+.mob-ai-fab.has-ctx .mob-ai-dot{display:inline-block}
+.back-top-btn{
+  position:fixed;right:22px;bottom:26px;z-index:132;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--paper-card) 94%,transparent);
+  color:var(--p2);display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(24,38,30,.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .2s ease,transform .22s var(--ease),background .16s;
+}
+.back-top-btn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top-btn:hover{background:var(--p-soft);border-color:var(--p1)}
+.back-top-btn:active{transform:scale(.94)}
+.back-top-btn svg{width:18px;height:18px}
+@media (max-width:980px){
+  .back-top-btn{right:16px;bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom) + 16px)}
+}
+.modal-mask.modal-sheet .modal{
+  max-width:680px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;padding:18px 20px 14px;
+}
+.modal-mask.modal-sheet .lib-view-list{max-height:none;flex:1;min-height:0;margin-top:10px;padding-bottom:8px}
+.lib-sheet-grip{display:none}
+.lib-filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.lib-fchip{border:1px solid var(--line);background:var(--paper-left);color:var(--text-2);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:550;cursor:pointer;transition:.16s;white-space:nowrap}
+.lib-fchip:hover{border-color:var(--p1);color:var(--p2)}
+.lib-fchip.active{background:var(--accent-grad);border-color:transparent;color:var(--btn-ink);box-shadow:var(--shadow-active)}
+.lib-item-head{align-items:flex-start}
+.lib-head-ops{display:flex;align-items:center;gap:6px;flex:none;margin-top:1px}
+.lib-mini-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper-left);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.16s;flex:none}
+.lib-mini-btn:hover{border-color:var(--p1);color:var(--p2);background:var(--p-soft)}
+.lib-mini-btn:active{transform:scale(.93)}
+.lib-mini-btn svg{width:15px;height:15px}
+.lib-mini-btn.faved{color:#d98a1c;background:color-mix(in srgb,#f5b942 18%,transparent);border-color:color-mix(in srgb,#d98a1c 42%,transparent)}
+.lib-mini-btn.speaking{background:var(--p1);color:var(--btn-ink);border-color:var(--p1)}
+.lib-prac-badge{display:inline-block;font-size:10px;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:1px 6px;margin-left:6px;font-weight:600;vertical-align:1px}
+.lib-ex-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:4px}
+.lib-ex-row .fav-ex{flex:1;margin:0}
+.lib-body-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.lib-body-foot .lib-cat-row{margin-bottom:0}
+@media (max-width:720px){
+  .modal-mask.modal-sheet{align-items:flex-end;padding:0}
+  .modal-mask.modal-sheet .modal{
+    max-width:100%;width:100%;height:90vh;max-height:90vh;border-radius:20px 20px 0 0;border-bottom:none;
+    padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+    animation:sheetUp .24s var(--ease);
+  }
+  @keyframes sheetUp{from{transform:translateY(24px);opacity:.7}to{transform:none;opacity:1}}
+  .lib-sheet-grip{display:block;width:38px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 10px;flex:none}
+  .lib-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .lib-cats::-webkit-scrollbar{display:none}
+  .lib-cat-chip{flex:none}
 }
 </style><!-- CUSTOM_CSS_START --><style id="kj-custom-css">/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
  * 常用 CSS 变量（:root）：
@@ -1295,7 +1387,7 @@ input[type=checkbox]{accent-color:var(--p1)}
               <div class="hm-notes" id="hm-notes"></div>
             </div>
             <div class="card">
-              <h3>表达库全景 <span class="hm-hint">掌握进度</span></h3>
+              <h3>表达库全景 <button type="button" class="btn sm ghost" style="margin-left:auto;padding:3px 10px;font-size:11.5px" onclick="openExprLibViewer()">查表达库 →</button></h3>
               <div class="hm-library">
                 <div class="hm-lib-shelf">
                   <div class="hm-lib-num"><b id="hm-lib-total">0</b><span>馆藏表达</span></div>
@@ -1356,9 +1448,12 @@ input[type=checkbox]{accent-color:var(--p1)}
         <!-- 口语 -->
         <div class="home-sec" id="sec-speak" style="display:none">
           <div class="page-head"><h1>口语练习</h1><p>每天必换 10 条 EnglishPod 表达：本轮学过、收藏过的不再出现，整库学完一轮才重新打乱；多设备实时同步，哪台先改另一台立刻跟随。听读、跟读打分、情景对话，还可以收藏。</p></div>
-          <div class="tabs speak-tabs" id="speak-tabs">
-            <button class="tab active" data-stab="today">今日 10 条</button>
-            <button class="tab" data-stab="dialogue">情景对话</button>
+          <div class="speak-top-bar">
+            <div class="tabs speak-tabs" id="speak-tabs">
+              <button class="tab active" data-stab="today">今日 10 条</button>
+              <button class="tab" data-stab="dialogue">情景对话</button>
+            </div>
+            <button type="button" class="btn sm ghost" onclick="openExprLibViewer()">查全部表达库</button>
           </div>
           <div class="module-layout split-scroll-layout">
             <div id="speak-main" class="split-main-pane"></div>
@@ -1378,7 +1473,7 @@ input[type=checkbox]{accent-color:var(--p1)}
                 <div class="progress"><i id="speak-done-bar" style="width:0%"></i></div>
                 <button class="btn ghost sm" style="margin-top:12px" id="btn-reshuffle">换一批表达</button>
               </div>
-              <div id="ai-dock-speak"></div>
+              <div id="ai-dock-speak" class="ai-dock-slot"></div>
             </div>
           </div>
         </div>
@@ -1413,7 +1508,7 @@ input[type=checkbox]{accent-color:var(--p1)}
                 <div class="divider"></div>
                 <button class="btn primary" style="width:100%" id="btn-read-done">读完，打卡并存档入库</button>
               </div>
-              <div id="ai-dock-read" style="margin-top:14px"></div>
+              <div id="ai-dock-read" class="ai-dock-slot" style="margin-top:14px"></div>
             </div>
           </div>
         </div>
@@ -1426,7 +1521,7 @@ input[type=checkbox]{accent-color:var(--p1)}
           </div>
           <div class="module-layout">
             <div class="card sentence-hero" id="daily-card"></div>
-            <div id="ai-dock-daily"></div>
+            <div id="ai-dock-daily" class="ai-dock-slot"></div>
           </div>
         </div>
 
@@ -1626,6 +1721,15 @@ input[type=checkbox]{accent-color:var(--p1)}
   </button>
 </nav>
 
+<div id="ai-sheet-mask" class="ai-sheet-mask" onclick="closeMobileAiSheet()"></div>
+<button type="button" id="mob-ai-fab" class="mob-ai-fab" onclick="openMobileAiSheet()" aria-label="打开 AI 助手">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>问 AI</span>
+  <i class="mob-ai-dot"></i>
+</button>
+<button type="button" id="btn-back-top" class="back-top-btn" onclick="scrollToTopSmart()" title="回到顶部" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
 <div id="toast-wrap"></div>
 <div class="modal-mask" id="modal-mask"><div class="modal" id="modal-box"></div></div>
 <div class="sel-pop" id="sel-pop" role="button" aria-label="加入表达库" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault()" ontouchend="event.preventDefault();onSelPopClick()" onclick="onSelPopClick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>加入表达库</div>
@@ -14848,11 +14952,15 @@ function toast(msg, ms=2200){
  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
  $('#toast-wrap').appendChild(t); setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},ms);
 }
-function modal(html){
- $('#modal-box').innerHTML = html; $('#modal-mask').classList.add('show');
+function modal(html, opts){
+ const mask=$('#modal-mask');
+ if(mask) mask.classList.toggle('modal-sheet', !!(opts&&opts.sheet));
+ $('#modal-box').innerHTML = html;
+ if(mask) mask.classList.add('show');
 }
-function closeModal(){ if(typeof stopQrPlayer==='function') stopQrPlayer(); if(typeof stopQrScanner==='function') stopQrScanner(); $('#modal-mask').classList.remove('show'); }
+function closeModal(){ if(typeof stopQrPlayer==='function') stopQrPlayer(); if(typeof stopQrScanner==='function') stopQrScanner(); const mask=$('#modal-mask'); if(mask){ mask.classList.remove('show'); mask.classList.remove('modal-sheet'); } }
 $('#modal-mask').addEventListener('click', e=>{ if(e.target.id==='modal-mask') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(document.querySelector('.ai-dock-slot.sheet-open')){ closeMobileAiSheet(); return; } if($('#modal-mask')&&$('#modal-mask').classList.contains('show')) closeModal(); } });
 
 /* ==================== 主题 ==================== */
 function applyTheme(){
@@ -14882,7 +14990,9 @@ function goPage(p){
  const gfab=$('#ai-fab'); if(gfab) gfab.classList.add('hidden');
  const gpanel=$('#ai-fab-panel'); if(gpanel) gpanel.classList.remove('open');
  const gback=$('#ai-fab-backdrop'); if(gback) gback.classList.remove('show');
+ if(typeof closeMobileAiSheet==='function') closeMobileAiSheet();
  window.scrollTo(0,0);
+ if(typeof syncFloatingControls==='function') syncFloatingControls();
 }
 function goModule(m){
  if(m==='show') m='dashboard';
@@ -14890,6 +15000,8 @@ function goModule(m){
  $$('.home-sec').forEach(s=>s.style.display='none');
  const sec=$('#sec-'+m); if(sec) sec.style.display='block';
  $$('.side-item').forEach(b=>b.classList.toggle('active', b.dataset.mod===m));
+ const actTab=document.querySelector('#side-nav .side-item.active');
+ if(actTab && typeof actTab.scrollIntoView==='function'){ try{ actTab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }catch(_){} }
  if(m==='dashboard'&&typeof renderDashSentence==='function') renderDashSentence();
  if(m==='listen') renderListen();
  if(m==='speak') renderSpeak();
@@ -14897,8 +15009,11 @@ function goModule(m){
  if(m==='daily') renderDaily();
  if(m==='favorites') renderFavorites();
  if(m==='speak'||m==='read'||m==='daily'){ renderInlineAiDock(m); }
+ if(typeof closeMobileAiSheet==='function') closeMobileAiSheet();
  closeDrawer();
  window.scrollTo(0,0);
+ $$('.split-main-pane').forEach(p=>{ try{ p.scrollTop=0; }catch(_){} });
+ if(typeof syncFloatingControls==='function') syncFloatingControls();
  schedulePrefetchVisible();
 }
 $$('.bn-item').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
@@ -18451,16 +18566,63 @@ function unstarExpr(i){ const en=S.fav[i]; if(en) setFavLog('favLog',en,false); 
 function libCloseSvg(){
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 }
-/* 浏览 + 搜索 */
+function libSpeakSvg(){
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+}
+function libStarSvg(filled){
+ return '<svg viewBox="0 0 24 24" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 17.3-6.2 3.6 1.7-7L2 8.9l7.1-.6L12 2l2.9 6.3 7.1.6-5.5 5 1.7 7z"/></svg>';
+}
+let libFilter='all';
+function setLibFilter(f){ libFilter=f||'all'; renderLibFilters(); renderExprLibList(); }
+function renderLibFilters(){
+ const box=$('#lib-filters'); if(!box) return;
+ const all=EXPRS();
+ const favSet=new Set((S.fav||[]).map(x=>String(x||'').trim().toLowerCase()));
+ const pracSet=new Set((typeof practicedEnList==='function'?practicedEnList():[]).map(x=>String(x||'').trim().toLowerCase()));
+ const favN=all.filter(e=>favSet.has(String(e.en||'').trim().toLowerCase())).length;
+ const unpracN=all.filter(e=>!pracSet.has(String(e.en||'').trim().toLowerCase())).length;
+ const btn=(id,lbl)=>'<button type="button" class="lib-fchip'+(libFilter===id?' active':'')+'" onclick="setLibFilter(\''+id+'\')">'+lbl+'</button>';
+ box.innerHTML=
+  btn('all','全部 '+all.length)+
+  btn('fav','★ 已收藏 '+favN)+
+  btn('unpracticed','未练 '+unpracN)+
+  btn('latest','↓ 最新优先');
+}
+function toggleFavFromLib(rawEn){
+ const en=String(rawEn||'').trim(); if(!en) return;
+ if(!Array.isArray(S.fav)) S.fav=[];
+ const key=en.toLowerCase();
+ const p=S.fav.findIndex(x=>String(x||'').trim().toLowerCase()===key);
+ if(p>=0){
+  const old=S.fav[p];
+  S.fav.splice(p,1);
+  setFavLog('favLog',old||en,false);
+  toast('已取消收藏');
+ }else{
+  S.fav.unshift(en);
+  setFavLog('favLog',en,true);
+  toast('已加入收藏 ★');
+ }
+ save();
+ renderLibFilters();
+ renderExprLibList();
+ if(typeof renderHomeNotes==='function') renderHomeNotes();
+ if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
+ if(curMod==='favorites'&&typeof renderFavorites==='function') renderFavorites();
+}
+/* 浏览 + 搜索（大屏抽屉查看器） */
 function openExprLibViewer(){
  var n=EXPRS().length;
- modal('<div class="close-row"><h3>表达库（共 '+n+' 条）</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+
+ modal('<div class="lib-sheet-grip" aria-hidden="true"></div>'+
+  '<div class="close-row"><h3 id="lib-viewer-title">表达库（共 '+n+' 条）</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+
   '<input class="field-input" id="lib-search" placeholder="搜索英文表达或中文意思，如 catch、赶上" oninput="filterExprLib()">'+
+  '<div id="lib-filters" class="lib-filters"></div>'+
   '<div id="lib-cats" class="lib-cats"></div>'+
-  '<div id="lib-list" class="lib-view-list"></div>');
+  '<div id="lib-list" class="lib-view-list"></div>', {sheet:true});
+ renderLibFilters();
  renderLibCats();
  renderExprLibList();
- setTimeout(function(){var s=$('#lib-search');if(s)s.focus();},120);
+ if(window.innerWidth>720) setTimeout(function(){var s=$('#lib-search');if(s)s.focus();},120);
 }
 function filterExprLib(){ renderExprLibList(); }
 /* 单关键词命中表达主字段：英文按单词边界（兼容前缀/部分输入），中文按子串；返回相关度 0/1/2 */
@@ -18481,33 +18643,49 @@ function renderExprLibList(){
  var sel=$('#lib-search');
  var q=sel?sel.value.trim().toLowerCase():'';
  var keys=q?q.split(/\s+/).filter(Boolean):[];
- var scored=EXPRS().map(function(e){
-  if(!keys.length) return {e:e,score:0};
+ var all=EXPRS();
+ var favSet=new Set((S.fav||[]).map(function(x){return String(x||'').trim().toLowerCase();}));
+ var pracSet=new Set((typeof practicedEnList==='function'?practicedEnList():[]).map(function(x){return String(x||'').trim().toLowerCase();}));
+ var scored=all.map(function(e,idx){
+  if(!keys.length) return {e:e,score:0,idx:idx};
   var score=0;
   var ok=keys.every(function(k){ var h=exprFieldHit(e.en,e.cn,k); score+=h; return h>0; });
-  return ok?{e:e,score:score}:null;
+  return ok?{e:e,score:score,idx:idx}:null;
  }).filter(Boolean);
- scored.sort(function(a,b){return b.score-a.score;});
+ if(keys.length) scored.sort(function(a,b){return (b.score-a.score)||(libFilter==='latest'?(b.idx-a.idx):(a.idx-b.idx));});
+ else if(libFilter==='latest') scored.reverse();
  var matched=scored.map(function(x){return x.e;});
+ if(libFilter==='fav') matched=matched.filter(function(e){return favSet.has(String(e.en||'').trim().toLowerCase());});
+ else if(libFilter==='unpracticed') matched=matched.filter(function(e){return !pracSet.has(String(e.en||'').trim().toLowerCase());});
  if(libCat!=='all') matched=matched.filter(function(e){return effExprCat(e)===libCat;});
+ var titleEl=$('#lib-viewer-title');
+ if(titleEl) titleEl.textContent=(q||libCat!=='all'||libFilter!=='all')?('表达库（命中 '+matched.length+' / '+all.length+' 条）'):('表达库（共 '+all.length+' 条）');
  var box=$('#lib-list');
  if(!box) return;
  if(!matched.length){
   box.innerHTML=q
    ?'<div class="lib-empty">没有匹配「'+esc(q)+'」的表达，换个关键词试试。</div>'
-   :'<div class="lib-empty">这个分类下还没有表达。点开任意表达，在「分类」下拉里把它归进来。</div>';
+   :(libFilter==='fav'?'<div class="lib-empty">当前条件下还没有收藏表达，点卡片右侧星星即可收藏。</div>'
+    :(libFilter==='unpracticed'?'<div class="lib-empty">太棒了，当前分类下的表达都已练过！</div>'
+     :'<div class="lib-empty">这个分类下还没有表达。点开任意表达，在「分类」下拉里把它归进来。</div>'));
   return;
  }
- /* 记住已展开的条目，重渲染后保持展开（改分类后不会跳回去） */
+ /* 记住已展开的条目，重渲染后保持展开（改分类或点收藏后不会跳回去） */
  var open=new Set();
  $$('#lib-list .lib-item').forEach(function(it){var b=it.querySelector('.lib-item-body');if(b&&b.style.display!=='none')open.add(it.dataset.en);});
  box.innerHTML=matched.map(function(e){
   var c=effExprCat(e);
+  var key=String(e.en||'').trim().toLowerCase();
+  var isFav=favSet.has(key), isPrac=pracSet.has(key);
   var tag=c!==''?'<span class="lib-cat-tag">'+esc(libCatName(c))+'</span>':'';
+  var pracTag=isPrac?'<span class="lib-prac-badge">已练</span>':'';
   return '<div class="card lib-item" data-en="'+esc(e.en)+'"><div class="lib-item-head" onclick="toggleLibItem(this)">'+
-   '<div class="lib-item-text"><div class="en">'+esc(e.en)+tag+'</div><div class="cn">'+(e.cn?esc(e.cn):aiTransSlot(e.en,'word',''))+'</div></div>'+
-   '<button class="btn sm danger lib-del-btn" data-en="'+esc(e.en)+'" onclick="event.stopPropagation();deleteExprFromLib(this.dataset.en)">删除</button></div>'+
-   '<div class="lib-item-body" style="display:none">'+libCatSelect(e)+libExamples(e)+'</div></div>';
+   '<div class="lib-item-text"><div class="en">'+esc(e.en)+tag+pracTag+'</div><div class="cn">'+(e.cn?esc(e.cn):aiTransSlot(e.en,'word',''))+'</div></div>'+
+   '<div class="lib-head-ops">'+
+    '<button type="button" class="lib-mini-btn" data-t="'+esc(e.en)+'" onclick="event.stopPropagation();speak(this.dataset.t,this)" title="朗读表达" aria-label="朗读表达">'+libSpeakSvg()+'</button>'+
+    '<button type="button" class="lib-mini-btn'+(isFav?' faved':'')+'" data-en="'+esc(e.en)+'" onclick="event.stopPropagation();toggleFavFromLib(this.dataset.en)" title="'+(isFav?'取消收藏':'加入收藏')+'" aria-label="收藏">'+libStarSvg(isFav)+'</button>'+
+   '</div></div>'+
+   '<div class="lib-item-body" style="display:none">'+libExamples(e)+'<div class="lib-body-foot">'+libCatSelect(e)+'<button type="button" class="btn sm danger lib-del-btn" data-en="'+esc(e.en)+'" onclick="event.stopPropagation();deleteExprFromLib(this.dataset.en)">彻底删除</button></div></div></div>';
  }).join('');
  $$('#lib-list .lib-item').forEach(function(it){if(open.has(it.dataset.en)){var b=it.querySelector('.lib-item-body');if(b)b.style.display='block';}});
 }
@@ -18518,8 +18696,14 @@ function toggleLibItem(head){
 }
 function libExamples(e){
  var s='';
- if(e.ex){ s+='<div class="fav-ex"><span class="ex-tag">例句1</span>'+esc(e.ex)+'</div><div class="fav-ex-cn">'+(e.exCn?esc(e.exCn):aiTransSlot(e.ex,'sent',''))+'</div>'; }
- if(e.ex2){ s+='<div class="fav-ex"><span class="ex-tag">例句2</span>'+esc(e.ex2)+'</div><div class="fav-ex-cn">'+(e.exCn2?esc(e.exCn2):aiTransSlot(e.ex2,'sent',''))+'</div>'; }
+ if(e.ex){
+  s+='<div class="lib-ex-row"><div class="fav-ex"><span class="ex-tag">例句1</span>'+esc(e.ex)+'</div><button type="button" class="lib-mini-btn" data-t="'+esc(e.ex)+'" onclick="event.stopPropagation();speak(this.dataset.t,this)" title="朗读例句 1" aria-label="朗读例句 1">'+libSpeakSvg()+'</button></div>'+
+   '<div class="fav-ex-cn">'+(e.exCn?esc(e.exCn):aiTransSlot(e.ex,'sent',''))+'</div>';
+ }
+ if(e.ex2){
+  s+='<div class="lib-ex-row"><div class="fav-ex"><span class="ex-tag">例句2</span>'+esc(e.ex2)+'</div><button type="button" class="lib-mini-btn" data-t="'+esc(e.ex2)+'" onclick="event.stopPropagation();speak(this.dataset.t,this)" title="朗读例句 2" aria-label="朗读例句 2">'+libSpeakSvg()+'</button></div>'+
+   '<div class="fav-ex-cn">'+(e.exCn2?esc(e.exCn2):aiTransSlot(e.ex2,'sent',''))+'</div>';
+ }
  return s||'<div class="small muted">暂无例句</div>';
 }
 
@@ -19534,7 +19718,9 @@ function mergeEpLibrary(lib){
  if(added||cloudDelChanged){
   rotationInit();
   if(cloudDelChanged){
-   try{ if(typeof renderExprLibList==='function') renderExprLibList(); if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak(); }catch(e){}
+   try{ if(typeof renderLibFilters==='function') renderLibFilters();
+ if(typeof renderLibCats==='function') renderLibCats();
+ if(typeof renderExprLibList==='function') renderExprLibList(); if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak(); }catch(e){}
   }
  }
  _gistSuppressAuto=true;
@@ -19937,6 +20123,8 @@ function removeExprPermanently(rawEn){
  const key=String(rawEn||'').trim().toLowerCase(); if(!key) return 0;
  const len=purgeExprKeysFromState([key]);
  save(); rotationInit(); save();
+ if(typeof renderLibFilters==='function') renderLibFilters();
+ if(typeof renderLibCats==='function') renderLibCats();
  if(typeof renderExprLibList==='function') renderExprLibList();
  if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
  const cnt=document.getElementById('lib-count'); if(cnt) cnt.textContent='共 '+len+' 条表达';
@@ -21842,9 +22030,75 @@ function refreshAiDockHeaders(){
 function aiModKey(m){ const k=m||curMod; return (k==='speak'||k==='read'||k==='daily')?k:'speak'; }
 function fpState(m){ return fpStore[aiModKey(m)]; }
 function fpTruncate(s,n){ s=String(s==null?'':s); return s.length>n?s.slice(0,n)+'…':s; }
-function toggleFab(){ renderInlineAiDock(aiModKey()); scrollToAiDock(aiModKey()); }
+function isNarrowMobile(){ return typeof window.innerWidth==='number' && window.innerWidth<=720; }
+function openMobileAiSheet(m){
+ const key=aiModKey(m);
+ renderInlineAiDock(key);
+ $$('.ai-dock-slot').forEach(el=>el.classList.remove('sheet-open'));
+ const mount=document.getElementById('ai-dock-'+key);
+ const mask=document.getElementById('ai-sheet-mask');
+ if(mount) mount.classList.add('sheet-open');
+ if(mask) mask.classList.add('show');
+ syncFloatingControls();
+ const inp=document.getElementById('fp-input-'+key);
+ if(inp) setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(_){ try{ inp.focus(); }catch(__){} } },220);
+}
+function closeMobileAiSheet(){
+ $$('.ai-dock-slot').forEach(el=>el.classList.remove('sheet-open'));
+ const mask=document.getElementById('ai-sheet-mask');
+ if(mask) mask.classList.remove('show');
+ syncFloatingControls();
+}
+function activeScrollTop(){
+ let top=window.scrollY||document.documentElement.scrollTop||0;
+ if(curPage==='home'&&!isNarrowMobile()){
+  const pane=(curMod==='speak'?document.getElementById('speak-main'):(curMod==='read'?document.getElementById('read-passage-card'):null));
+  if(pane && pane.scrollTop>top) top=pane.scrollTop;
+ }
+ return top;
+}
+function syncFloatingControls(){
+ const fab=document.getElementById('mob-ai-fab');
+ const topBtn=document.getElementById('btn-back-top');
+ const aiMod=(curPage==='home'&&(curMod==='speak'||curMod==='read'||curMod==='daily'));
+ const sheetOpen=!!document.querySelector('.ai-dock-slot.sheet-open');
+ const showFab=aiMod && isNarrowMobile() && !sheetOpen;
+ if(fab){
+  fab.classList.toggle('show', showFab);
+  const st=aiMod?fpState(curMod):null;
+  fab.classList.toggle('has-ctx', !!(st&&st.ctx&&st.ctx.text));
+ }
+ if(topBtn){
+  topBtn.classList.toggle('above-ai', showFab);
+  topBtn.classList.toggle('show', !sheetOpen && activeScrollTop()>320);
+ }
+}
+function scrollToTopSmart(){
+ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(_){ window.scrollTo(0,0); }
+ $$('.split-main-pane').forEach(p=>{
+  if(p&&p.scrollTop>0){
+   try{ p.scrollTo({top:0,behavior:'smooth'}); }catch(_){ p.scrollTop=0; }
+  }
+ });
+}
+(function bindFloatingScroll(){
+ let raf=0;
+ const onScroll=()=>{ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; syncFloatingControls(); }); };
+ window.addEventListener('scroll', onScroll, {passive:true});
+ window.addEventListener('resize', ()=>{ if(!isNarrowMobile()) closeMobileAiSheet(); syncFloatingControls(); });
+ ['speak-main','read-passage-card'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('scroll', onScroll, {passive:true});
+ });
+ setTimeout(syncFloatingControls, 80);
+})();
+function toggleFab(){ if(isNarrowMobile()) openMobileAiSheet(aiModKey()); else { renderInlineAiDock(aiModKey()); scrollToAiDock(aiModKey()); } }
 function scrollToAiDock(m){
  const key=aiModKey(m);
+ if(isNarrowMobile()){
+  openMobileAiSheet(key);
+  return;
+ }
  const mount=document.getElementById('ai-dock-'+key);
  if(mount){
   const sidePane=mount.closest?mount.closest('.split-side-pane'):null;
@@ -21958,14 +22212,6 @@ function renderDockCtx(m){
    '</div>';
   return;
  }else if(m==='read'){
-  const ten=today10();
-  let h='<div class="fp-ctx-label">点选今天 10 句作为上下文（再点取消）</div>';
-  h+=ten.map((e,i)=>{
-   const on=st.ctx&&st.ctx.kind==='speak'&&st.ctx.idx===i;
-   return '<button type="button" class="fp-chip'+(on?' on':'')+'" onclick="fpPickSpeak('+i+')"><span class="cap">'+(i+1)+'</span> '+esc(fpTruncate(e.en,20))+'</button>';
-  }).join('');
-  box.innerHTML=h;
- }else if(m==='read'){
   const sel=fpSelectionText();
   const hasCtx=st.ctx&&st.ctx.text;
   let h='<div class="fp-ctx-label">在文章划词/点单词「问 AI」，或直接向 DeepSeek 提问</div>';
@@ -21986,6 +22232,7 @@ function renderDockCtx(m){
   }
   box.innerHTML=h;
  }
+ if(typeof syncFloatingControls==='function') syncFloatingControls();
 }
 function renderFabContext(){ renderDockCtx(curMod); }
 function renderDockMsgs(m){
@@ -22036,13 +22283,13 @@ function renderInlineAiDock(m){
   if(m==='speak'){
    mount.innerHTML=
     '<div class="inline-ai-card minimal">'+
-     '<div class="iac-head"><b id="fp-title-speak">问 DeepSeek · 口语助手</b><button type="button" class="fp-mini" id="fp-clear-speak">清空</button></div>'+
+     '<div class="iac-head"><b id="fp-title-speak">问 DeepSeek · 口语助手</b><button type="button" class="fp-mini" id="fp-clear-speak">清空</button><button type="button" class="fp-mini ai-sheet-close" onclick="closeMobileAiSheet()">收起 ×</button></div>'+
      '<div class="iac-ctx" id="fp-context-speak" style="display:none"></div>'+
      '<div class="iac-msgs" id="fp-msgs-speak"></div>'+
      '<div class="iac-input-row"><input class="pp-input" id="fp-input-speak" placeholder="输入你想问的问题（已扫描的表达/例句会自动带入）…"><button type="button" class="btn sm primary" id="fp-send-speak">提问</button></div>'+
     '</div>';
    document.getElementById('fp-clear-speak').addEventListener('click',()=>{
-    const st=fpState('speak'); st.chat=[]; st.view=[]; st.ctx=null; renderDockCtx('speak'); renderDockMsgs('speak');
+    const st=fpState('speak'); st.chat=[]; st.view=[]; st.ctx=null; renderDockCtx('speak'); renderDockMsgs('speak'); syncFloatingControls();
    });
    document.getElementById('fp-send-speak').addEventListener('click',()=>fpSend('speak'));
    document.getElementById('fp-input-speak').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); fpSend('speak'); } });
@@ -22053,7 +22300,7 @@ function renderInlineAiDock(m){
     : [['拆解句型结构','请拆解这句的语法主干、从句和高亮表达是如何串联起来的。'],['口语同主题仿写','请保留句中的高亮表达，按生活/雅思场景再仿写 2 句（带中文）。']];
    mount.innerHTML=
     '<div class="inline-ai-card">'+
-     '<div class="iac-head"><b id="fp-title-'+m+'">'+title+'</b><button type="button" class="fp-mini" id="fp-clear-'+m+'">清空</button></div>'+
+     '<div class="iac-head"><b id="fp-title-'+m+'">'+title+'</b><button type="button" class="fp-mini" id="fp-clear-'+m+'">清空</button><button type="button" class="fp-mini ai-sheet-close" onclick="closeMobileAiSheet()">收起 ×</button></div>'+
      '<div class="iac-ctx" id="fp-context-'+m+'"></div>'+
      '<div class="iac-quick">'+quicks.map((q,qi)=>'<button type="button" class="iac-qbtn" data-qi="'+qi+'">'+esc(q[0])+'</button>').join('')+'</div>'+
      '<div class="iac-msgs" id="fp-msgs-'+m+'"></div>'+
@@ -22124,8 +22371,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.10';
-const WEB_APP_BUILD=1737;
+const WEB_APP_VERSION='1.7.6';
+const WEB_APP_BUILD=1751;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }

@@ -1,10 +1,10 @@
 {
-  "version": "1.7.5",
-  "build": 1750,
+  "version": "1.7.6",
+  "build": 1751,
   "file": "web/app.bundle.txt",
-  "sha256": "67cd36fd95a2c40861ec9d9e83c7453519b3dcf0da54a3498730cf20f564384b",
-  "blobSha": "d135880b2fb4ffc8a1d117d9305823764ebad8ba",
-  "size": 1950209,
-  "notes": "v1.7.5：手机竖屏取消嵌套滚动并新增悬浮「问 AI」半屏抽屉，书签栏吸顶横滑、首页与口语页直达表达库、智能回顶按钮，及大屏抽屉版表达库查看器（朗读/收藏/状态筛选）",
-  "updatedAt": "2026-12-22T11:41:05Z"
+  "sha256": "c7b3fcfee355a38b7f34c0b6eacdac61437fe0c12edb192ad0c0341c7ba9a0a1",
+  "blobSha": "403c7aabcf07c8bc9abaee3db0f99111138ca664",
+  "size": 1961219,
+  "notes": "feat(ui): mobile full-page scroll + floating AI sheet, sticky tabs, back-to-top, and upgraded library drawer (OTA v1.7.5)",
+  "updatedAt": "2026-12-22T11:42:28Z"
 }
