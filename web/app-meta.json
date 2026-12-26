@@ -1,10 +1,10 @@
 {
-  "version": "1.7.9",
-  "build": 1754,
+  "version": "1.8.0",
+  "build": 1755,
   "file": "web/app.bundle.txt",
-  "sha256": "7c9ec9f89cb77720d4926e24744a90625795c18e7e3acdee2d18d279e66447d6",
-  "blobSha": "5b1ac3fe6bac5b0d4686beb4eb8c4712e547401d",
-  "size": 2002978,
-  "notes": "feat(checkin): simplify long-term plan into daily/weekly habit tracker (v1.7.9)",
-  "updatedAt": "2026-12-26T06:08:53Z"
+  "sha256": "4c4aa813303d9f21e5686fe52331eebe9a7fea189ba3e9951bdc3f226fbcaba4",
+  "blobSha": "6908bc7d73511c6c79b15b3ba99e7eb7ef5b39ac",
+  "size": 2036304,
+  "notes": "feat(checkin): add diary journal pane with habit auto-link and triple backup (v1.8.0)",
+  "updatedAt": "2026-12-26T07:40:03Z"
 }

@@ -1231,6 +1231,61 @@ input[type=checkbox]{accent-color:var(--p1)}
 @media (max-width:720px){
   .hb-mgr-row{grid-template-columns:1fr 80px 60px auto}
 }
+
+/* ============ 打卡手账：日记手账与三重防丢备份 ============ */
+.diary-go-btn{border:none;background:var(--p-soft);color:var(--p2);font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:var(--font-ui)}
+.diary-go-btn:hover{background:var(--p1);color:var(--btn-ink)}
+.diary-backup-tip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:var(--radius);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 38%,transparent);color:var(--warn);font-size:12.5px;margin-bottom:14px}
+.diary-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:start}
+.diary-editor-card{display:flex;flex-direction:column;gap:10px}
+.diary-datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px dashed var(--line-2)}
+.diary-datebar-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.diary-nav-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper-card);color:var(--text-2);font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:all .15s var(--ease)}
+.diary-nav-btn:hover:not(:disabled){border-color:var(--p1);color:var(--p2);background:var(--p-soft)}
+.diary-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.diary-date-label{font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--text)}
+.diary-date-pick{border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--text-2);font-size:12px;padding:4px 7px;cursor:pointer;max-width:132px}
+.diary-moods{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.diary-mood-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--paper-card);color:var(--text-2);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;transition:all .15s var(--ease);font-family:var(--font-ui)}
+.diary-mood-btn:hover{border-color:var(--p1);color:var(--p2)}
+.diary-mood-btn.on{background:var(--p-soft);border-color:var(--p1);color:var(--p2);font-weight:600}
+.diary-title-inp{font-family:var(--font-serif);font-size:15.5px;font-weight:600;padding:10px 12px}
+.diary-body-inp{min-height:240px;resize:vertical;line-height:1.85;font-size:14.5px;padding:12px 13px;background:color-mix(in srgb,var(--paper) 78%,var(--paper-card));font-family:var(--font-ui)}
+.diary-ed-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.diary-save-status{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diary-auto-ok{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
+.diary-right-col{display:flex;flex-direction:column;gap:14px}
+.diary-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.diary-cal-title{font-family:var(--font-serif);font-size:14.5px;font-weight:700;color:var(--text)}
+.diary-cal-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:var(--text-3);margin-bottom:4px}
+.diary-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.diary-cal-cell{aspect-ratio:1/1;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-2);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0;transition:all .14s var(--ease)}
+.diary-cal-cell:hover:not(:disabled){background:var(--fill);color:var(--text)}
+.diary-cal-cell.empty{pointer-events:none}
+.diary-cal-cell.has{background:var(--p-soft);color:var(--p2);font-weight:600}
+.diary-cal-cell.has::after{content:'';position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--p1)}
+.diary-cal-cell.today{box-shadow:inset 0 0 0 1.5px var(--seal)}
+.diary-cal-cell.sel{background:var(--accent-grad);color:var(--btn-ink);font-weight:700}
+.diary-cal-cell.sel::after{background:var(--btn-ink)}
+.diary-cal-cell.future{opacity:.3;cursor:not-allowed}
+.diary-filter-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:6px 0 8px}
+.diary-filter-chips::-webkit-scrollbar{display:none}
+.diary-hist-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-right:2px}
+.diary-hist-item{text-align:left;width:100%;border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;background:color-mix(in srgb,var(--paper) 65%,var(--paper-card));cursor:pointer;transition:all .15s var(--ease);color:var(--text);font-family:var(--font-ui)}
+.diary-hist-item:hover{border-color:var(--p1)}
+.diary-hist-item.active{border-color:var(--p1);background:var(--p-soft2)}
+.diary-hist-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--text-3);margin-bottom:3px}
+.diary-hist-title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px;line-height:1.4}
+.diary-hist-snip{font-size:12.5px;color:var(--text-2);line-height:1.55;word-break:break-word}
+.diary-bk-box{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 70%,var(--paper-card));margin-bottom:11px}
+.diary-bk-box.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 32%,transparent)}
+.diary-bk-box.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 34%,transparent)}
+.diary-bk-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media (max-width:720px){
+  .diary-layout{grid-template-columns:1fr}
+  .diary-body-inp{min-height:210px}
+  .diary-hist-list{max-height:none;overflow-y:visible}
+}
 </style><!-- CUSTOM_CSS_START --><style id="kj-custom-css">/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
  * 常用 CSS 变量（:root）：
  *   --desk（桌面背景）, --paper（主纸张底色）, --paper-card / --card（卡片底色）
@@ -1651,6 +1706,7 @@ input[type=checkbox]{accent-color:var(--p1)}
         <div class="ck-seg" id="ck-seg" role="tablist">
           <button type="button" data-ck="today" class="active">今日打卡</button>
           <button type="button" data-ck="plan">长期计划<i class="plan-dot" id="ck-plan-dot"></i></button>
+          <button type="button" data-ck="diary">日记</button>
         </div>
         <div id="ck-pane-today">
         <div class="checkin-layout">
@@ -1691,6 +1747,7 @@ input[type=checkbox]{accent-color:var(--p1)}
         </div>
         </div>
         <div id="ck-pane-plan" style="display:none"></div>
+        <div id="ck-pane-diary" style="display:none"></div>
       </section>
 
       <!-- 设置页 -->
@@ -14791,7 +14848,8 @@ const DEFAULT_STATE = {
  ai:null, aiTrans:{},
  exprCatDefs:[], exprCatMap:{}, exprCatsAt:0, exprAiCat:{},
  todos:[], todosDel:[],
- plan:null
+ plan:null,
+ diary:{}, diaryDel:{}
 };
 let S = loadState();
 /* 发音设置迁移：旧版用 voiceAccent + voiceName 两个字段，合并为单个 voiceId（引擎:口音/声音名）；无效则回退到云端默认 */
@@ -15096,6 +15154,7 @@ $('#btn-theme').addEventListener('click', ()=>{ S.theme = S.theme==='dark'?'ligh
 /* ==================== 路由 ==================== */
 let curPage='home', curMod='dashboard';
 function goPage(p){
+ if(typeof flushDiaryDraft==='function') flushDiaryDraft();
  curPage=p;
  $$('.view').forEach(v=>v.classList.remove('active'));
  $('#view-'+p).classList.add('active');
@@ -19565,6 +19624,7 @@ function renderCheckin(){
  if(typeof renderHomeHeat==='function') renderHomeHeat();
  applyCkTab();
  if(ckTab==='plan') renderPlanPane();
+ else if(ckTab==='diary') renderDiaryPane({keepEditorIfFocused:true});
  updatePlanBadge();
 }
 function toggleTask(id){ const t=todayTasks(); t[id]=!t[id]; S.tasksAt=Date.now(); save(); renderCheckin(); }
@@ -19572,7 +19632,7 @@ function toggleTask(id){ const t=todayTasks(); t[id]=!t[id]; S.tasksAt=Date.now(
 /* ==================== 长期计划（每日习惯 / 每周运动 / 周复盘 / 成长轨迹） ==================== */
 const HABIT_DEFAULTS=[
  {id:'h-en',title:'学英语',freq:'daily',target:1,auto:'en',order:0},
- {id:'h-diary',title:'写日记',freq:'daily',target:1,auto:'',order:1},
+ {id:'h-diary',title:'写日记',freq:'daily',target:1,auto:'diary',order:1},
  {id:'h-photo',title:'备份相册',freq:'daily',target:1,auto:'',order:2},
  {id:'h-shave',title:'刮胡子',freq:'daily',target:1,auto:'',order:3},
  {id:'h-light',title:'吃一顿清淡饮食',freq:'daily',target:1,auto:'',order:4},
@@ -19581,6 +19641,127 @@ const HABIT_DEFAULTS=[
 ];
 const _PLAN_VALID_TAGS=['en','fit','sleep','sci','read','other'];
 let ckTab='today';
+const DIARY_MOODS=[
+ {id:'calm',icon:'🌿',t:'平静'},
+ {id:'happy',icon:'☀️',t:'开心'},
+ {id:'focus',icon:'🔥',t:'充实'},
+ {id:'tired',icon:'🌙',t:'疲惫'},
+ {id:'low',icon:'🌧️',t:'低落'},
+ {id:'proud',icon:'✨',t:'成就感'}
+];
+const DIARY_DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
+const _DIARY_WKS=['周日','周一','周二','周三','周四','周五','周六'];
+const DIARY_LAST_EXPORT_KEY='kj_diary_last_export_at';
+let diaryCurDate='', diarySearchQ='', diaryMoodFilter='', diaryCalYm='', diaryListLimit=20;
+let _diarySaveTimer=0, _diaryDirty=false, _diaryMood='';
+
+function diaryMoodMeta(id){ return DIARY_MOODS.find(m=>m.id===id)||null; }
+function normDiary(d){
+ const out={};
+ if(!d||typeof d!=='object') return out;
+ Object.keys(d).forEach(k=>{
+  const dk=String(k||'').trim();
+  if(!DIARY_DATE_RE.test(dk)) return;
+  const e=d[k];
+  if(!e||typeof e!=='object') return;
+  const mood=DIARY_MOODS.some(m=>m.id===e.mood)?e.mood:'';
+  const title=String(e.title==null?'':e.title);
+  const body=String(e.body==null?'':e.body);
+  const createdAt=Number(e.createdAt)||0;
+  const updatedAt=Number(e.updatedAt)||0;
+  out[dk]={date:dk,mood,title,body,createdAt,updatedAt};
+ });
+ return out;
+}
+function normDiaryDel(del){
+ const out={};
+ if(!del||typeof del!=='object') return out;
+ Object.keys(del).forEach(k=>{
+  const dk=String(k||'').trim();
+  if(!DIARY_DATE_RE.test(dk)) return;
+  const ts=Number(del[k])||0;
+  if(ts>0) out[dk]=ts;
+ });
+ return out;
+}
+function getDiary(){
+ S.diary=normDiary(S.diary);
+ S.diaryDel=normDiaryDel(S.diaryDel);
+ return S.diary;
+}
+function diaryHasContentOn(diary, dk){
+ if(!diary||!dk) return false;
+ const e=diary[dk];
+ return !!(e&&typeof e==='object'&&String(e.body||'').trim().length>0);
+}
+function diaryWordCount(s){
+ return String(s||'').replace(/\s+/g,'').length;
+}
+function diaryFormatDateTitle(dk){
+ const dt=parseLocalDate(dk);
+ if(!dt) return String(dk||'');
+ return dt.getFullYear()+'年'+(dt.getMonth()+1)+'月'+dt.getDate()+'日 '+_DIARY_WKS[dt.getDay()];
+}
+function buildDiaryMarkdown(diaryObj){
+ const d=normDiary(diaryObj);
+ const keys=Object.keys(d).filter(k=>{
+  const e=d[k];
+  return (e.body&&e.body.trim())||(e.title&&e.title.trim())||e.mood;
+ }).sort((a,b)=>b.localeCompare(a));
+ let totalWords=0;
+ keys.forEach(k=>{ totalWords+=diaryWordCount(d[k].body); });
+ const now=new Date();
+ const p2=n=>String(n).padStart(2,'0');
+ const expStr=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate())+' '+p2(now.getHours())+':'+p2(now.getMinutes());
+ const lines=[
+  '# KJ Desk 我的日记本',
+  '',
+  '> 共 **'+keys.length+'** 篇 · 累计 **'+totalWords+'** 字 · 导出时间：'+expStr,
+  ''
+ ];
+ if(!keys.length){
+  lines.push('（暂无日记记录）');
+  return lines.join('\n');
+ }
+ keys.forEach(k=>{
+  const e=d[k];
+  const dt=parseLocalDate(k);
+  const wk=dt?_DIARY_WKS[dt.getDay()]:'';
+  const mm=diaryMoodMeta(e.mood);
+  const parts=[k+(wk?' '+wk:'')];
+  if(mm) parts.push('['+mm.t+']');
+  if(e.title&&e.title.trim()) parts.push(e.title.trim());
+  lines.push('---');
+  lines.push('');
+  lines.push('## '+parts.join(' · '));
+  lines.push('');
+  const wc=diaryWordCount(e.body);
+  if(wc) lines.push('*'+wc+' 字*');
+  if(e.body&&e.body.trim()){
+   if(wc) lines.push('');
+   lines.push(e.body.trim());
+  }
+  lines.push('');
+ });
+ return lines.join('\n');
+}
+function parseDiaryBackup(rawText){
+ let obj;
+ try{ obj=JSON.parse(String(rawText||'')); }
+ catch(err){ throw new Error('JSON 格式无效，请选择正确的备份文件'); }
+ if(!obj||typeof obj!=='object') throw new Error('文件里没有找到日记数据');
+ if(obj.magic==='KJ_DIARY_V1'){
+  return {diary:normDiary(obj.diary), diaryDel:normDiaryDel(obj.diaryDel)};
+ }
+ if(obj.state&&typeof obj.state==='object'&&obj.state.diary&&typeof obj.state.diary==='object'){
+  return {diary:normDiary(obj.state.diary), diaryDel:normDiaryDel(obj.state.diaryDel)};
+ }
+ if(obj.diary&&typeof obj.diary==='object'){
+  return {diary:normDiary(obj.diary), diaryDel:normDiaryDel(obj.diaryDel)};
+ }
+ throw new Error('文件里没有找到日记数据');
+}
+
 let _planPromptDone=false, _planPromptRetries=0;
 let _hbDraft=null;
 
@@ -19636,7 +19817,7 @@ function normPlan(p){
    title:String(h.title||''),
    freq,
    target,
-   auto:h.auto==='en'?'en':'',
+   auto:(h.auto==='en'||String(h.id)==='h-en')?'en':((h.auto==='diary'||String(h.id)==='h-diary')?'diary':''),
    order:Number.isFinite(Number(h.order))?Number(h.order):idx,
    createdAt:Number(h.createdAt)||0,
    updatedAt:Number(h.updatedAt)||0
@@ -19699,9 +19880,15 @@ function activeHabits(pl){
  return (p.habits||[]).filter(h=>h&&h.id&&!delS.has(String(h.id))).slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
 }
 function habitAutoOn(h, dk){
- if(!h||h.auto!=='en') return false;
- const rec=S&&S.tasks&&S.tasks[dk];
- return !!(rec&&typeof rec==='object'&&Object.values(rec).some(Boolean));
+ if(!h) return false;
+ if(h.auto==='en'){
+  const rec=S&&S.tasks&&S.tasks[dk];
+  return !!(rec&&typeof rec==='object'&&Object.values(rec).some(Boolean));
+ }
+ if(h.auto==='diary'){
+  return diaryHasContentOn(S&&S.diary, dk);
+ }
+ return false;
 }
 function habitDoneOn(pl, h, dk){
  const p=pl||getPlan();
@@ -19772,15 +19959,18 @@ function needReview(p, refDate){
  return null;
 }
 function applyCkTab(){
- const pt=$('#ck-pane-today'), pp=$('#ck-pane-plan');
+ const pt=$('#ck-pane-today'), pp=$('#ck-pane-plan'), pd=$('#ck-pane-diary');
  if(pt) pt.style.display=ckTab==='today'?'':'none';
  if(pp) pp.style.display=ckTab==='plan'?'':'none';
+ if(pd) pd.style.display=ckTab==='diary'?'':'none';
  $$('#ck-seg button[data-ck]').forEach(b=>b.classList.toggle('active', b.dataset.ck===ckTab));
 }
 function setCkTab(t){
- ckTab=(t==='plan')?'plan':'today';
+ if(ckTab==='diary'&&t!=='diary'&&typeof flushDiaryDraft==='function') flushDiaryDraft();
+ ckTab=(t==='plan'||t==='diary')?t:'today';
  applyCkTab();
  if(ckTab==='plan') renderPlanPane();
+ else if(ckTab==='diary') renderDiaryPane();
  updatePlanBadge();
 }
 document.addEventListener('click',e=>{
@@ -19811,7 +20001,7 @@ function toggleHabitDot(hid, dk){
  const h=activeHabits(pl).find(x=>x.id===hid); if(!h) return;
  const autoOn=habitAutoOn(h, dk);
  if(autoOn){
-  toast('已由今日打卡自动完成，如需取消请到今日打卡取消');
+  toast(h.auto==='diary'?'当天已有日记自动完成，如需修改请前往「日记」页':'已由今日打卡自动完成，如需取消请到今日打卡取消');
   return;
  }
  const rec=pl.log&&pl.log[dk]&&pl.log[dk][hid];
@@ -19875,7 +20065,7 @@ function renderPlanPane(){
     '<label class="hb-left" style="cursor:'+(autoOn?'default':'pointer')+'">'+
     '<input type="checkbox"'+(done?' checked':'')+(autoOn?' disabled':' onchange="setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)"')+'>'+
     '<span class="hb-name">'+esc(h.title)+'</span>'+
-    (autoOn?'<span class="hb-auto">今日打卡已自动完成</span>':'')+
+    (autoOn?'<span class="hb-auto">'+(h.auto==='diary'?'已写日记自动完成':'今日打卡已自动完成')+'</span>':(h.auto==='diary'&&!done?'<button type="button" class="diary-go-btn" onclick="event.preventDefault();event.stopPropagation();openTodayDiary()">去写日记 →</button>':''))+
     '</label>'+renderHabitDots(pl, h, curWk)+'</div>';
   });
   html+='</div>';
@@ -20126,6 +20316,422 @@ function maybeShowPlanPrompt(){
   '<button type="button" class="btn sm ghost" onclick="closeModal();ckTab=\'plan\';goPage(\'checkin\')">查看长期计划</button>'+
   '<button type="button" class="btn sm primary" onclick="closeModal()">'+(rvWk?'稍后再写（下次打开继续提醒）':'好的')+'</button></div>';
  modal(body, {sheet:true});
+}
+
+/* ==================== 日记手账（自动保存 / 月历检索 / 三重防丢备份） ==================== */
+function openTodayDiary(){
+ if(typeof flushDiaryDraft==='function') flushDiaryDraft();
+ diaryCurDate=todayKey();
+ diaryCalYm=diaryCurDate.slice(0,7);
+ ckTab='diary';
+ if(curPage==='checkin') renderCheckin();
+ else goPage('checkin');
+}
+function diaryStats(d){
+ const obj=normDiary(d);
+ const keys=Object.keys(obj).filter(k=>{
+  const e=obj[k];
+  return (e.body&&e.body.trim())||(e.title&&e.title.trim())||e.mood;
+ });
+ let words=0;
+ keys.forEach(k=>{ words+=diaryWordCount(obj[k].body); });
+ return {count:keys.length, words, keys};
+}
+function diaryLastExportTs(){
+ try{ return Number(localStorage.getItem(DIARY_LAST_EXPORT_KEY)||0)||0; }catch(e){ return 0; }
+}
+function diaryHeadSubText(d){
+ const st=diaryStats(d);
+ const cloudOn=(typeof autoEnabled==='function'&&autoEnabled());
+ return '共 '+st.count+' 篇 · 累计 '+st.words+' 字 · '+(cloudOn?'私有 Gist 自动同步已开启':'未配置云同步（仅本机）');
+}
+function diarySaveStatusHtml(dk, e, dirty){
+ const body=e?String(e.body||''):'';
+ const wc=diaryWordCount(body);
+ let timeTxt='尚未保存';
+ if(dirty){
+  timeTxt='输入中…';
+ }else if(e&&e.updatedAt){
+  const dt=new Date(e.updatedAt);
+  timeTxt='已自动保存 '+pad(dt.getHours())+':'+pad(dt.getMinutes());
+ }
+ const autoOk=(dk===todayKey()&&body.trim().length>0)?'<span class="diary-auto-ok">✓ 已自动完成今日「写日记」习惯</span>':'';
+ return '<span>'+wc+' 字 · '+esc(timeTxt)+'</span>'+autoOk;
+}
+function renderDiaryCalHtml(d){
+ const ym=(diaryCalYm&&/^\d{4}-\d{2}$/.test(diaryCalYm))?diaryCalYm:todayKey().slice(0,7);
+ const parts=ym.split('-');
+ const y=Number(parts[0]), m=Number(parts[1]); // 1..12
+ const first=new Date(y, m-1, 1);
+ const lead=(first.getDay()+6)%7; // 周一=0
+ const daysInMonth=new Date(y, m, 0).getDate();
+ const tk=todayKey();
+ const curYm=tk.slice(0,7);
+ let cells='';
+ for(let i=0;i<lead;i++) cells+='<div class="diary-cal-cell empty"></div>';
+ for(let day=1;day<=daysInMonth;day++){
+  const dk=y+'-'+pad(m)+'-'+pad(day);
+  const e=d[dk];
+  const has=!!(e&&((e.body&&e.body.trim())||(e.title&&e.title.trim())||e.mood));
+  const sel=(dk===diaryCurDate), isToday=(dk===tk), isFut=(dk>tk);
+  const cls='diary-cal-cell'+(has?' has':'')+(sel?' sel':'')+(isToday?' today':'')+(isFut?' future':'');
+  cells+='<button type="button" class="'+cls+'"'+(isFut?' disabled':' onclick="pickDiaryDate(\''+dk+'\')"')+' title="'+esc(dk+(has?' · 有日记':''))+'">'+day+'</button>';
+ }
+ const nextDis=(ym>=curYm)?' disabled':'';
+ return '<div class="card">'+
+  '<div class="diary-cal-head">'+
+  '<button type="button" class="diary-nav-btn" aria-label="上个月" onclick="shiftDiaryCal(-1)">‹</button>'+
+  '<span class="diary-cal-title">'+y+'年'+m+'月</span>'+
+  '<button type="button" class="diary-nav-btn" aria-label="下个月"'+nextDis+' onclick="shiftDiaryCal(1)">›</button></div>'+
+  '<div class="diary-cal-wk"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>'+
+  '<div class="diary-cal-grid">'+cells+'</div></div>';
+}
+function renderDiaryHistHtml(d){
+ const q=String(diarySearchQ||'').trim().toLowerCase();
+ const mf=diaryMoodFilter||'';
+ const keys=Object.keys(d).filter(k=>{
+  const e=d[k];
+  const nonEmpty=(e.body&&e.body.trim())||(e.title&&e.title.trim())||e.mood;
+  if(!nonEmpty) return false;
+  if(mf&&e.mood!==mf) return false;
+  if(q){
+   const hay=(k+' '+(e.title||'')+' '+(e.body||'')).toLowerCase();
+   if(!hay.includes(q)) return false;
+  }
+  return true;
+ }).sort((a,b)=>b.localeCompare(a));
+ if(!keys.length){
+  return '<div class="small muted" style="text-align:center;padding:18px 8px">'+(q||mf?'没有匹配的日记':'还没有往日记录，写下第一篇吧')+'</div>';
+ }
+ const shown=keys.slice(0, diaryListLimit);
+ let out=shown.map(k=>{
+  const e=d[k];
+  const mm=diaryMoodMeta(e.mood);
+  const bodyClean=String(e.body||'').replace(/\s+/g,' ').trim();
+  const snip=bodyClean.length>90?bodyClean.slice(0,90)+'…':bodyClean;
+  const wc=diaryWordCount(e.body);
+  const active=(k===diaryCurDate)?' active':'';
+  return '<button type="button" class="diary-hist-item'+active+'" onclick="pickDiaryDate(\''+k+'\')">'+
+   '<div class="diary-hist-top"><span>'+esc(k)+(mm?' · '+mm.icon+' '+esc(mm.t):'')+'</span><span>'+wc+' 字</span></div>'+
+   (e.title&&e.title.trim()?'<div class="diary-hist-title">'+esc(e.title.trim())+'</div>':'')+
+   (snip?'<div class="diary-hist-snip">'+esc(snip)+'</div>':'<div class="diary-hist-snip muted">（仅心情记录）</div>')+
+   '</button>';
+ }).join('');
+ if(keys.length>diaryListLimit){
+  out+='<button type="button" class="btn sm ghost" style="width:100%;justify-content:center" onclick="loadMoreDiaryHist()">加载更多（还有 '+(keys.length-diaryListLimit)+' 篇）</button>';
+ }
+ return out;
+}
+function renderDiaryRightCol(d){
+ const rc=$('#diary-right-col'); if(!rc) return;
+ const calWrap=$('#diary-cal-wrap');
+ const histWrap=$('#diary-hist-list');
+ if(calWrap&&histWrap){
+  calWrap.innerHTML=renderDiaryCalHtml(d);
+  histWrap.innerHTML=renderDiaryHistHtml(d);
+ }
+}
+function renderDiaryHistList(){
+ const wrap=$('#diary-hist-list'); if(!wrap) return;
+ wrap.innerHTML=renderDiaryHistHtml(getDiary());
+}
+function renderDiaryBackupTipHtml(d){
+ const st=diaryStats(d);
+ if(st.count<1) return '';
+ const lastExp=diaryLastExportTs();
+ const days=lastExp?Math.floor((Date.now()-lastExp)/86400000):null;
+ if(lastExp&&days<=14) return '';
+ const msg=lastExp?('距上次本地导出备份已 '+days+' 天，建议留一份离线副本更安心。'):'还没导出过本地备份，建议顺手导一份日记本或备份包双重防丢。';
+ return '<div class="diary-backup-tip" id="diary-backup-tip"><span>'+esc(msg)+'</span>'+
+  '<button type="button" class="btn sm ghost" onclick="openDiaryBackupModal()">去导出备份</button></div>';
+}
+function renderDiaryPane(opts){
+ const box=$('#ck-pane-diary'); if(!box) return;
+ const d=getDiary();
+ const tk=todayKey();
+ if(!diaryCurDate||!DIARY_DATE_RE.test(diaryCurDate)||diaryCurDate>tk) diaryCurDate=tk;
+ if(!diaryCalYm||!/^\d{4}-\d{2}$/.test(diaryCalYm)) diaryCalYm=diaryCurDate.slice(0,7);
+ // 后台同步触发重绘时，若用户正在标题/正文输入，绝不重写左栏以免丢光标或覆盖内容
+ const ae=document.activeElement;
+ if(opts&&opts.keepEditorIfFocused&&ae&&(ae.id==='diary-title'||ae.id==='diary-body')&&$('#diary-right-col')){
+  const sub=$('#diary-head-sub'); if(sub) sub.textContent=diaryHeadSubText(d);
+  renderDiaryRightCol(d);
+  return;
+ }
+ const cur=d[diaryCurDate]||null;
+ _diaryMood=cur?cur.mood:'';
+ const isToday=(diaryCurDate===tk);
+ const moodBtns=DIARY_MOODS.map(m=>
+  '<button type="button" class="diary-mood-btn'+(_diaryMood===m.id?' on':'')+'" data-mood="'+m.id+'" onclick="selectDiaryMood(\''+m.id+'\')">'+m.icon+' '+esc(m.t)+'</button>'
+ ).join('');
+ const filterChips='<button type="button" class="diary-mood-btn'+(!diaryMoodFilter?' on':'')+'" onclick="setDiaryMoodFilter(\'\')">全部</button>'+
+  DIARY_MOODS.map(m=>'<button type="button" class="diary-mood-btn'+(diaryMoodFilter===m.id?' on':'')+'" onclick="setDiaryMoodFilter(\''+m.id+'\')">'+m.icon+' '+esc(m.t)+'</button>').join('');
+ const html=
+  '<div class="plan-head"><div><h2>我的日记</h2><p id="diary-head-sub">'+esc(diaryHeadSubText(d))+'</p></div>'+
+  '<button type="button" class="btn sm ghost" onclick="openDiaryBackupModal()">备份 / 导出</button></div>'+
+  renderDiaryBackupTipHtml(d)+
+  '<div class="diary-layout">'+
+   '<div class="card diary-editor-card">'+
+    '<div class="diary-datebar">'+
+     '<div class="diary-datebar-left">'+
+      '<button type="button" class="diary-nav-btn" aria-label="前一天" onclick="shiftDiaryDate(-1)">‹</button>'+
+      '<span class="diary-date-label">'+esc(diaryFormatDateTitle(diaryCurDate))+'</span>'+
+      (isToday?'<span class="hb-auto">今天</span>':'<button type="button" class="btn sm ghost" onclick="pickDiaryDate(\''+tk+'\')">回到今天</button>')+
+      '<button type="button" class="diary-nav-btn" aria-label="后一天"'+(isToday?' disabled':'')+' onclick="shiftDiaryDate(1)">›</button>'+
+     '</div>'+
+     '<input type="date" class="diary-date-pick" id="diary-date-pick" max="'+tk+'" value="'+diaryCurDate+'" onchange="pickDiaryDate(this.value)">'+
+    '</div>'+
+    '<div class="diary-moods" id="diary-moods">'+moodBtns+'</div>'+
+    '<input type="text" class="field-input diary-title-inp" id="diary-title" placeholder="给今天起个标题（选填）…" value="'+esc(cur?cur.title:'')+'" oninput="onDiaryInput()">'+
+    '<textarea class="field-input diary-body-inp" id="diary-body" placeholder="记下今天的想法、开心或烦心的事，停笔自动保存并同步云端…" oninput="onDiaryInput()">'+esc(cur?cur.body:'')+'</textarea>'+
+    '<div class="diary-ed-foot">'+
+     '<div class="diary-save-status" id="diary-save-status">'+diarySaveStatusHtml(diaryCurDate, cur, _diaryDirty)+'</div>'+
+     '<div style="display:flex;gap:7px;flex-wrap:wrap">'+
+      (cur?'<button type="button" class="btn sm danger" onclick="deleteDiaryEntry(\''+diaryCurDate+'\')">删除本篇</button>':'')+
+      '<button type="button" class="btn sm primary" onclick="saveDiaryCurrent(false)">立即保存</button>'+
+     '</div>'+
+    '</div>'+
+   '</div>'+
+   '<div class="diary-right-col" id="diary-right-col">'+
+    '<div id="diary-cal-wrap">'+renderDiaryCalHtml(d)+'</div>'+
+    '<div class="card">'+
+     '<h3 style="margin-bottom:8px">往日回顾</h3>'+
+     '<input type="search" class="field-input" style="padding:8px 10px;font-size:13px" id="diary-search-inp" placeholder="搜索标题、正文或日期…" value="'+esc(diarySearchQ)+'" oninput="onDiarySearch(this.value)">'+
+     '<div class="diary-filter-chips" id="diary-filter-chips">'+filterChips+'</div>'+
+     '<div class="diary-hist-list" id="diary-hist-list">'+renderDiaryHistHtml(d)+'</div>'+
+    '</div>'+
+   '</div>'+
+  '</div>';
+ box.innerHTML=html;
+}
+function onDiaryInput(){
+ _diaryDirty=true;
+ const bodyEl=$('#diary-body');
+ const statusEl=$('#diary-save-status');
+ if(statusEl){
+  const bodyVal=bodyEl?bodyEl.value:'';
+  const cur=getDiary()[diaryCurDate]||null;
+  statusEl.innerHTML=diarySaveStatusHtml(diaryCurDate, {body:bodyVal, updatedAt:cur?cur.updatedAt:0}, true);
+ }
+ if(_diarySaveTimer) clearTimeout(_diarySaveTimer);
+ _diarySaveTimer=setTimeout(()=>{ saveDiaryCurrent(true); }, 600);
+}
+function selectDiaryMood(mid){
+ _diaryMood=(_diaryMood===mid)?'':mid;
+ $$('#diary-moods .diary-mood-btn').forEach(btn=>{
+  btn.classList.toggle('on', btn.dataset.mood===_diaryMood);
+ });
+ _diaryDirty=true;
+ saveDiaryCurrent(true);
+}
+function saveDiaryCurrent(silent){
+ if(_diarySaveTimer){ clearTimeout(_diarySaveTimer); _diarySaveTimer=0; }
+ const titleEl=$('#diary-title'), bodyEl=$('#diary-body');
+ if(!titleEl&&!bodyEl){ _diaryDirty=false; return; }
+ const dk=diaryCurDate||todayKey();
+ const title=titleEl?titleEl.value:'';
+ const body=bodyEl?bodyEl.value:'';
+ const mood=_diaryMood||'';
+ const d=getDiary();
+ const prev=d[dk]||null;
+ _diaryDirty=false;
+ if(!title.trim()&&!body.trim()&&!mood){
+  if(prev&&!silent) toast('内容为空，如需删除请点「删除本篇」');
+  const stEl=$('#diary-save-status'); if(stEl) stEl.innerHTML=diarySaveStatusHtml(dk, prev, false);
+  return;
+ }
+ const now=Date.now();
+ const changed=!prev||prev.title!==title||prev.body!==body||prev.mood!==mood;
+ if(!changed){
+  const stEl=$('#diary-save-status'); if(stEl) stEl.innerHTML=diarySaveStatusHtml(dk, prev, false);
+  if(!silent) toast('已保存');
+  return;
+ }
+ const entry={date:dk, mood, title, body, createdAt:prev?(prev.createdAt||now):now, updatedAt:now};
+ d[dk]=entry;
+ S.diary=d;
+ save();
+ const stEl=$('#diary-save-status'); if(stEl) stEl.innerHTML=diarySaveStatusHtml(dk, entry, false);
+ const sub=$('#diary-head-sub'); if(sub) sub.textContent=diaryHeadSubText(d);
+ renderDiaryRightCol(d);
+ updatePlanBadge();
+ if(!silent) toast('日记已保存，并自动同步云端');
+}
+function flushDiaryDraft(){
+ if(_diarySaveTimer||_diaryDirty) saveDiaryCurrent(true);
+}
+function pickDiaryDate(dk){
+ if(!dk||!DIARY_DATE_RE.test(dk)) return;
+ const tk=todayKey();
+ if(dk>tk){ toast('未来的日期还不能写日记'); return; }
+ flushDiaryDraft();
+ diaryCurDate=dk;
+ diaryCalYm=dk.slice(0,7);
+ renderDiaryPane();
+}
+function shiftDiaryDate(delta){
+ const dt=parseLocalDate(diaryCurDate||todayKey());
+ if(!dt) return;
+ dt.setDate(dt.getDate()+delta);
+ const nk=dateKey(dt);
+ if(nk>todayKey()) return;
+ pickDiaryDate(nk);
+}
+function shiftDiaryCal(delta){
+ const parts=(diaryCalYm||todayKey().slice(0,7)).split('-');
+ const dt=new Date(Number(parts[0]), Number(parts[1])-1+delta, 1);
+ const ym=dt.getFullYear()+'-'+pad(dt.getMonth()+1);
+ if(ym>todayKey().slice(0,7)) return;
+ diaryCalYm=ym;
+ const calWrap=$('#diary-cal-wrap');
+ if(calWrap) calWrap.innerHTML=renderDiaryCalHtml(getDiary());
+}
+function onDiarySearch(val){
+ diarySearchQ=String(val||'');
+ diaryListLimit=20;
+ renderDiaryHistList();
+}
+function setDiaryMoodFilter(mf){
+ diaryMoodFilter=mf||'';
+ diaryListLimit=20;
+ const wrap=$('#diary-filter-chips');
+ if(wrap){
+  wrap.innerHTML='<button type="button" class="diary-mood-btn'+(!diaryMoodFilter?' on':'')+'" onclick="setDiaryMoodFilter(\'\')">全部</button>'+
+   DIARY_MOODS.map(m=>'<button type="button" class="diary-mood-btn'+(diaryMoodFilter===m.id?' on':'')+'" onclick="setDiaryMoodFilter(\''+m.id+'\')">'+m.icon+' '+esc(m.t)+'</button>').join('');
+ }
+ renderDiaryHistList();
+}
+function loadMoreDiaryHist(){
+ diaryListLimit+=20;
+ renderDiaryHistList();
+}
+function deleteDiaryEntry(dk){
+ if(!dk) return;
+ if(!confirm('确定删除 '+dk+' 的日记吗？删除后会同步到其他设备。')) return;
+ if(_diarySaveTimer){ clearTimeout(_diarySaveTimer); _diarySaveTimer=0; }
+ _diaryDirty=false;
+ const d=getDiary();
+ delete d[dk];
+ S.diary=d;
+ S.diaryDel=normDiaryDel(S.diaryDel);
+ S.diaryDel[dk]=Date.now();
+ save();
+ renderDiaryPane();
+ updatePlanBadge();
+ toast('已删除该篇日记');
+}
+function saveDownloadFile(filename, content, mime){
+ if(window.AndroidNative&&typeof window.AndroidNative.saveTextFile==='function'){
+  window.AndroidNative.saveTextFile(filename, content);
+  return 'android';
+ }
+ const blob=new Blob([content], {type:mime||'text/plain;charset=utf-8'});
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(blob);
+ a.href=url; a.download=filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(e){} }, 1000);
+ return 'web';
+}
+function exportDiaryMarkdown(){
+ flushDiaryDraft();
+ const d=getDiary();
+ if(diaryStats(d).count===0){ toast('还没有可导出的日记'); return; }
+ const md=buildDiaryMarkdown(d);
+ const mode=saveDownloadFile('kj-desk-diary-'+todayKey()+'.md', md, 'text/markdown;charset=utf-8');
+ try{ localStorage.setItem(DIARY_LAST_EXPORT_KEY, String(Date.now())); }catch(e){}
+ const tip=$('#diary-backup-tip'); if(tip) tip.remove();
+ if(mode!=='android') toast('Markdown 日记本已导出');
+}
+function exportDiaryJson(){
+ flushDiaryDraft();
+ const d=getDiary();
+ const st=diaryStats(d);
+ const pack={
+  magic:'KJ_DIARY_V1',
+  version:1,
+  exportedAt:new Date().toISOString(),
+  count:st.count,
+  diary:d,
+  diaryDel:normDiaryDel(S.diaryDel)
+ };
+ const mode=saveDownloadFile('kj-desk-diary-backup-'+todayKey()+'.json', JSON.stringify(pack, null, 2), 'application/json');
+ try{ localStorage.setItem(DIARY_LAST_EXPORT_KEY, String(Date.now())); }catch(e){}
+ const tip=$('#diary-backup-tip'); if(tip) tip.remove();
+ if(mode!=='android') toast('JSON 备份包已导出');
+}
+function copyAllDiaryText(){
+ flushDiaryDraft();
+ const d=getDiary();
+ if(diaryStats(d).count===0){ toast('还没有可复制的日记'); return; }
+ const md=buildDiaryMarkdown(d);
+ copyText(md).then(()=>{ toast('已复制全部日记全文，可粘贴到备忘录或微信收藏'); }).catch(()=>{ toast('复制失败，请改用导出文件'); });
+}
+function handleDiaryImportInput(inp){
+ const f=inp&&inp.files&&inp.files[0];
+ if(inp) inp.value='';
+ if(!f) return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=parseDiaryBackup(reader.result);
+   const before=normDiary(S.diary);
+   const delBefore=normDiaryDel(S.diaryDel);
+   const merged=mergeDiary(before, delBefore, parsed.diary, parsed.diaryDel);
+   let added=0, updated=0;
+   Object.keys(merged.diary).forEach(dk=>{
+    if(!before[dk]) added++;
+    else if((merged.diary[dk].updatedAt||0)>(before[dk].updatedAt||0)||(merged.diary[dk].body!==before[dk].body)) updated++;
+   });
+   S.diary=merged.diary;
+   S.diaryDel=merged.diaryDel;
+   save();
+   closeModal();
+   if(curPage==='checkin'&&ckTab==='diary') renderDiaryPane();
+   updatePlanBadge();
+   toast('恢复完成：新增 '+added+' 篇，更新 '+updated+' 篇');
+  }catch(err){
+   toast('导入失败：'+(err&&err.message?err.message:'文件无法解析'), 3600);
+  }
+ };
+ reader.onerror=()=>{ toast('读取文件失败'); };
+ reader.readAsText(f, 'utf-8');
+}
+function openDiaryBackupModal(){
+ flushDiaryDraft();
+ const d=getDiary();
+ const st=diaryStats(d);
+ const lastExp=diaryLastExportTs();
+ const expTxt=lastExp?fmtSyncTime(new Date(lastExp)):'尚未导出过';
+ const cloudOn=(typeof autoEnabled==='function'&&autoEnabled());
+ const isAnd=!!(window.AndroidNative&&typeof window.AndroidNative.saveTextFile==='function');
+ modal('<h3>日记备份与恢复</h3>'+
+  '<div class="small muted" style="margin:6px 0 12px">当前共 <b style="color:var(--p2)">'+st.count+'</b> 篇 · 累计 <b style="color:var(--p2)">'+st.words+'</b> 字<br>上次本地导出：'+esc(expTxt)+'</div>'+
+  '<div class="diary-bk-box '+(cloudOn?'ok':'warn')+'">'+
+   '<div style="font-weight:700;font-size:13.5px">'+(cloudOn?'✓ 私有 GitHub Gist 自动同步已开启':'尚未配置云端私有同步')+'</div>'+
+   '<div class="small" style="margin-top:4px;line-height:1.6">'+(cloudOn?'日记仅存放在你的私有 Gist（仅本人 Token 可读），绝不进入公开仓库；三端自动互通。':'配置一次 GitHub Token 后即可自动把日记加密级私密同步到三端。')+'</div>'+
+   '<div class="diary-bk-acts">'+
+    (cloudOn?'<button type="button" class="btn sm primary" onclick="closeModal();gistSyncNow({silent:false})">立即双向同步</button>':'<button type="button" class="btn sm primary" onclick="closeModal();goPage(\'settings\')">去配置云同步</button>')+
+   '</div>'+
+  '</div>'+
+  '<div class="diary-bk-box">'+
+   '<div style="font-weight:700;font-size:13.5px">本地离线备份</div>'+
+   '<div class="small muted" style="margin-top:4px;line-height:1.6">推荐每两周导出一份离线留档；'+(isAnd?'安卓端会直接保存到系统「下载」目录。':'浏览器会直接下载到本机。')+'</div>'+
+   '<div class="diary-bk-acts">'+
+    '<button type="button" class="btn sm primary" onclick="exportDiaryMarkdown()">导出可读日记本（.md）</button>'+
+    '<button type="button" class="btn sm ghost" onclick="exportDiaryJson()">导出恢复备份包（.json）</button>'+
+    '<button type="button" class="btn sm ghost" onclick="copyAllDiaryText()">复制全部全文</button>'+
+   '</div>'+
+  '</div>'+
+  '<div class="diary-bk-box">'+
+   '<div style="font-weight:700;font-size:13.5px">从备份文件恢复（安全合并）</div>'+
+   '<div class="small muted" style="margin-top:4px;line-height:1.6">兼容日记备份包、整站备份包和同步文件；只会合并补齐，不会覆盖你更新的内容。</div>'+
+   '<input type="file" id="diary-import-file" accept=".json,application/json" style="display:none" onchange="handleDiaryImportInput(this)">'+
+   '<div class="diary-bk-acts"><button type="button" class="btn sm ghost" onclick="document.getElementById(\'diary-import-file\').click()">选择备份文件恢复</button></div>'+
+  '</div>'+
+  '<div class="plan-prompt-acts"><button type="button" class="btn sm primary" onclick="closeModal()">完成</button></div>', {sheet:true});
 }
 
 /* ==================== 补打卡 ==================== */
@@ -20993,7 +21599,8 @@ function progressState(s){
  libAlignVersion:Number(s.libAlignVersion)||0,
  exprCatDefs:Array.isArray(s.exprCatDefs)?s.exprCatDefs:[], exprCatMap:s.exprCatMap||{}, exprCatsAt:Number(s.exprCatsAt)||0, exprAiCat:s.exprAiCat||{},
  todos:Array.isArray(s.todos)?s.todos:[], todosDel:Array.isArray(s.todosDel)?s.todosDel:[],
- plan:normPlan(s.plan)
+ plan:normPlan(s.plan),
+ diary:normDiary(s.diary), diaryDel:normDiaryDel(s.diaryDel)
  };
  return JSON.parse(JSON.stringify(o));
 }
@@ -21150,6 +21757,44 @@ function mergePlan(pa,pb){
   habitsSeeded:!!(a.habitsSeeded||b.habitsSeeded)
  });
 }
+/* 日记合并：墓碑按时间戳裁决（删后重写新稿胜出）；同日离线双端分叉自动保留两版防丢 */
+function mergeDiary(da,delA,db,delB){
+ const a=normDiary(da), b=normDiary(db);
+ const dA=normDiaryDel(delA), dB=normDiaryDel(delB);
+ const diaryDel={};
+ Array.from(new Set(Object.keys(dA).concat(Object.keys(dB)))).forEach(function(dk){
+  const ts=Math.max(Number(dA[dk])||0, Number(dB[dk])||0);
+  if(ts>0) diaryDel[dk]=ts;
+ });
+ const diary={};
+ Array.from(new Set(Object.keys(a).concat(Object.keys(b)))).forEach(function(dk){
+  const ea=a[dk]||null, eb=b[dk]||null;
+  let win=null;
+  if(ea&&eb){
+   const ta=Number(ea.updatedAt)||0, tb=Number(eb.updatedAt)||0;
+   let old=null;
+   if(tb>ta){ win=Object.assign({},eb); old=ea; }
+   else if(ta>tb){ win=Object.assign({},ea); old=eb; }
+   else {
+    if(String(eb.body||'').length>String(ea.body||'').length){ win=Object.assign({},eb); old=ea; }
+    else { win=Object.assign({},ea); old=eb; }
+   }
+   const cTimes=[Number(ea.createdAt)||0, Number(eb.createdAt)||0].filter(t=>t>0);
+   win.createdAt=cTimes.length?Math.min.apply(null,cTimes):0;
+   win.updatedAt=Math.max(ta,tb);
+   const wt=String(win.body||'').trim(), ot=String(old.body||'').trim();
+   if(wt&&ot&&wt!==ot&&ot.length>=15&&!wt.includes(ot)&&!ot.includes(wt)){
+    win.body=wt+'\n\n--- [另一设备同步保留] ---\n'+ot;
+   }
+  }else{
+   win=Object.assign({}, ea||eb);
+  }
+  const delTs=Number(diaryDel[dk])||0;
+  if(delTs&&delTs>=(Number(win.updatedAt)||0)) return;
+  diary[dk]=win;
+ });
+ return {diary:normDiary(diary), diaryDel};
+}
 function mergeValue(va,vb){
  if(va===undefined) return vb;
  if(vb===undefined) return va;
@@ -21301,6 +21946,7 @@ function mergeStates(lo,lb){
   }
  }
  o.plan=mergePlan(a.plan,b.plan);
+ {const _dm=mergeDiary(a.diary,a.diaryDel,b.diary,b.diaryDel); o.diary=_dm.diary; o.diaryDel=_dm.diaryDel;}
  ['examDate','nickname'].forEach(k=>{ if(!a[k]&&b[k]) o[k]=b[k]; });
  return o;
 }
@@ -21342,6 +21988,14 @@ function syncDiff(a,b){
    });
   });
   if(nl) L.push('习惯打卡 '+nl+' 次');}
+ {const da=normDiary(a.diary), delA=normDiaryDel(a.diaryDel), db=normDiary(b.diary);
+  let nd=0;
+  Object.keys(db).forEach(dk=>{
+   const eb=db[dk]; if(!eb) return;
+   if(delA[dk]&&delA[dk]>=(Number(eb.updatedAt)||0)) return;
+   if(!da[dk]||(Number(eb.updatedAt)||0)>(Number(da[dk].updatedAt)||0)) nd++;
+  });
+  if(nd) L.push('日记 '+nd+' 篇');}
  return L;
 }
 /* —— 剪贴板 —— */
@@ -21660,8 +22314,8 @@ function flushPendingAutoPush(){
   gistSyncNow({silent:true}).catch(()=>{});
  }
 }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushPendingAutoPush(); });
-window.addEventListener('pagehide',flushPendingAutoPush);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ if(typeof flushDiaryDraft==='function') flushDiaryDraft(); flushPendingAutoPush(); } });
+window.addEventListener('pagehide',()=>{ if(typeof flushDiaryDraft==='function') flushDiaryDraft(); flushPendingAutoPush(); });
 function bootAutoSync(){
  renderAutoSyncPanel();
  _autoSyncArmed=true;
@@ -23157,8 +23811,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.9';
-const WEB_APP_BUILD=1754;
+const WEB_APP_VERSION='1.8.0';
+const WEB_APP_BUILD=1755;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
