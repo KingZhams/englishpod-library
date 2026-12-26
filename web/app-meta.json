@@ -1,10 +1,10 @@
 {
-  "version": "1.7.8",
-  "build": 1753,
+  "version": "1.7.9",
+  "build": 1754,
   "file": "web/app.bundle.txt",
-  "sha256": "e81ee82e01b5ae6aceade95c39b417e5bbac60869629b91d26516cce17b59464",
-  "blobSha": "70444aa4d92187035b4529dcc102b9c117309d26",
-  "size": 2001411,
-  "notes": "feat(checkin): long-term plan pane with weekly commitments and strict review reminders (v1.7.8)",
-  "updatedAt": "2026-12-26T04:43:28Z"
+  "sha256": "7c9ec9f89cb77720d4926e24744a90625795c18e7e3acdee2d18d279e66447d6",
+  "blobSha": "5b1ac3fe6bac5b0d4686beb4eb8c4712e547401d",
+  "size": 2002978,
+  "notes": "feat(checkin): simplify long-term plan into daily/weekly habit tracker (v1.7.9)",
+  "updatedAt": "2026-12-26T06:08:53Z"
 }

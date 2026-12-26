@@ -1200,6 +1200,37 @@ input[type=checkbox]{accent-color:var(--p1)}
   .plan-heat-wrap{grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
   .plan-add-row select.field-input{flex:1;max-width:none}
 }
+
+/* ============ 长期计划：习惯清单与每周运动 ============ */
+.hb-list{display:flex;flex-direction:column;gap:8px}
+.hb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line-2);border-radius:10px;background:color-mix(in srgb,var(--paper) 65%,var(--paper-card));flex-wrap:wrap}
+.hb-row.done .hb-name{text-decoration:line-through;color:var(--text-3)}
+.hb-left{display:flex;align-items:center;gap:9px;flex:1;min-width:150px}
+.hb-left input[type=checkbox]{width:17px;height:17px;flex:none;cursor:pointer}
+.hb-name{font-size:14px;color:var(--text);line-height:1.4;word-break:break-word}
+.hb-auto,.hb-met{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.hb-dots{display:inline-flex;align-items:center;gap:5px;flex:none}
+.hb-dot{width:11px;height:11px;border-radius:50%;background:var(--fill);border:1px solid var(--line);cursor:pointer;padding:0;transition:transform .12s var(--ease)}
+.hb-dot:hover{transform:scale(1.18)}
+.hb-dot.on{background:var(--p1);border-color:var(--p1)}
+.hb-dot.today{box-shadow:0 0 0 2px var(--seal)}
+.hb-dot.future{opacity:.35;pointer-events:none}
+.hb-wk-card{padding:11px 12px;border:1px solid var(--line-2);border-radius:12px;background:color-mix(in srgb,var(--paper) 65%,var(--paper-card));display:flex;flex-direction:column;gap:8px}
+.hb-wk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hb-wk-cnt{font-size:12.5px;font-weight:700;color:var(--p2);white-space:nowrap}
+.hb-wk-bot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hb-wk-chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2);cursor:pointer}
+.hb-wk-chk input[type=checkbox]{width:15px;height:15px;cursor:pointer}
+.hb-mgr-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:52vh;overflow-y:auto;padding-right:2px}
+.hb-mgr-row{display:grid;grid-template-columns:1fr 92px 70px auto;gap:6px;align-items:center}
+.hb-mgr-row .field-input{padding:7px 9px;font-size:13px;min-width:0}
+.hb-mgr-row input[type=number]:disabled{opacity:.4;background:var(--fill)}
+.hb-mgr-ops{display:inline-flex;align-items:center;gap:2px}
+.hb-ord-btn{border:1px solid var(--line);background:var(--paper-card);color:var(--text-2);border-radius:6px;width:24px;height:24px;padding:0;font-size:11px;cursor:pointer;line-height:1}
+.hb-ord-btn:hover{border-color:var(--p1);color:var(--p2)}
+@media (max-width:720px){
+  .hb-mgr-row{grid-template-columns:1fr 80px 60px auto}
+}
 </style><!-- CUSTOM_CSS_START --><style id="kj-custom-css">/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
  * 常用 CSS 变量（:root）：
  *   --desk（桌面背景）, --paper（主纸张底色）, --paper-card / --card（卡片底色）
@@ -19538,21 +19569,22 @@ function renderCheckin(){
 }
 function toggleTask(id){ const t=todayTasks(); t[id]=!t[id]; S.tasksAt=Date.now(); save(); renderCheckin(); }
 
-/* ==================== 长期计划（目标 / 节点 / 每周承诺 / 复盘 / 成长轨迹） ==================== */
-const PLAN_TAGS=[
- {id:'en',t:'英语'},
- {id:'fit',t:'健身'},
- {id:'sleep',t:'作息'},
- {id:'sci',t:'科研'},
- {id:'read',t:'读书'},
- {id:'other',t:'其他'}
+/* ==================== 长期计划（每日习惯 / 每周运动 / 周复盘 / 成长轨迹） ==================== */
+const HABIT_DEFAULTS=[
+ {id:'h-en',title:'学英语',freq:'daily',target:1,auto:'en',order:0},
+ {id:'h-diary',title:'写日记',freq:'daily',target:1,auto:'',order:1},
+ {id:'h-photo',title:'备份相册',freq:'daily',target:1,auto:'',order:2},
+ {id:'h-shave',title:'刮胡子',freq:'daily',target:1,auto:'',order:3},
+ {id:'h-light',title:'吃一顿清淡饮食',freq:'daily',target:1,auto:'',order:4},
+ {id:'h-run',title:'跑步 3 公里及以上',freq:'weekly',target:2,auto:'',order:5},
+ {id:'h-swim',title:'游泳',freq:'weekly',target:2,auto:'',order:6}
 ];
+const _PLAN_VALID_TAGS=['en','fit','sleep','sci','read','other'];
 let ckTab='today';
 let _planPromptDone=false, _planPromptRetries=0;
+let _hbDraft=null;
 
 function planId(){ return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-function planTagMeta(id){ return PLAN_TAGS.find(x=>x.id===id)||PLAN_TAGS[PLAN_TAGS.length-1]; }
-function planTagChip(id){ const t=planTagMeta(id); return '<span class="plan-chip pt-'+t.id+'">'+esc(t.t)+'</span>'; }
 function parseLocalDate(s){
  if(!s) return null;
  const p=new Date(String(s).replace(/-/g,'/')+' 00:00:00');
@@ -19572,18 +19604,12 @@ function weekRangeLabel(key){
  const e=new Date(s.getTime()); e.setDate(s.getDate()+6);
  return (s.getMonth()+1)+'/'+s.getDate()+'–'+(e.getMonth()+1)+'/'+e.getDate();
 }
-function daysLeft(deadline){
- const dd=parseLocalDate(deadline);
- if(!dd) return null;
- const today=new Date(); today.setHours(0,0,0,0);
- return Math.round((dd.getTime()-today.getTime())/86400000);
-}
 function normPlan(p){
  const src=(p&&typeof p==='object')?p:{};
  const goals=Array.isArray(src.goals)?src.goals.filter(g=>g&&typeof g==='object'&&g.id!=null).map(g=>({
   id:String(g.id),
   title:String(g.title||''),
-  tag:PLAN_TAGS.some(x=>x.id===g.tag)?g.tag:'other',
+  tag:_PLAN_VALID_TAGS.includes(g.tag)?g.tag:'other',
   why:String(g.why||''),
   deadline:String(g.deadline||''),
   letter:String(g.letter||''),
@@ -19599,7 +19625,35 @@ function normPlan(p){
   })):[]
  })):[];
  const uniq=a=>Array.from(new Set((Array.isArray(a)?a:[]).map(String).filter(Boolean)));
- const goalsDel=uniq(src.goalsDel), msDel=uniq(src.msDel), itemDel=uniq(src.itemDel);
+ const goalsDel=uniq(src.goalsDel), msDel=uniq(src.msDel), itemDel=uniq(src.itemDel), habitsDel=uniq(src.habitsDel);
+ const hDelS=new Set(habitsDel);
+ const habits=Array.isArray(src.habits)?src.habits.filter(h=>h&&typeof h==='object'&&h.id!=null&&!hDelS.has(String(h.id))).map((h,idx)=>{
+  const freq=(h.freq==='weekly')?'weekly':'daily';
+  const rawT=Math.round(Number(h.target)||2);
+  const target=freq==='weekly'?Math.max(1,Math.min(7,rawT)):1;
+  return {
+   id:String(h.id),
+   title:String(h.title||''),
+   freq,
+   target,
+   auto:h.auto==='en'?'en':'',
+   order:Number.isFinite(Number(h.order))?Number(h.order):idx,
+   createdAt:Number(h.createdAt)||0,
+   updatedAt:Number(h.updatedAt)||0
+  };
+ }):[];
+ const log={};
+ if(src.log&&typeof src.log==='object'){
+  Object.keys(src.log).forEach(dk=>{
+   const day=src.log[dk]; if(!day||typeof day!=='object') return;
+   const outDay={};
+   Object.keys(day).forEach(hid=>{
+    const rec=day[hid]; if(!rec||typeof rec!=='object') return;
+    outDay[String(hid)]={done:!!rec.done, at:Number(rec.at)||0};
+   });
+   if(Object.keys(outDay).length) log[String(dk)]=outDay;
+  });
+ }
  const weeks={};
  if(src.weeks&&typeof src.weeks==='object'){
   Object.keys(src.weeks).forEach(wk=>{
@@ -19621,36 +19675,100 @@ function normPlan(p){
    weeks[wk]={items,review:rv};
   });
  }
- return {goals,goalsDel,msDel,itemDel,weeks};
+ return {goals,goalsDel,msDel,itemDel,weeks,habits,habitsDel,log,habitsSeeded:!!src.habitsSeeded};
 }
-function getPlan(){ S.plan=normPlan(S.plan); return S.plan; }
-function goalProgress(g){
- const ms=Array.isArray(g&&g.milestones)?g.milestones:[];
- const total=ms.length, done=ms.filter(m=>m.done).length;
- return {done,total,pct:total?Math.round(done*100/total):0};
+function getPlan(){
+ S.plan=normPlan(S.plan);
+ if(!S.plan.habitsSeeded && S.plan.habits.length===0){
+  const now=Date.now();
+  S.plan.habits=HABIT_DEFAULTS.map((h,i)=>({
+   id:h.id, title:h.title, freq:h.freq, target:h.target, auto:h.auto,
+   order:i, createdAt:now, updatedAt:1
+  }));
+  S.plan.habitsSeeded=true;
+ }
+ return S.plan;
 }
-function lastMove(g, pl){
+function ensureWeek(pl, wk){
+ if(!pl.weeks[wk]) pl.weeks[wk]={items:[],review:null};
+ return pl.weeks[wk];
+}
+function activeHabits(pl){
  const p=pl||getPlan();
- let t=Number(g&&g.createdAt)||0;
- (g&&g.milestones||[]).forEach(m=>{ if(m.done&&(Number(m.doneAt)||0)>t) t=Number(m.doneAt)||0; });
- Object.keys(p.weeks||{}).forEach(wk=>{
-  (p.weeks[wk].items||[]).forEach(it=>{
-   if(it.goalId===g.id&&it.done&&(Number(it.updatedAt)||0)>t) t=Number(it.updatedAt)||0;
-  });
+ const delS=new Set(p.habitsDel||[]);
+ return (p.habits||[]).filter(h=>h&&h.id&&!delS.has(String(h.id))).slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+}
+function habitAutoOn(h, dk){
+ if(!h||h.auto!=='en') return false;
+ const rec=S&&S.tasks&&S.tasks[dk];
+ return !!(rec&&typeof rec==='object'&&Object.values(rec).some(Boolean));
+}
+function habitDoneOn(pl, h, dk){
+ const p=pl||getPlan();
+ if(!h) return false;
+ const rec=p.log&&p.log[dk]&&p.log[dk][h.id];
+ return !!(rec&&rec.done)||habitAutoOn(h, dk);
+}
+function weekCount(pl, h, wk){
+ const mon=parseLocalDate(wk);
+ if(!mon||!h) return 0;
+ let cnt=0;
+ for(let i=0;i<7;i++){
+  const d=new Date(mon.getTime()); d.setDate(mon.getDate()+i);
+  if(habitDoneOn(pl, h, dateKey(d))) cnt++;
+ }
+ return cnt;
+}
+function todayDailyAllDone(pl){
+ const p=pl||getPlan();
+ const tk=todayKey();
+ const dailies=activeHabits(p).filter(h=>h.freq==='daily');
+ if(!dailies.length) return true;
+ return dailies.every(h=>habitDoneOn(p, h, tk));
+}
+function weekStats(pl, wk, uptoToday){
+ const p=pl||getPlan();
+ const hs=activeHabits(p);
+ const dailies=hs.filter(h=>h.freq==='daily');
+ const weeklies=hs.filter(h=>h.freq==='weekly');
+ const now=new Date(); now.setHours(0,0,0,0);
+ const isCur=(wk===weekKey(now));
+ const days=(uptoToday&&isCur)?(((now.getDay()+6)%7)+1):7;
+ const mon=parseLocalDate(wk);
+ let done=0, total=dailies.length*days;
+ if(mon){
+  for(let i=0;i<days;i++){
+   const d=new Date(mon.getTime()); d.setDate(mon.getDate()+i);
+   const dk=dateKey(d);
+   dailies.forEach(h=>{ if(habitDoneOn(p, h, dk)) done++; });
+  }
+ }
+ weeklies.forEach(h=>{
+  const t=Math.max(1,Number(h.target)||2);
+  total+=t;
+  done+=Math.min(weekCount(p, h, wk), t);
  });
- return t;
+ return {done,total,rate:total?done/total:0};
 }
 function needReview(p, refDate){
  const pl=p?normPlan(p):getPlan();
+ const hs=activeHabits(pl);
+ if(!hs.length) return null;
+ const times=hs.map(h=>Number(h.createdAt)||0).filter(t=>t>0);
+ const firstAt=times.length?Math.min.apply(null,times):0;
  const now=refDate instanceof Date?new Date(refDate.getTime()):new Date();
  now.setHours(0,0,0,0);
  const curWk=weekKey(now);
  const prevD=new Date(now.getTime()); prevD.setDate(prevD.getDate()-7);
  const prevWk=weekKey(prevD);
- const pw=pl.weeks[prevWk];
- if(pw&&Array.isArray(pw.items)&&pw.items.length>0&&!pw.review) return prevWk;
+ const prevMon=parseLocalDate(prevWk);
+ if(prevMon&&firstAt>0){
+  const prevSunEnd=new Date(prevMon.getTime()); prevSunEnd.setDate(prevMon.getDate()+6); prevSunEnd.setHours(23,59,59,999);
+  const pw=pl.weeks[prevWk];
+  if(prevSunEnd.getTime()>=firstAt && !(pw&&pw.review)) return prevWk;
+ }
  const cw=pl.weeks[curWk];
- if(now.getDay()===0&&cw&&Array.isArray(cw.items)&&cw.items.length>0&&!cw.review) return curWk;
+ if(now.getDay()===0 && !(cw&&cw.review)) return curWk;
  return null;
 }
 function applyCkTab(){
@@ -19671,131 +19789,147 @@ document.addEventListener('click',e=>{
 });
 function updatePlanBadge(){
  const pl=getPlan();
- const curWk=weekKey(new Date());
- const cw=pl.weeks[curWk];
- const hasCurItems=!!(cw&&Array.isArray(cw.items)&&cw.items.length>0);
- const show=!!needReview(pl)||!hasCurItems;
+ const show=!!needReview(pl)||!todayDailyAllDone(pl);
  ['ck-plan-dot','bn-plan-dot','top-plan-dot'].forEach(id=>{
   const el=document.getElementById(id);
   if(el) el.classList.toggle('on', show);
  });
 }
-function ensureWeek(pl, wk){
- if(!pl.weeks[wk]) pl.weeks[wk]={items:[],review:null};
- return pl.weeks[wk];
+function setHabitDone(hid, dk, val){
+ if(!hid||!dk) return;
+ if(dk>todayKey()){ toast('未来的日期还不能打卡'); return; }
+ const pl=getPlan();
+ if(!pl.log[dk]) pl.log[dk]={};
+ pl.log[dk][hid]={done:!!val, at:Date.now()};
+ save();
+ if(curPage==='checkin'&&ckTab==='plan') renderPlanPane();
+ updatePlanBadge();
 }
-function planGoalOpts(pl, selectedId){
- const active=pl.goals.filter(g=>!g.archived);
- return '<option value="">不关联目标</option>'+active.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===selectedId?' selected':'')+'>['+esc(planTagMeta(g.tag).t)+'] '+esc(g.title)+'</option>').join('');
+function toggleHabitDot(hid, dk){
+ if(dk>todayKey()) return;
+ const pl=getPlan();
+ const h=activeHabits(pl).find(x=>x.id===hid); if(!h) return;
+ const autoOn=habitAutoOn(h, dk);
+ if(autoOn){
+  toast('已由今日打卡自动完成，如需取消请到今日打卡取消');
+  return;
+ }
+ const rec=pl.log&&pl.log[dk]&&pl.log[dk][hid];
+ setHabitDone(hid, dk, !(rec&&rec.done));
 }
-function planWeekItemRow(it, wk, pl){
- const g=it.goalId?pl.goals.find(x=>x.id===it.goalId):null;
- return '<div class="plan-wk-item'+(it.done?' done':'')+'">'+
-  '<input type="checkbox"'+(it.done?' checked':'')+' onchange="toggleWeekItem(\''+esc(wk)+'\',\''+esc(it.id)+'\')">'+
-  '<span class="plan-it-txt">'+esc(it.text)+'</span>'+
-  (g?planTagChip(g.tag):'')+
-  '<button type="button" class="del-mini" title="删除承诺" aria-label="删除承诺" onclick="deleteWeekItem(\''+esc(wk)+'\',\''+esc(it.id)+'\')">'+
-  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+function renderHabitDots(pl, h, curWk){
+ const mon=parseLocalDate(curWk);
+ const tk=todayKey();
+ const lbs=['一','二','三','四','五','六','日'];
+ let out='<span class="hb-dots">';
+ for(let i=0;i<7;i++){
+  const d=new Date(mon.getTime()); d.setDate(mon.getDate()+i);
+  const dk=dateKey(d);
+  const on=habitDoneOn(pl, h, dk);
+  const isToday=(dk===tk), isFut=(dk>tk);
+  const tip='周'+lbs[i]+'（'+(d.getMonth()+1)+'/'+d.getDate()+'）'+(on?'已完成':'未完成');
+  out+='<button type="button" class="hb-dot'+(on?' on':'')+(isToday?' today':'')+(isFut?' future':'')+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"'+(isFut?' disabled':' onclick="toggleHabitDot(\''+esc(h.id)+'\',\''+esc(dk)+'\')"')+'></button>';
+ }
+ out+='</span>';
+ return out;
 }
 function renderPlanPane(){
  const box=$('#ck-pane-plan'); if(!box) return;
  const pl=getPlan();
  const now=new Date();
+ const tk=todayKey();
  const curWk=weekKey(now);
  const cw=pl.weeks[curWk]||{items:[],review:null};
  const rvWk=needReview(pl, now);
- const active=pl.goals.filter(g=>!g.archived);
- const archived=pl.goals.filter(g=>g.archived);
- const gOpts=planGoalOpts(pl,'');
+ const hs=activeHabits(pl);
+ const dailies=hs.filter(h=>h.freq==='daily');
+ const weeklies=hs.filter(h=>h.freq==='weekly');
+ const dDone=dailies.filter(h=>habitDoneOn(pl, h, tk)).length;
+ const wkSt=weekStats(pl, curWk, true);
+ const dateTitle=(now.getMonth()+1)+'月'+now.getDate()+'日 '+WEEK[now.getDay()];
  let html='';
- html+='<div class="plan-head"><div><h2>长期计划</h2><p>最多 3 个进行中的核心目标 · 每周 3 件承诺 · 跨设备自动同步</p></div>'+
-  '<button type="button" class="btn sm primary" onclick="openGoalEditor()">＋ 新目标</button></div>';
+ // 1. 标题行
+ html+='<div class="plan-head"><div><h2>长期计划</h2><p>每日习惯 + 每周运动 · 跨设备自动同步</p></div>'+
+  '<button type="button" class="btn sm ghost" onclick="openHabitManager()">管理习惯</button></div>';
+ // 2. 复盘提醒横幅
  if(rvWk){
   html+='<div class="plan-banner"><span><b>'+esc(weekRangeLabel(rvWk))+' 周复盘还没写</b>，及时复盘才能看清哪里卡住了。</span>'+
    '<button type="button" class="btn sm danger" onclick="openReviewEditor(\''+esc(rvWk)+'\')">现在写</button></div>';
  }
- const showRvBtn=now.getDay()===0||cw.items.length>0;
+ if(!hs.length){
+  html+='<div class="card"><div class="plan-empty">还没有习惯项。<br>添加你每天或每周必须坚持的事，督促自己持续改变。<br><br>'+
+   '<button type="button" class="btn sm primary" onclick="openHabitManager()">添加习惯</button></div></div>';
+  box.innerHTML=html;
+  return;
+ }
+ // 3. 今日习惯
  html+='<div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
-  '<span>本周三件事 <span class="small muted" style="font-weight:400">'+esc(weekRangeLabel(curWk))+'</span></span>'+
-  (showRvBtn?'<button type="button" class="btn sm ghost" onclick="openReviewEditor(\''+esc(curWk)+'\')">'+(cw.review?'编辑本周复盘':'写本周复盘')+'</button>':'')+'</h3>';
- if(cw.items.length){
-  html+='<div class="plan-ms-list">'+cw.items.map(it=>planWeekItemRow(it, curWk, pl)).join('')+'</div>';
- }else{
-  html+='<div class="small muted" style="padding:4px 0 8px">本周还没定承诺。写下 1–3 件这周一定要做成的具体行动：</div>';
- }
- if(cw.items.length<3){
-  html+='<div class="plan-add-row" style="margin-top:10px">'+
-   '<input type="text" class="field-input" id="plan-wk-inp" placeholder="输入一条本周承诺（如：完成 2 篇精读复盘）" onkeydown="if(event.key===\'Enter\')addWeekItemFromPane()">'+
-   '<select class="field-input" id="plan-wk-goal">'+gOpts+'</select>'+
-   '<button type="button" class="btn sm primary" onclick="addWeekItemFromPane()">添加</button></div>';
- }
- if(cw.review){
-  html+='<div class="plan-rv-box"><div><b>本周复盘</b>（完成 '+cw.review.done+' / '+cw.review.total+'）</div>'+
-   (cw.review.stuck?'<div><b>卡点：</b>'+esc(cw.review.stuck)+'</div>':'')+
-   (cw.review.next?'<div><b>下周调整：</b>'+esc(cw.review.next)+'</div>':'')+'</div>';
- }
- html+='</div>';
- if(active.length){
-  html+='<div class="plan-grid">';
-  active.forEach(g=>{
-   const pr=goalProgress(g);
-   const dl=daysLeft(g.deadline);
-   const dlTxt=dl===null?'未设截止日':(dl<0?'已到期（逾期 '+Math.abs(dl)+' 天）':(dl===0?'今天到期':'还剩 '+dl+' 天'));
-   const dlCls=(dl!==null&&dl<30)?'plan-dl urgent':'plan-dl';
-   const lm=lastMove(g, pl);
-   const idleDays=lm?Math.floor((Date.now()-lm)/86400000):0;
-   const stale=idleDays>14;
-   const lmTxt=lm?(idleDays<=0?'今天':idleDays+' 天前'):'暂无';
-   const hasLetter=!!(g.letter&&g.letter.trim());
-   const letterOpen=hasLetter&&dl!==null&&dl<=0;
-   html+='<div class="plan-goal'+(stale?' stale':'')+'">'+
-    '<div class="plan-goal-top"><div>'+planTagChip(g.tag)+'<div class="plan-goal-title">'+esc(g.title)+'</div></div>'+
-    (stale?'<span class="plan-stale-tag">已两周没推进</span>':'')+'</div>'+
-    (g.why?'<p class="plan-why">'+esc(g.why)+'</p>':'')+
-    '<div class="plan-meta-row"><span>截止 '+esc(g.deadline||'—')+'</span><span class="'+dlCls+'">'+esc(dlTxt)+'</span></div>'+
-    '<div><div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:5px"><span>阶段进度 '+pr.done+' / '+pr.total+'</span><b style="color:var(--p2)">'+pr.pct+'%</b></div>'+
-    '<div class="progress" style="height:8px"><i style="width:'+pr.pct+'%"></i></div></div>'+
-    '<div class="plan-ms-list">'+
-    (g.milestones.length?g.milestones.map(m=>
-     '<div class="plan-ms-item'+(m.done?' done':'')+'">'+
-     '<input type="checkbox"'+(m.done?' checked':'')+' onchange="toggleMilestone(\''+esc(g.id)+'\',\''+esc(m.id)+'\')">'+
-     '<span class="plan-it-txt">'+esc(m.title)+'</span>'+
-     '<button type="button" class="del-mini" title="删除节点" aria-label="删除节点" onclick="deleteMilestone(\''+esc(g.id)+'\',\''+esc(m.id)+'\')">'+
-     '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>'
-    ).join(''):'<div class="small muted">还没有阶段节点，添加一个让大目标可衡量。</div>')+
-    '</div>'+
-    '<div class="plan-add-row">'+
-    '<input type="text" class="field-input" id="plan-ms-inp-'+esc(g.id)+'" placeholder="添加阶段节点…" onkeydown="if(event.key===\'Enter\')addMilestone(\''+esc(g.id)+'\')">'+
-    '<button type="button" class="btn sm ghost" onclick="addMilestone(\''+esc(g.id)+'\')">＋</button></div>'+
-    (hasLetter?'<div class="plan-letter-bar"><span>'+(letterOpen?'给未来的信已到期':'&#128274; 信已封存，'+esc(g.deadline||'设定截止日后')+' 开启')+'</span>'+
-     (letterOpen?'<button type="button" class="btn sm primary" onclick="openGoalLetter(\''+esc(g.id)+'\')">拆开信</button>':'')+'</div>':'')+
-    '<div class="plan-foot"><span>最近推进：'+esc(lmTxt)+'</span>'+
-    '<span style="display:flex;gap:6px;flex-wrap:wrap">'+
-    '<button type="button" class="btn sm ghost" onclick="openGoalEditor(\''+esc(g.id)+'\')">编辑</button>'+
-    '<button type="button" class="btn sm ghost" onclick="toggleArchiveGoal(\''+esc(g.id)+'\',true)">归档</button>'+
-    '<button type="button" class="btn sm danger" onclick="deleteGoal(\''+esc(g.id)+'\')">删除</button></span></div></div>';
+  '<span>今日习惯 <span class="small muted" style="font-weight:400">'+esc(dateTitle)+'</span></span>'+
+  '<span class="small" style="font-weight:700;color:var(--p2)">今日 '+dDone+' / '+dailies.length+'</span></h3>';
+ if(dailies.length){
+  html+='<div class="hb-list">';
+  dailies.forEach(h=>{
+   const autoOn=habitAutoOn(h, tk);
+   const done=habitDoneOn(pl, h, tk);
+   html+='<div class="hb-row'+(done?' done':'')+'">'+
+    '<label class="hb-left" style="cursor:'+(autoOn?'default':'pointer')+'">'+
+    '<input type="checkbox"'+(done?' checked':'')+(autoOn?' disabled':' onchange="setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)"')+'>'+
+    '<span class="hb-name">'+esc(h.title)+'</span>'+
+    (autoOn?'<span class="hb-auto">今日打卡已自动完成</span>':'')+
+    '</label>'+renderHabitDots(pl, h, curWk)+'</div>';
   });
   html+='</div>';
  }else{
-  html+='<div class="card" style="margin-top:14px"><div class="plan-empty">还没有进行中的长期目标。<br>先立下 1–3 个真正想改变自己的大目标，拆成阶段节点并承诺到每周。<br><br><button type="button" class="btn sm primary" onclick="openGoalEditor()">创建第一个长期目标</button></div></div>';
+  html+='<div class="small muted">暂无每日习惯，可点右上角「管理习惯」添加。</div>';
  }
+ html+='</div>';
+ // 4. 本周运动 + 本周复盘
+ html+='<div class="card" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
+  '<span>本周运动 <span class="small muted" style="font-weight:400">'+esc(weekRangeLabel(curWk))+'</span></span>'+
+  '<button type="button" class="btn sm ghost" onclick="openReviewEditor(\''+esc(curWk)+'\')">'+(cw.review?'编辑本周复盘':'写本周复盘')+'</button></h3>';
+ if(weeklies.length){
+  html+='<div class="hb-list">';
+  weeklies.forEach(h=>{
+   const cnt=weekCount(pl, h, curWk);
+   const pct=Math.min(100, Math.round(cnt*100/Math.max(1,h.target)));
+   const met=cnt>=h.target;
+   const tRec=pl.log&&pl.log[tk]&&pl.log[tk][h.id];
+   const tDone=!!(tRec&&tRec.done);
+   html+='<div class="hb-wk-card">'+
+    '<div class="hb-wk-top"><span class="hb-name" style="font-weight:600">'+esc(h.title)+(met?' <span class="hb-met" style="margin-left:6px">本周已达标</span>':'')+'</span>'+
+    '<span class="hb-wk-cnt">本周 '+cnt+' / '+h.target+'</span></div>'+
+    '<div class="progress" style="height:8px"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="hb-wk-bot"><label class="hb-wk-chk"><input type="checkbox"'+(tDone?' checked':'')+' onchange="setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)">今天已完成</label>'+
+    renderHabitDots(pl, h, curWk)+'</div></div>';
+  });
+  html+='</div>';
+ }else{
+  html+='<div class="small muted">暂无每周目标，点右上角「管理习惯」添加每周频次任务。</div>';
+ }
+ if(cw.review){
+  html+='<div class="plan-rv-box"><div><b>本周复盘</b>（完成 '+cw.review.done+' / '+cw.review.total+' 次）</div>'+
+   (cw.review.stuck?'<div><b>卡点：</b>'+esc(cw.review.stuck)+'</div>':'')+
+   (cw.review.next?'<div><b>下周调整：</b>'+esc(cw.review.next)+'</div>':'')+'</div>';
+ }else{
+  html+='<div class="small muted" style="margin-top:10px">本周累计进度：'+wkSt.done+' / '+wkSt.total+' 次（'+Math.round(wkSt.rate*100)+'%）</div>';
+ }
+ html+='</div>';
+ // 5. 成长轨迹（近 26 周方格 + 复盘时间线）
  const curMon=parseLocalDate(curWk);
  let cells='';
  for(let i=25;i>=0;i--){
   const d=new Date(curMon.getTime()); d.setDate(curMon.getDate()-i*7);
   const wk=dateKey(d);
+  const st=weekStats(pl, wk, i===0);
+  const lv=st.rate<=0?0:(st.rate<0.5?1:(st.rate<0.85?2:3));
   const w=pl.weeks[wk];
-  const items=(w&&Array.isArray(w.items))?w.items:[];
-  const doneCnt=items.filter(it=>it.done).length;
-  const lv=doneCnt>=3?3:(doneCnt===2?2:(doneCnt===1?1:0));
-  const tip=weekRangeLabel(wk)+' · 完成 '+doneCnt+'/'+items.length+(w&&w.review?' · 已复盘':'');
+  const tip=weekRangeLabel(wk)+' · 完成率 '+Math.round(st.rate*100)+'%'+((w&&w.review)?'（已复盘）':'');
   cells+='<div class="plan-heat-cell lv'+lv+(i===0?' cur':'')+'" title="'+esc(tip)+'" onclick="onPlanHeatClick(\''+esc(wk)+'\')"></div>';
  }
  const rvWeeks=Object.keys(pl.weeks).filter(wk=>pl.weeks[wk]&&pl.weeks[wk].review).sort((a,b)=>b.localeCompare(a));
- html+='<div class="card" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
-  '<span>成长轨迹 <span class="hm-hint">近 26 周 · 颜色越深代表完成越多承诺</span></span></h3>'+
+ html+='<div class="card" style="margin-top:14px"><h3>成长轨迹 <span class="hm-hint">近 26 周 · 颜色越深完成率越高</span></h3>'+
   '<div class="plan-heat-wrap">'+cells+'</div>'+
-  '<div class="hm-heat-legend" style="margin-top:10px"><span>0</span><i style="background:var(--fill)"></i><i style="background:color-mix(in srgb,var(--p1) 30%,var(--fill))"></i><i style="background:color-mix(in srgb,var(--p1) 62%,var(--fill))"></i><i style="background:var(--p2)"></i><span>3件</span></div>'+
+  '<div class="hm-heat-legend" style="margin-top:10px"><span>低</span><i style="background:var(--fill)"></i><i style="background:color-mix(in srgb,var(--p1) 30%,var(--fill))"></i><i style="background:color-mix(in srgb,var(--p1) 62%,var(--fill))"></i><i style="background:var(--p2)"></i><span>高</span></div>'+
   '<div class="plan-tl">';
  if(rvWeeks.length){
   rvWeeks.forEach(wk=>{
@@ -19809,154 +19943,26 @@ function renderPlanPane(){
   html+='<div class="small muted" style="padding-top:4px">还没有复盘记录。每周日写下复盘后，这里会串成你的改变时间线。</div>';
  }
  html+='</div></div>';
- if(archived.length){
-  html+='<details class="plan-arch"><summary>已归档目标（'+archived.length+' 个）· 点击展开</summary>';
-  archived.forEach(g=>{
-   const pr=goalProgress(g);
-   html+='<div class="plan-arch-row"><span>'+planTagChip(g.tag)+' <b>'+esc(g.title)+'</b> <span class="small muted">（'+pr.done+'/'+pr.total+' · 截止 '+esc(g.deadline||'—')+'）</span></span>'+
-    '<span style="display:flex;gap:6px"><button type="button" class="btn sm ghost" onclick="toggleArchiveGoal(\''+esc(g.id)+'\',false)">恢复</button>'+
-    '<button type="button" class="btn sm danger" onclick="deleteGoal(\''+esc(g.id)+'\')">删除</button></span></div>';
-  });
-  html+='</details>';
- }
  box.innerHTML=html;
 }
 function onPlanHeatClick(wk){
  const pl=getPlan();
- const w=pl.weeks[wk];
- const items=(w&&Array.isArray(w.items))?w.items:[];
- const done=items.filter(it=>it.done).length;
  const curWk=weekKey(new Date());
  const prevD=new Date(); prevD.setDate(prevD.getDate()-7);
  const prevWk=weekKey(prevD);
- if((wk===curWk||wk===prevWk)&&items.length>0&&!(w&&w.review)){ openReviewEditor(wk); return; }
- toast(weekRangeLabel(wk)+'：完成 '+done+'/'+items.length+(w&&w.review?'（已复盘）':''));
-}
-function addWeekItemFromPane(){
- const inp=$('#plan-wk-inp'), sel=$('#plan-wk-goal');
- const txt=(inp&&inp.value||'').trim();
- if(!txt){ toast('先输入承诺内容'); return; }
- const pl=getPlan();
- const wk=weekKey(new Date());
- const w=ensureWeek(pl, wk);
- if(w.items.length>=3){ toast('每周最多定 3 件核心承诺'); return; }
- w.items.push({id:planId(), text:txt, goalId:sel?sel.value:'', done:false, updatedAt:Date.now()});
- save(); renderPlanPane(); updatePlanBadge();
-}
-function toggleWeekItem(wk, id){
- const pl=getPlan();
- const w=pl.weeks[wk]; if(!w) return;
- const it=w.items.find(x=>x.id===id); if(!it) return;
- it.done=!it.done; it.updatedAt=Date.now();
- save();
- if(curPage==='checkin'&&ckTab==='plan') renderPlanPane();
- updatePlanBadge();
-}
-function deleteWeekItem(wk, id){
- const pl=getPlan();
- const w=pl.weeks[wk]; if(!w) return;
- w.items=w.items.filter(x=>x.id!==id);
- if(!pl.itemDel.includes(id)) pl.itemDel.push(id);
- save(); renderPlanPane(); updatePlanBadge();
-}
-function addMilestone(gid){
- const inp=document.getElementById('plan-ms-inp-'+gid);
- const txt=(inp&&inp.value||'').trim();
- if(!txt){ toast('先输入节点内容'); return; }
- const pl=getPlan();
- const g=pl.goals.find(x=>x.id===gid); if(!g) return;
- const now=Date.now();
- g.milestones.push({id:planId(), title:txt, done:false, doneAt:0, updatedAt:now});
- g.updatedAt=now;
- save(); renderPlanPane();
-}
-function toggleMilestone(gid, mid){
- const pl=getPlan();
- const g=pl.goals.find(x=>x.id===gid); if(!g) return;
- const m=g.milestones.find(x=>x.id===mid); if(!m) return;
- const now=Date.now();
- m.done=!m.done; m.doneAt=m.done?now:0; m.updatedAt=now; g.updatedAt=now;
- save(); renderPlanPane();
-}
-function deleteMilestone(gid, mid){
- const pl=getPlan();
- const g=pl.goals.find(x=>x.id===gid); if(!g) return;
- g.milestones=g.milestones.filter(x=>x.id!==mid);
- if(!pl.msDel.includes(mid)) pl.msDel.push(mid);
- g.updatedAt=Date.now();
- save(); renderPlanPane();
-}
-function toggleArchiveGoal(gid, arch){
- const pl=getPlan();
- const g=pl.goals.find(x=>x.id===gid); if(!g) return;
- if(!arch&&pl.goals.filter(x=>!x.archived).length>=3){ toast('进行中的目标最多 3 个，先归档或完成一个吧'); return; }
- g.archived=!!arch; g.updatedAt=Date.now();
- save(); renderPlanPane(); toast(arch?'已归档目标':'已恢复目标');
-}
-function deleteGoal(gid){
- const pl=getPlan();
- const g=pl.goals.find(x=>x.id===gid); if(!g) return;
- if(!confirm('确定删除目标「'+g.title+'」吗？删除后会同步到其他设备。')) return;
- pl.goals=pl.goals.filter(x=>x.id!==gid);
- if(!pl.goalsDel.includes(gid)) pl.goalsDel.push(gid);
- save(); renderPlanPane(); toast('已删除目标');
-}
-function openGoalLetter(gid){
- const pl=getPlan();
- const g=pl.goals.find(x=>x.id===gid); if(!g) return;
- modal('<h3>给未来的信 · '+esc(g.title)+'</h3><div class="small muted" style="margin-top:4px">设定截止日：'+esc(g.deadline||'—')+'</div>'+
-  '<div class="plan-letter-body">'+esc(g.letter||'')+'</div>'+
-  '<div class="plan-prompt-acts"><button type="button" class="btn sm primary" onclick="closeModal()">合上信</button></div>', {sheet:true});
-}
-function openGoalEditor(gid){
- const pl=getPlan();
- const isEdit=!!gid;
- const g=isEdit?pl.goals.find(x=>x.id===gid):null;
- if(!isEdit&&pl.goals.filter(x=>!x.archived).length>=3){ toast('进行中的目标最多 3 个，先归档或完成一个吧'); return; }
- const tagOpts=PLAN_TAGS.map(t=>'<option value="'+t.id+'"'+((g?g.tag:'en')===t.id?' selected':'')+'>'+esc(t.t)+'</option>').join('');
- const defDl=(()=>{ const d=new Date(); d.setDate(d.getDate()+90); return dateKey(d); })();
- modal('<h3>'+(isEdit?'编辑长期目标':'新建长期目标')+'</h3>'+
-  '<div class="plan-form-grp" style="margin-top:10px"><label>目标名称</label><input type="text" class="field-input" id="pg-title" value="'+esc(g?g.title:'')+'" placeholder="如：2027 年 6 月雅思总分 7.0"></div>'+
-  '<div class="plan-form-grp" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
-  '<div><label>领域标签</label><select class="field-input" id="pg-tag">'+tagOpts+'</select></div>'+
-  '<div><label>截止日期</label><input type="date" class="field-input" id="pg-deadline" value="'+esc(g?g.deadline:defDl)+'"></div></div>'+
-  '<div class="plan-form-grp"><label>为什么要做（动机锚点）</label><textarea class="field-input" id="pg-why" rows="2" placeholder="写一句提醒自己坚持的话">'+esc(g?g.why:'')+'</textarea></div>'+
-  (!isEdit?'<div class="plan-form-grp"><label>阶段节点（每行一个，可留空后续再加）</label><textarea class="field-input" id="pg-ms" rows="3" placeholder="口语稳定 6.5&#10;精读 50 篇&#10;模拟考 5 套"></textarea></div>':'')+
-  '<div class="plan-form-grp"><label>给未来的信（选填，到截止日才会拆开）</label><textarea class="field-input" id="pg-letter" rows="3" placeholder="写给达成目标那天自己的话…">'+esc(g?g.letter:'')+'</textarea></div>'+
-  '<div class="plan-prompt-acts"><button type="button" class="btn sm ghost" onclick="closeModal()">取消</button>'+
-  '<button type="button" class="btn sm primary" onclick="saveGoalEditor(\''+esc(isEdit?g.id:'')+'\')">保存目标</button></div>', {sheet:true});
-}
-function saveGoalEditor(gid){
- const title=($('#pg-title')&&$('#pg-title').value||'').trim();
- const tag=$('#pg-tag')?$('#pg-tag').value:'other';
- const deadline=($('#pg-deadline')&&$('#pg-deadline').value||'').trim();
- const why=($('#pg-why')&&$('#pg-why').value||'').trim();
- const letter=($('#pg-letter')&&$('#pg-letter').value||'').trim();
- if(!title){ toast('请填写目标名称'); return; }
- if(!deadline){ toast('请选择截止日期'); return; }
- const pl=getPlan();
- const now=Date.now();
- if(gid){
-  const g=pl.goals.find(x=>x.id===gid); if(!g) return;
-  g.title=title; g.tag=tag; g.deadline=deadline; g.why=why; g.letter=letter; g.updatedAt=now;
- }else{
-  if(pl.goals.filter(x=>!x.archived).length>=3){ toast('进行中的目标最多 3 个，先归档或完成一个吧'); return; }
-  const msRaw=($('#pg-ms')&&$('#pg-ms').value||'').split('\n').map(s=>s.trim()).filter(Boolean);
-  const milestones=msRaw.map(t=>({id:planId(), title:t, done:false, doneAt:0, updatedAt:now}));
-  pl.goals.push({id:planId(), title, tag, why, deadline, letter, archived:false, createdAt:now, updatedAt:now, milestones});
- }
- save(); closeModal();
- ckTab='plan'; if(curPage==='checkin') renderCheckin(); else goPage('checkin');
- updatePlanBadge(); toast(gid?'已更新目标':'已创建目标');
+ const w=pl.weeks[wk];
+ const st=weekStats(pl, wk, wk===curWk);
+ if((wk===curWk||wk===prevWk)&&activeHabits(pl).length>0&&!(w&&w.review)){ openReviewEditor(wk); return; }
+ toast(weekRangeLabel(wk)+'：完成率 '+Math.round(st.rate*100)+'%（'+st.done+'/'+st.total+'）'+((w&&w.review)?' · 已复盘':''));
 }
 function openReviewEditor(wk){
  const pl=getPlan();
  const w=ensureWeek(pl, wk);
- const total=w.items.length, done=w.items.filter(it=>it.done).length;
+ const st=weekStats(pl, wk, wk===weekKey(new Date()));
  const rv=w.review||{stuck:'',next:''};
  modal('<h3>周复盘 · '+esc(weekRangeLabel(wk))+'</h3>'+
-  '<div class="small muted" style="margin:6px 0 12px">本周承诺完成：<b style="color:var(--p2)">'+done+' / '+total+'</b></div>'+
-  '<div class="plan-form-grp"><label>卡在哪里</label><textarea class="field-input" id="pr-stuck" rows="3" placeholder="这周没推下去的原因是什么？时间、精力还是计划太满？">'+esc(rv.stuck||'')+'</textarea></div>'+
+  '<div class="small muted" style="margin:6px 0 12px">本周习惯完成：<b style="color:var(--p2)">'+st.done+' / '+st.total+' 次</b>（'+Math.round(st.rate*100)+'%）</div>'+
+  '<div class="plan-form-grp"><label>卡在哪里</label><textarea class="field-input" id="pr-stuck" rows="3" placeholder="这周没坚持下来的原因是什么？时间、精力还是安排太满？">'+esc(rv.stuck||'')+'</textarea></div>'+
   '<div class="plan-form-grp"><label>下周怎么调整</label><textarea class="field-input" id="pr-next" rows="3" placeholder="下一周具体要做哪一个调整？">'+esc(rv.next||'')+'</textarea></div>'+
   '<div class="plan-prompt-acts"><button type="button" class="btn sm ghost" onclick="closeModal()">取消</button>'+
   '<button type="button" class="btn sm primary" onclick="saveReviewEditor(\''+esc(wk)+'\')">保存复盘</button></div>', {sheet:true});
@@ -19967,29 +19973,108 @@ function saveReviewEditor(wk){
  if(!stuck&&!next){ toast('至少写一句卡点或调整方向'); return; }
  const pl=getPlan();
  const w=ensureWeek(pl, wk);
- w.review={done:w.items.filter(it=>it.done).length, total:w.items.length, stuck, next, at:Date.now()};
+ const st=weekStats(pl, wk, wk===weekKey(new Date()));
+ w.review={done:st.done, total:st.total, stuck, next, at:Date.now()};
  save(); closeModal();
  if(curPage==='checkin'&&ckTab==='plan') renderPlanPane();
  updatePlanBadge(); toast('复盘已保存，继续保持');
 }
-function submitPromptWeekItems(){
+function openHabitManager(){
  const pl=getPlan();
- const wk=weekKey(new Date());
- const w=ensureWeek(pl, wk);
- let added=0;
- for(let i=0;i<3;i++){
-  const inp=document.getElementById('pp-it-'+i);
-  const sel=document.getElementById('pp-gl-'+i);
-  const txt=(inp&&inp.value||'').trim();
-  if(txt&&w.items.length<3){
-   w.items.push({id:planId(), text:txt, goalId:sel?sel.value:'', done:false, updatedAt:Date.now()});
-   added++;
-  }
+ _hbDraft=activeHabits(pl).map(h=>({
+  id:h.id, title:h.title, freq:h.freq, target:h.target, auto:h.auto||'',
+  createdAt:h.createdAt||0, updatedAt:h.updatedAt||0,
+  origTitle:h.title, origFreq:h.freq, origTarget:h.target, isNew:false
+ }));
+ renderHabitManager();
+}
+function renderHabitManager(){
+ if(!Array.isArray(_hbDraft)) return;
+ let rows='';
+ _hbDraft.forEach((h,idx)=>{
+  rows+='<div class="hb-mgr-row">'+
+   '<input type="text" class="field-input" value="'+esc(h.title)+'" placeholder="习惯名称" oninput="hbMgrChg('+idx+',\'title\',this.value)">'+
+   '<select class="field-input" onchange="hbMgrChg('+idx+',\'freq\',this.value)">'+
+   '<option value="daily"'+(h.freq==='daily'?' selected':'')+'>每天</option>'+
+   '<option value="weekly"'+(h.freq==='weekly'?' selected':'')+'>每周</option></select>'+
+   '<input type="number" class="field-input" min="1" max="7" value="'+(h.freq==='weekly'?h.target:1)+'"'+(h.freq==='weekly'?'':' disabled')+' title="每周次数（1–7）" oninput="hbMgrChg('+idx+',\'target\',this.value)">'+
+   '<span class="hb-mgr-ops">'+
+   '<button type="button" class="hb-ord-btn" title="上移" onclick="hbMgrMove('+idx+',-1)">↑</button>'+
+   '<button type="button" class="hb-ord-btn" title="下移" onclick="hbMgrMove('+idx+',1)">↓</button>'+
+   '<button type="button" class="del-mini" title="删除" aria-label="删除" onclick="hbMgrDel('+idx+')">'+
+   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span></div>';
+ });
+ if(!rows) rows='<div class="small muted" style="padding:10px 0">列表为空，点击下方「＋ 添加一项」。</div>';
+ modal('<h3>管理习惯（'+_hbDraft.length+' / 12）</h3>'+
+  '<div class="small muted" style="margin:4px 0 8px">可改名称、切换每天/每周、设定每周次数（1–7 次）或排序；保存后自动同步。</div>'+
+  '<div class="hb-mgr-list">'+rows+'</div>'+
+  '<button type="button" class="btn sm ghost" style="width:100%;justify-content:center" onclick="hbMgrAdd()">＋ 添加一项</button>'+
+  '<div class="plan-prompt-acts"><button type="button" class="btn sm ghost" onclick="closeModal()">取消</button>'+
+  '<button type="button" class="btn sm primary" onclick="hbMgrSave()">保存</button></div>', {sheet:true});
+}
+function hbMgrChg(idx, field, val){
+ if(!_hbDraft||!_hbDraft[idx]) return;
+ if(field==='title'){ _hbDraft[idx].title=val; return; }
+ if(field==='freq'){
+  _hbDraft[idx].freq=(val==='weekly')?'weekly':'daily';
+  if(_hbDraft[idx].freq==='weekly'&&(!_hbDraft[idx].target||_hbDraft[idx].target<1)) _hbDraft[idx].target=2;
+  renderHabitManager();
+  return;
  }
- if(!added){ toast('至少填写一条本周承诺'); return; }
- save(); closeModal(); updatePlanBadge();
+ if(field==='target'){
+  const n=Math.max(1,Math.min(7,Math.round(Number(val)||1)));
+  _hbDraft[idx].target=n;
+ }
+}
+function hbMgrMove(idx, delta){
+ if(!_hbDraft) return;
+ const to=idx+delta;
+ if(to<0||to>=_hbDraft.length) return;
+ const tmp=_hbDraft[idx]; _hbDraft[idx]=_hbDraft[to]; _hbDraft[to]=tmp;
+ renderHabitManager();
+}
+function hbMgrAdd(){
+ if(!_hbDraft) _hbDraft=[];
+ if(_hbDraft.length>=12){ toast('最多保留 12 项习惯'); return; }
+ _hbDraft.push({id:planId(), title:'', freq:'daily', target:1, auto:'', createdAt:0, updatedAt:0, origTitle:'', origFreq:'daily', origTarget:1, isNew:true});
+ renderHabitManager();
+}
+function hbMgrDel(idx){
+ if(!_hbDraft) return;
+ _hbDraft.splice(idx, 1);
+ renderHabitManager();
+}
+function hbMgrSave(){
+ if(!Array.isArray(_hbDraft)) return;
+ if(_hbDraft.length>12){ toast('最多保留 12 项习惯'); return; }
+ const pl=getPlan();
+ const now=Date.now();
+ const kept=[];
+ const keptIds=new Set();
+ _hbDraft.forEach(d=>{
+  const title=String(d.title||'').trim();
+  if(!title) return;
+  const freq=(d.freq==='weekly')?'weekly':'daily';
+  const target=freq==='weekly'?Math.max(1,Math.min(7,Math.round(Number(d.target)||2))):1;
+  const changed=d.isNew||title!==d.origTitle||freq!==d.origFreq||target!==d.origTarget;
+  keptIds.add(d.id);
+  kept.push({
+   id:d.id, title, freq, target, auto:d.auto||'',
+   order:kept.length,
+   createdAt:d.isNew?now:(d.createdAt||now),
+   updatedAt:changed?now:(d.updatedAt||1)
+  });
+ });
+ pl.habits.forEach(old=>{
+  if(!keptIds.has(old.id)&&!pl.habitsDel.includes(old.id)) pl.habitsDel.push(old.id);
+ });
+ pl.habits=kept;
+ pl.habitsSeeded=true;
+ _hbDraft=null;
+ save(); closeModal();
  if(curPage==='checkin'&&ckTab==='plan') renderPlanPane();
- toast('已定下 '+added+' 件本周承诺');
+ updatePlanBadge();
+ toast('习惯清单已保存');
 }
 function maybeShowPlanPrompt(){
  if(_planPromptDone) return;
@@ -20000,49 +20085,48 @@ function maybeShowPlanPrompt(){
  }
  _planPromptDone=true;
  const pl=getPlan();
- const curWk=weekKey(new Date());
- const cw=pl.weeks[curWk]||{items:[],review:null};
  const rvWk=needReview(pl);
- const active=pl.goals.filter(g=>!g.archived);
- const gOpts=planGoalOpts(pl,'');
- let body='<h3>本周承诺 · '+esc(weekRangeLabel(curWk))+'</h3>';
+ if(todayDailyAllDone(pl)&&!rvWk) return;
+ const now=new Date();
+ const tk=todayKey();
+ const curWk=weekKey(now);
+ const hs=activeHabits(pl);
+ const dailies=hs.filter(h=>h.freq==='daily');
+ const weeklies=hs.filter(h=>h.freq==='weekly');
+ const dateTitle=(now.getMonth()+1)+'月'+now.getDate()+'日 '+WEEK[now.getDay()];
+ let body='<h3>今日习惯 · '+esc(dateTitle)+'</h3>';
  if(rvWk){
   body+='<div class="plan-prompt-rv"><span><b>'+esc(weekRangeLabel(rvWk))+' 复盘还没写</b>，写完再开始新一天。</span>'+
    '<button type="button" class="btn sm danger" onclick="openReviewEditor(\''+esc(rvWk)+'\')">现在写复盘</button></div>';
  }
- if(cw.items.length){
-  body+='<div class="plan-ms-list" style="margin:10px 0 12px">'+cw.items.map(it=>{
-   const g=it.goalId?pl.goals.find(x=>x.id===it.goalId):null;
-   return '<label class="plan-wk-item'+(it.done?' done':'')+'" style="cursor:pointer">'+
-    '<input type="checkbox"'+(it.done?' checked':'')+' onchange="this.parentNode.classList.toggle(\'done\',this.checked);toggleWeekItem(\''+esc(curWk)+'\',\''+esc(it.id)+'\')">'+
-    '<span class="plan-it-txt">'+esc(it.text)+'</span>'+(g?planTagChip(g.tag):'')+'</label>';
-  }).join('')+'</div>';
- }else{
-  body+='<div class="small muted" style="margin:8px 0">这周还没定承诺，趁现在写下最重要的 3 件事：</div>';
-  for(let i=0;i<3;i++){
-   body+='<div class="plan-add-row" style="margin-bottom:7px"><input type="text" class="field-input" id="pp-it-'+i+'" placeholder="承诺 '+(i+1)+'">'+
-    '<select class="field-input" id="pp-gl-'+i+'">'+gOpts+'</select></div>';
-  }
-  body+='<button type="button" class="btn sm primary" style="width:100%;justify-content:center;margin:4px 0 12px" onclick="submitPromptWeekItems()">定下本周三件事</button>';
- }
- if(active.length){
-  body+='<div class="small muted" style="margin:6px 0">进行中的目标</div>';
-  active.forEach(g=>{
-   const pr=goalProgress(g), dl=daysLeft(g.deadline);
-   const dlTxt=dl===null?'—':(dl<0?'已到期':('剩 '+dl+' 天'));
-   body+='<div class="plan-prompt-goal"><span>'+planTagChip(g.tag)+' <b>'+esc(g.title)+'</b></span>'+
-    '<span class="small muted">'+esc(dlTxt)+' · '+pr.pct+'%</span></div>';
+ if(dailies.length){
+  body+='<div class="hb-list" style="margin:10px 0 12px">';
+  dailies.forEach(h=>{
+   const autoOn=habitAutoOn(h, tk);
+   const done=habitDoneOn(pl, h, tk);
+   body+='<label class="hb-row'+(done?' done':'')+'" style="cursor:'+(autoOn?'default':'pointer')+'">'+
+    '<span class="hb-left"><input type="checkbox"'+(done?' checked':'')+(autoOn?' disabled':' onchange="this.closest(\'.hb-row\').classList.toggle(\'done\',this.checked);setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)"')+'>'+
+    '<span class="hb-name">'+esc(h.title)+'</span>'+(autoOn?'<span class="hb-auto">已自动完成</span>':'')+'</span></label>';
   });
- }else{
-  body+='<div class="small muted" style="padding:8px 0;line-height:1.7">还没建立长期目标。立一个清晰截止日的目标，才能真正督促自己。<br>'+
-   '<button type="button" class="btn sm ghost" style="margin-top:6px" onclick="openGoalEditor()">创建第一个长期目标</button></div>';
+  body+='</div>';
+ }
+ if(weeklies.length){
+  body+='<div class="small muted" style="margin:4px 0 6px">本周运动</div><div class="hb-list">';
+  weeklies.forEach(h=>{
+   const cnt=weekCount(pl, h, curWk);
+   const tRec=pl.log&&pl.log[tk]&&pl.log[tk][h.id];
+   const tDone=!!(tRec&&tRec.done);
+   body+='<div class="hb-row"><span class="hb-left"><span class="hb-name">'+esc(h.title)+'</span>'+
+    '<span class="hb-wk-cnt">'+cnt+' / '+h.target+'</span></span>'+
+    '<label class="hb-wk-chk"><input type="checkbox"'+(tDone?' checked':'')+' onchange="setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)">今天已完成</label></div>';
+  });
+  body+='</div>';
  }
  body+='<div class="plan-prompt-acts">'+
   '<button type="button" class="btn sm ghost" onclick="closeModal();ckTab=\'plan\';goPage(\'checkin\')">查看长期计划</button>'+
-  '<button type="button" class="btn sm primary" onclick="closeModal()">'+(rvWk?'稍后再写（下次打开继续提醒）':'开始今天')+'</button></div>';
+  '<button type="button" class="btn sm primary" onclick="closeModal()">'+(rvWk?'稍后再写（下次打开继续提醒）':'好的')+'</button></div>';
  modal(body, {sheet:true});
 }
-
 
 /* ==================== 补打卡 ==================== */
 const MAKEUP_DAYS=30;
@@ -20985,7 +21069,8 @@ function mergePlan(pa,pb){
  const goalsDel=Array.from(new Set(a.goalsDel.concat(b.goalsDel)));
  const msDel=Array.from(new Set(a.msDel.concat(b.msDel)));
  const itemDel=Array.from(new Set(a.itemDel.concat(b.itemDel)));
- const gDelS=new Set(goalsDel), mDelS=new Set(msDel), iDelS=new Set(itemDel);
+ const habitsDel=Array.from(new Set(a.habitsDel.concat(b.habitsDel)));
+ const gDelS=new Set(goalsDel), mDelS=new Set(msDel), iDelS=new Set(itemDel), hDelS=new Set(habitsDel);
  const gMap=new Map();
  a.goals.concat(b.goals).forEach(function(g){
   if(!g||!g.id||gDelS.has(String(g.id))) return;
@@ -21015,6 +21100,31 @@ function mergePlan(pa,pb){
    }));
   }
  });
+ const hMap=new Map();
+ a.habits.concat(b.habits).forEach(function(h){
+  if(!h||!h.id||hDelS.has(String(h.id))) return;
+  const hid=String(h.id);
+  const cur=hMap.get(hid);
+  if(!cur){ hMap.set(hid,Object.assign({},h)); }
+  else {
+   const newer=(Number(h.updatedAt)||0)>(Number(cur.updatedAt)||0)?h:cur;
+   const cMin=Math.min(Number(cur.createdAt)||Infinity,Number(h.createdAt)||Infinity);
+   hMap.set(hid,Object.assign({},newer,{
+    createdAt:cMin===Infinity?0:cMin,
+    updatedAt:Math.max(Number(cur.updatedAt)||0,Number(h.updatedAt)||0)
+   }));
+  }
+ });
+ const log={};
+ Array.from(new Set(Object.keys(a.log).concat(Object.keys(b.log)))).forEach(function(dk){
+  const la=a.log[dk]||{}, lb=b.log[dk]||{}, outDay={};
+  Array.from(new Set(Object.keys(la).concat(Object.keys(lb)))).forEach(function(hid){
+   const ea=la[hid], eb=lb[hid];
+   if(ea&&eb) outDay[hid]=((Number(eb.at)||0)>(Number(ea.at)||0))?Object.assign({},eb):Object.assign({},ea);
+   else if(ea||eb) outDay[hid]=Object.assign({},ea||eb);
+  });
+  if(Object.keys(outDay).length) log[dk]=outDay;
+ });
  const weeks={};
  Array.from(new Set(Object.keys(a.weeks).concat(Object.keys(b.weeks)))).forEach(function(wk){
   const wa=a.weeks[wk]||{items:[],review:null}, wb=b.weeks[wk]||{items:[],review:null};
@@ -21034,9 +21144,12 @@ function mergePlan(pa,pb){
   else rv=wa.review||wb.review||null;
   weeks[wk]={items:Array.from(iMap.values()),review:rv?Object.assign({},rv):null};
  });
- return normPlan({goals:Array.from(gMap.values()),goalsDel,msDel,itemDel,weeks});
+ return normPlan({
+  goals:Array.from(gMap.values()),goalsDel,msDel,itemDel,weeks,
+  habits:Array.from(hMap.values()),habitsDel,log,
+  habitsSeeded:!!(a.habitsSeeded||b.habitsSeeded)
+ });
 }
-
 function mergeValue(va,vb){
  if(va===undefined) return vb;
  if(vb===undefined) return va;
@@ -21217,17 +21330,18 @@ function syncDiff(a,b){
  const after=(merged.customPassages||[]).length+(merged.customShows||[]).length+countAdds(merged.showAdditions);
  if(after-before>0) L.push('自定义素材 '+ (after-before) +' 项');
  {const pa=normPlan(a.plan), pb=normPlan(b.plan);
-  const gA=new Set(pa.goals.map(g=>g.id)), gDelA=new Set(pa.goalsDel);
-  const ng=pb.goals.filter(g=>!gA.has(g.id)&&!gDelA.has(g.id)).length;
-  if(ng) L.push('长期目标 '+ng+' 个');
-  const doneA=new Set();
-  pa.goals.forEach(g=>g.milestones.forEach(m=>{ if(m.done) doneA.add('m|'+g.id+'|'+m.id); }));
-  Object.keys(pa.weeks).forEach(wk=>(pa.weeks[wk].items||[]).forEach(it=>{ if(it.done) doneA.add('i|'+wk+'|'+it.id); }));
-  let np=0;
-  const mDelA=new Set(pa.msDel), iDelA=new Set(pa.itemDel);
-  pb.goals.forEach(g=>g.milestones.forEach(m=>{ if(m.done&&!mDelA.has(m.id)&&!doneA.has('m|'+g.id+'|'+m.id)) np++; }));
-  Object.keys(pb.weeks).forEach(wk=>(pb.weeks[wk].items||[]).forEach(it=>{ if(it.done&&!iDelA.has(it.id)&&!doneA.has('i|'+wk+'|'+it.id)) np++; }));
-  if(np) L.push('计划进度 '+np+' 项');}
+  const hA=new Set(pa.habits.map(h=>h.id)), hDelA=new Set(pa.habitsDel);
+  const nh=pb.habits.filter(h=>!hA.has(h.id)&&!hDelA.has(h.id)).length;
+  if(nh) L.push('习惯清单 '+nh+' 项');
+  let nl=0;
+  Object.keys(pb.log).forEach(dk=>{
+   const dayB=pb.log[dk]||{};
+   const dayA=pa.log[dk]||{};
+   Object.keys(dayB).forEach(hid=>{
+    if(dayB[hid]&&dayB[hid].done&&!hDelA.has(hid)&&!(dayA[hid]&&dayA[hid].done)) nl++;
+   });
+  });
+  if(nl) L.push('习惯打卡 '+nl+' 次');}
  return L;
 }
 /* —— 剪贴板 —— */
@@ -23043,8 +23157,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.7.8';
-const WEB_APP_BUILD=1753;
+const WEB_APP_VERSION='1.7.9';
+const WEB_APP_BUILD=1754;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
