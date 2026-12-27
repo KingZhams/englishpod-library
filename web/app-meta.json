@@ -1,10 +1,10 @@
 {
-  "version": "1.8.0",
-  "build": 1755,
+  "version": "1.8.1",
+  "build": 1756,
   "file": "web/app.bundle.txt",
-  "sha256": "4c4aa813303d9f21e5686fe52331eebe9a7fea189ba3e9951bdc3f226fbcaba4",
-  "blobSha": "6908bc7d73511c6c79b15b3ba99e7eb7ef5b39ac",
-  "size": 2036304,
-  "notes": "feat(checkin): add diary journal pane with habit auto-link and triple backup (v1.8.0)",
-  "updatedAt": "2026-12-26T07:40:03Z"
+  "sha256": "d10e5ab99f32c9d936b7c262a9ac4d7ecf24afd00b0d564ad8778e0f11d9376d",
+  "blobSha": "284be732b8d530e2b9f528fed36172d379872fe1",
+  "size": 2073948,
+  "notes": "feat(workbench): add EP 1-248 drip review inbox and replace motto with native daily lines (v1.8.1)",
+  "updatedAt": "2026-12-27T13:44:44Z"
 }

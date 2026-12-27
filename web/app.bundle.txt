@@ -1286,6 +1286,158 @@ input[type=checkbox]{accent-color:var(--p1)}
   .diary-body-inp{min-height:210px}
   .diary-hist-list{max-height:none;overflow-y:visible}
 }
+
+/* ==================== v1.8.1: 每日地道开口 & 剧集定时投放审核 ==================== */
+.kj-native-card{
+  margin-bottom:16px;
+  background:linear-gradient(125deg,var(--p-soft2),var(--paper-card) 60%);
+  border:1px solid var(--line);
+  padding:14px 16px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.kj-native-head{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.kj-native-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.kj-native-badge{
+  font-size:10.5px;font-weight:700;letter-spacing:.8px;
+  color:var(--p2);background:var(--p-soft);
+  padding:3px 10px;border-radius:999px;flex:none;
+}
+.kj-native-scene{
+  font-size:11.5px;font-weight:600;color:var(--text-2);
+  background:var(--paper-left);border:1px solid var(--line);
+  padding:2px 9px;border-radius:999px;white-space:nowrap;
+}
+.kj-native-progress{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.kj-native-ops{display:flex;align-items:center;gap:6px;flex:none}
+.kj-native-btn{
+  border:1px solid var(--line);background:var(--paper-card);color:var(--text-2);
+  border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:600;
+  cursor:pointer;transition:all .16s var(--ease);font-family:var(--font-ui);
+}
+.kj-native-btn:hover{border-color:var(--p1);color:var(--p2);background:var(--p-soft)}
+.kj-native-btn:active{transform:scale(.96)}
+.kj-native-btn.speaking{background:var(--p1);color:var(--btn-ink);border-color:var(--p1)}
+.kj-native-en{
+  font-family:var(--font-en);font-size:17.5px;font-weight:600;line-height:1.5;
+  color:var(--text);cursor:pointer;transition:color .16s var(--ease);
+}
+.kj-native-en:hover,.kj-native-en.speaking{color:var(--p2)}
+.kj-native-zh{font-size:13.5px;color:var(--text-2);line-height:1.55}
+.kj-native-tip{
+  font-size:12px;color:var(--text-3);line-height:1.5;
+  padding-top:6px;border-top:1px dashed var(--line-2);
+}
+
+.ep-drip-card{
+  margin-bottom:16px;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+  background:var(--paper-card);border:1px solid var(--line);
+}
+.ep-drip-card.is-pending{
+  background:linear-gradient(120deg,var(--warn-soft),var(--paper-card) 58%);
+  border-color:color-mix(in srgb,var(--warn) 38%,var(--line));
+  border-left:3px solid var(--seal,var(--p1));
+}
+.ep-drip-info{min-width:0;flex:1 1 220px}
+.ep-drip-title{font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep-drip-dot{width:7px;height:7px;border-radius:50%;background:var(--bad);flex:none}
+.ep-drip-sub{font-size:12px;color:var(--text-2);margin-top:2px;line-height:1.45}
+.ep-drip-ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+
+.speak-top-ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep-drip-nav-btn{position:relative;display:inline-flex;align-items:center;gap:6px}
+.ep-drip-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:18px;padding:0 5px;border-radius:999px;
+  background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;
+  line-height:1;font-variant-numeric:tabular-nums;
+}
+
+.epr-root{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.epr-tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;flex:none}
+.epr-tab{
+  border:1px solid var(--line);background:var(--paper-left);color:var(--text-2);
+  border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:.16s var(--ease);font-family:var(--font-ui);
+}
+.epr-tab:hover{border-color:var(--p1);color:var(--p2)}
+.epr-tab.active{background:var(--accent-grad);border-color:transparent;color:var(--btn-ink);box-shadow:var(--shadow-active)}
+.epr-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:10px;padding-bottom:8px;border-bottom:1px dashed var(--line);flex:none;
+}
+.epr-tb-left,.epr-tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.epr-count{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.epr-list{
+  flex:1;min-height:0;overflow-y:auto;padding:10px 2px 8px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.epr-ep-group{
+  background:color-mix(in srgb,var(--paper) 65%,var(--paper-card));
+  border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;
+}
+.epr-ep-head{
+  padding:9px 12px;background:var(--paper-left);border-bottom:1px solid var(--line-2);
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.epr-ep-title{font-family:var(--font-serif);font-size:13.5px;font-weight:700;color:var(--text)}
+.epr-ep-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--text-3)}
+.epr-ep-topic{padding:1px 7px;border-radius:999px;background:var(--p-soft);color:var(--p2);font-weight:600}
+.epr-item{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;
+  border-bottom:1px solid var(--line-2);background:var(--paper-card);
+}
+.epr-item:last-child{border-bottom:none}
+.epr-item.is-inlib{opacity:.62;background:color-mix(in srgb,var(--fill) 45%,var(--paper-card))}
+.epr-item.is-skipped{opacity:.76;background:color-mix(in srgb,var(--paper-left) 65%,var(--paper-card))}
+.epr-chk{margin-top:4px;width:16px;height:16px;accent-color:var(--p1);flex:none;cursor:pointer}
+.epr-chk:disabled{cursor:not-allowed}
+.epr-item-body{flex:1;min-width:0}
+.epr-item-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.epr-item-en{font-family:var(--font-en);font-size:15px;font-weight:700;color:var(--text);line-height:1.35}
+.epr-cat-badge{
+  font-size:10.5px;font-weight:600;color:var(--p2);background:var(--p-soft);
+  padding:1px 7px;border-radius:999px;white-space:nowrap;
+}
+.epr-status-tag{
+  font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap;
+  background:var(--fill);color:var(--text-3);
+}
+.epr-status-tag.inlib{background:var(--ok-soft);color:var(--ok)}
+.epr-status-tag.skip{background:var(--warn-soft);color:var(--warn)}
+.epr-item-zh{font-size:12.5px;color:var(--text-2);margin-top:3px;line-height:1.5}
+.epr-ex-list{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+.epr-ex-item{background:color-mix(in srgb,var(--paper) 75%,transparent);border-radius:8px;padding:5px 8px}
+.epr-ex-row{display:flex;align-items:flex-start;gap:6px}
+.epr-ex-text{flex:1;font-family:var(--font-en);font-size:12.5px;color:var(--text);line-height:1.5}
+.epr-ex-cn{font-size:11.5px;color:var(--text-3);line-height:1.45;margin-top:1px}
+.epr-mini-btn{width:26px;height:26px;flex:none}
+.epr-mini-btn svg{width:13px;height:13px}
+.epr-skipped-fold{border-top:1px dashed var(--line);background:var(--paper-left)}
+.epr-skipped-fold>summary{
+  cursor:pointer;padding:7px 12px;font-size:12px;color:var(--text-3);
+  list-style:none;user-select:none;
+}
+.epr-skipped-fold>summary::-webkit-details-marker{display:none}
+.epr-skipped-fold>summary:hover{color:var(--text-2)}
+.epr-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-top:10px;border-top:1px solid var(--line);flex:none;
+}
+.epr-foot-note{font-size:11.5px;color:var(--text-3)}
+.epr-foot-ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.epr-empty{
+  padding:28px 16px;text-align:center;font-size:13px;color:var(--text-2);
+  line-height:1.75;background:var(--paper-left);border-radius:var(--radius-sm);
+  border:1px dashed var(--line);
+}
+@media (max-width:720px){
+  .kj-native-card{padding:12px 13px}
+  .kj-native-en{font-size:16px}
+  .ep-drip-card{padding:11px 13px}
+  .epr-foot{flex-direction:column;align-items:stretch}
+  .epr-foot-ops{margin-left:0;justify-content:flex-end}
+}
 </style><!-- CUSTOM_CSS_START --><style id="kj-custom-css">/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
  * 常用 CSS 变量（:root）：
  *   --desk（桌面背景）, --paper（主纸张底色）, --paper-card / --card（卡片底色）
@@ -1521,12 +1673,21 @@ input[type=checkbox]{accent-color:var(--p1)}
 
         <!-- 书签 1：今日手账（右页概览） -->
         <div class="home-sec" id="sec-dashboard">
-          <div class="gf-motto card" id="gf-motto">
-            <div class="gf-motto-badge">今日格言</div>
-            <div class="gf-motto-body">
-              <div class="gf-motto-zh" id="gf-motto-zh"></div>
-              <div class="gf-motto-en" id="gf-motto-en"></div>
+          <div class="card kj-native-card" id="kj-native-card">
+            <div class="kj-native-head">
+              <div class="kj-native-badges">
+                <span class="kj-native-badge">每日地道开口</span>
+                <span class="kj-native-scene" id="kj-native-scene"></span>
+                <span class="kj-native-progress" id="kj-native-progress"></span>
+              </div>
+              <div class="kj-native-ops">
+                <button type="button" class="kj-native-btn" id="kj-native-speak" onclick="speak(this.dataset.en||'', this)" aria-label="朗读每日地道开口">朗读</button>
+                <button type="button" class="kj-native-btn" id="kj-native-next" onclick="nextNativeDaily()">换一句</button>
+              </div>
             </div>
+            <div class="kj-native-en" id="kj-native-en" role="button" tabindex="0" onclick="speak(this.dataset.en||'', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();speak(this.dataset.en||'',this);}" title="点击朗读整句"></div>
+            <div class="kj-native-zh" id="kj-native-zh"></div>
+            <div class="kj-native-tip" id="kj-native-tip"></div>
           </div>
 
           <div class="card jn-hero-card">
@@ -1539,6 +1700,8 @@ input[type=checkbox]{accent-color:var(--p1)}
               <button class="quick-pill" onclick="goModule('listen')">精听训练 →</button>
             </div>
           </div>
+
+          <div class="card ep-drip-card" id="home-ep-drip-card" style="display:none"></div>
 
           <div class="gf-stats">
             <div class="gf-stat"><div class="gf-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div><div><b id="gf-stat-streak">0</b><span>连续打卡 · 天</span></div></div>
@@ -1619,7 +1782,13 @@ input[type=checkbox]{accent-color:var(--p1)}
               <button class="tab active" data-stab="today">今日 10 条</button>
               <button class="tab" data-stab="dialogue">情景对话</button>
             </div>
-            <button type="button" class="btn sm ghost" onclick="openExprLibViewer()">查全部表达库</button>
+            <div class="speak-top-ops">
+              <button type="button" class="btn sm ghost ep-drip-nav-btn" id="btn-speak-ep-drip" onclick="openEpReviewDrawer('pending')">
+                <span>新剧集</span>
+                <span class="ep-drip-badge" id="ep-drip-badge" style="display:none">0</span>
+              </button>
+              <button type="button" class="btn sm ghost" onclick="openExprLibViewer()">查全部表达库</button>
+            </div>
           </div>
           <div class="module-layout split-scroll-layout">
             <div id="speak-main" class="split-main-pane"></div>
@@ -14849,7 +15018,8 @@ const DEFAULT_STATE = {
  exprCatDefs:[], exprCatMap:{}, exprCatsAt:0, exprAiCat:{},
  todos:[], todosDel:[],
  plan:null,
- diary:{}, diaryDel:{}
+ diary:{}, diaryDel:{},
+ epDrip:null
 };
 let S = loadState();
 /* 发音设置迁移：旧版用 voiceAccent + voiceName 两个字段，合并为单个 voiceId（引擎:口音/声音名）；无效则回退到云端默认 */
@@ -21600,7 +21770,8 @@ function progressState(s){
  exprCatDefs:Array.isArray(s.exprCatDefs)?s.exprCatDefs:[], exprCatMap:s.exprCatMap||{}, exprCatsAt:Number(s.exprCatsAt)||0, exprAiCat:s.exprAiCat||{},
  todos:Array.isArray(s.todos)?s.todos:[], todosDel:Array.isArray(s.todosDel)?s.todosDel:[],
  plan:normPlan(s.plan),
- diary:normDiary(s.diary), diaryDel:normDiaryDel(s.diaryDel)
+ diary:normDiary(s.diary), diaryDel:normDiaryDel(s.diaryDel),
+ epDrip:normEpDrip(s.epDrip)
  };
  return JSON.parse(JSON.stringify(o));
 }
@@ -21947,6 +22118,7 @@ function mergeStates(lo,lb){
  }
  o.plan=mergePlan(a.plan,b.plan);
  {const _dm=mergeDiary(a.diary,a.diaryDel,b.diary,b.diaryDel); o.diary=_dm.diary; o.diaryDel=_dm.diaryDel;}
+ o.epDrip=mergeEpDrip(a.epDrip,b.epDrip);
  ['examDate','nickname'].forEach(k=>{ if(!a[k]&&b[k]) o[k]=b[k]; });
  return o;
 }
@@ -21996,6 +22168,12 @@ function syncDiff(a,b){
    if(!da[dk]||(Number(eb.updatedAt)||0)>(Number(da[dk].updatedAt)||0)) nd++;
   });
   if(nd) L.push('日记 '+nd+' 篇');}
+ {const ea=normEpDrip(a.epDrip), eb=normEpDrip(b.epDrip);
+  const accA=new Set(ea.acceptedIds), rejA=new Set(ea.rejectedIds);
+  const newAcc=eb.acceptedIds.filter(id=>!accA.has(id)).length;
+  const newRej=eb.rejectedIds.filter(id=>!rejA.has(id)&&!accA.has(id)).length;
+  const ne=newAcc+newRej;
+  if(ne) L.push('剧集审核进度 '+ne+' 条');}
  return L;
 }
 /* —— 剪贴板 —— */
@@ -22343,6 +22521,7 @@ function refreshCurrentView(){
   }
  }catch(e){}
  if(typeof updatePlanBadge==='function') updatePlanBadge();
+ if(typeof renderEpDripEntry==='function') renderEpDripEntry();
  schedulePrefetchVisible();
 }
 async function ghApi(path, method, token, body){
@@ -22518,34 +22697,743 @@ function renderAutoSyncPanel(){
 }
 renderAutoSyncPanel();
 
-/* ==================== 古风：今日笺语 & 学习速览 ==================== */
-const GF_MOTTOS = [
- {zh:'不积跬步，无以至千里', en:'A journey of a thousand miles begins with a single step.'},
- {zh:'日拱一卒，功不唐捐', en:'Each day’s quiet effort is never spent in vain.'},
- {zh:'业精于勤，荒于嬉', en:'Diligence fosters mastery; ease neglects it.'},
- {zh:'书山有路勤为径，学海无涯苦作舟', en:'Diligence is the path up the mountain of books.'},
- {zh:'长风破浪会有时，直挂云帆济沧海', en:'A time will come to ride the wind and cleave the waves.'},
- {zh:'宝剑锋从磨砺出，梅花香自苦寒来', en:'The blade is sharpened by grinding; the blossom blooms through cold.'},
- {zh:'温故而知新，可以为师矣', en:'Review the old to learn the new, and you may teach.'},
- {zh:'知之者不如好之者，好之者不如乐之者', en:'To love it is better than merely to know it.'},
- {zh:'路漫漫其修远兮，吾将上下而求索', en:'Long is the road; I will seek high and low.'},
- {zh:'少壮不努力，老大徒伤悲', en:'Laziness in youth ends in sorrow in age.'},
- {zh:'博学之，审问之，慎思之，明辨之，笃行之', en:'Learn broadly, inquire earnestly, reflect carefully, judge clearly, practice steadfastly.'},
- {zh:'千里之行，始于足下', en:'The longest journey starts right beneath one’s feet.'},
- {zh:'锲而不舍，金石可镂', en:'With unrelenting perseverance, even metal and stone can be carved.'},
- {zh:'天行健，君子以自强不息', en:'As heaven moves with vigor, the noble ceaselessly strengthen themselves.'},
- {zh:'志当存高远', en:'One should cherish lofty aspirations.'},
- {zh:'纸上得来终觉浅，绝知此事要躬行', en:'Book knowledge stays shallow; true understanding comes from doing.'},
- {zh:'问渠那得清如许，为有源头活水来', en:'Why is the water so clear? Fresh streams keep flowing from its source.'},
- {zh:'学而不思则罔，思而不学则殆', en:'Learning without thought is bewildering; thought without learning is perilous.'}
-];
+/* ==================== 每日地道开口（替代旧格言，100 句洗牌袋轮播） ==================== */
+const NATIVE_DAILY_100 = [{"scene":"☕ 点咖啡点餐","en":"Can I grab an iced latte to go?","zh":"我能外带一杯冰拿铁吗？","tip":"咖啡店轮到你点单时直接开口，比 I want 自然得多（英国常把 to go 说成 takeaway）。"},{"scene":"☕ 点咖啡点餐","en":"Make it oat milk, please.","zh":"麻烦换成燕麦奶。","tip":"报完饮品紧接着补这一句换奶需求，短促利落不啰嗦。"},{"scene":"☕ 点咖啡点餐","en":"Just for here, thanks.","zh":"就在这儿喝，谢谢。","tip":"店员问堂食还是外带（For here or to go?）时顺嘴接话。"},{"scene":"☕ 点咖啡点餐","en":"I'm still looking—give me a minute.","zh":"我还在看，再给我一分钟。","tip":"服务员走过来点单但你还没选好时，轻松缓一下不尴尬。"},{"scene":"☕ 点咖啡点餐","en":"Could we get the check when you have a sec?","zh":"有空的时候能帮我们买单吗？","tip":"吃完饭招呼服务员结账时用，礼貌不催促（英国多把 check 说成 bill）。"},{"scene":"☕ 点咖啡点餐","en":"We'll split it down the middle.","zh":"我们俩平分账单就行。","tip":"和朋友一起吃饭想直接 AA 付款时，对服务员或同行人开口就用。"},{"scene":"☕ 点咖啡点餐","en":"Can I get that without onions?","zh":"这个能不放洋葱吗？","tip":"点餐有忌口时直接说，把 onions 换成任意不吃的配料就行。"},{"scene":"☕ 点咖啡点餐","en":"Keep the change.","zh":"零钱不用找了。","tip":"付现金买单想留小费或嫌找零麻烦时顺手补这句。"},{"scene":"☕ 点咖啡点餐","en":"Can we grab a table by the window?","zh":"我们能坐靠窗那桌吗？","tip":"进餐厅刚打完招呼、想自己挑个好位置时自然开口。"},{"scene":"🛍️ 购物结账退换","en":"Just browsing, thanks!","zh":"我就随便看看，谢谢！","tip":"进店后店员热情迎上来问要不要帮忙时，一秒礼貌回应继续逛。"},{"scene":"🛍️ 购物结账退换","en":"Do you have this in a medium?","zh":"这件有中号吗？","tip":"挑衣服想问其他尺码时用，按需要把 medium 换成 small 或 large。"},{"scene":"🛍️ 购物结账退换","en":"Where's the fitting room?","zh":"试衣间在哪儿？","tip":"拿了衣服想找地方试穿，问店员最直接的短句。"},{"scene":"🛍️ 购物结账退换","en":"Can I pay by tap?","zh":"我能直接感应刷卡付吗？","tip":"结账想把手机或银行卡贴上去闪付时，问收银员最顺口。"},{"scene":"🛍️ 购物结账退换","en":"Could I get a receipt, please?","zh":"能给我一张小票吗？","tip":"结完账要留报销凭证或防备后续退换货时，补上这一句。"},{"scene":"🛍️ 购物结账退换","en":"I'm all set, no bag needed.","zh":"可以了，不用袋子。","tip":"收银员问还需不需要别的或要不要购物袋时，清爽一句答完。"},{"scene":"🛍️ 购物结账退换","en":"Is this on sale?","zh":"这个在打折吗？","tip":"看到标签含糊、想确认商品有没有搞活动时张嘴问店员。"},{"scene":"🛍️ 购物结账退换","en":"I'd like to return this—it doesn't quite fit.","zh":"我想退一下这个，不太合身。","tip":"去服务台办退货时开门见山说明原因，语气自然不生硬。"},{"scene":"🛍️ 购物结账退换","en":"Do you take Apple Pay?","zh":"你们支持 Apple Pay 吗？","tip":"出门没带实体卡或现金、结账前快速确认手机支付方式时问。"},{"scene":"💬 礼貌打断求助","en":"Sorry to jump in, quick question.","zh":"不好意思插个话，问个小问题。","tip":"别人正忙着或聊着天、你急需确认一个小细节时这样开场最得体。"},{"scene":"💬 礼貌打断求助","en":"Do you have a second?","zh":"你现在方便占一秒钟吗？","tip":"想叫住同事、朋友或店员问事情之前，先抛这句铺垫。"},{"scene":"💬 礼貌打断求助","en":"Could you say that one more time?","zh":"能麻烦再说一遍吗？","tip":"没听清对方说什么时用，比光说 What 或 Pardon 友好很多。"},{"scene":"💬 礼貌打断求助","en":"Sorry, you cut out for a second.","zh":"不好意思，你刚才信号断了一下。","tip":"打电话或开视频会议突然卡顿没听全时，自然请对方重复。"},{"scene":"💬 礼貌打断求助","en":"Would you mind taking a quick photo of us?","zh":"方便帮我们拍张合照吗？","tip":"出门旅游或聚会想请路人帮忙按快门时，客气又好用。"},{"scene":"💬 礼貌打断求助","en":"How do you pronounce this?","zh":"这个词怎么读？","tip":"看到菜单菜名、人名或生词不会念时，大方开口请教对方。"},{"scene":"💬 礼貌打断求助","en":"Could you slow down just a bit?","zh":"你能稍微说慢一点点吗？","tip":"对方语速太快听不清时直接开口，绝大多数人都会乐意配合。"},{"scene":"💬 礼貌打断求助","en":"Any chance you could help me with this?","zh":"方便帮我搭把手弄一下这个吗？","tip":"请人顺手搬东西、指路或看看小问题时用，轻松没压迫感。"},{"scene":"💬 礼貌打断求助","en":"Let me grab your attention for a sec.","zh":"借用你一秒钟注意力。","tip":"熟人低头刷手机或走神，想让他抬头听你说正事时顺嘴讲。"},{"scene":"🙅 委婉拒绝推脱","en":"I'd love to, but I'm swamped today.","zh":"我挺想去的，但今天实在忙疯了。","tip":"确实没空赴约、又不想拒绝得太生硬时，用这句给足台阶。"},{"scene":"🙅 委婉拒绝推脱","en":"I'll have to pass this time.","zh":"这次我就不去了。","tip":"婉拒聚会、拼单、加餐或一起逛街时用，干脆利落不拖沓。"},{"scene":"🙅 委婉拒绝推脱","en":"Let me check my schedule and get back to you.","zh":"我看一下安排再回复你。","tip":"被临时邀约、不想当场答应也不好立刻拒绝时，先缓冲一下。"},{"scene":"🙅 委婉拒绝推脱","en":"Maybe another time!","zh":"下次吧！","tip":"礼貌推掉对方提议后顺手留个好气氛，日常告别邀约天天用。"},{"scene":"🙅 委婉拒绝推脱","en":"Thanks, I'm good for now.","zh":"谢啦，我暂时不需要。","tip":"别人问要不要添水、再来点零食或顺手帮你带东西时婉拒用。"},{"scene":"🙅 委婉拒绝推脱","en":"I'm gonna sit this one out.","zh":"这一轮我就不参加了。","tip":"朋友起哄玩游戏、唱歌或续摊，你想坐旁边歇会时直接说。"},{"scene":"🙅 委婉拒绝推脱","en":"Not really my thing, to be honest.","zh":"说实话，不太是我的菜。","tip":"朋友安利你不感兴趣的电影、运动或餐厅时，坦诚又不得罪人。"},{"scene":"🙅 委婉拒绝推脱","en":"Can I take a rain check?","zh":"咱们改天再约行吗？","tip":"原本说好但临时去不了、真心想之后补约对方时最地道。"},{"scene":"🙅 委婉拒绝推脱","en":"I've got a lot on my plate right now.","zh":"我手头现在事儿堆得挺多的。","tip":"别人又想给你塞新任务或加活儿，礼貌亮明自己忙不过来时说。"},{"scene":"🤝 朋友闲聊接话","en":"How's your week going so far?","zh":"这周目前过得怎么样？","tip":"周中偶遇熟人或同事打破沉默，比干问 How are you 更好聊。"},{"scene":"🤝 朋友闲聊接话","en":"Long time no see! What have you been up to?","zh":"好久不见！最近都在忙什么呢？","tip":"碰到一阵子没联系的朋友，张嘴就能把天热络地接起来。"},{"scene":"🤝 朋友闲聊接话","en":"Tell me about it!","zh":"可不是嘛！我太懂了！","tip":"朋友吐槽加班累、天气热或倒霉事时，一秒表示强烈共鸣。"},{"scene":"🤝 朋友闲聊接话","en":"No way—are you serious?","zh":"不会吧，你认真的？","tip":"听到朋友爆出离谱消息或新鲜八卦时，最自然的捧场反应。"},{"scene":"🤝 朋友闲聊接话","en":"Same here, honestly.","zh":"说实话，我也一样。","tip":"别人提到自己的小烦恼或习惯（比如熬夜、忘事）时顺嘴拉近距离。"},{"scene":"🤝 朋友闲聊接话","en":"Fair enough.","zh":"也有道理，能理解。","tip":"对方解释了缘由或提出不同想法，你接受并打算翻篇时用。"},{"scene":"🤝 朋友闲聊接话","en":"Wait, let me catch up—what happened next?","zh":"等等，让我跟上，后来怎么着了？","tip":"朋友讲故事讲一半被打断或你刚坐下，催他往下讲时直接说。"},{"scene":"🤝 朋友闲聊接话","en":"That sounds like a blast.","zh":"听起来太好玩了。","tip":"朋友聊完周末露营、旅行或演唱会经历时，热情接一句捧场。"},{"scene":"👏 夸人与高情商回应","en":"You nailed it!","zh":"你搞得太漂亮了！","tip":"夸朋友演讲顺、做饭好吃或一次就把难题拿下时脱口而出。"},{"scene":"👏 夸人与高情商回应","en":"Love your jacket—where'd you get it?","zh":"好喜欢你这件外套，哪儿买的？","tip":"夸完对方穿搭顺手问一句出处，和不熟的人也能立刻聊起来。"},{"scene":"👏 夸人与高情商回应","en":"I appreciate you saying that.","zh":"谢谢你这么说，挺暖心的。","tip":"被夸奖或鼓励后，不想干巴巴只回一句 Thank you 时就用它。"},{"scene":"👏 夸人与高情商回应","en":"You're too kind.","zh":"你太客气了，过奖啦。","tip":"别人热情帮了你大忙或狠狠夸你一顿时，笑着谦虚接住。"},{"scene":"👏 夸人与高情商回应","en":"Couldn't have done it without you.","zh":"没你真搞不定。","tip":"事后谢朋友或同事雪中送炭时说，真诚又让人听着舒服。"},{"scene":"👏 夸人与高情商回应","en":"Look at you! Good for you!","zh":"可以啊你！真替你高兴！","tip":"听到朋友升职、拿证或做成件开心事时，热烈祝贺专用。"},{"scene":"👏 夸人与高情商回应","en":"Oh, it was nothing—glad I could help.","zh":"嗨，小事一桩，能帮上忙就好。","tip":"别人郑重向你道谢时，轻松大度地化解掉客套感。"},{"scene":"👏 夸人与高情商回应","en":"That really made my day.","zh":"这真是让我一整天都开心了。","tip":"收到小惊喜、好消息或一句暖心夸奖时，表达真切的开心。"},{"scene":"💼 职场沟通跟进","en":"Just circling back on this.","zh":"就这件事再跟你跟进一下。","tip":"邮件或消息发出去两天没回，不急不躁礼貌催一下进度。"},{"scene":"💼 职场沟通跟进","en":"I'll keep you in the loop.","zh":"有新进展我随时同步你。","tip":"事情还在推进中、想让同事或上司放心时顺口补这一句。"},{"scene":"💼 职场沟通跟进","en":"Sounds good—I'm on it.","zh":"好的，我马上去弄。","tip":"接到同事或老板交代的任务时爽快应下，显得格外靠谱。"},{"scene":"💼 职场沟通跟进","en":"Mind if I push this to tomorrow?","zh":"这件事我能挪到明天再弄吗？","tip":"今天排期实在挤不下时，找对方商量把时间稍微往后延一天。"},{"scene":"💼 职场沟通跟进","en":"Let's touch base after lunch.","zh":"午饭后我们再碰一下头。","tip":"眼下不方便细聊，约同事过会儿花几分钟对齐一下想法时用。"},{"scene":"💼 职场沟通跟进","en":"Just to make sure we're on the same page.","zh":"确认一下，咱们理解的是一回事吧。","tip":"谈完需求或分工准备散会前，核对关键细节防止理解跑偏。"},{"scene":"💼 职场沟通跟进","en":"Give me a shout if you need anything.","zh":"有需要随时喊我一声。","tip":"把材料发给同事或新人刚进组时，主动表达随时可以配合。"},{"scene":"💼 职场沟通跟进","en":"I'll shoot that over shortly.","zh":"我马上就把那个发给你。","tip":"别人找你要文件、链接或截图，正准备切过去发时先回这句。"},{"scene":"😅 道歉化解尴尬","en":"My bad! I totally spaced on that.","zh":"我的锅！我完全把这事儿忘脑后了。","tip":"忘回消息、忘带小东西或记错点时，跟熟人轻松认个错。"},{"scene":"😅 道歉化解尴尬","en":"Sorry I'm running a few minutes behind.","zh":"不好意思，我晚了几分钟。","tip":"快迟到三五分钟提前发消息或进门先招呼，比硬说迟到温和得多。"},{"scene":"😅 道歉化解尴尬","en":"Oh, excuse me—didn't see you there!","zh":"哎呀不好意思，没看见你在这儿！","tip":"拐角差点撞到人或挪步挡到别人时，下意识出口化解小尴尬。"},{"scene":"😅 道歉化解尴尬","en":"No worries, it happens to the best of us.","zh":"没事儿，谁都有失手的时候。","tip":"别人打翻水、说错话或搞砸小事不停道歉时，一句帮他松绑。"},{"scene":"😅 道歉化解尴尬","en":"I didn't mean it like that.","zh":"我不是那个意思。","tip":"话一出口发现对方听岔了或脸色微变时，立刻温和地解释清楚。"},{"scene":"😅 道歉化解尴尬","en":"Forget I even mentioned it.","zh":"就当我没提过这茬儿吧。","tip":"意识到自己说漏嘴或提错话题有点冷场时，笑着轻轻翻篇。"},{"scene":"😅 道歉化解尴尬","en":"Wait, let me start over.","zh":"等等，让我重说一遍。","tip":"紧张嘴瓢说乱了或把对方听晕时，坦然停一秒重新理顺开口。"},{"scene":"😅 道歉化解尴尬","en":"Don't sweat it.","zh":"别放心里，小事儿。","tip":"朋友因为忘回消息或一点小失误一直跟你说对不起时，爽快安抚。"},{"scene":"🚇 问路打车出行","en":"Am I heading the right way for the subway?","zh":"去地铁站我走对方向了吗？","tip":"走着觉得不太对劲，拦下路人快速确认是不是走反了方向。"},{"scene":"🚇 问路打车出行","en":"How far is it on foot?","zh":"走路过去大概多远？","tip":"问完路想决定是走着去还是打车，紧跟着追问这一句。"},{"scene":"🚇 问路打车出行","en":"You can just drop me off right here.","zh":"您就在这儿放我下来就行。","tip":"打车快到目的地、看到门口或好停车的路口时直接提醒司机。"},{"scene":"🚇 问路打车出行","en":"Is there a shortcut from here?","zh":"从这儿有近道吗？","tip":"赶时间不想绕大圈，问当地人有没有能抄过去的近路。"},{"scene":"🚇 问路打车出行","en":"Does this train stop at Central Station?","zh":"这趟车在中央站停吗？","tip":"上地铁或站台等车不确定站点时，问身边乘客最稳妥。"},{"scene":"🚇 问路打车出行","en":"Mind popping the trunk?","zh":"麻烦帮我开一下后备箱行吗？","tip":"拖行李箱打到车、站车尾等开盖时说（英国常把 trunk 说成 boot）。"},{"scene":"🚇 问路打车出行","en":"I'm a bit turned around—which way is north?","zh":"我有点找不着北了，哪边是北？","tip":"刚出地铁站分不清东南西北、看地图也转向时开口问路人。"},{"scene":"🚇 问路打车出行","en":"I'm just outside the main entrance.","zh":"我就在正门外头。","tip":"打车定位偏了或跟朋友碰头，打电话直接报出自己的显眼位置。"},{"scene":"🏨 酒店看病银行","en":"Hi, I have a reservation under Chen.","zh":"你好，我订了房间，姓陈。","tip":"酒店前台办入住或餐厅报订位时标准开口，把姓氏换成自己的即可。"},{"scene":"🏨 酒店看病银行","en":"Is there any chance of a late checkout?","zh":"请问有可能延迟退房吗？","tip":"想多睡一会儿或赶晚班机，希望把退房时间往后延一点时问前台。"},{"scene":"🏨 酒店看病银行","en":"My key card stopped working.","zh":"我的房卡突然刷不开门了。","tip":"房卡消磁进不去房间，拿去前台一说对方秒懂并帮你重刷。"},{"scene":"🏨 酒店看病银行","en":"I've been feeling a bit under the weather.","zh":"我最近感觉有点不太舒服。","tip":"看病或请假形容轻微感冒、乏力、没精神时最地道的表达。"},{"scene":"🏨 酒店看病银行","en":"Do I need a prescription for this?","zh":"这个药需要处方才能买吗？","tip":"在国外药店买药、拿不准是不是处方药时直接问药剂师。"},{"scene":"🏨 酒店看病银行","en":"I'm here to pick up a prescription.","zh":"我来取我的处方药。","tip":"医生开完方子走到药房窗口排队时，第一句直接这么报到。"},{"scene":"🏨 酒店看病银行","en":"I'd like to open a checking account.","zh":"我想开一个日常活期账户。","tip":"去银行开户告诉柜员要日常存取账户（英国常说 current account）。"},{"scene":"🏨 酒店看病银行","en":"My card got declined—could we try it again?","zh":"我的卡没刷过去，能再试一次吗？","tip":"刷卡突然报错失败时别慌，边看限额提醒边这样跟收银员沟通。"},{"scene":"👋 聚会告别客套","en":"I'd better get going before traffic gets bad.","zh":"趁着还没堵车，我得先走啦。","tip":"聚会想找个自然得体的理由先告辞，不冷场也不尴尬。"},{"scene":"👋 聚会告别客套","en":"Text me when you get home!","zh":"到家给我发个消息！","tip":"晚上跟朋友分别、看对方上车时顺口叮嘱一句，温暖又日常。"},{"scene":"👋 聚会告别客套","en":"Get home safe!","zh":"路上注意安全，早点到家！","tip":"聚会散场通用的告别收尾句，走路、打车或自己开车都适用。"},{"scene":"👋 聚会告别客套","en":"It was so good catching up.","zh":"今天聊得真开心。","tip":"和久违的朋友喝完咖啡道别时说，比干说 Bye 更有温度。"},{"scene":"👋 聚会告别客套","en":"Don't be a stranger!","zh":"别搞得像陌生人似的，常联系！","tip":"和投缘的新朋友或老同学分别时笑着挥手说，氛围瞬间亲近。"},{"scene":"👋 聚会告别客套","en":"Let's definitely do this again soon.","zh":"咱们下次一定找时间再聚。","tip":"一顿饭或一次活动收尾、表达这次聚得挺开心时顺口说。"},{"scene":"👋 聚会告别客套","en":"Thanks for having me!","zh":"谢谢你招待我！","tip":"去朋友家做客、吃完饭起身临走时必说的一句礼貌道谢。"},{"scene":"👋 聚会告别客套","en":"I won't keep you—talk soon!","zh":"不耽误你时间啦，回头聊！","tip":"路上偶遇聊完或打电话想体面收尾挂断时，用这句超顺口。"},{"scene":"😮 日常情绪反应","en":"What a relief!","zh":"终于松了口气！","tip":"提心吊胆的事顺利搞定、发现虚惊一场时脱口而出。"},{"scene":"😮 日常情绪反应","en":"I'm totally beat today.","zh":"我今天真的累瘫了。","tip":"下班回家瘫沙发或朋友问你咋这么蔫时说，比 tired 更传神。"},{"scene":"😮 日常情绪反应","en":"I can't wait!","zh":"我简直等不及了！","tip":"听到周末出游、发工资或约饭消息，表达满满期待时直接喊。"},{"scene":"😮 日常情绪反应","en":"That's a bummer.","zh":"那也太扫兴太可惜了。","tip":"听到航班延误、活动取消或朋友小倒霉时，自然接一句表示惋惜。"},{"scene":"😮 日常情绪反应","en":"I'm kind of on the fence about it.","zh":"这事儿我还有点拿不定主意。","tip":"面对买不买、去不去或要不要换工作还在纠结摇摆时这么说。"},{"scene":"😮 日常情绪反应","en":"Now you're talking!","zh":"这就对了嘛！这主意带劲！","tip":"原本还在犹豫，对方突然提出一个超合你心意的点子时顺嘴喊。"},{"scene":"😮 日常情绪反应","en":"You've got to be kidding me.","zh":"你不是在逗我吧，搞什么啊。","tip":"碰到排队排一小时、刚洗车就下雨这类无语瞬间时的真实感叹。"},{"scene":"😮 日常情绪反应","en":"Everything's finally coming together.","zh":"事情终于慢慢理顺走上正轨了。","tip":"忙了一阵的搬家、筹备或项目终于看到起色时，轻轻松口气感叹。"}];
+const NATIVE_SAY_LS_KEY = 'kj_native_say_v1';
+function _nativeTodayKey(){
+ try{ return todayKey(); }catch(e){
+  const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ }
+}
+function _nativeShuffleIdx(n){
+ const a=Array.from({length:n},(_,i)=>i);
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  const t=a[i]; a[i]=a[j]; a[j]=t;
+ }
+ return a;
+}
+function _loadNativeBag(total){
+ let st=null;
+ try{ st=JSON.parse(localStorage.getItem(NATIVE_SAY_LS_KEY)||'null'); }catch(e){}
+ const today=_nativeTodayKey();
+ if(!st||typeof st!=='object'||!Array.isArray(st.bag)||st.total!==total){
+  const bag=_nativeShuffleIdx(total);
+  const idx=bag.length?bag.pop():0;
+  st={day:today,idx:idx,bag:bag,total:total};
+  try{ localStorage.setItem(NATIVE_SAY_LS_KEY,JSON.stringify(st)); }catch(e){}
+  return st;
+ }
+ if(typeof st.idx!=='number'||st.idx<0||st.idx>=total){
+  st.idx=st.bag.length?st.bag.pop():0;
+ }
+ if(st.day!==today){
+  let bag=st.bag.filter(x=>Number.isInteger(x)&&x>=0&&x<total);
+  if(!bag.length){
+   bag=_nativeShuffleIdx(total);
+   if(total>1&&bag[bag.length-1]===st.idx){ const sw=bag[0]; bag[0]=bag[bag.length-1]; bag[bag.length-1]=sw; }
+  }
+  st.idx=bag.pop();
+  st.bag=bag;
+  st.day=today;
+  try{ localStorage.setItem(NATIVE_SAY_LS_KEY,JSON.stringify(st)); }catch(e){}
+ }
+ return st;
+}
+function nextNativeDaily(){
+ const list=Array.isArray(NATIVE_DAILY_100)?NATIVE_DAILY_100:[];
+ if(!list.length) return;
+ const st=_loadNativeBag(list.length);
+ let bag=Array.isArray(st.bag)?st.bag.filter(x=>Number.isInteger(x)&&x>=0&&x<list.length):[];
+ if(!bag.length){
+  bag=_nativeShuffleIdx(list.length);
+  if(list.length>1&&bag[bag.length-1]===st.idx){ const sw=bag[0]; bag[0]=bag[bag.length-1]; bag[bag.length-1]=sw; }
+ }
+ st.idx=bag.pop();
+ st.bag=bag;
+ st.day=_nativeTodayKey();
+ st.total=list.length;
+ try{ localStorage.setItem(NATIVE_SAY_LS_KEY,JSON.stringify(st)); }catch(e){}
+ renderNativeDaily();
+}
+function renderNativeDaily(){
+ const card=document.getElementById('kj-native-card');
+ if(!card) return;
+ const list=Array.isArray(NATIVE_DAILY_100)?NATIVE_DAILY_100:[];
+ const enEl=document.getElementById('kj-native-en');
+ if(!list.length){
+  if(enEl) enEl.textContent='每日地道开口准备中…';
+  return;
+ }
+ const st=_loadNativeBag(list.length);
+ const item=list[st.idx]||list[0];
+ const scEl=document.getElementById('kj-native-scene');
+ const zhEl=document.getElementById('kj-native-zh');
+ const tipEl=document.getElementById('kj-native-tip');
+ const prgEl=document.getElementById('kj-native-progress');
+ const spBtn=document.getElementById('kj-native-speak');
+ if(scEl) scEl.textContent=item.scene||'日常开口';
+ if(enEl){ enEl.textContent=item.en||''; enEl.dataset.en=item.en||''; }
+ if(zhEl) zhEl.textContent=item.zh||'';
+ if(tipEl) tipEl.textContent=item.tip?('开口提示：'+item.tip):'';
+ if(spBtn) spBtn.dataset.en=item.en||'';
+ if(prgEl){
+  const left=Array.isArray(st.bag)?st.bag.length:0;
+  const seen=Math.max(1,list.length-left);
+  prgEl.textContent=seen+' / '+list.length;
+ }
+}
 function renderGuofeng(){
- const m=GF_MOTTOS[(Math.floor(Date.now()/86400000))%GF_MOTTOS.length];
- const zh=$('#gf-motto-zh'), en=$('#gf-motto-en');
- if(zh) zh.textContent=m.zh;
- if(en) en.textContent=m.en;
+ renderNativeDaily();
  renderGuofengStats();
 }
+
+/* ==================== EP_DRIP_PURE_START ==================== */
+const EP_DRIP_DAY_MS=86400000;
+const EP_DRIP_START_EP=39;
+function _epDripUniqNums(arr,minVal){
+ const out=[], seen=new Set();
+ const min=(typeof minVal==='number'&&Number.isFinite(minVal))?minVal:-Infinity;
+ (Array.isArray(arr)?arr:[]).forEach(function(v){
+  const n=Math.floor(Number(v));
+  if(!Number.isFinite(n)||n<min) return;
+  if(!seen.has(n)){ seen.add(n); out.push(n); }
+ });
+ out.sort(function(a,b){return a-b;});
+ return out;
+}
+function _epDripUniqStrs(arr){
+ const out=[], seen=new Set();
+ (Array.isArray(arr)?arr:[]).forEach(function(v){
+  const s=String(v==null?'':v).trim();
+  if(!s||seen.has(s)) return;
+  seen.add(s); out.push(s);
+ });
+ return out;
+}
+function _epDripNum(v,fallback,minVal){
+ const n=Number(v);
+ if(!Number.isFinite(n)) return fallback;
+ const r=Math.floor(n);
+ return (typeof minVal==='number'&&r<minVal)?fallback:r;
+}
+function normEpDrip(d){
+ const src=(d&&typeof d==='object'&&!Array.isArray(d))?d:{};
+ const nextEp=Math.max(EP_DRIP_START_EP,_epDripNum(src.nextEp,EP_DRIP_START_EP,EP_DRIP_START_EP));
+ const intervalDays=Math.max(1,_epDripNum(src.intervalDays,3,1));
+ const batchEps=Math.max(1,_epDripNum(src.batchEps,2,1));
+ const pendingEps=_epDripUniqNums(src.pendingEps,1);
+ const lastUnlockedAt=Math.max(0,Number.isFinite(Number(src.lastUnlockedAt))?Math.floor(Number(src.lastUnlockedAt)):0);
+ const lastReviewedAt=Math.max(0,Number.isFinite(Number(src.lastReviewedAt))?Math.floor(Number(src.lastReviewedAt)):0);
+ const acceptedIds=_epDripUniqStrs(src.acceptedIds);
+ const accSet=new Set(acceptedIds);
+ const rejectedIds=_epDripUniqStrs(src.rejectedIds).filter(function(id){return !accSet.has(id);});
+ const updatedAt=Math.max(0,Number.isFinite(Number(src.updatedAt))?Math.floor(Number(src.updatedAt)):0);
+ return {
+  nextEp:nextEp,
+  intervalDays:intervalDays,
+  batchEps:batchEps,
+  pendingEps:pendingEps,
+  lastUnlockedAt:lastUnlockedAt,
+  lastReviewedAt:lastReviewedAt,
+  acceptedIds:acceptedIds,
+  rejectedIds:rejectedIds,
+  updatedAt:updatedAt
+ };
+}
+function mergeEpDrip(da,db,poolEpItems){
+ const a=normEpDrip(da);
+ const b=normEpDrip(db);
+ const acceptedIds=_epDripUniqStrs(a.acceptedIds.concat(b.acceptedIds));
+ const accSet=new Set(acceptedIds);
+ const rejectedIds=_epDripUniqStrs(a.rejectedIds.concat(b.rejectedIds)).filter(function(id){return !accSet.has(id);});
+ const decidedSet=new Set(acceptedIds.concat(rejectedIds));
+ const nextEp=Math.max(a.nextEp,b.nextEp);
+ const lastUnlockedAt=Math.max(a.lastUnlockedAt,b.lastUnlockedAt);
+ const lastReviewedAt=Math.max(a.lastReviewedAt,b.lastReviewedAt);
+ const newer=b.updatedAt>a.updatedAt?b:(a.updatedAt>b.updatedAt?a:null);
+ let pendingEps=newer?newer.pendingEps.slice():_epDripUniqNums(a.pendingEps.concat(b.pendingEps),1);
+ if(poolEpItems&&typeof poolEpItems==='object'){
+  pendingEps=pendingEps.filter(function(ep){
+   const ids=poolEpItems[ep];
+   if(!Array.isArray(ids)||!ids.length) return true;
+   return ids.some(function(id){return !decidedSet.has(String(id));});
+  });
+ }
+ const intervalDays=newer?newer.intervalDays:Math.max(a.intervalDays,b.intervalDays);
+ const batchEps=newer?newer.batchEps:Math.max(a.batchEps,b.batchEps);
+ const updatedAt=Math.max(a.updatedAt,b.updatedAt);
+ return normEpDrip({
+  nextEp:nextEp,
+  intervalDays:intervalDays,
+  batchEps:batchEps,
+  pendingEps:pendingEps,
+  lastUnlockedAt:lastUnlockedAt,
+  lastReviewedAt:lastReviewedAt,
+  acceptedIds:acceptedIds,
+  rejectedIds:rejectedIds,
+  updatedAt:updatedAt
+ });
+}
+function computeDripUnlock(drip,maxEp,nowMs){
+ const cur=normEpDrip(drip);
+ const max=Math.floor(Number(maxEp)||0);
+ const now=Number.isFinite(Number(nowMs))?Math.floor(Number(nowMs)):Date.now();
+ if(cur.pendingEps.length>0||max<EP_DRIP_START_EP||cur.nextEp>max){
+  return {drip:cur,unlocked:[]};
+ }
+ const due=(cur.lastReviewedAt===0)||((now-cur.lastReviewedAt)>=cur.intervalDays*EP_DRIP_DAY_MS);
+ if(!due) return {drip:cur,unlocked:[]};
+ const endEp=Math.min(max,cur.nextEp+cur.batchEps-1);
+ const unlocked=[];
+ for(let ep=cur.nextEp;ep<=endEp;ep++) unlocked.push(ep);
+ const nextDrip=normEpDrip(Object.assign({},cur,{
+  pendingEps:unlocked.slice(),
+  nextEp:endEp+1,
+  lastUnlockedAt:now,
+  updatedAt:now
+ }));
+ return {drip:nextDrip,unlocked:unlocked};
+}
+function claimNextEpBatch(drip,maxEp,nowMs){
+ const cur=normEpDrip(drip);
+ const max=Math.floor(Number(maxEp)||0);
+ const now=Number.isFinite(Number(nowMs))?Math.floor(Number(nowMs)):Date.now();
+ if(max<EP_DRIP_START_EP||cur.nextEp>max){
+  return {drip:cur,unlocked:[]};
+ }
+ const endEp=Math.min(max,cur.nextEp+cur.batchEps-1);
+ const unlocked=[];
+ for(let ep=cur.nextEp;ep<=endEp;ep++) unlocked.push(ep);
+ const nextDrip=normEpDrip(Object.assign({},cur,{
+  pendingEps:_epDripUniqNums(cur.pendingEps.concat(unlocked),1),
+  nextEp:endEp+1,
+  lastUnlockedAt:now,
+  updatedAt:now
+ }));
+ return {drip:nextDrip,unlocked:unlocked};
+}
+/* ==================== EP_DRIP_PURE_END ==================== */
+
+/* ==================== 剧集定时投放与审核收件箱（UI 与异步加载） ==================== */
+const EP_POOL_META_LS_KEY='kj_ep_pool_meta_v1';
+const EP_POOL_URLS=[
+ './ep-pool.json',
+ 'https://kingzhams.github.io/englishpod-library/web/ep-pool.json',
+ 'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/ep-pool.json'
+];
+let _epPoolCache=null;
+let _epPoolPromise=null;
+let _epReviewMode='pending';
+let _epReviewItems=[];
+
+function _epPoolMeta(){
+ if(_epPoolCache&&Array.isArray(_epPoolCache.episodes)){
+  const maxEp=_epPoolCache.episodes.reduce(function(m,e){return Math.max(m,Number(e&&e.ep)||0);},0);
+  return {version:_epPoolCache.version||'',updated:_epPoolCache.updated||'',totalEpisodes:_epPoolCache.totalEpisodes||_epPoolCache.episodes.length,totalItems:_epPoolCache.totalItems||0,maxEp:maxEp};
+ }
+ try{
+  const m=JSON.parse(localStorage.getItem(EP_POOL_META_LS_KEY)||'null');
+  if(m&&typeof m==='object') return m;
+ }catch(e){}
+ return {maxEp:248,totalEpisodes:248};
+}
+async function loadEpPool(force){
+ if(_epPoolCache&&!force) return _epPoolCache;
+ if(_epPoolPromise&&!force) return _epPoolPromise;
+ _epPoolPromise=(async function(){
+  let lastErr=null;
+  for(let i=0;i<EP_POOL_URLS.length;i++){
+   try{
+    const url=EP_POOL_URLS[i];
+    const res=await fetch(url,{cache:'no-cache'});
+    if(!res.ok){ lastErr=new Error('HTTP '+res.status); continue; }
+    const data=await res.json();
+    if(!data||!Array.isArray(data.episodes)||!data.episodes.length){ lastErr=new Error('invalid-pool'); continue; }
+    _epPoolCache=data;
+    const maxEp=data.episodes.reduce(function(m,e){return Math.max(m,Number(e&&e.ep)||0);},0);
+    try{
+     localStorage.setItem(EP_POOL_META_LS_KEY,JSON.stringify({
+      version:data.version||'',updated:data.updated||'',
+      totalEpisodes:data.totalEpisodes||data.episodes.length,
+      totalItems:data.totalItems||0,maxEp:maxEp
+     }));
+    }catch(e){}
+    return _epPoolCache;
+   }catch(e){ lastErr=e; }
+  }
+  _epPoolPromise=null;
+  if(lastErr) throw lastErr;
+  return null;
+ })();
+ return _epPoolPromise;
+}
+function _epLibKeySets(){
+ const inLibEn=new Set();
+ try{
+  EXPRS().forEach(function(e){ if(e&&e.en) inLibEn.add(String(e.en).trim().toLowerCase()); });
+ }catch(e){}
+ (Array.isArray(S.addedExprs)?S.addedExprs:[]).forEach(function(e){
+  if(e&&e.en) inLibEn.add(String(e.en).trim().toLowerCase());
+ });
+ const delEn=deletedExprSet();
+ const d=normEpDrip(S.epDrip);
+ return {
+  inLibEn:inLibEn,
+  delEn:delEn,
+  accIds:new Set(d.acceptedIds),
+  rejIds:new Set(d.rejectedIds),
+  drip:d
+ };
+}
+function _epItemStatus(it,ks){
+ const id=String(it&&it.id||'').trim();
+ const key=String(it&&it.en||'').trim().toLowerCase();
+ if((id&&ks.accIds.has(id))||ks.inLibEn.has(key)) return 'inlib';
+ if(ks.delEn.has(key)) return 'deleted';
+ if(id&&ks.rejIds.has(id)) return 'skipped';
+ return 'new';
+}
+function _epFmtRange(eps){
+ const a=_epDripUniqNums(eps,1);
+ if(!a.length) return '';
+ if(a.length===1) return 'EP '+a[0];
+ let contiguous=true;
+ for(let i=1;i<a.length;i++){ if(a[i]!==a[i-1]+1){ contiguous=false; break; } }
+ return contiguous?('EP '+a[0]+'–'+a[a.length-1]):('EP '+a.join('、'));
+}
+function _epPendingStats(){
+ const ks=_epLibKeySets();
+ const d=ks.drip;
+ const pend=d.pendingEps;
+ if(!_epPoolCache||!Array.isArray(_epPoolCache.episodes)){
+  return {loaded:false,pendingEps:pend,newCount:0,totalCount:0};
+ }
+ const pSet=new Set(pend);
+ let newCount=0, totalCount=0;
+ _epPoolCache.episodes.forEach(function(ep){
+  if(!ep||!pSet.has(Number(ep.ep))) return;
+  (Array.isArray(ep.items)?ep.items:[]).forEach(function(it){
+   totalCount++;
+   if(_epItemStatus(it,ks)==='new') newCount++;
+  });
+ });
+ return {loaded:true,pendingEps:pend,newCount:newCount,totalCount:totalCount};
+}
+function renderEpDripEntry(){
+ const d=normEpDrip(S.epDrip);
+ const st=_epPendingStats();
+ const meta=_epPoolMeta();
+ const maxEp=Number(meta.maxEp)||248;
+
+ /* 1) 口语页顶栏红底数字角标 */
+ const badge=document.getElementById('ep-drip-badge');
+ if(badge){
+  const n=st.loaded?st.newCount:0;
+  if(n>0){ badge.textContent=n>99?'99+':String(n); badge.style.display='inline-flex'; }
+  else { badge.style.display='none'; }
+ }
+
+ /* 2) 首页「书桌」轻提醒卡片 */
+ const card=document.getElementById('home-ep-drip-card');
+ if(!card) return;
+ card.style.display='flex';
+ if(d.pendingEps.length>0){
+  card.classList.add('is-pending');
+  const rng=_epFmtRange(d.pendingEps);
+  const cntTxt=st.loaded?(st.newCount>0?('共 '+st.newCount+' 条待选'):'已全部核对，点此收尾'):'加载剧集详情中…';
+  card.innerHTML=
+   '<div class="ep-drip-info">'+
+    '<div class="ep-drip-title"><span class="ep-drip-dot" aria-hidden="true"></span><span>新剧集待审核 · '+esc(rng)+'（'+esc(cntTxt)+'）</span></div>'+
+    '<div class="ep-drip-sub">挑出想练的地道表达一键入库，跳过项不会重复推送。</div>'+
+   '</div>'+
+   '<div class="ep-drip-ops">'+
+    '<button type="button" class="btn sm primary" onclick="openEpReviewDrawer(\'pending\')">去挑选入库 →</button>'+
+   '</div>';
+ } else {
+  card.classList.remove('is-pending');
+  if(d.nextEp>maxEp){
+   card.innerHTML=
+    '<div class="ep-drip-info">'+
+     '<div class="ep-drip-title"><span>剧集投放已全部完成</span></div>'+
+     '<div class="ep-drip-sub">EP 39–'+esc(String(maxEp))+' 已全部解锁审核完毕，可随时回补前期剧集。</div>'+
+    '</div>'+
+    '<div class="ep-drip-ops">'+
+     '<button type="button" class="btn sm ghost" onclick="openEpReviewDrawer(\'backfill\')">补筛 EP 1–38</button>'+
+    '</div>';
+  } else {
+   let titleTxt='';
+   if(d.lastReviewedAt===0){
+    titleTxt='下一批 EP '+d.nextEp+' 即将自动解锁';
+   } else {
+    const rem=d.lastReviewedAt+d.intervalDays*EP_DRIP_DAY_MS-Date.now();
+    const days=Math.max(0,Math.ceil(rem/EP_DRIP_DAY_MS));
+    titleTxt=days>0?('距离下一批 EP '+d.nextEp+' 解锁还有 '+days+' 天'):('新剧集 EP '+d.nextEp+' 已可解锁');
+   }
+   card.innerHTML=
+    '<div class="ep-drip-info">'+
+     '<div class="ep-drip-title"><span>'+esc(titleTxt)+'</span></div>'+
+     '<div class="ep-drip-sub">每次审核完一批后间隔 '+esc(String(d.intervalDays))+' 天解锁下 '+esc(String(d.batchEps))+' 集。</div>'+
+    '</div>'+
+    '<div class="ep-drip-ops">'+
+     '<button type="button" class="btn sm ghost" onclick="epDripClaimNext()">提前领下一批</button>'+
+     '<button type="button" class="btn sm ghost" onclick="openEpReviewDrawer(\'backfill\')">补筛 EP 1–38</button>'+
+    '</div>';
+  }
+ }
+}
+async function initEpDripSilent(){
+ try{
+  const pool=await loadEpPool();
+  if(!pool||!Array.isArray(pool.episodes)) return;
+  const maxEp=pool.episodes.reduce(function(m,e){return Math.max(m,Number(e&&e.ep)||0);},0);
+  const res=computeDripUnlock(S.epDrip,maxEp,Date.now());
+  if(res.unlocked.length>0){
+   S.epDrip=res.drip;
+   save();
+  }
+  renderEpDripEntry();
+ }catch(e){}
+}
+async function epDripClaimNext(){
+ try{
+  let pool=_epPoolCache;
+  if(!pool){
+   toast('正在加载剧集题库…',1600);
+   pool=await loadEpPool();
+  }
+  if(!pool||!Array.isArray(pool.episodes)){ toast('题库暂未加载成功，请稍后再试'); return; }
+  const maxEp=pool.episodes.reduce(function(m,e){return Math.max(m,Number(e&&e.ep)||0);},0);
+  const res=claimNextEpBatch(S.epDrip,maxEp,Date.now());
+  if(!res.unlocked.length){ toast('全部剧集已投放完毕'); return; }
+  S.epDrip=res.drip;
+  save();
+  renderEpDripEntry();
+  const rng=_epFmtRange(res.unlocked);
+  toast('已提前领取 '+rng);
+  if(document.getElementById('epr-root')) _renderEpReviewSheet('pending');
+ }catch(e){
+  toast('加载剧集题库失败，请稍后重试');
+ }
+}
+function _epExLinesHtml(ex,zhEx){
+ const enLines=String(ex||'').split(/\r?\n+/).map(function(x){return x.trim();}).filter(Boolean);
+ const cnLines=String(zhEx||'').split(/\r?\n+/).map(function(x){return x.trim();}).filter(Boolean);
+ if(!enLines.length) return '';
+ return '<div class="epr-ex-list">'+enLines.map(function(line,idx){
+  const cn=cnLines[idx]||'';
+  return '<div class="epr-ex-item">'+
+   '<div class="epr-ex-row">'+
+    '<div class="epr-ex-text">'+esc(line)+'</div>'+
+    '<button type="button" class="lib-mini-btn epr-mini-btn" data-t="'+esc(line)+'" onclick="event.stopPropagation();speak(this.dataset.t,this)" title="试听例句" aria-label="试听例句">'+libSpeakSvg()+'</button>'+
+   '</div>'+
+   (cn?'<div class="epr-ex-cn">'+esc(cn)+'</div>':'')+
+  '</div>';
+ }).join('')+'</div>';
+}
+function _epItemRowHtml(rec){
+ const isInLib=rec.status==='inlib';
+ const isFolded=(rec.status==='skipped'||rec.status==='deleted');
+ const cls='epr-item'+(isInLib?' is-inlib':'')+(isFolded?' is-skipped':'');
+ const checked=(rec.status==='new')?' checked':'';
+ const disabled=isInLib?' disabled':'';
+ const catNm=(rec.cat&&libCatName(rec.cat))?libCatName(rec.cat):'高频动词短语';
+ let tag='';
+ if(isInLib) tag='<span class="epr-status-tag inlib">已在库中</span>';
+ else if(rec.status==='deleted') tag='<span class="epr-status-tag skip">已删除</span>';
+ else if(rec.status==='skipped') tag='<span class="epr-status-tag skip">已跳过</span>';
+ return '<label class="'+cls+'">'+
+  '<input type="checkbox" class="epr-chk" data-epr-id="'+esc(rec.id)+'"'+checked+disabled+' onchange="updateEpReviewCount()">'+
+  '<div class="epr-item-body">'+
+   '<div class="epr-item-top">'+
+    '<span class="epr-item-en">'+esc(rec.en)+'</span>'+
+    '<button type="button" class="lib-mini-btn epr-mini-btn" data-t="'+esc(rec.en)+'" onclick="event.preventDefault();event.stopPropagation();speak(this.dataset.t,this)" title="试听表达" aria-label="试听表达">'+libSpeakSvg()+'</button>'+
+    '<span class="epr-cat-badge">'+esc(catNm)+'</span>'+tag+
+   '</div>'+
+   '<div class="epr-item-zh">'+esc(rec.zh)+'</div>'+
+   _epExLinesHtml(rec.ex,rec.zh_ex)+
+  '</div>'+
+ '</label>';
+}
+function _renderEpReviewSheet(mode){
+ _epReviewMode=(mode==='backfill')?'backfill':'pending';
+ _epReviewItems=[];
+ const pool=_epPoolCache;
+ const ks=_epLibKeySets();
+ const d=ks.drip;
+ const maxEp=(pool&&Array.isArray(pool.episodes))?pool.episodes.reduce(function(m,e){return Math.max(m,Number(e&&e.ep)||0);},0):248;
+
+ let eps=[];
+ if(pool&&Array.isArray(pool.episodes)){
+  if(_epReviewMode==='backfill'){
+   eps=pool.episodes.filter(function(e){ const n=Number(e&&e.ep)||0; return n>=1&&n<=38; }).sort(function(a,b){return Number(a.ep)-Number(b.ep);});
+  } else {
+   const pSet=new Set(d.pendingEps);
+   eps=pool.episodes.filter(function(e){ return pSet.has(Number(e&&e.ep)); }).sort(function(a,b){return Number(a.ep)-Number(b.ep);});
+  }
+ }
+
+ let listHtml='';
+ if(!eps.length){
+  if(_epReviewMode==='pending'){
+   listHtml='<div class="epr-empty">当前没有待审核的新剧集。<br>'+(d.nextEp<=maxEp?('下一批为 EP '+d.nextEp+'，也可以点击下方「提前领下一批」立即解锁，或切换到「补筛已学 (EP 1–38)」。'):'全部剧集已投放完毕，可切换到「补筛已学 (EP 1–38)」回查。')+'</div>';
+  } else {
+   listHtml='<div class="epr-empty">未找到 EP 1–38 的补筛数据。</div>';
+  }
+ } else {
+  listHtml=eps.map(function(ep){
+   const items=Array.isArray(ep.items)?ep.items:[];
+   const mainRows=[], foldedRows=[];
+   let epInLib=0, epNew=0;
+   items.forEach(function(it){
+    if(!it||!it.en) return;
+    const status=_epItemStatus(it,ks);
+    const rec={
+     id:String(it.id||('ep'+ep.ep+'-'+exprHash(it.en))).trim(),
+     ep:Number(ep.ep)||0,
+     en:String(it.en||'').trim(),
+     zh:String(it.zh||'').trim(),
+     ex:String(it.ex||'').trim(),
+     zh_ex:String(it.zh_ex||'').trim(),
+     cat:String(it.cat||'').trim(),
+     status:status
+    };
+    _epReviewItems.push(rec);
+    if(status==='inlib') epInLib++;
+    if(status==='new') epNew++;
+    if(status==='skipped'||status==='deleted') foldedRows.push(_epItemRowHtml(rec));
+    else mainRows.push(_epItemRowHtml(rec));
+   });
+   const epHeadTitle=(ep.level?esc(ep.level)+' · ':'')+'EP '+esc(String(ep.ep))+(ep.title_zh?(' — '+esc(ep.title_zh)):(ep.title_en?(' — '+esc(ep.title_en)):'')) ;
+   const epMetaHtml=(ep.topic?'<span class="epr-ep-topic">'+esc(ep.topic)+'</span>':'')+
+    '<span>共 '+items.length+' 条'+(epNew?' · 新 '+epNew:'')+(epInLib?' · 已在库 '+epInLib:'')+'</span>';
+   const foldHtml=foldedRows.length?('<details class="epr-skipped-fold"><summary>已跳过 / 已删除（'+foldedRows.length+' 条）· 点击展开重选</summary>'+foldedRows.join('')+'</details>'):'';
+   return '<div class="epr-ep-group">'+
+    '<div class="epr-ep-head"><div class="epr-ep-title">'+epHeadTitle+'</div><div class="epr-ep-meta">'+epMetaHtml+'</div></div>'+
+    (mainRows.length?mainRows.join(''):'<div style="padding:10px 12px;font-size:12px;color:var(--text-3)">本集其余条目已在下方折叠。</div>')+
+    foldHtml+
+   '</div>';
+  }).join('');
+ }
+
+ const pendBadgeCount=d.pendingEps.length?(' · '+d.pendingEps.length+' 集'):'';
+ const showClaimBtn=d.nextEp<=maxEp;
+ modal(
+  '<div class="lib-sheet-grip" aria-hidden="true"></div>'+
+  '<div class="epr-root" id="epr-root">'+
+   '<div class="close-row"><h3>剧集表达审核收件箱</h3><button type="button" class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+
+   '<div class="epr-tabs">'+
+    '<button type="button" class="epr-tab'+(_epReviewMode==='pending'?' active':'')+'" onclick="_renderEpReviewSheet(\'pending\')">待审核新剧集 (EP 39+)'+esc(pendBadgeCount)+'</button>'+
+    '<button type="button" class="epr-tab'+(_epReviewMode==='backfill'?' active':'')+'" onclick="_renderEpReviewSheet(\'backfill\')">补筛已学 (EP 1–38)</button>'+
+   '</div>'+
+   '<div class="epr-toolbar">'+
+    '<div class="epr-tb-left">'+
+     '<button type="button" class="btn sm ghost" onclick="setEpReviewAll(true)">全选</button>'+
+     '<button type="button" class="btn sm ghost" onclick="setEpReviewAll(false)">全不选</button>'+
+    '</div>'+
+    '<div class="epr-tb-right"><span class="epr-count" id="epr-count">已选 0 条</span></div>'+
+   '</div>'+
+   '<div class="epr-list" id="epr-list">'+listHtml+'</div>'+
+   '<div class="epr-foot">'+
+    '<span class="epr-foot-note" id="epr-foot-note">'+(_epReviewMode==='pending'?'确认后本批待审清空并重新开始 '+esc(String(d.intervalDays))+' 天计时':'补筛不影响当前待审核批次与解锁计时')+'</span>'+
+    '<div class="epr-foot-ops">'+
+     (showClaimBtn?'<button type="button" class="btn sm ghost" onclick="epDripClaimNext()">提前领下一批</button>':'')+
+     '<button type="button" class="btn sm primary" id="epr-commit-btn" onclick="commitEpReviewSelection()">确认入库</button>'+
+    '</div>'+
+   '</div>'+
+  '</div>',
+  {sheet:true}
+ );
+ updateEpReviewCount();
+}
+async function openEpReviewDrawer(mode){
+ const targetMode=(mode==='backfill')?'backfill':'pending';
+ if(!_epPoolCache){
+  modal(
+   '<div class="lib-sheet-grip" aria-hidden="true"></div>'+
+   '<div class="epr-root" id="epr-root">'+
+    '<div class="close-row"><h3>剧集表达审核收件箱</h3><button type="button" class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+
+    '<div class="epr-empty" id="epr-loading-msg">正在加载 EnglishPod 剧集审核池…</div>'+
+   '</div>',
+   {sheet:true}
+  );
+  try{
+   await loadEpPool();
+   if(!document.getElementById('epr-root')) return;
+   const maxEp=_epPoolCache.episodes.reduce(function(m,e){return Math.max(m,Number(e&&e.ep)||0);},0);
+   const res=computeDripUnlock(S.epDrip,maxEp,Date.now());
+   if(res.unlocked.length>0){ S.epDrip=res.drip; save(); }
+   renderEpDripEntry();
+  }catch(e){
+   const box=document.getElementById('epr-loading-msg');
+   if(box) box.innerHTML='剧集审核池加载失败，请检查网络后重试。<br><button type="button" class="btn sm primary" style="margin-top:10px" onclick="openEpReviewDrawer(\''+targetMode+'\')">重新加载</button>';
+   return;
+  }
+ }
+ _renderEpReviewSheet(targetMode);
+}
+function setEpReviewAll(checked){
+ const list=document.getElementById('epr-list');
+ if(!list) return;
+ list.querySelectorAll('input.epr-chk:not(:disabled)').forEach(function(chk){
+  const fold=chk.closest('details.epr-skipped-fold');
+  if(checked&&fold&&!fold.open) return;
+  chk.checked=!!checked;
+ });
+ updateEpReviewCount();
+}
+function updateEpReviewCount(){
+ const list=document.getElementById('epr-list');
+ const chks=list?Array.from(list.querySelectorAll('input.epr-chk:not(:disabled)')):[];
+ const selN=chks.filter(function(c){return c.checked;}).length;
+ const inLibN=list?list.querySelectorAll('.epr-item.is-inlib').length:0;
+ const cnt=document.getElementById('epr-count');
+ if(cnt) cnt.textContent='已选 '+selN+' 条'+(inLibN?' · 已在库中 '+inLibN+' 条':'');
+ const btn=document.getElementById('epr-commit-btn');
+ if(btn){
+  if(_epReviewMode==='pending'&&_epReviewItems.length===0){
+   btn.disabled=true;
+   btn.textContent='暂无待审核';
+  } else if(_epReviewMode==='pending'&&selN===0){
+   btn.disabled=false;
+   btn.textContent='确认跳过本批（0 条入库）';
+  } else {
+   btn.disabled=(_epReviewMode==='backfill'&&selN===0);
+   btn.textContent='确认入库（选中 '+selN+' 条）';
+  }
+ }
+}
+function _utf8ToB64(str){
+ const bytes=new TextEncoder().encode(str);
+ let bin='';
+ for(let i=0;i<bytes.length;i+=0x8000){
+  bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+ }
+ return btoa(bin);
+}
+async function pushInboxToGithub(selectedEntries){
+ const tok=(typeof getGistToken==='function')?getGistToken():'';
+ if(!tok||!Array.isArray(selectedEntries)||!selectedEntries.length) return false;
+ const headers={
+  'Authorization':'Bearer '+tok,
+  'Accept':'application/vnd.github+json',
+  'Content-Type':'application/json'
+ };
+ try{
+  const permRes=await fetch('https://api.github.com/repos/KingZhams/englishpod-library',{method:'GET',headers:headers});
+  if(!permRes.ok) return false;
+  const repoInfo=await permRes.json();
+  if(!(repoInfo&&repoInfo.permissions&&repoInfo.permissions.push)) return false;
+  const ts=Date.now();
+  const payload={
+   type:'expressions',
+   items:selectedEntries.map(function(it){
+    return {
+     en:String(it.en||'').trim(),
+     zh:String(it.zh||'').trim(),
+     ex:String(it.ex||'').trim(),
+     zh_ex:String(it.zh_ex||'').trim(),
+     cat:String(it.cat||'').trim()
+    };
+   })
+  };
+  const body=JSON.stringify({
+   message:'inbox: ep-review '+ts+' ('+payload.items.length+' items)',
+   content:_utf8ToB64(JSON.stringify(payload,null,2))
+  });
+  const res=await fetch('https://api.github.com/repos/KingZhams/englishpod-library/contents/inbox/ep-review-'+ts+'.json',{method:'PUT',headers:headers,body:body});
+  if(!res.ok) return false;
+  if(typeof toast==='function') toast('已同步至云端主库');
+  return true;
+ }catch(e){
+  return false;
+ }
+}
+function commitEpReviewSelection(){
+ const list=document.getElementById('epr-list');
+ if(!list) return;
+ if(_epReviewMode==='pending'&&!_epReviewItems.length){ closeModal(); return; }
+ const checkedIds=new Set();
+ list.querySelectorAll('input.epr-chk:not(:disabled):checked').forEach(function(c){
+  const id=String(c.dataset.eprId||'').trim();
+  if(id) checkedIds.add(id);
+ });
+ if(!Array.isArray(S.addedExprs)) S.addedExprs=[];
+ if(!Array.isArray(S.deletedExprs)) S.deletedExprs=[];
+ if(!S.exprCatMap||typeof S.exprCatMap!=='object') S.exprCatMap={};
+ const addedMap=new Set(S.addedExprs.map(function(e){return String(e&&e.en||'').trim().toLowerCase();}));
+ const builtinSet=new Set(DEFAULT_EXPRESSIONS.map(function(e){return String(e&&e.en||'').trim().toLowerCase();}));
+ const curDrip=normEpDrip(S.epDrip);
+ const accSet=new Set(curDrip.acceptedIds);
+ const rejSet=new Set(curDrip.rejectedIds);
+ const nowMs=Date.now();
+ const nowStr=new Date(nowMs).toLocaleString();
+ const selectedEntries=[];
+ let addedCount=0, skippedCount=0, catDirty=false;
+
+ _epReviewItems.forEach(function(rec){
+  if(rec.status==='inlib') return;
+  const key=String(rec.en||'').trim().toLowerCase();
+  if(!key) return;
+  if(checkedIds.has(rec.id)){
+   selectedEntries.push({en:rec.en,zh:rec.zh,ex:rec.ex,zh_ex:rec.zh_ex,cat:rec.cat});
+   accSet.add(rec.id);
+   rejSet.delete(rec.id);
+   S.deletedExprs=S.deletedExprs.filter(function(x){return String(x||'').trim().toLowerCase()!==key;});
+   if(!addedMap.has(key)&&!builtinSet.has(key)){
+    const rawLines=String(rec.ex||'').split(/\r?\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    const cnLines=String(rec.zh_ex||'').split(/\r?\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    S.addedExprs.push({
+     id:'ae-'+exprHash(rec.en),
+     en:rec.en,
+     cn:rec.zh,
+     ex:rawLines[0]||'',
+     exCn:cnLines[0]||'',
+     ex2:rawLines[1]||'',
+     exCn2:cnLines[1]||'',
+     cat:rec.cat||'',
+     source:'pool',
+     at:nowStr
+    });
+    addedMap.add(key);
+   }
+   if(rec.cat&&libCatName(rec.cat)){
+    S.exprCatMap[key]=rec.cat;
+    catDirty=true;
+   }
+   addedCount++;
+  } else {
+   if(!accSet.has(rec.id)){
+    if(!rejSet.has(rec.id)&&rec.status==='new') skippedCount++;
+    rejSet.add(rec.id);
+   }
+  }
+ });
+ if(catDirty) S.exprCatsAt=nowMs;
+ const nextDrip=Object.assign({},curDrip,{
+  acceptedIds:Array.from(accSet),
+  rejectedIds:Array.from(rejSet).filter(function(id){return !accSet.has(id);}),
+  updatedAt:nowMs
+ });
+ if(_epReviewMode==='pending'){
+  nextDrip.pendingEps=[];
+  nextDrip.lastReviewedAt=nowMs;
+ }
+ S.epDrip=normEpDrip(nextDrip);
+ try{ rotationInit(); }catch(e){}
+ save();
+ closeModal();
+ try{ renderEpDripEntry(); }catch(e){}
+ try{ renderHomeLibrary(); }catch(e){}
+ try{ renderGuofengStats(); }catch(e){}
+ try{ if(curMod==='speak') renderSpeak(); }catch(e){}
+ try{ if(typeof renderExprLibList==='function'&&document.getElementById('lib-list')) renderExprLibList(); }catch(e){}
+ toast('已入库 '+addedCount+' 条'+(skippedCount?('，跳过 '+skippedCount+' 条'):''));
+ if(selectedEntries.length){
+  pushInboxToGithub(selectedEntries).catch(function(){});
+ }
+}
+
 function renderGuofengStats(){
  const L=getTaskMeta();
  let streak=0;
@@ -22921,7 +23809,7 @@ function renderHomeRadar(){
 function renderHomeExtras(){
  try{
   renderHomeJieqi();
-  renderHomeAchieve(); renderHomeNotes(); renderHomeLibrary(); renderHomeRadar(); renderTodos();
+  renderNativeDaily(); renderEpDripEntry(); renderHomeAchieve(); renderHomeNotes(); renderHomeLibrary(); renderHomeRadar(); renderTodos();
  }catch(e){console.warn('home extras',e);}
 }
 
@@ -23058,6 +23946,7 @@ retryPendingExamples();
 })();
 if(typeof updatePlanBadge==='function') updatePlanBadge();
 if(typeof maybeShowPlanPrompt==='function') setTimeout(maybeShowPlanPrompt,2300);
+if(typeof initEpDripSilent==='function') setTimeout(function(){ initEpDripSilent(); }, autoEnabled()?2200:900);
 
 /* 自动同步表达库（默认开启；打开工作台时静默拉取，失败不弹窗、不影响其他功能） */
 if(isEpAutoSyncOn()){
@@ -23811,8 +24700,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.8.0';
-const WEB_APP_BUILD=1755;
+const WEB_APP_VERSION='1.8.1';
+const WEB_APP_BUILD=1756;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
@@ -24311,385 +25200,6 @@ if(window.AndroidNative){
   }
 })();
 
-/* ==================== 首页「今日格言」扩充词库补丁（共 60 句双语格言） ==================== */
-(function () {
-  var QUOTES = [
-    { en: 'Small daily improvements over time lead to stunning results.', cn: '日复一日的微小进步，终将带来惊人的成果。', by: 'Robin Sharma' },
-    { en: 'Clarity comes from engagement, not thought.', cn: '清晰来自投入行动，而非空想。', by: 'Marie Forleo' },
-    { en: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.', cn: '我们反复做的事造就了我们；卓越不是一次行为，而是一种习惯。', by: 'Will Durant' },
-    { en: 'The limits of my language mean the limits of my world.', cn: '我的语言的界限，就是我的世界的界限。', by: 'Ludwig Wittgenstein' },
-    { en: 'How we spend our days is, of course, how we spend our lives.', cn: '我们如何度过每一天，就是我们如何度过一生。', by: 'Annie Dillard' },
-    { en: 'Discipline is choosing between what you want now and what you want most.', cn: '自律，是在眼下想要和最想要之间做出选择。', by: 'Abraham Lincoln' },
-    { en: 'Do something today that your future self will thank you for.', cn: '今天做一件让未来的自己感谢的事。', by: 'Sean Patrick Flanery' },
-    { en: 'A different language is a different vision of life.', cn: '多一门语言，就多一种看待世界的方式。', by: 'Federico Fellini' },
-    { en: 'Action is the foundational key to all success.', cn: '行动是一切成功的基石。', by: 'Pablo Picasso' },
-    { en: 'It does not matter how slowly you go as long as you do not stop.', cn: '只要不停下脚步，走得慢一点也无妨。', by: 'Confucius' },
-    { en: 'Simplicity is the ultimate sophistication.', cn: '至繁归于至简。', by: 'Leonardo da Vinci' },
-    { en: 'What you do every day matters more than what you do once in a while.', cn: '每天坚持做的事，比偶尔做一次的事更重要。', by: 'Gretchen Rubin' },
-    { en: 'Start where you are. Use what you have. Do what you can.', cn: '从你所在之处出发，善用手头所有，竭尽所能。', by: 'Arthur Ashe' },
-    { en: 'The secret of getting ahead is getting started.', cn: '领先一步的秘诀，就是立刻开始。', by: 'Mark Twain' },
-    { en: 'Luck is what happens when preparation meets opportunity.', cn: '所谓运气，不过是充分准备与机会相遇的瞬间。', by: 'Seneca' },
-    { en: 'Stay hungry, stay foolish.', cn: '求知若饥，虚心若愚。', by: 'Steve Jobs' },
-    { en: 'Energy flows where attention goes.', cn: '注意力投向哪里，能量就流向哪里。', by: 'Tony Robbins' },
-    { en: 'Done is better than perfect.', cn: '完成比完美更重要。', by: 'Sheryl Sandberg' },
-    { en: 'One language sets you in a corridor for life. Two languages open every door along the way.', cn: '一门语言为你铺就人生长廊，两门语言为你推开沿途的每一扇门。', by: 'Frank Smith' },
-    { en: 'Success is the sum of small efforts, repeated day in and day out.', cn: '成功，就是日复一日微小努力的累积。', by: 'Robert Collier' },
-    { en: 'Knowledge speaks, but wisdom listens.', cn: '知识善于言说，智慧善于倾听。', by: 'Jimi Hendrix' },
-    { en: 'You do not rise to the level of your goals. You fall to the level of your systems.', cn: '你不会凭空达到目标的高度，而是会落到日常系统的水平。', by: 'James Clear' },
-    { en: 'The best time to plant a tree was 20 years ago. The second best time is now.', cn: '种一棵树最好的时间是二十年前，其次是现在。', by: 'Proverb' },
-    { en: 'Patience is bitter, but its fruit is sweet.', cn: '耐心虽苦，其果却甜。', by: 'Jean-Jacques Rousseau' },
-    { en: 'Make each day your masterpiece.', cn: '把每一天，都当作自己的代表作来过。', by: 'John Wooden' },
-    { en: 'Courage doesn’t always roar. Sometimes courage is the quiet voice saying, I will try again tomorrow.', cn: '勇气并非总是震耳欲聋，有时只是轻声告诉自己：明天再试一次。', by: 'Mary Anne Radmacher' },
-    { en: 'Focus on being productive instead of busy.', cn: '专注于高效产出，而不是盲目忙碌。', by: 'Tim Ferriss' },
-    { en: 'Reading is to the mind what exercise is to the body.', cn: '阅读之于心灵，犹如运动之于身体。', by: 'Joseph Addison' },
-    { en: 'Well begun is half done.', cn: '良好的开端是成功的一半。', by: 'Aristotle' },
-    { en: 'Great things are done by a series of small things brought together.', cn: '伟大的成就，都是由一系列微小的事情汇聚而成。', by: 'Vincent van Gogh' },
-    { en: 'To have another language is to possess a second soul.', cn: '掌握另一门语言，就如同拥有第二个灵魂。', by: 'Charlemagne' },
-    { en: 'Keep your face always toward the sunshine—and shadows will fall behind you.', cn: '永远面朝阳光，阴影自会落在身后。', by: 'Walt Whitman' },
-    { en: 'Consistency beats intensity.', cn: '细水长流的坚持，胜过一时兴起的猛冲。', by: 'Bruce Lee' },
-    { en: 'Every expert was once a beginner.', cn: '每一位高手，都曾是初学者。', by: 'Helen Hayes' },
-    { en: 'Little by little, a little becomes a lot.', cn: '点滴积累，终成江海。', by: 'Tanzanian Proverb' },
-    { en: 'Quiet the mind, and the soul will speak.', cn: '让心静下来，灵魂自会发声。', by: 'Ma Jaya Sati Bhagavati' },
-    { en: 'He who knows no foreign languages knows nothing of his own.', cn: '不懂外语的人，也无法真正理解自己的母语。', by: 'Goethe' },
-    { en: 'Language is the road map of a culture.', cn: '语言是一门文化的路线图。', by: 'Rita Mae Brown' },
-    { en: 'Great works are performed not by strength, but by perseverance.', cn: '伟大的成就并非靠一时蛮力，而是靠持之以恒。', by: 'Samuel Johnson' },
-    { en: 'An investment in knowledge pays the best interest.', cn: '对知识的投资，总能带来最丰厚的回报。', by: 'Benjamin Franklin' },
-    { en: 'Learning never exhausts the mind.', cn: '学习永远不会让心智枯竭。', by: 'Leonardo da Vinci' },
-    { en: 'Reading maketh a full man; conference a ready man; and writing an exact man.', cn: '读书使人充实，讨论使人机智，写作使人准确。', by: 'Francis Bacon' },
-    { en: 'Every artist was first an amateur.', cn: '每一位大师，最初都曾是门外汉。', by: 'Ralph Waldo Emerson' },
-    { en: 'Do what you can, with what you have, where you are.', cn: '立足当下，用你所拥有的，做你力所能及的事。', by: 'Theodore Roosevelt' },
-    { en: 'It always seems impossible until it is done.', cn: '事情做成之前，看起来总是遥不可及。', by: 'Nelson Mandela' },
-    { en: 'Nothing will work unless you do.', cn: '除非你付诸行动，否则一切都不会奏效。', by: 'Maya Angelou' },
-    { en: 'Nothing in life is to be feared, it is only to be understood.', cn: '生活中没有什么值得畏惧，只需要去理解。', by: 'Marie Curie' },
-    { en: 'A goal without a plan is just a wish.', cn: '没有计划的目标，不过是一个愿望。', by: 'Antoine de Saint-Exupéry' },
-    { en: 'Clarity about what matters provides clarity about what does not.', cn: '想清楚什么最重要，自然就看清了什么不必在意。', by: 'Cal Newport' },
-    { en: 'First say to yourself what you would be; and then do what you have to do.', cn: '先告诉自己你想成为什么样的人，然后去做你该做的事。', by: 'Epictetus' },
-    { en: 'Waste no more time arguing about what a good man should be. Be one.', cn: '别再把时间浪费在争论好人该是什么样，直接去做那样的人。', by: 'Marcus Aurelius' },
-    { en: 'It is not that I am so smart, it is just that I stay with problems longer.', cn: '并不是我有多聪明，只是我愿意和问题多待一会儿。', by: 'Albert Einstein' },
-    { en: 'The first principle is that you must not fool yourself—and you are the easiest person to fool.', cn: '第一原则是绝不要欺骗自己，而你自己恰恰是最容易被骗的人。', by: 'Richard Feynman' },
-    { en: 'Pain is inevitable. Suffering is optional.', cn: '痛楚难以避免，而磨难可以选择。', by: 'Haruki Murakami' },
-    { en: 'Somewhere, something incredible is waiting to be known.', cn: '在某个地方，总有不可思议的事物正等待被发现。', by: 'Carl Sagan' },
-    { en: 'Even the darkest night will end and the sun will rise.', cn: '再漫长的黑夜终会过去，太阳依然会升起。', by: 'Victor Hugo' },
-    { en: 'Let everything happen to you: beauty and terror. Just keep going. No feeling is final.', cn: '让一切发生在你身上吧，无论美好还是畏惧；只管向前走，没有任何感受是终点。', by: 'Rainer Maria Rilke' },
-    { en: 'The future belongs to those who believe in the beauty of their dreams.', cn: '未来属于那些相信梦想之美的人。', by: 'Eleanor Roosevelt' },
-    { en: 'A journey of a thousand miles begins with a single step.', cn: '千里之行，始于足下。', by: 'Laozi' },
-    { en: 'Without accumulating small steps, one cannot reach a thousand miles.', cn: '不积跬步，无以至千里；不积小流，无以成江海。', by: 'Xunzi' }
-  ];
-
-  window.KJ_EXTRA_QUOTES = QUOTES;
-  var STORAGE_KEY = 'kj_custom_quote_state_v2';
-  var isApplying = false;
-
-  function todayStr() {
-    var d = new Date();
-    var m = String(d.getMonth() + 1);
-    var day = String(d.getDate());
-    return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
-  }
-
-  function makeShuffledBag(len, excludeIdx) {
-    var arr = [];
-    for (var i = 0; i < len; i++) {
-      if (i !== excludeIdx) arr.push(i);
-    }
-    for (var j = arr.length - 1; j > 0; j--) {
-      var k = Math.floor(Math.random() * (j + 1));
-      var tmp = arr[j];
-      arr[j] = arr[k];
-      arr[k] = tmp;
-    }
-    return arr;
-  }
-
-  function saveState(st) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-    } catch (e) {}
-  }
-
-  function loadState() {
-    var today = todayStr();
-    var st = null;
-    try {
-      st = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    } catch (e) {}
-    if (!st || typeof st !== 'object' || typeof st.idx !== 'number' || st.idx < 0 || st.idx >= QUOTES.length) {
-      var hash = 0;
-      for (var i = 0; i < today.length; i++) hash = (hash * 31 + today.charCodeAt(i)) % 1000003;
-      var first = hash % QUOTES.length;
-      st = { day: today, idx: first, bag: makeShuffledBag(QUOTES.length, first) };
-      saveState(st);
-      return st;
-    }
-    if (st.day !== today) {
-      var bag = Array.isArray(st.bag)
-        ? st.bag.filter(function (x) { return typeof x === 'number' && x >= 0 && x < QUOTES.length; })
-        : [];
-      if (!bag.length) bag = makeShuffledBag(QUOTES.length, st.idx);
-      st.idx = bag.shift();
-      st.day = today;
-      st.bag = bag;
-      saveState(st);
-    }
-    return st;
-  }
-
-  var state = loadState();
-
-  function pickNextIdx() {
-    var bag = Array.isArray(state.bag)
-      ? state.bag.filter(function (x) { return typeof x === 'number' && x >= 0 && x < QUOTES.length; })
-      : [];
-    if (!bag.length) bag = makeShuffledBag(QUOTES.length, state.idx);
-    state.idx = bag.shift();
-    state.day = todayStr();
-    state.bag = bag;
-    saveState(state);
-    return state.idx;
-  }
-
-  function findQuoteCard() {
-    var root = document.getElementById('view-home') || document.getElementById('main') || document.body;
-    if (!root || !document.createTreeWalker) return null;
-
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var labelEl = null;
-    var node;
-    while ((node = walker.nextNode())) {
-      var val = (node.nodeValue || '').trim();
-      if (!val || (val.indexOf('今日格言') === -1 && val.indexOf('每日格言') === -1) || val.length > 24) continue;
-      var p = node.parentElement;
-      if (!p) continue;
-      var tag = p.tagName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
-      if (p.closest && p.closest('#sec-daily')) continue;
-      labelEl = p;
-      break;
-    }
-    if (!labelEl) return null;
-
-    var cur = labelEl;
-    var card = null;
-    var depth = 0;
-    while (cur && cur !== root && cur !== document.body && depth < 6) {
-      if (cur.querySelector('#dash-sentence') || cur.querySelector('#hm-notes')) break;
-      var cls = typeof cur.className === 'string' ? cur.className : '';
-      var id = cur.id || '';
-      if (
-        /(quote|motto)/i.test(id + ' ' + cls) ||
-        /(^|\s)(card|hm-card|panel|box|banner|hero-quote|quote-box|motto-box)(\s|$)/i.test(cls) ||
-        cur.tagName === 'SECTION' ||
-        cur.tagName === 'ARTICLE'
-      ) {
-        card = cur;
-        break;
-      }
-      cur = cur.parentElement;
-      depth++;
-    }
-    if (!card) card = labelEl.parentElement;
-    if (!card || card === root || card === document.body) return null;
-    return { card: card, labelEl: labelEl };
-  }
-
-  function renderQuoteIntoCard(card, labelEl, idx) {
-    var q = QUOTES[idx];
-    if (!q || !card) return;
-
-    var enEl = card.querySelector(
-      '[id*="quote-en" i], [id*="motto-en" i], [class*="quote-en" i], [class*="motto-en" i], .hm-q-en, .q-en, blockquote, .quote-text, .motto-text'
-    );
-    var cnEl = card.querySelector(
-      '[id*="quote-cn" i], [id*="quote-zh" i], [id*="motto-cn" i], [class*="quote-cn" i], [class*="motto-cn" i], .hm-q-cn, .q-cn, .quote-cn, .motto-cn'
-    );
-    var byEl = card.querySelector(
-      '[id*="quote-by" i], [id*="quote-author" i], [id*="motto-by" i], [class*="quote-by" i], [class*="quote-author" i], .hm-q-by, .q-by, .author, cite'
-    );
-
-    if (enEl && cnEl) {
-      enEl.textContent = q.en;
-      cnEl.textContent = byEl ? q.cn : q.cn + '  — ' + q.by;
-      if (byEl) byEl.textContent = '— ' + q.by;
-    } else if (enEl && byEl) {
-      enEl.innerHTML =
-        '<div>' + q.en + '</div>' +
-        '<div style="font-size:12.5px;opacity:.78;margin-top:4px;font-family:inherit;font-style:normal">' + q.cn + '</div>';
-      byEl.textContent = '— ' + q.by;
-    } else {
-      var blocks = [];
-      var candidates = card.querySelectorAll('blockquote, p, div, span');
-      for (var i = 0; i < candidates.length; i++) {
-        var el = candidates[i];
-        if (el === labelEl || el.contains(labelEl) || labelEl.contains(el)) continue;
-        if (el.closest('button') || el.querySelector('button')) continue;
-        if (el.getAttribute('data-kj-quote-btn') === '1') continue;
-        if (el.children.length > 0 && el.tagName !== 'BLOCKQUOTE' && el.getAttribute('data-kj-quote-slot') !== '1') continue;
-        var t = (el.textContent || '').trim();
-        if (!t || t.indexOf('今日格言') !== -1 || t.indexOf('每日格言') !== -1) continue;
-        blocks.push(el);
-      }
-
-      if (blocks.length >= 3) {
-        blocks[0].textContent = q.en;
-        blocks[1].textContent = q.cn;
-        blocks[2].textContent = '— ' + q.by;
-      } else if (blocks.length === 2) {
-        var secondTxt = (blocks[1].textContent || '').trim();
-        if (/^[—\-·]/.test(secondTxt) && secondTxt.length <= 36) {
-          blocks[0].textContent = q.en + '\n' + q.cn;
-          blocks[0].style.whiteSpace = 'pre-line';
-          blocks[1].textContent = '— ' + q.by;
-        } else {
-          blocks[0].textContent = q.en;
-          blocks[1].textContent = q.cn + '  — ' + q.by;
-        }
-      } else if (blocks.length === 1) {
-        blocks[0].setAttribute('data-kj-quote-slot', '1');
-        blocks[0].innerHTML =
-          '<div style="font-family:var(--font-en,Georgia,serif);line-height:1.55">' + q.en + '</div>' +
-          '<div style="font-size:12.5px;color:var(--text-2,#666);margin-top:4px;line-height:1.5">' + q.cn + '</div>' +
-          '<div style="font-size:11.5px;color:var(--text-3,#999);margin-top:4px">— ' + q.by + '</div>';
-      }
-    }
-
-    card.setAttribute('data-kj-quote-idx', String(idx));
-  }
-
-  function wireSwitchButton(card, labelEl) {
-    if (card.getAttribute('data-kj-quote-wired') === '1') return;
-    card.setAttribute('data-kj-quote-wired', '1');
-
-    function switchNext(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      }
-      isApplying = true;
-      try {
-        var next = pickNextIdx();
-        renderQuoteIntoCard(card, labelEl, next);
-      } finally {
-        isApplying = false;
-      }
-    }
-
-    var btns = card.querySelectorAll('button, a, [role="button"]');
-    var existingBtn = null;
-    for (var i = 0; i < btns.length; i++) {
-      var txt = ((btns[i].textContent || '') + ' ' + (btns[i].getAttribute('title') || '')).trim();
-      if (/换一句|换一条|下一句|刷新|切换/.test(txt)) {
-        existingBtn = btns[i];
-        break;
-      }
-    }
-
-    if (existingBtn) {
-      existingBtn.addEventListener('click', switchNext, true);
-      return;
-    }
-
-    if (card.hasAttribute('onclick')) {
-      card.addEventListener(
-        'click',
-        function (e) {
-          if (e.target && e.target.closest && e.target.closest('a, [data-kj-quote-btn="1"]')) return;
-          switchNext(e);
-        },
-        true
-      );
-      return;
-    }
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = '换一句';
-    btn.title = '随机切换（共 ' + QUOTES.length + ' 句不重复轮播）';
-    btn.setAttribute('data-kj-quote-btn', '1');
-    btn.style.cssText =
-      'margin-left:auto;border:1px solid var(--line,rgba(0,0,0,.14));background:transparent;' +
-      'color:var(--text-3,#7a746b);border-radius:999px;padding:2px 9px;font-size:11.5px;' +
-      'line-height:1.5;cursor:pointer;flex:none;';
-    btn.addEventListener('click', switchNext);
-
-    var headerRow = labelEl.parentElement;
-    if (headerRow && headerRow !== card && headerRow.children.length <= 4) {
-      headerRow.style.display = 'flex';
-      headerRow.style.alignItems = 'center';
-      headerRow.style.gap = '8px';
-      headerRow.appendChild(btn);
-    } else if (labelEl.tagName === 'H3' || labelEl.tagName === 'H4' || labelEl.tagName === 'DIV') {
-      labelEl.style.display = 'flex';
-      labelEl.style.alignItems = 'center';
-      labelEl.style.gap = '8px';
-      labelEl.appendChild(btn);
-    } else {
-      card.appendChild(btn);
-    }
-  }
-
-  function applyHomeQuotes() {
-    if (isApplying) return;
-    var found = findQuoteCard();
-    if (!found) return;
-    isApplying = true;
-    try {
-      wireSwitchButton(found.card, found.labelEl);
-      var q = QUOTES[state.idx % QUOTES.length];
-      var curText = found.card.textContent || '';
-      if (
-        found.card.getAttribute('data-kj-quote-idx') !== String(state.idx) ||
-        (q && curText.indexOf(q.en) === -1 && curText.indexOf(q.cn) === -1)
-      ) {
-        renderQuoteIntoCard(found.card, found.labelEl, state.idx);
-      }
-    } finally {
-      isApplying = false;
-    }
-  }
-
-  window.kjNextQuote = function () {
-    var found = findQuoteCard();
-    if (!found) return;
-    isApplying = true;
-    try {
-      renderQuoteIntoCard(found.card, found.labelEl, pickNextIdx());
-    } finally {
-      isApplying = false;
-    }
-  };
-
-  var qTimer = null;
-  function scheduleQuoteApply() {
-    if (isApplying || qTimer) return;
-    qTimer = setTimeout(function () {
-      qTimer = null;
-      applyHomeQuotes();
-    }, 60);
-  }
-
-  function initQuotes() {
-    applyHomeQuotes();
-    setTimeout(applyHomeQuotes, 150);
-    setTimeout(applyHomeQuotes, 600);
-    setTimeout(applyHomeQuotes, 1500);
-
-    document.addEventListener('click', scheduleQuoteApply, true);
-
-    if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () {
-        scheduleQuoteApply();
-      });
-      obs.observe(document.body, { childList: true, subtree: true });
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initQuotes);
-  } else {
-    initQuotes();
-  }
-})();
-
 /* ==================== 首页「能力雷达」板块隐藏补丁 ==================== */
 (function () {
   var KEYWORDS = ['能力雷达', '能力雷达图', '英语能力雷达'];
@@ -24710,7 +25220,7 @@ if(window.AndroidNative){
     'modal-mask': 1,
     'modal-box': 1
   };
-  var OTHER_MODULE_MARKERS = ['今日格言', '今日一句', '今日任务', '学习任务', '最近收藏', '我的收藏'];
+  var OTHER_MODULE_MARKERS = ['每日地道开口', '今日一句', '今日任务', '学习任务', '最近收藏', '我的收藏'];
 
   function isProtected(el) {
     if (!el || el.nodeType !== 1) return true;
