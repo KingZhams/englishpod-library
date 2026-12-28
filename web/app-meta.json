@@ -1,10 +1,10 @@
 {
-  "version": "1.8.2",
-  "build": 1757,
+  "version": "1.8.3",
+  "build": 1758,
   "file": "web/app.bundle.txt",
-  "sha256": "bee7fe930dbac1ee8b61f5fcc87bbce2e8ff24e150c8e93c8e9439646060c8ab",
-  "blobSha": "1a73c443a36aebad4e9e7c8d80875af88937b3b7",
-  "size": 2076122,
-  "notes": "fix(ep-review): prevent flex clipping of episode expressions and add home preview chips (v1.8.2)",
-  "updatedAt": "2026-12-28T01:27:29Z"
+  "sha256": "50e57d4a6107811231f51b61e0b02667d92ee9fcb377d8fea69b1b50fd727289",
+  "blobSha": "026948eca5885c5f212383f4b8e30af36725a02f",
+  "size": 2076526,
+  "notes": "fix(diary): remove conflict text duplication loop and auto-clean existing markers (v1.8.3)",
+  "updatedAt": "2026-12-28T01:35:14Z"
 }

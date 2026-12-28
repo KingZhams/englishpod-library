@@ -19839,6 +19839,13 @@ let diaryCurDate='', diarySearchQ='', diaryMoodFilter='', diaryCalYm='', diaryLi
 let _diarySaveTimer=0, _diaryDirty=false, _diaryMood='';
 
 function diaryMoodMeta(id){ return DIARY_MOODS.find(m=>m.id===id)||null; }
+const DIARY_DUP_MARKER='--- [另一设备同步保留] ---';
+function cleanDiaryDupMarker(body){
+ const s=String(body==null?'':body);
+ const idx=s.indexOf(DIARY_DUP_MARKER);
+ if(idx===-1) return s;
+ return s.slice(0,idx).replace(/\s+$/,'');
+}
 function normDiary(d){
  const out={};
  if(!d||typeof d!=='object') return out;
@@ -19849,7 +19856,7 @@ function normDiary(d){
   if(!e||typeof e!=='object') return;
   const mood=DIARY_MOODS.some(m=>m.id===e.mood)?e.mood:'';
   const title=String(e.title==null?'':e.title);
-  const body=String(e.body==null?'':e.body);
+  const body=cleanDiaryDupMarker(e.body);
   const createdAt=Number(e.createdAt)||0;
   const updatedAt=Number(e.updatedAt)||0;
   out[dk]={date:dk,mood,title,body,createdAt,updatedAt};
@@ -21941,7 +21948,7 @@ function mergePlan(pa,pb){
   habitsSeeded:!!(a.habitsSeeded||b.habitsSeeded)
  });
 }
-/* 日记合并：墓碑按时间戳裁决（删后重写新稿胜出）；同日离线双端分叉自动保留两版防丢 */
+/* 日记合并：按 updatedAt 最新胜出（LWW），墓碑按时间戳裁决（删后重写新稿胜出），绝不重复拼接 */
 function mergeDiary(da,delA,db,delB){
  const a=normDiary(da), b=normDiary(db);
  const dA=normDiaryDel(delA), dB=normDiaryDel(delB);
@@ -21956,20 +21963,14 @@ function mergeDiary(da,delA,db,delB){
   let win=null;
   if(ea&&eb){
    const ta=Number(ea.updatedAt)||0, tb=Number(eb.updatedAt)||0;
-   let old=null;
-   if(tb>ta){ win=Object.assign({},eb); old=ea; }
-   else if(ta>tb){ win=Object.assign({},ea); old=eb; }
+   if(tb>ta){ win=Object.assign({},eb); }
+   else if(ta>tb){ win=Object.assign({},ea); }
    else {
-    if(String(eb.body||'').length>String(ea.body||'').length){ win=Object.assign({},eb); old=ea; }
-    else { win=Object.assign({},ea); old=eb; }
+    win=Object.assign({}, String(eb.body||'').length>String(ea.body||'').length?eb:ea);
    }
    const cTimes=[Number(ea.createdAt)||0, Number(eb.createdAt)||0].filter(t=>t>0);
    win.createdAt=cTimes.length?Math.min.apply(null,cTimes):0;
    win.updatedAt=Math.max(ta,tb);
-   const wt=String(win.body||'').trim(), ot=String(old.body||'').trim();
-   if(wt&&ot&&wt!==ot&&ot.length>=15&&!wt.includes(ot)&&!ot.includes(wt)){
-    win.body=wt+'\n\n--- [另一设备同步保留] ---\n'+ot;
-   }
   }else{
    win=Object.assign({}, ea||eb);
   }
@@ -23977,6 +23978,21 @@ retryPendingExamples();
 })();
 if(typeof updatePlanBadge==='function') updatePlanBadge();
 if(typeof maybeShowPlanPrompt==='function') setTimeout(maybeShowPlanPrompt,2300);
+(function healPollutedDiary(){
+ try{
+  if(!S||!S.diary||typeof S.diary!=='object'||typeof cleanDiaryDupMarker!=='function') return;
+  let fixed=0; const now=Date.now();
+  Object.keys(S.diary).forEach(function(dk){
+   const e=S.diary[dk];
+   if(e&&typeof e==='object'&&typeof e.body==='string'&&e.body.indexOf(DIARY_DUP_MARKER)!==-1){
+    e.body=cleanDiaryDupMarker(e.body);
+    e.updatedAt=now;
+    fixed++;
+   }
+  });
+  if(fixed>0){ save(); }
+ }catch(e){}
+})();
 if(typeof initEpDripSilent==='function') setTimeout(function(){ initEpDripSilent(); }, autoEnabled()?2200:900);
 
 /* 自动同步表达库（默认开启；打开工作台时静默拉取，失败不弹窗、不影响其他功能） */
@@ -24731,8 +24747,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.8.2';
-const WEB_APP_BUILD=1757;
+const WEB_APP_VERSION='1.8.3';
+const WEB_APP_BUILD=1758;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
