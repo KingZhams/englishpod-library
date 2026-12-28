@@ -1,10 +1,10 @@
 {
-  "version": "1.8.1",
-  "build": 1756,
+  "version": "1.8.2",
+  "build": 1757,
   "file": "web/app.bundle.txt",
-  "sha256": "d10e5ab99f32c9d936b7c262a9ac4d7ecf24afd00b0d564ad8778e0f11d9376d",
-  "blobSha": "284be732b8d530e2b9f528fed36172d379872fe1",
-  "size": 2073948,
-  "notes": "feat(workbench): add EP 1-248 drip review inbox and replace motto with native daily lines (v1.8.1)",
-  "updatedAt": "2026-12-27T13:44:44Z"
+  "sha256": "bee7fe930dbac1ee8b61f5fcc87bbce2e8ff24e150c8e93c8e9439646060c8ab",
+  "blobSha": "1a73c443a36aebad4e9e7c8d80875af88937b3b7",
+  "size": 2076122,
+  "notes": "fix(ep-review): prevent flex clipping of episode expressions and add home preview chips (v1.8.2)",
+  "updatedAt": "2026-12-28T01:27:29Z"
 }

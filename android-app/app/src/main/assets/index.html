@@ -1119,6 +1119,7 @@ input[type=checkbox]{accent-color:var(--p1)}
   .lib-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
   .lib-cats::-webkit-scrollbar{display:none}
   .lib-cat-chip{flex:none}
+  .modal-mask.modal-sheet .epr-list{min-height:200px}
 }
 
 /* ============ 打卡手账：今日打卡 / 长期计划 ============ */
@@ -1353,7 +1354,15 @@ input[type=checkbox]{accent-color:var(--p1)}
   line-height:1;font-variant-numeric:tabular-nums;
 }
 
-.epr-root{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.ep-drip-preview{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ep-drip-chip{
+  display:inline-flex;align-items:center;font-family:var(--font-en);font-size:11.5px;font-weight:600;
+  color:var(--p2);background:color-mix(in srgb,var(--paper-card) 85%,var(--p-soft));
+  border:1px solid color-mix(in srgb,var(--p1) 26%,var(--line));border-radius:999px;padding:2px 9px;line-height:1.4;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.ep-drip-chip.more{font-family:var(--font-ui);color:var(--text-2);background:var(--fill);border-color:var(--line)}
+.epr-root{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
 .epr-tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;flex:none}
 .epr-tab{
   border:1px solid var(--line);background:var(--paper-left);color:var(--text-2);
@@ -1369,15 +1378,18 @@ input[type=checkbox]{accent-color:var(--p1)}
 .epr-tb-left,.epr-tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .epr-count{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
 .epr-list{
-  flex:1;min-height:0;overflow-y:auto;padding:10px 2px 8px;
-  display:flex;flex-direction:column;gap:12px;
+  display:block;flex:1 1 auto;min-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:10px 2px 12px;
 }
 .epr-ep-group{
   background:color-mix(in srgb,var(--paper) 65%,var(--paper-card));
-  border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  margin-bottom:12px;overflow:visible;
 }
+.epr-ep-group:last-child{margin-bottom:0}
 .epr-ep-head{
   padding:9px 12px;background:var(--paper-left);border-bottom:1px solid var(--line-2);
+  border-radius:var(--radius-sm) var(--radius-sm) 0 0;
   display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
 .epr-ep-title{font-family:var(--font-serif);font-size:13.5px;font-weight:700;color:var(--text)}
@@ -1387,7 +1399,8 @@ input[type=checkbox]{accent-color:var(--p1)}
   display:flex;align-items:flex-start;gap:10px;padding:10px 12px;
   border-bottom:1px solid var(--line-2);background:var(--paper-card);
 }
-.epr-item:last-child{border-bottom:none}
+.epr-item:last-child{border-bottom:none;border-radius:0 0 var(--radius-sm) var(--radius-sm)}
+.epr-skipped-fold:last-child{border-radius:0 0 var(--radius-sm) var(--radius-sm)}
 .epr-item.is-inlib{opacity:.62;background:color-mix(in srgb,var(--fill) 45%,var(--paper-card))}
 .epr-item.is-skipped{opacity:.76;background:color-mix(in srgb,var(--paper-left) 65%,var(--paper-card))}
 .epr-chk{margin-top:4px;width:16px;height:16px;accent-color:var(--p1);flex:none;cursor:pointer}
@@ -22917,10 +22930,14 @@ function claimNextEpBatch(drip,maxEp,nowMs){
 
 /* ==================== 剧集定时投放与审核收件箱（UI 与异步加载） ==================== */
 const EP_POOL_META_LS_KEY='kj_ep_pool_meta_v1';
-const EP_POOL_URLS=[
+const EP_POOL_URLS=(typeof location!=='undefined'&&(location.protocol==='http:'||location.protocol==='https:'))?[
  './ep-pool.json',
- 'https://kingzhams.github.io/englishpod-library/web/ep-pool.json',
- 'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/ep-pool.json'
+ 'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/ep-pool.json',
+ 'https://kingzhams.github.io/englishpod-library/web/ep-pool.json'
+]:[
+ 'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/ep-pool.json',
+ 'https://cdn.jsdelivr.net/gh/KingZhams/englishpod-library@main/web/ep-pool.json',
+ 'https://kingzhams.github.io/englishpod-library/web/ep-pool.json'
 ];
 let _epPoolCache=null;
 let _epPoolPromise=null;
@@ -22946,7 +22963,11 @@ async function loadEpPool(force){
   for(let i=0;i<EP_POOL_URLS.length;i++){
    try{
     const url=EP_POOL_URLS[i];
-    const res=await fetch(url,{cache:'no-cache'});
+    let res, ctrl=null, tmr=0;
+    try{
+     if(typeof AbortController==='function'){ ctrl=new AbortController(); tmr=setTimeout(function(){ctrl.abort();},8000); }
+     res=await fetch(url,ctrl?{cache:'no-cache',signal:ctrl.signal}:{cache:'no-cache'});
+    }finally{ if(tmr) clearTimeout(tmr); }
     if(!res.ok){ lastErr=new Error('HTTP '+res.status); continue; }
     const data=await res.json();
     if(!data||!Array.isArray(data.episodes)||!data.episodes.length){ lastErr=new Error('invalid-pool'); continue; }
@@ -23007,18 +23028,24 @@ function _epPendingStats(){
  const d=ks.drip;
  const pend=d.pendingEps;
  if(!_epPoolCache||!Array.isArray(_epPoolCache.episodes)){
-  return {loaded:false,pendingEps:pend,newCount:0,totalCount:0};
+  return {loaded:false,pendingEps:pend,newCount:0,totalCount:0,previewEns:[]};
  }
  const pSet=new Set(pend);
  let newCount=0, totalCount=0;
+ const newEns=[], allEns=[];
  _epPoolCache.episodes.forEach(function(ep){
   if(!ep||!pSet.has(Number(ep.ep))) return;
   (Array.isArray(ep.items)?ep.items:[]).forEach(function(it){
    totalCount++;
-   if(_epItemStatus(it,ks)==='new') newCount++;
+   const en=String(it&&it.en||'').trim();
+   if(en&&allEns.length<4) allEns.push(en);
+   if(_epItemStatus(it,ks)==='new'){
+    newCount++;
+    if(en&&newEns.length<4) newEns.push(en);
+   }
   });
  });
- return {loaded:true,pendingEps:pend,newCount:newCount,totalCount:totalCount};
+ return {loaded:true,pendingEps:pend,newCount:newCount,totalCount:totalCount,previewEns:newEns.length?newEns:allEns};
 }
 function renderEpDripEntry(){
  const d=normEpDrip(S.epDrip);
@@ -23042,13 +23069,17 @@ function renderEpDripEntry(){
   card.classList.add('is-pending');
   const rng=_epFmtRange(d.pendingEps);
   const cntTxt=st.loaded?(st.newCount>0?('共 '+st.newCount+' 条待选'):'已全部核对，点此收尾'):'加载剧集详情中…';
+  const prevList=(st.loaded&&Array.isArray(st.previewEns))?st.previewEns:[];
+  const baseCnt=st.newCount>0?st.newCount:st.totalCount;
+  const moreCnt=Math.max(0,baseCnt-prevList.length);
+  const previewHtml=prevList.length?('<div class="ep-drip-preview">'+prevList.map(function(en){return '<span class="ep-drip-chip">'+esc(en)+'</span>';}).join('')+(moreCnt>0?('<span class="ep-drip-chip more">+'+moreCnt+' 条</span>'):'')+'</div>'):'<div class="ep-drip-sub">挑出想练的地道表达一键入库，跳过项不会重复推送。</div>';
   card.innerHTML=
    '<div class="ep-drip-info">'+
     '<div class="ep-drip-title"><span class="ep-drip-dot" aria-hidden="true"></span><span>新剧集待审核 · '+esc(rng)+'（'+esc(cntTxt)+'）</span></div>'+
-    '<div class="ep-drip-sub">挑出想练的地道表达一键入库，跳过项不会重复推送。</div>'+
+    previewHtml+
    '</div>'+
    '<div class="ep-drip-ops">'+
-    '<button type="button" class="btn sm primary" onclick="openEpReviewDrawer(\'pending\')">去挑选入库 →</button>'+
+    '<button type="button" class="btn sm primary" onclick="openEpReviewDrawer(\'pending\')">展开逐条挑选 →</button>'+
    '</div>';
  } else {
   card.classList.remove('is-pending');
@@ -23204,7 +23235,7 @@ function _renderEpReviewSheet(mode){
     if(status==='skipped'||status==='deleted') foldedRows.push(_epItemRowHtml(rec));
     else mainRows.push(_epItemRowHtml(rec));
    });
-   const epHeadTitle=(ep.level?esc(ep.level)+' · ':'')+'EP '+esc(String(ep.ep))+(ep.title_zh?(' — '+esc(ep.title_zh)):(ep.title_en?(' — '+esc(ep.title_en)):'')) ;
+   const epHeadTitle=(ep.level?'L'+esc(String(ep.level))+' · ':'')+'EP '+esc(String(ep.ep))+(ep.title_zh?(' — '+esc(ep.title_zh)):(ep.title_en?(' — '+esc(ep.title_en)):'')) ;
    const epMetaHtml=(ep.topic?'<span class="epr-ep-topic">'+esc(ep.topic)+'</span>':'')+
     '<span>共 '+items.length+' 条'+(epNew?' · 新 '+epNew:'')+(epInLib?' · 已在库 '+epInLib:'')+'</span>';
    const foldHtml=foldedRows.length?('<details class="epr-skipped-fold"><summary>已跳过 / 已删除（'+foldedRows.length+' 条）· 点击展开重选</summary>'+foldedRows.join('')+'</details>'):'';
@@ -24700,8 +24731,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.8.1';
-const WEB_APP_BUILD=1756;
+const WEB_APP_VERSION='1.8.2';
+const WEB_APP_BUILD=1757;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
