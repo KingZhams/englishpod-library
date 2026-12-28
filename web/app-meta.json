@@ -1,10 +1,10 @@
 {
-  "version": "1.8.4",
-  "build": 1759,
+  "version": "1.8.5",
+  "build": 1760,
   "file": "web/app.bundle.txt",
-  "sha256": "2e834e7a574897a2ef975de2b234553e7e5475f523d85a2b2d73bd1186295472",
-  "blobSha": "c0ceae86db509b8fdc0b09bcb936acfe5defb0cc",
-  "size": 2127180,
-  "notes": "feat(fav-review): add SRS review loop, flashcard, audio loop & diary prompts (v1.8.4)",
-  "updatedAt": "2026-12-28T07:03:38Z"
+  "sha256": "ad934e908e7890626d1ee7f222e79eb56956fa3d5205c68a061ff1a1b19ca44d",
+  "blobSha": "b024a0c43aea369bd4ead50bd878e47fb832a480",
+  "size": 2132894,
+  "notes": "feat(speak): switch daily expressions default to 5 with 5/10 toggle (v1.8.5)",
+  "updatedAt": "2026-12-28T07:45:35Z"
 }
