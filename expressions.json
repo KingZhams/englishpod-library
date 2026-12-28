@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 23:32",
-  "count": 328,
+  "updated": "2026-12-28 09:55",
+  "count": 347,
   "fields": [
     "en",
     "zh",
@@ -2301,9 +2301,9 @@
     },
     {
       "en": "switch to",
-      "zh": "切换到；改用；换用（常接名词或动名词）",
-      "ex": "I decided to switch to a standing desk because sitting all day hurts my back.\n— Have you thought about switching to the morning shift?\n— Yeah, I'm trying it out next week.",
-      "zh_ex": "我决定换用升降桌，因为坐一整天背疼。\n— 你考虑过换成早班吗？\n— 嗯，下周我就先试试。",
+      "zh": "切换到、改用、换用（常接名词或动名词 -ing，如 switch to iced coffee / switch to working out in the morning）",
+      "ex": "I decided to switch to a standing desk because sitting all day hurts my back.\n— Are you still drinking regular milk? — Actually, I switched to oat milk a few months ago.",
+      "zh_ex": "我决定换用升降桌了，坐一整天腰太疼了。\n— 你还在喝普通牛奶吗？— 其实我几个月前就改喝燕麦奶了。",
       "cat": "phrasal"
     },
     {
@@ -2340,6 +2340,139 @@
       "ex": "She tried her best to hold it in during the serious briefing, but the second our eyes met, we both burst out laughing.\n— Are you sure you're okay after all that pressure at work? — Honestly, I've been holding it in all week, and I just need someone to vent to.",
       "zh_ex": "在严肃的简报会上她拼命憋着不笑，但我们一对视，俩人瞬间全笑喷了。\n— 工作压力这么大，你确定自己没事吗？— 说实话，我憋了一整周了，现在就想找个人吐槽发泄一下。",
       "cat": "emotion"
+    },
+    {
+      "en": "swear / swear off sth",
+      "zh": "发誓、打包票；发誓戒掉某物（I swear! 口语表「我发誓/真的没骗你」；swear off sth 指下定决心戒掉某个坏习惯或食物，如 swear off coffee / junk food；swear 也可指说脏话）",
+      "ex": "I'm swearing off late-night snacks for good because I keep waking up tired.\n— Did you really run five kilometers today? — I swear, I even tracked it on my watch!",
+      "zh_ex": "我发誓彻底戒掉夜宵了，老是吃得第二天醒来特累。\n— 你今天真跑了五公里？— 我发誓是真的，手表上都有记录呢！",
+      "cat": "emotion"
+    },
+    {
+      "en": "recharge / recharge one's batteries",
+      "zh": "给自己充电、歇口气恢复精力（⚠️ 注意地道用法：英语极少直接说 recharge sb，通常用不及物 recharge、recharge my batteries 或 need some time to recharge）",
+      "ex": "After a crazy week at work, I just want to stay home and recharge.\n— Are you going out tonight? — Nah, I'm beat and really need to recharge my batteries.",
+      "zh_ex": "忙疯了一周，我只想宅在家里好好充个电。\n— 今晚出去玩吗？— 不去了，我累坏了，真得歇口气回回血。",
+      "cat": "work_health"
+    },
+    {
+      "en": "downtime",
+      "zh": "休息放松时间、空闲喘息时间（不可数名词，高频搭配 have some downtime / enjoy a little downtime「享受点空闲放松时光」）",
+      "ex": "Make sure you get some downtime this weekend instead of working nonstop.\n— How's your schedule looking today? — Pretty packed, I won't have any downtime until seven.",
+      "zh_ex": "这周末记得留点放松时间，别连轴转一直干活。\n— 你今天日程排得咋样？— 满得要命，七点前一点喘息的空都没有。",
+      "cat": "work_health"
+    },
+    {
+      "en": "clear one's mind",
+      "zh": "放空大脑、理清思绪、散散心（常说 go for a walk to clear my mind「出去走走散散心/放空一下」；⚠️ 区别于表内 blow sb's mind「让人震撼」和 slip my mind「一时忘了」）",
+      "ex": "I usually go for a quick run to clear my mind when I feel stressed.\n— Where are you heading? — Just out for a walk to get some fresh air and clear my mind.",
+      "zh_ex": "压力大的时候，我一般会出去跑一小会儿放空一下脑子。\n— 你这是要去哪儿？— 出去溜达溜达透透气，顺便理理思绪。",
+      "cat": "emotion"
+    },
+    {
+      "en": "That's all. / I'm done.",
+      "zh": "就这些了；我弄完了 / 点好了 / 讲完了（点餐结账、交活、发言收尾超高频；⚠️ 与表内 I'm done with sth 区别：I'm done with sth 是「受够了、到此为止」，而 That's all. / I'm done. 表示「就这些、我结束了」）",
+      "ex": "I'll have an iced latte and a bagel, and that's all for me, thanks.\n— Need a few more minutes with the report? — Nope, I'm done—just sent it over.",
+      "zh_ex": "我要一杯冰拿铁和一个贝果，就这些了，谢谢。\n— 这份报告还需要几分钟吗？— 不用，我弄完了，刚发过去了。",
+      "cat": "life"
+    },
+    {
+      "en": "pass the time",
+      "zh": "消磨时间、打发时间（等车、排队、坐飞机时高频使用，常接 by doing sth；近义 kill time 语气更随意）",
+      "ex": "I listened to a couple of podcasts to pass the time on the long train ride.\n— Our flight got delayed again—what should we do? — Let's grab a coffee and chat to pass the time.",
+      "zh_ex": "坐长途火车时，我听了几期播客打发时间。\n— 咱们航班又延误了，干点啥好？— 去买杯咖啡聊聊天消磨一下时间吧。",
+      "cat": "life"
+    },
+    {
+      "en": "spontaneous / a spontaneous trip",
+      "zh": "临时起意的、一时兴起说走就走的（表达「临时起意」最地道高频的形容词；常说 a spontaneous trip「说走就走的旅行」、a spontaneous decision「临时起意的决定」；副词短语也常用 on a whim「一时兴起」）",
+      "ex": "We took a spontaneous trip to the beach on Saturday and had the best time.\n— Wait, you guys are in Hangzhou right now? — Yeah, it was totally spontaneous—we just booked train tickets this morning!",
+      "zh_ex": "周六我们临时起意去了趟海边，玩得太开心了。\n— 等等，你们现在居然在杭州？— 对呀，纯属临时起意，今早才买的火车票！",
+      "cat": "plan"
+    },
+    {
+      "en": "shoulder to shoulder",
+      "zh": "人挤人、摩肩接踵；肩并肩站在一起（既可形容地铁/夜市挤得肩碰肩，也可形容团队并肩作战 stand shoulder to shoulder）",
+      "ex": "The subway was so packed this morning that we were standing shoulder to shoulder.\n— How was the night market last night? — Fun, but super crowded—we were literally walking shoulder to shoulder.",
+      "zh_ex": "今早地铁挤爆了，大家都肩贴着肩站着。\n— 昨晚夜市怎么样？— 挺好玩但人巨多，我们真是摩肩接踵往前挪。",
+      "cat": "life"
+    },
+    {
+      "en": "be struck by sth",
+      "zh": "被……深深打动 / 震撼；对……印象极深（口语讲旅行见闻、看电影或刚认识某人时高频加分表达，常搭配 how + 形容词）",
+      "ex": "I was really struck by how friendly everyone was in that small town.\n— What stood out most about the city? — Honestly, I was struck by how clean and quiet the streets were.",
+      "zh_ex": "那个小镇里每个人都那么友善，真的特别打动我。\n— 这座城市最让你印象深的是啥？— 说真的，街道又干净又安静，我一下子就被触动到了。",
+      "cat": "emotion"
+    },
+    {
+      "en": "What did you get up to? / What have you been up to lately?",
+      "zh": "你今天/最近都在忙些啥？干嘛去了？（英美朋友见面、周末后闲聊超高频破冰句；get up to 偏轻松好玩「干了啥新鲜事」，been up to 问近况）",
+      "ex": "Hey, long time no see—what have you been up to lately?\n— What did you get up to over the weekend? — Nothing crazy, just went swimming and caught up on sleep.",
+      "zh_ex": "嘿，好久不见，你最近都在忙啥呢？\n— 周末干嘛去了？— 没啥特别的，就去游了泳顺便补了个觉。",
+      "cat": "greet"
+    },
+    {
+      "en": "happen to sb / sth",
+      "zh": "某人/某物出事了、遭遇了什么（最常用于关心或打听状况：What happened to you / your phone?；⚠️ 与表内 happen to (do sth) 区别：happen to do 是「碰巧做某事」，而 happen to sb/sth 是「发生在某人/某物身上」）",
+      "ex": "I have no idea what happened to my keys—I just had them a second ago.\n— Hey, what happened to your arm? — Oh, no big deal, I just tripped on the stairs yesterday.",
+      "zh_ex": "我真不知道我钥匙怎么回事，刚才还拿在手里呢。\n— 哎，你胳膊怎么了？— 没事儿，昨天走楼梯不小心绊了一下。",
+      "cat": "life"
+    },
+    {
+      "en": "nailed it / nail sth",
+      "zh": "完美搞定、干得漂亮、绝了（夸人面试/演讲/做菜/模仿超成功的高频美式口语；⚠️ 与表内 spot on 区别：spot on 侧重「说得太准了/判断恰到好处」，nailed it 侧重「把一件事漂亮拿下」）",
+      "ex": "She was nervous before the talk, but she totally nailed it.\n— How did your speaking test go today? — Way better than I thought—I feel like I nailed it!",
+      "zh_ex": "上台前她还挺紧张的，结果讲得简直完美。\n— 今天口语考试怎么样？— 比我想的好多了，我觉得我稳稳拿下了！",
+      "cat": "emotion"
+    },
+    {
+      "en": "go for sth / go for it",
+      "zh": "选择、想要某物（点单/做选择）；放手一搏、大胆去干（口语超级万能：I'll go for the chicken wrap.「我选鸡肉卷」；Go for it!「冲吧/大胆试试！」）",
+      "ex": "Everything on the menu looks good, so I'll just go for the beef noodles.\n— I'm thinking about signing up for a half marathon. — You should totally go for it!",
+      "zh_ex": "菜单上啥看着都不错，那我就点牛肉面吧。\n— 我在想要不要报个半程马拉松。— 冲呀，完全可以试试！",
+      "cat": "plan"
+    },
+    {
+      "en": "stand sb up / get stood up",
+      "zh": "放某人鸽子 / 被放鸽子（口语里最常见被动形式 get stood up 或 be stood up，特指约好了见面却爽约不来）",
+      "ex": "I waited outside the movie theater for forty minutes before realizing I got stood up.\n— Why are you back home so early? — Don't even ask—my friend stood me up at the last minute.",
+      "zh_ex": "我在电影院门口等了四十分钟，才反应过来自己被放鸽子了。\n— 你怎么这么早就回家了？— 别提了，我朋友临到头放了我鸽子。",
+      "cat": "greet"
+    },
+    {
+      "en": "get a hold of sb / get hold of sb",
+      "zh": "联系上某人、找到某人（打电话、发消息终于接通或找到人，美式常用 get a hold of，英式常用 get hold of）",
+      "ex": "I've been calling all morning, and I still can't get a hold of him.\n— Did you get a hold of the landlord about the heater? — Yeah, he said someone will come fix it tomorrow.",
+      "zh_ex": "我打了一上午电话，还是联系不上他。\n— 暖气的事你联系上房东了吗？— 联系上了，他说安排人明天来修。",
+      "cat": "greet"
+    },
+    {
+      "en": "empty promise / empty promises",
+      "zh": "空头支票、光说不做的承诺（常用复数 empty promises，搭配 make empty promises / tired of empty promises「受够了画大饼」）",
+      "ex": "Stop making empty promises and actually follow through this time.\n— He said he'd help us clean up next week. — Yeah right, that's just another empty promise.",
+      "zh_ex": "别老开空头支票了，这次真得说到做到。\n— 他说下周会帮我们一起收拾。— 得了吧，又是在画大饼呢。",
+      "cat": "stance"
+    },
+    {
+      "en": "I've heard it all before.",
+      "zh": "这套话我早就听腻了、这种借口我听过一万遍了（对老套借口或反复画大饼表示不信和无奈，口语极有画面感）",
+      "ex": "Save your excuses—I've heard it all before.\n— I promise I'll start going to bed early from tonight. — Haha, I've heard it all before, let's see!",
+      "zh_ex": "省省你的借口吧，这套说辞我早就听腻了。\n— 我保证从今晚开始早睡。— 哈哈，这话我都听八百遍了，拭目以待吧！",
+      "cat": "stance"
+    },
+    {
+      "en": "Do you have any idea ...?",
+      "zh": "你到底知不知道……？（带震惊、无语或强调语气的地道反问，后接 how / what / who 引导的从句，如 Do you have any idea how hard that was?）",
+      "ex": "Do you have any idea how long I waited in line for this coffee?\n— Sorry I'm late, traffic was crazy. — Do you have any idea what time it is? The show already started!",
+      "zh_ex": "你到底知不知道我买这杯咖啡排了多久的队？\n— 抱歉我迟到了，路上堵死了。— 你知道现在几点了吗？演出都已经开始了！",
+      "cat": "emotion"
+    },
+    {
+      "en": "get one's priorities straight",
+      "zh": "搞清主次、分清轻重缓急（用 priority 表达「搞清主次」最地道的高频口语短语；延伸搭配还有 set priorities「排优先级」、top priority「头等大事」）",
+      "ex": "When work gets crazy, you really need to get your priorities straight.\n— I have ten things due this week and I'm freaking out. — Take a breath, get your priorities straight, and tackle the biggest one first.",
+      "zh_ex": "工作忙乱的时候，你真的得先搞清主次。\n— 这周有十件事要交，我快崩溃了。— 深呼吸，分清轻重缓急，先把最要紧的那件搞定。",
+      "cat": "plan"
     }
   ],
   "daily": [
