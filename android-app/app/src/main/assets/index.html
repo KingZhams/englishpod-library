@@ -1451,6 +1451,203 @@ input[type=checkbox]{accent-color:var(--p1)}
   .epr-foot{flex-direction:column;align-items:stretch}
   .epr-foot-ops{margin-left:0;justify-content:flex-end}
 }
+
+/* ==================== v1.8.4 收藏表达间隔复习 / 闪卡 / 盲听连播 / 日记造句挑战 ==================== */
+.fav-rev-home-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 16px;margin-bottom:14px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 7%,var(--paper-card)),var(--paper-card));
+  border:1px solid color-mix(in srgb,var(--ok) 26%,var(--line));
+}
+.fav-rev-home-info{min-width:200px;flex:1}
+.fav-rev-home-title{
+  display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.4;
+}
+.fav-rev-dot{
+  width:8px;height:8px;border-radius:999px;background:var(--ok);flex:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent);
+}
+.fav-rev-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fr-chip{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;color:var(--text-2);background:var(--paper-left);
+  border:1px solid var(--line);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.fr-chip.more{color:var(--ok);font-weight:600;background:color-mix(in srgb,var(--ok) 9%,transparent);border-color:color-mix(in srgb,var(--ok) 22%,transparent)}
+.fav-rev-home-ops{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:none}
+
+.spk-rev-card{
+  margin-bottom:12px;padding:13px 15px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 6%,var(--paper-card)),var(--paper-card));
+  border:1px solid color-mix(in srgb,var(--ok) 26%,var(--line));
+}
+.spk-rev-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;
+}
+.spk-rev-title{
+  display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text);
+}
+.spk-rev-meta{font-size:11.5px;color:var(--text-3);font-weight:500}
+.spk-rev-head-ops{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.spk-rev-prompt{
+  padding:14px 14px;border-radius:var(--radius-sm);
+  background:var(--paper-left);border:1px dashed color-mix(in srgb,var(--ok) 32%,var(--line));
+  cursor:pointer;text-align:center;transition:background .15s,border-color .15s;
+}
+.spk-rev-prompt:hover{border-color:var(--ok)}
+.spk-rev-cn{font-size:16.5px;font-weight:600;color:var(--text);line-height:1.55}
+.spk-rev-hint{font-size:11.5px;color:var(--text-3);margin-top:6px}
+.spk-rev-ans{
+  padding:12px 14px;border-radius:var(--radius-sm);
+  background:var(--paper-left);border:1px solid var(--line);
+}
+.spk-rev-en{font-size:18px;font-weight:700;color:var(--ok);line-height:1.45;word-break:break-word}
+.spk-rev-ex{margin-top:7px;font-size:13px;color:var(--text-2);line-height:1.55;white-space:pre-line}
+.spk-rev-ex-cn{margin-top:3px;font-size:12px;color:var(--text-3);line-height:1.45}
+.spk-rev-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;
+}
+.spk-rev-grade{display:flex;gap:8px;flex:1;min-width:190px;justify-content:flex-end}
+.spk-rev-grade .btn{flex:1;justify-content:center;max-width:160px}
+.spk-rev-done{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:9px 13px;margin-bottom:12px;border-radius:var(--radius-sm);
+  background:color-mix(in srgb,var(--ok) 9%,var(--paper-card));
+  border:1px solid color-mix(in srgb,var(--ok) 25%,var(--line));
+  font-size:12.5px;color:var(--ok);font-weight:600;
+}
+
+.fav-rev-hub{
+  margin-bottom:16px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 6%,var(--paper-card)),var(--paper-card));
+  border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));
+}
+.fav-rev-stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fav-rev-stat{display:flex;flex-direction:column;gap:2px;min-width:56px}
+.fav-rev-stat b{font-size:20px;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
+.fav-rev-stat.due b{color:var(--ok)}
+.fav-rev-stat span{font-size:11.5px;color:var(--text-3)}
+.fav-rev-hub-ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.fav-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fav-rev-badge{
+  display:inline-flex;align-items:center;gap:3px;flex:none;
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.4;
+  border:1px solid var(--line);background:var(--paper-left);color:var(--text-3);white-space:nowrap;
+}
+.fav-rev-badge.is-due{
+  color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent);
+  border-color:color-mix(in srgb,var(--ok) 30%,transparent);
+}
+.fav-rev-badge.is-sched{color:var(--text-2)}
+.fav-rev-badge.is-done{
+  color:#2b6e44;background:rgba(43,110,68,.1);border-color:rgba(43,110,68,.28);cursor:pointer;
+}
+[data-theme="dark"] .fav-rev-badge.is-done{color:#7fd49a;background:rgba(127,212,154,.14);border-color:rgba(127,212,154,.3)}
+
+.fr-modal-scopes{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.fr-scope-btn{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper-left);color:var(--text-2);font-size:12px;font-weight:500;cursor:pointer;
+}
+.fr-scope-btn.active{
+  background:var(--ok);color:#fff;border-color:var(--ok);font-weight:600;
+}
+.fr-prog-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px}
+.fr-prog-track{height:6px;border-radius:999px;background:var(--paper-left);overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.fr-prog-track>i{display:block;height:100%;background:var(--ok);transition:width .25s ease}
+.fr-stage{
+  min-height:190px;padding:22px 18px;border-radius:var(--radius);
+  background:var(--paper-left);border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  gap:10px;
+}
+.fr-stage.front{cursor:pointer}
+.fr-stage-tag{font-size:11px;color:var(--text-3);letter-spacing:.03em}
+.fr-stage-cn{font-size:20px;font-weight:700;color:var(--text);line-height:1.5;max-width:460px}
+.fr-stage-en{font-size:22px;font-weight:700;color:var(--ok);line-height:1.4;word-break:break-word;max-width:480px}
+.fr-stage-hint{
+  font-size:13px;color:var(--text-2);padding:4px 10px;border-radius:8px;
+  background:var(--paper-card);border:1px dashed var(--line);
+}
+.fr-stage-ex{
+  width:100%;max-width:480px;text-align:left;padding:10px 12px;border-radius:var(--radius-sm);
+  background:var(--paper-card);border:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--text);
+}
+.fr-stage-ex-cn{margin-top:4px;font-size:12px;color:var(--text-3);line-height:1.45}
+.fr-modal-foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fr-modal-foot .btn{flex:1;justify-content:center;min-width:120px}
+.btn.fr-miss{color:var(--bad,#b43a3a);border-color:color-mix(in srgb,var(--bad,#b43a3a) 35%,var(--line))}
+
+.fl-bar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:920;
+  width:min(560px,calc(100% - 24px));
+  padding:10px 12px;border-radius:14px;
+  background:color-mix(in srgb,var(--paper-card) 96%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid color-mix(in srgb,var(--ok) 32%,var(--line));
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;gap:8px;
+}
+.fl-top{display:flex;align-items:center;gap:8px;min-width:0}
+.fl-phase{
+  display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;
+  background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);flex:none;white-space:nowrap;
+}
+.fl-texts{flex:1;min-width:0}
+.fl-main{font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-sub{font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.fl-count{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;flex:none}
+.fl-close{
+  border:0;background:transparent;color:var(--text-3);font-size:18px;line-height:1;
+  width:26px;height:26px;border-radius:8px;cursor:pointer;flex:none;
+}
+.fl-close:hover{background:var(--paper-left);color:var(--text)}
+.fl-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.fl-btns{display:flex;align-items:center;gap:5px}
+.fl-btn{
+  padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:var(--paper-left);
+  color:var(--text-2);font-size:11.5px;cursor:pointer;line-height:1.4;white-space:nowrap;
+}
+.fl-btn:hover{border-color:var(--ok);color:var(--text)}
+.fl-btn.play{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600;padding:4px 12px}
+.fl-btn.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 9%,transparent);font-weight:600}
+
+.diary-fav-prompt{
+  margin:0 0 10px;padding:10px 12px;border-radius:var(--radius-sm);
+  background:color-mix(in srgb,var(--ok) 5%,var(--paper-left));
+  border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));
+}
+.dfp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dfp-title{font-size:12px;font-weight:700;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.dfp-ops{display:flex;align-items:center;gap:6px}
+.dfp-link{
+  border:0;background:transparent;color:var(--ok);font-size:11.5px;font-weight:600;
+  cursor:pointer;padding:2px 6px;border-radius:6px;
+}
+.dfp-link:hover{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.dfp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.dfp-item{
+  padding:8px 10px;border-radius:9px;background:var(--paper-card);
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:5px;min-width:0;
+}
+.dfp-item.used{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--paper-card))}
+.dfp-en{font-size:13px;font-weight:700;color:var(--text);line-height:1.35;word-break:break-word}
+.dfp-cn{font-size:11.5px;color:var(--text-3);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dfp-actions{display:flex;align-items:center;gap:6px;margin-top:auto;flex-wrap:wrap}
+.dfp-actions .btn{padding:3px 8px;font-size:11px}
+@media (max-width:720px){
+  .fav-rev-home-card{padding:11px 13px}
+  .fav-rev-home-ops{width:100%;justify-content:flex-end}
+  .fav-rev-hub{padding:12px 13px}
+  .fav-rev-hub-ops{width:100%}
+  .fav-rev-hub-ops .btn{flex:1;justify-content:center}
+  .fl-bar{bottom:calc(var(--bottom-h,62px) + 10px);width:calc(100% - 18px)}
+  .dfp-grid{grid-template-columns:1fr}
+  .spk-rev-grade{width:100%;justify-content:stretch}
+  .spk-rev-grade .btn{max-width:none}
+}
 </style><!-- CUSTOM_CSS_START --><style id="kj-custom-css">/* KJ Desk 工作台自定义样式覆写（云端构建时会自动内联注入 web/index.html）
  * 常用 CSS 变量（:root）：
  *   --desk（桌面背景）, --paper（主纸张底色）, --paper-card / --card（卡片底色）
@@ -1715,6 +1912,7 @@ input[type=checkbox]{accent-color:var(--p1)}
           </div>
 
           <div class="card ep-drip-card" id="home-ep-drip-card" style="display:none"></div>
+          <div class="card fav-rev-home-card" id="home-fav-review-card" style="display:none"></div>
 
           <div class="gf-stats">
             <div class="gf-stat"><div class="gf-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div><div><b id="gf-stat-streak">0</b><span>连续打卡 · 天</span></div></div>
@@ -2089,6 +2287,7 @@ input[type=checkbox]{accent-color:var(--p1)}
 </button>
 <div id="toast-wrap"></div>
 <div class="modal-mask" id="modal-mask"><div class="modal" id="modal-box"></div></div>
+<div id="fav-listen-bar" class="fl-bar" style="display:none" aria-live="polite"></div>
 <div class="sel-pop" id="sel-pop" role="button" aria-label="加入表达库" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault()" ontouchend="event.preventDefault();onSelPopClick()" onclick="onSelPopClick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>加入表达库</div>
 <div class="word-pop" id="word-pop"></div>
 <script>
@@ -15032,7 +15231,8 @@ const DEFAULT_STATE = {
  todos:[], todosDel:[],
  plan:null,
  diary:{}, diaryDel:{},
- epDrip:null
+ epDrip:null,
+ favRev:null
 };
 let S = loadState();
 /* 发音设置迁移：旧版用 voiceAccent + voiceName 两个字段，合并为单个 voiceId（引擎:口音/声音名）；无效则回退到云端默认 */
@@ -15659,6 +15859,7 @@ function speakLocal(text, btn, accentOverride, fromCloud){
 /* 统一朗读入口 */
 let lastSpeakKey='', lastSpeakAt=0;
 function speak(text, btn){
+ if(typeof pauseFavListenIfPlaying==='function') pauseFavListenIfPlaying();
  const clean=normalizeForSpeak(text);
  if(!clean) return;
  const info=parseVoiceId();
@@ -15674,6 +15875,140 @@ function speak(text, btn){
  }
  if(isShortPhraseForYoudao(clean)){ speakYoudao(clean,info.accent,btn); return; }
  speakBaiduSegments(splitForTts(clean),info.accent,btn,clean);
+}
+
+
+/* 百度中文短句 TTS URL，供收藏盲听连播中英记忆模式使用 */
+function buildBaiduZhTtsUrl(segment){
+ return BAIDU_TTS_URL+'?lan=zh&text='+encodeURIComponent(segment)+'&spd=5&source=web';
+}
+function localChineseVoices(){
+ if(typeof speechSynthesis==='undefined'||!speechSynthesis) return [];
+ try{
+  const vs=speechSynthesis.getVoices()||[];
+  return vs.filter(v=>/^zh/i.test(String(v.lang||'')));
+ }catch(e){ return []; }
+}
+function playAudioUrlOnce(url, rate, timeoutMs, token, isAlive){
+ return new Promise(function(resolve){
+  if(token!==cloudToken||(isAlive&&!isAlive())){ resolve(false); return; }
+  let started=false, settled=false;
+  const finish=function(ok){
+   if(settled) return; settled=true;
+   if(timer) clearTimeout(timer);
+   if(audioEl.onended===onEnd) audioEl.onended=null;
+   if(audioEl.onerror===onErr) audioEl.onerror=null;
+   if(audioEl.onplaying===onPlay) audioEl.onplaying=null;
+   if(audioEl.onloadedmetadata===onMeta) audioEl.onloadedmetadata=null;
+   resolve(!!ok);
+  };
+  const onMeta=function(){ applyAudioRate(rate); };
+  const onPlay=function(){ started=true; applyAudioRate(rate); };
+  const onEnd=function(){ finish(token===cloudToken&&(!isAlive||isAlive())); };
+  const onErr=function(){ finish(false); };
+  const timer=setTimeout(function(){
+   if(token!==cloudToken||(isAlive&&!isAlive())){ finish(false); return; }
+   if(!started) finish(false);
+  }, timeoutMs||7500);
+  const hardTimer=setTimeout(function(){ finish(false); }, Math.max(12000, (timeoutMs||7500)+9000));
+  const origFinish=finish;
+  const wrappedFinish=function(ok){ clearTimeout(hardTimer); origFinish(ok); };
+  audioEl.onloadedmetadata=onMeta;
+  audioEl.onplaying=onPlay;
+  audioEl.onended=function(){ wrappedFinish(token===cloudToken&&(!isAlive||isAlive())); };
+  audioEl.onerror=function(){ wrappedFinish(false); };
+  try{
+   audioEl.src=url;
+   applyAudioRate(rate);
+   const p=audioEl.play();
+   if(p&&p.catch) p.catch(function(){ wrappedFinish(false); });
+  }catch(e){ wrappedFinish(false); }
+ });
+}
+function speakLocalAsync(text, lang, accent, rate, token, isAlive){
+ return new Promise(function(resolve){
+  if(token!==cloudToken||(isAlive&&!isAlive())){ resolve(false); return; }
+  if(lang==='en'&&window.AndroidNative&&typeof window.AndroidNative.speakTts==='function'){
+   try{
+    if(!window.AndroidNative.hasNativeTts||window.AndroidNative.hasNativeTts()){
+     window.AndroidNative.speakTts(text, accent, rate);
+     const estMs=Math.min(10000, Math.max(950, Math.round((text.length*72)/Math.max(0.5,rate))));
+     setTimeout(function(){ resolve(token===cloudToken&&(!isAlive||isAlive())); }, estMs);
+     return;
+    }
+   }catch(e){}
+  }
+  if(typeof speechSynthesis==='undefined'||!speechSynthesis){ resolve(false); return; }
+  let settled=false;
+  const finish=function(ok){ if(settled) return; settled=true; clearTimeout(tm); resolve(!!ok); };
+  const tm=setTimeout(function(){ finish(token===cloudToken&&(!isAlive||isAlive())); }, Math.min(11000, Math.max(3000, text.length*190)));
+  try{
+   const u=new SpeechSynthesisUtterance(text);
+   if(lang==='zh'){
+    const vs=localChineseVoices();
+    if(vs.length) u.voice=vs[0];
+    u.lang='zh-CN';
+   }else{
+    const want=accent==='gb'?'en-GB':'en-US';
+    const ranked=localEnglishVoices().map(x=>({x,s:voiceScore(x,want)})).filter(o=>o.s>=0).sort((a,b)=>b.s-a.s);
+    if(ranked.length) u.voice=ranked[0].x;
+    u.lang=want;
+   }
+   u.rate=rate; u.pitch=1;
+   u.onend=function(){ finish(token===cloudToken&&(!isAlive||isAlive())); };
+   u.onerror=function(){ finish(false); };
+   speechSynthesis.cancel();
+   speechSynthesis.resume();
+   speechSynthesis.speak(u);
+  }catch(e){ finish(false); }
+ });
+}
+/* 异步顺序朗读：供收藏盲听连播使用，永不永久挂起，任何中断返回 false */
+async function speakAsync(text, opts){
+ const o=opts||{};
+ const lang=o.lang==='zh'?'zh':'en';
+ const isAlive=typeof o.isAlive==='function'?o.isAlive:null;
+ const clean=lang==='zh'
+  ? String(text||'').replace(/\s+/g,' ').replace(/[（）()【】\[\]「」『』]/g,' ').trim()
+  : normalizeForSpeak(text);
+ if(!clean) return true;
+ const info=parseVoiceId();
+ const rate=Number(S.voiceRate)||1;
+ stopSpeak();
+ const token=cloudToken;
+ const alive=function(){ return token===cloudToken&&(!isAlive||isAlive()); };
+ if(lang==='zh'){
+  const segs=clean.length>60?clean.match(/.{1,58}(?:[，。；、,.; ]|$)/g)||[clean]:[clean];
+  let anyOk=false;
+  for(let i=0;i<segs.length;i++){
+   if(!alive()) return false;
+   const seg=String(segs[i]||'').trim(); if(!seg) continue;
+   let ok=await playAudioUrlOnce(buildBaiduZhTtsUrl(seg), Math.min(1.15, Math.max(0.9, rate)), 6500, token, alive);
+   if(!ok&&alive()) ok=await speakLocalAsync(seg,'zh','us',rate,token,alive);
+   if(ok) anyOk=true;
+  }
+  return anyOk&&alive();
+ }
+ if(info.engine==='native'){
+  const ok=await speakLocalAsync(clean,'en',info.accent,rate,token,alive);
+  if(ok) return true;
+ }
+ if(isShortPhraseForYoudao(clean)){
+  const ok=await playAudioUrlOnce(buildYoudaoTtsUrl(clean,info.accent), rate, 5500, token, alive);
+  if(ok) return true;
+  if(!alive()) return false;
+ }
+ const segs=splitForTts(clean);
+ let allOk=true;
+ for(let i=0;i<segs.length;i++){
+  if(!alive()) return false;
+  let ok=await playAudioUrlOnce(buildBaiduTtsUrl(segs[i],info.accent), rate, 7000, token, alive);
+  if(!ok&&alive()) ok=await playAudioUrlOnce(buildBaiduTtsUrl(segs[i],info.accent)+'&_r='+Date.now(), rate, 7000, token, alive);
+  if(!ok){ allOk=false; break; }
+ }
+ if(allOk&&alive()) return true;
+ if(!alive()) return false;
+ return await speakLocalAsync(clean,'en',info.accent,rate,token,alive);
 }
 
 /* ==================== 语音识别（已停用，仅保留能力检测） ==================== */
@@ -16455,9 +16790,10 @@ function toggleFav(i){
  const en = today10()[i].en;
  const p=S.fav.indexOf(en);
  if(p>=0){ S.fav.splice(p,1); setFavLog('favLog',en,false); }
- else{ S.fav.unshift(en); setFavLog('favLog',en,true); }
+ else{ S.fav.unshift(en); setFavLog('favLog',en,true); if(typeof onFavAddedForRev==='function') onFavAddedForRev(en); }
  save(); renderSpeak();
  if(typeof renderHomeNotes==='function') renderHomeNotes();
+ if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard();
  toast(p>=0?'已取消收藏':'已加入收藏');
 }
 function markPracticed(en){
@@ -16508,13 +16844,14 @@ function renderSpeak(){
  if(stab==='today'){
   const rp=rotationProgress();
   const speakBanner=micBannerHtml();
+  const revHtml=(typeof renderSpeakFavRevHtml==='function'?renderSpeakFavRevHtml():'');
   if(!ten.length){
-   $('#speak-main').innerHTML=speakBanner+'<div class="card" style="text-align:center;padding:36px 18px"><h3 style="margin:0 0 8px">表达库已全部练完或收藏</h3><p class="muted" style="margin:0">暂无新内容，已学和已收藏的不会再出现。若想重新练习，可先在「藏珍」取消对应收藏。</p></div>';
+   $('#speak-main').innerHTML=speakBanner+revHtml+'<div class="card" style="text-align:center;padding:36px 18px"><h3 style="margin:0 0 8px">表达库已全部练完或收藏</h3><p class="muted" style="margin:0">暂无新内容，已学和已收藏的不会再出现。若想重新练习，可先在「藏珍」取消对应收藏。</p></div>';
   }else{
    const note=ten.length<10
      ? '表达库只剩这 <b>'+ten.length+'</b> 条未学未藏，练完即全部掌握。'
      : '按轮转顺序抽取，已练过、已收藏的不会再出现。本轮已处理 <b>'+rp.done+' / '+rp.total+'</b> 条，全部练完自动打卡。';
-   $('#speak-main').innerHTML=speakBanner+'<div class="tip-banner">'+note+'</div>'+ten.map((e,i)=>exprCard(e,i)).join('');
+   $('#speak-main').innerHTML=speakBanner+revHtml+'<div class="tip-banner">'+note+'</div>'+ten.map((e,i)=>exprCard(e,i)).join('');
   }
   if(typeof renderInlineAiDock==='function') renderInlineAiDock('speak');
  }else{
@@ -18429,8 +18766,9 @@ function getEp(s,n,k){ const se=s.seasons.find(z=>z.n===n); if(!se) return {k}; 
 function favExpr(en){
  if(!en) return;
  if(S.fav.includes(en)){ if(typeof bumpFavExpr==='function') bumpFavExpr(en); setFavLog('favLog',en,true); save(); toast('已在收藏夹并已置顶'); return; }
- S.fav.unshift(en); setFavLog('favLog',en,true); save();
+ S.fav.unshift(en); setFavLog('favLog',en,true); if(typeof onFavAddedForRev==='function') onFavAddedForRev(en); save();
  if(typeof renderHomeNotes==='function') renderHomeNotes();
+ if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard();
  toast('已加入口语页收藏夹');
 }
 function openEpModal(n,k){
@@ -18882,7 +19220,7 @@ function favExprCard(f,i){
   ex+='<div class="fav-actions" style="margin-top:8px"><button class="btn sm" onclick="speak(this.dataset.t,this)" data-t="'+esc(f.ex)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19 12h.01M15.5 8.5a5 5 0 0 1 0 7"/></svg> 听例句</button></div>';
  }
  return '<div class="card fav-card">'+
-  '<div class="en" style="font-weight:600;font-size:15px;line-height:1.7">'+esc(f.en)+'</div>'+
+  '<div class="fav-card-top"><div class="en" style="font-weight:600;font-size:15px;line-height:1.7">'+esc(f.en)+'</div>'+(typeof favRevBadgeHtml==='function'?favRevBadgeHtml(f.en):'')+'</div>'+
   '<div class="small muted" style="margin-top:5px">'+aiTransSlot(f.en,'word',f.cn)+'</div>'+
   (ex?'<div class="fav-ex-wrap" style="display:none">'+ex+'</div>':'')+
   '<div class="fav-actions" style="margin-top:11px">'+
@@ -18904,7 +19242,8 @@ function renderFavorites(){
   const x=exprs.find(function(y){return y.en===en;})||{};
   return {_idx:idx, en:en, cn:x.cn||'', ex:x.ex||'', exCn:x.exCn||'', ex2:x.ex2||'', exCn2:x.exCn2||''};
  });
- let h='<div class="page-head"><h1>我的收藏</h1><p>收藏的每日一句、口语表达和自己添加的句子都在这里，点「朗读」随时复习。</p></div>';
+ let h='<div class="page-head"><h1>我的收藏</h1><p>收藏的每日一句、口语表达和自己添加的句子都在这里；每天会自动推送 5 条到期表达，点「快刷」或「盲听」随时温故。</p></div>';
+ h+=(typeof renderFavRevHubHtml==='function'?renderFavRevHubHtml():'');
  h+='<div class="fav-group-head"><h3>我添加的句子</h3><span class="tag">'+S.favCustom.length+'</span>'+
   '<button class="btn sm primary" style="margin-left:6px" onclick="openAddFavCustom()">＋ 添加句子</button></div>';
  h+= S.favCustom.length
@@ -18921,7 +19260,785 @@ function renderFavorites(){
  $('#favorites-mount').innerHTML=h;
 }
 function removeFavDaily(i){ const it=S.favDaily[i]; if(it&&it.en) setFavLog('favDailyLog',it.en,false); S.favDaily.splice(i,1); save(); renderFavorites(); toast('已取消收藏'); }
-function unstarExpr(i){ const en=S.fav[i]; if(en) setFavLog('favLog',en,false); S.fav.splice(i,1); save(); renderFavorites(); toast('已取消收藏'); }
+function unstarExpr(i){ const en=S.fav[i]; if(en) setFavLog('favLog',en,false); S.fav.splice(i,1); save(); renderFavorites(); if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard(); toast('已取消收藏'); }
+
+/* ==================== 收藏表达自动复习闭环（SRS + 闪卡快刷 + 一键盲听连播 + 日记造句挑战） ==================== */
+const FAV_REV_INTERVALS = [1, 3, 7, 15, 30];
+const FAV_REV_DAILY_CAP = 5;
+
+function favRevKey(en){
+ return String(en||'').trim().toLowerCase().replace(/\s+/g,' ');
+}
+function addDaysKey(dk, days){
+ const m=String(dk||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ const d=m?new Date(Number(m[1]),Number(m[2])-1,Number(m[3])):new Date();
+ d.setHours(12,0,0,0);
+ d.setDate(d.getDate()+(Number(days)||0));
+ return dateKey(d);
+}
+function diffDaysKey(a, b){
+ const ma=String(a||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ const mb=String(b||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(!ma||!mb) return 0;
+ const da=new Date(Number(ma[1]),Number(ma[2])-1,Number(ma[3]),12,0,0,0);
+ const db=new Date(Number(mb[1]),Number(mb[2])-1,Number(mb[3]),12,0,0,0);
+ return Math.round((db-da)/86400000);
+}
+function normFavRev(raw){
+ const r=(raw&&typeof raw==='object')?raw:{};
+ const items={};
+ const src=(r.items&&typeof r.items==='object')?r.items:{};
+ Object.keys(src).forEach(function(k){
+  const v=src[k]; if(!v||typeof v!=='object') return;
+  const nk=favRevKey(k); if(!nk) return;
+  const box=Math.max(0, Math.min(FAV_REV_INTERVALS.length, Number(v.box)||0));
+  const due=/^\d{4}-\d{2}-\d{2}$/.test(String(v.due||''))?String(v.due):'';
+  const updatedAt=Number(v.updatedAt)||0;
+  const ok=Math.max(0, Number(v.ok)||0);
+  const fail=Math.max(0, Number(v.fail)||0);
+  const lastAt=Number(v.lastAt)||0;
+  const cur=items[nk];
+  if(!cur||updatedAt>cur.updatedAt){
+   items[nk]={box:box,due:due,ok:ok,fail:fail,lastAt:lastAt,updatedAt:updatedAt};
+  }
+ });
+ const doneDate=/^\d{4}-\d{2}-\d{2}$/.test(String(r.doneDate||''))?String(r.doneDate):'';
+ const doneKeys=Array.from(new Set((Array.isArray(r.doneKeys)?r.doneKeys:[]).map(favRevKey).filter(Boolean)));
+ return {items:items,doneDate:doneDate,doneKeys:doneKeys};
+}
+function mergeFavRev(ra, rb, delSet){
+ const a=normFavRev(ra), b=normFavRev(rb);
+ const ds=(delSet instanceof Set)?delSet:new Set(Array.isArray(delSet)?delSet.map(favRevKey):[]);
+ const items={};
+ Array.from(new Set(Object.keys(a.items).concat(Object.keys(b.items)))).forEach(function(k){
+  if(ds.has(k)) return;
+  const va=a.items[k], vb=b.items[k];
+  if(va&&vb){
+   if((vb.updatedAt||0)>(va.updatedAt||0)) items[k]=Object.assign({},vb);
+   else if((va.updatedAt||0)>(vb.updatedAt||0)) items[k]=Object.assign({},va);
+   else items[k]=Object.assign({}, (vb.box>=va.box)?vb:va, {ok:Math.max(va.ok,vb.ok),fail:Math.max(va.fail,vb.fail)});
+  }else{
+   items[k]=Object.assign({}, va||vb);
+  }
+ });
+ let doneDate='', doneKeys=[];
+ if(a.doneDate>b.doneDate){ doneDate=a.doneDate; doneKeys=a.doneKeys.filter(k=>!ds.has(k)); }
+ else if(b.doneDate>a.doneDate){ doneDate=b.doneDate; doneKeys=b.doneKeys.filter(k=>!ds.has(k)); }
+ else if(a.doneDate){ doneDate=a.doneDate; doneKeys=Array.from(new Set(a.doneKeys.concat(b.doneKeys))).filter(k=>!ds.has(k)); }
+ return {items:items,doneDate:doneDate,doneKeys:doneKeys};
+}
+function ensureFavRev(){
+ S.favRev=normFavRev(S.favRev);
+ return S.favRev;
+}
+/* 今日新加入收藏的表达：安排明天首次复习，当天刚学完不重复弹 */
+function onFavAddedForRev(en){
+ const k=favRevKey(en); if(!k) return;
+ const st=ensureFavRev();
+ const cur=st.items[k];
+ const tk=todayKey();
+ if(!cur){
+  st.items[k]={box:0,due:addDaysKey(tk,1),ok:0,fail:0,lastAt:0,updatedAt:Date.now()};
+ }
+}
+function favExprEntries(){
+ const exprs=(typeof EXPRS==='function'?EXPRS():[])||[];
+ const byKey={};
+ exprs.forEach(function(x){
+  if(!x||!x.en) return;
+  const k=favRevKey(x.en);
+  if(k&&!byKey[k]) byKey[k]=x;
+ });
+ const delSet=new Set((S.deletedExprs||[]).map(favRevKey).filter(Boolean));
+ const seen=new Set();
+ const out=[];
+ (Array.isArray(S.fav)?S.fav:[]).forEach(function(en, idx){
+  const k=favRevKey(en);
+  if(!k||delSet.has(k)||seen.has(k)) return;
+  seen.add(k);
+  const x=byKey[k]||{};
+  out.push({
+   _idx:idx, key:k, en:String(en),
+   cn:x.cn||'', ex:x.ex||'', exCn:x.exCn||'', ex2:x.ex2||'', exCn2:x.exCn2||'', cat:x.cat||''
+  });
+ });
+ return out;
+}
+function getFavRevInfo(en, tk){
+ const day=tk||todayKey();
+ const k=favRevKey(en);
+ const st=normFavRev(S.favRev);
+ const rec=st.items[k];
+ if(!rec){
+  return {status:'due',box:0,due:day,daysLeft:0,ok:0,fail:0,lastAt:0,isNewLegacy:true};
+ }
+ if(rec.box>=FAV_REV_INTERVALS.length){
+  return {status:'mastered',box:rec.box,due:rec.due||'',daysLeft:0,ok:rec.ok,fail:rec.fail,lastAt:rec.lastAt,isNewLegacy:false};
+ }
+ if(!rec.due||rec.due<=day){
+  return {status:'due',box:rec.box,due:rec.due||day,daysLeft:0,ok:rec.ok,fail:rec.fail,lastAt:rec.lastAt,isNewLegacy:false};
+ }
+ return {status:'scheduled',box:rec.box,due:rec.due,daysLeft:Math.max(1,diffDaysKey(day,rec.due)),ok:rec.ok,fail:rec.fail,lastAt:rec.lastAt,isNewLegacy:false};
+}
+function getFavRevQueue(){
+ const tk=todayKey();
+ const st=normFavRev(S.favRev);
+ const doneSet=new Set(st.doneDate===tk?st.doneKeys:[]);
+ const allItems=favExprEntries();
+ const dueAll=[], learning=[], mastered=[], unmasteredItems=[];
+ allItems.forEach(function(it){
+  const info=getFavRevInfo(it.en, tk);
+  it.rev=info;
+  if(info.status==='mastered'){ mastered.push(it); }
+  else {
+   unmasteredItems.push(it);
+   if(info.status==='due') dueAll.push(it);
+   else learning.push(it);
+  }
+ });
+ /* 排序：先到期且未复习的老项优先（按 due 升序、有记录优先于无记录或保持稳定顺序） */
+ const dueSorted=dueAll.slice().sort(function(a,b){
+  if(a.rev.due!==b.rev.due) return String(a.rev.due).localeCompare(String(b.rev.due));
+  if(a.rev.isNewLegacy!==b.rev.isNewLegacy) return a.rev.isNewLegacy?1:-1;
+  return a._idx-b._idx;
+ });
+ const doneTodayValid=Array.from(doneSet).filter(function(k){ return allItems.some(it=>it.key===k); });
+ const dueNotDoneToday=dueSorted.filter(it=>!doneSet.has(it.key));
+ const todayDoneCount=doneTodayValid.length;
+ const remainCap=Math.max(0, FAV_REV_DAILY_CAP-todayDoneCount);
+ const todayQueue=dueNotDoneToday.slice(0, remainCap);
+ const todayTarget=Math.min(FAV_REV_DAILY_CAP, todayDoneCount+dueNotDoneToday.length);
+ return {
+  tk:tk, total:allItems.length,
+  dueAll:dueSorted, dueNotDoneToday:dueNotDoneToday,
+  todayQueue:todayQueue, todayDoneCount:todayDoneCount, todayTarget:todayTarget,
+  learning:learning, mastered:mastered,
+  allItems:allItems, unmasteredItems:unmasteredItems
+ };
+}
+function favRevCnShort(cn, maxLen){
+ const s=String(cn||'').replace(/^[【\[（(][^】\]）)]*[】\]）)]\s*/,'').replace(/\s+/g,' ').trim();
+ const lim=maxLen||14;
+ if(!s) return '（暂无释义）';
+ return s.length>lim?s.slice(0,lim)+'…':s;
+}
+function favRevBadgeHtml(en){
+ const info=getFavRevInfo(en);
+ if(info.status==='mastered'){
+  return '<button type="button" class="fav-rev-badge is-done" title="已掌握毕业，点此重置回待复习队列" data-e="'+esc(en)+'" onclick="resetFavRevConfirm(this.dataset.e)">已掌握 ✓</button>';
+ }
+ if(info.status==='due'){
+  return '<span class="fav-rev-badge is-due">待复习</span>';
+ }
+ return '<span class="fav-rev-badge is-sched">'+info.daysLeft+'天后</span>';
+}
+function gradeFavRev(en, known, opts){
+ const o=opts||{};
+ const k=favRevKey(en); if(!k) return null;
+ const tk=todayKey();
+ const st=ensureFavRev();
+ const prev=st.items[k]||{box:0,due:tk,ok:0,fail:0,lastAt:0,updatedAt:0};
+ const now=Date.now();
+ let nextBox, nextDue, ok=prev.ok, fail=prev.fail;
+ if(known){
+  nextBox=Math.min(FAV_REV_INTERVALS.length, (Number(prev.box)||0)+1);
+  ok++;
+  nextDue=nextBox>=FAV_REV_INTERVALS.length ? '' : addDaysKey(tk, FAV_REV_INTERVALS[nextBox]);
+ }else{
+  nextBox=0;
+  fail++;
+  nextDue=addDaysKey(tk, 1);
+ }
+ st.items[k]={box:nextBox,due:nextDue,ok:ok,fail:fail,lastAt:now,updatedAt:now};
+ if(st.doneDate!==tk){ st.doneDate=tk; st.doneKeys=[]; }
+ if(!st.doneKeys.includes(k)) st.doneKeys.push(k);
+ S.favRev=st;
+ save();
+ if(!o.silentView){
+  renderHomeFavRevCard();
+  if(curMod==='favorites'&&typeof renderFavorites==='function') renderFavorites();
+  if(curMod==='speak'&&stab==='today'&&typeof renderSpeak==='function') renderSpeak();
+  if(typeof refreshDiaryFavPromptIfVisible==='function') refreshDiaryFavPromptIfVisible();
+ }
+ return st.items[k];
+}
+function resetFavRev(en){
+ const k=favRevKey(en); if(!k) return;
+ const tk=todayKey();
+ const st=ensureFavRev();
+ st.items[k]={box:0,due:tk,ok:0,fail:0,lastAt:0,updatedAt:Date.now()};
+ if(st.doneDate===tk) st.doneKeys=st.doneKeys.filter(x=>x!==k);
+ S.favRev=st;
+ save();
+ renderHomeFavRevCard();
+ if(curMod==='favorites'&&typeof renderFavorites==='function') renderFavorites();
+ if(curMod==='speak'&&stab==='today'&&typeof renderSpeak==='function') renderSpeak();
+ if(typeof refreshDiaryFavPromptIfVisible==='function') refreshDiaryFavPromptIfVisible();
+}
+function resetFavRevConfirm(en){
+ resetFavRev(en);
+ toast('已重置回「待复习」队列');
+}
+
+/* ---- 1) 首页「书桌」轻提醒卡片 ---- */
+function renderHomeFavRevCard(){
+ const card=document.getElementById('home-fav-review-card');
+ if(!card) return;
+ const q=getFavRevQueue();
+ if(!q.todayQueue.length){
+  card.style.display='none';
+  card.innerHTML='';
+  return;
+ }
+ const preview=q.todayQueue.slice(0,3);
+ const more=Math.max(0, q.todayQueue.length-preview.length);
+ const chipsHtml=preview.map(function(it){
+  return '<span class="fr-chip" title="'+esc(it.cn||'')+'">'+esc(favRevCnShort(it.cn,14))+'</span>';
+ }).join('')+(more>0?'<span class="fr-chip more">+'+more+' 条</span>':'');
+ card.style.display='flex';
+ card.innerHTML=
+  '<div class="fav-rev-home-info">'+
+   '<div class="fav-rev-home-title"><span class="fav-rev-dot" aria-hidden="true"></span><span>今日收藏待复习 '+q.todayQueue.length+' 条'+(q.todayTarget?'（已复 '+q.todayDoneCount+'/'+q.todayTarget+'）':'')+'</span></div>'+
+   '<div class="fav-rev-chips">'+chipsHtml+'</div>'+
+  '</div>'+
+  '<div class="fav-rev-home-ops">'+
+   '<button type="button" class="btn sm ghost" onclick="startFavListen(\'due\')">🎧 盲听连播</button>'+
+   '<button type="button" class="btn sm primary" onclick="openFavFlashModal(\'due\')">1 分钟快刷 →</button>'+
+  '</div>';
+}
+
+/* ---- 2) 「每日 10 句」顶部内联温故卡 ---- */
+let _spkFavReveal=false;
+let _spkFavFold=false;
+function renderSpeakFavRevHtml(){
+ const q=getFavRevQueue();
+ if(!q.total) return '';
+ if(!q.todayQueue.length){
+  if(q.todayDoneCount>0){
+   return '<div class="spk-rev-done"><span>✓ 今日收藏温故已完成（'+q.todayDoneCount+' 条）</span>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm ghost" onclick="openFavFlashModal(\'unmastered\')">再刷几条</button>'+
+    '<button type="button" class="btn sm ghost" onclick="startFavListen(\'all\')">🎧 盲听</button></div></div>';
+  }
+  return '';
+ }
+ const cur=q.todayQueue[0];
+ const stepTxt='今日第 '+Math.min(q.todayTarget, q.todayDoneCount+1)+' / '+q.todayTarget+' 条';
+ if(_spkFavFold){
+  return '<div class="spk-rev-done" style="color:var(--text-2)"><span>★ 今日还有 '+q.todayQueue.length+' 条收藏待温故（'+stepTxt+'）</span>'+
+   '<button type="button" class="btn sm primary" onclick="toggleSpeakFavFold()">展开温故</button></div>';
+ }
+ let bodyHtml='';
+ if(!_spkFavReveal){
+  bodyHtml=
+   '<div class="spk-rev-prompt" role="button" tabindex="0" onclick="revealSpeakFavRev()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();revealSpeakFavRev();}">'+
+    '<div class="spk-rev-cn">'+esc(cur.cn||'（这条收藏暂未填中文释义，点此看英文）')+'</div>'+
+    '<div class="spk-rev-hint">先在心里说一遍英文，再点这里翻面核对</div>'+
+   '</div>';
+ }else{
+  const ex1=cur.ex||'';
+  const ex1Cn=cur.exCn||'';
+  bodyHtml=
+   '<div class="spk-rev-ans">'+
+    '<div class="spk-rev-en en">'+esc(cur.en)+'</div>'+
+    (cur.cn?'<div class="small muted" style="margin-top:4px">'+esc(cur.cn)+'</div>':'')+
+    (ex1?'<div class="spk-rev-ex en">'+esc(ex1)+'</div>':'')+
+    (ex1Cn?'<div class="spk-rev-ex-cn">'+esc(ex1Cn)+'</div>':'')+
+   '</div>'+
+   '<div class="spk-rev-actions">'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+     '<button type="button" class="btn sm" data-t="'+esc(cur.en)+'" onclick="speak(this.dataset.t,this)">🔊 听表达</button>'+
+     (ex1?'<button type="button" class="btn sm ghost" data-t="'+esc(ex1)+'" onclick="speak(this.dataset.t,this)">听例句</button>':'')+
+    '</div>'+
+    '<div class="spk-rev-grade">'+
+     '<button type="button" class="btn sm fr-miss" data-e="'+esc(cur.en)+'" onclick="gradeSpeakFavRev(this.dataset.e,false)">想不起来</button>'+
+     '<button type="button" class="btn sm primary" data-e="'+esc(cur.en)+'" onclick="gradeSpeakFavRev(this.dataset.e,true)">脱口而出</button>'+
+    '</div>'+
+   '</div>';
+ }
+ return '<div class="card spk-rev-card" id="spk-fav-rev-card">'+
+  '<div class="spk-rev-head">'+
+   '<div class="spk-rev-title"><span class="fav-rev-dot" aria-hidden="true"></span><span>今日收藏温故</span><span class="spk-rev-meta">'+esc(stepTxt)+'</span></div>'+
+   '<div class="spk-rev-head-ops">'+
+    '<button type="button" class="btn sm ghost" onclick="startFavListen(\'due\')">🎧 盲听</button>'+
+    '<button type="button" class="btn sm ghost" onclick="toggleSpeakFavFold()">先收起</button>'+
+   '</div>'+
+  '</div>'+
+  bodyHtml+
+ '</div>';
+}
+function revealSpeakFavRev(){
+ _spkFavReveal=true;
+ const q=getFavRevQueue();
+ const cur=q.todayQueue[0];
+ if(cur) speak(cur.en);
+ if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
+}
+function toggleSpeakFavFold(){
+ _spkFavFold=!_spkFavFold;
+ if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
+}
+function gradeSpeakFavRev(en, known){
+ _spkFavReveal=false;
+ const res=gradeFavRev(en, !!known);
+ if(res){
+  if(!known) toast('已排回明天再练');
+  else if(res.box>=FAV_REV_INTERVALS.length) toast('连续 5 轮脱口而出，已掌握毕业！');
+  else toast('不错！'+FAV_REV_INTERVALS[res.box]+' 天后再温故');
+ }
+}
+
+/* ---- 3) 「我的收藏」顶部复习中心 + 1 分钟闪卡快刷弹窗 ---- */
+function renderFavRevHubHtml(){
+ const q=getFavRevQueue();
+ if(!q.total) return '';
+ const dueLabel=q.todayQueue.length>0?q.todayQueue.length:(q.dueAll.length>0?0:0);
+ return '<div class="card fav-rev-hub">'+
+  '<div class="fav-rev-stats">'+
+   '<div class="fav-rev-stat due"><b>'+dueLabel+'</b><span>今日待复习</span></div>'+
+   '<div class="fav-rev-stat"><b>'+q.learning.length+'</b><span>间隔复习中</span></div>'+
+   '<div class="fav-rev-stat"><b>'+q.mastered.length+'</b><span>已掌握毕业</span></div>'+
+  '</div>'+
+  '<div class="fav-rev-hub-ops">'+
+   '<button type="button" class="btn sm primary" onclick="openFavFlashModal(\''+(q.todayQueue.length?'due':'unmastered')+'\')">⚡ 1 分钟闪卡快刷</button>'+
+   '<button type="button" class="btn sm ghost" onclick="startFavListen(\'all\')">🎧 一键盲听连播</button>'+
+  '</div>'+
+ '</div>';
+}
+
+let _ffState={scope:'due',list:[],idx:0,reveal:false,hint:false,done:0,totalInit:0};
+function _ffHintWords(en){
+ const ws=String(en||'').trim().split(/\s+/).filter(Boolean);
+ if(!ws.length) return '';
+ if(ws.length===1) return ws[0].slice(0,2)+'…';
+ return ws.slice(0, Math.min(2, ws.length-1)).join(' ')+' …';
+}
+function _buildFavFlashList(scope, extraCap){
+ const q=getFavRevQueue();
+ if(scope==='due') return q.todayQueue.slice();
+ if(scope==='unmastered') return q.unmasteredItems.slice(0, extraCap||20);
+ return q.allItems.slice();
+}
+function openFavFlashModal(scope){
+ if(typeof pauseFavListenIfPlaying==='function') pauseFavListenIfPlaying();
+ const sc=(scope==='unmastered'||scope==='all')?scope:'due';
+ const list=_buildFavFlashList(sc);
+ _ffState={scope:sc,list:list,idx:0,reveal:false,hint:false,done:0,totalInit:list.length};
+ renderFavFlashModal();
+}
+function setFavFlashScope(scope){
+ const sc=(scope==='unmastered'||scope==='all')?scope:'due';
+ const list=_buildFavFlashList(sc);
+ _ffState={scope:sc,list:list,idx:0,reveal:false,hint:false,done:0,totalInit:list.length};
+ renderFavFlashModal();
+}
+function startFavFlashExtra(){
+ const q=getFavRevQueue();
+ const list=q.unmasteredItems.slice(0,5);
+ _ffState={scope:'unmastered',list:list,idx:0,reveal:false,hint:false,done:0,totalInit:list.length};
+ renderFavFlashModal();
+}
+function revealFavFlash(){
+ _ffState.reveal=true;
+ const cur=_ffState.list[_ffState.idx];
+ if(cur) speak(cur.en);
+ renderFavFlashModal();
+}
+function hintFavFlash(){
+ _ffState.hint=true;
+ renderFavFlashModal();
+}
+function gradeFavFlash(known){
+ const cur=_ffState.list[_ffState.idx];
+ if(!cur) return;
+ gradeFavRev(cur.en, !!known);
+ _ffState.done++;
+ _ffState.idx++;
+ _ffState.reveal=false;
+ _ffState.hint=false;
+ renderFavFlashModal();
+}
+function renderFavFlashModal(){
+ const q=getFavRevQueue();
+ const scopeBtn=(id,label)=>'<button type="button" class="fr-scope-btn'+(_ffState.scope===id?' active':'')+'" onclick="setFavFlashScope(\''+id+'\')">'+label+'</button>';
+ const scopes='<div class="fr-modal-scopes">'+
+  scopeBtn('due','今日到期 '+q.todayQueue.length)+
+  scopeBtn('unmastered','全部未掌握 '+q.unmasteredItems.length)+
+  scopeBtn('all','全部收藏 '+q.allItems.length)+
+ '</div>';
+ let body='';
+ if(!q.total){
+  body='<div class="fr-stage"><div class="fr-stage-cn" style="font-size:16px">还没有收藏任何口语表达</div><div class="small muted">在「每日 10 句」或表达库里点星标收藏，这里就会自动安排间隔复习。</div></div>';
+ }else if(_ffState.idx>=_ffState.list.length){
+  const finished=_ffState.totalInit>0;
+  const msg=finished
+   ? ('这一轮 '+_ffState.totalInit+' 张闪卡已全部刷完！')
+   : (_ffState.scope==='due'?'今天的收藏复习任务已清空':'当前分类暂时没有需要刷的卡片');
+  body='<div class="fr-stage">'+
+   '<div style="font-size:34px;line-height:1">🎉</div>'+
+   '<div class="fr-stage-cn" style="font-size:17px">'+esc(msg)+'</div>'+
+   '<div class="small muted">已掌握 '+q.mastered.length+' / '+q.total+' 条 · 明天会有新的到期表达自动浮现</div>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">'+
+    (q.unmasteredItems.length?'<button type="button" class="btn sm primary" onclick="startFavFlashExtra()">加练 5 条未掌握</button>':'')+
+    '<button type="button" class="btn sm ghost" onclick="closeModal()">完成收工</button>'+
+   '</div></div>';
+ }else{
+  const cur=_ffState.list[_ffState.idx];
+  const pct=_ffState.totalInit?Math.round((_ffState.idx/_ffState.totalInit)*100):0;
+  const prog='<div class="fr-prog-row"><span>第 '+(_ffState.idx+1)+' / '+_ffState.totalInit+' 条</span><span>已掌握 '+q.mastered.length+' / '+q.total+'</span></div>'+
+   '<div class="fr-prog-track"><i style="width:'+pct+'%"></i></div>';
+  if(!_ffState.reveal){
+   body=prog+
+    '<div class="fr-stage front" role="button" tabindex="0" onclick="revealFavFlash()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();revealFavFlash();}">'+
+     '<div class="fr-stage-tag">看中文 · 想英文怎么说</div>'+
+     '<div class="fr-stage-cn">'+esc(cur.cn||'（暂无中文释义，点此看英文）')+'</div>'+
+     (_ffState.hint?'<div class="fr-stage-hint en">首词提示：'+esc(_ffHintWords(cur.en))+'</div>':'')+
+     '<div class="small muted">点击卡片翻面核对并自动朗读</div>'+
+    '</div>'+
+    '<div class="fr-modal-foot">'+
+     (!_ffState.hint?'<button type="button" class="btn ghost" onclick="hintFavFlash()">给个首词提示</button>':'')+
+     '<button type="button" class="btn primary" onclick="revealFavFlash()">翻面看答案</button>'+
+    '</div>';
+  }else{
+   const ex1=cur.ex||'';
+   const ex1Cn=cur.exCn||'';
+   body=prog+
+    '<div class="fr-stage">'+
+     '<div class="fr-stage-tag">对照核对</div>'+
+     '<div class="fr-stage-en en">'+esc(cur.en)+'</div>'+
+     (cur.cn?'<div class="small muted">'+esc(cur.cn)+'</div>':'')+
+     (ex1?'<div class="fr-stage-ex"><div class="en">'+esc(ex1)+'</div>'+(ex1Cn?'<div class="fr-stage-ex-cn">'+esc(ex1Cn)+'</div>':'')+'</div>':'')+
+     '<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:4px">'+
+      '<button type="button" class="btn sm" data-t="'+esc(cur.en)+'" onclick="speak(this.dataset.t,this)">🔊 再听表达</button>'+
+      (ex1?'<button type="button" class="btn sm ghost" data-t="'+esc(ex1)+'" onclick="speak(this.dataset.t,this)">听例句</button>':'')+
+     '</div>'+
+    '</div>'+
+    '<div class="fr-modal-foot">'+
+     '<button type="button" class="btn fr-miss" onclick="gradeFavFlash(false)">想不起来（明天再推）</button>'+
+     '<button type="button" class="btn primary" onclick="gradeFavFlash(true)">脱口而出</button>'+
+    '</div>';
+  }
+ }
+ modal('<div class="close-row"><h3>1 分钟闪卡快刷</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+scopes+body);
+}
+
+/* ---- 4) 全局悬浮「一键盲听连播」 ---- */
+const _favListen={
+ active:false, playing:false, mode:'zh-en', scope:'all', loop:true,
+ idx:0, list:[], phase:'', token:0, timer:0
+};
+function _clearFavListenTimer(){
+ if(_favListen.timer){ clearTimeout(_favListen.timer); _favListen.timer=0; }
+}
+function _favListenSleep(ms, tok){
+ return new Promise(function(resolve){
+  _clearFavListenTimer();
+  if(tok!==_favListen.token||!_favListen.playing){ resolve(false); return; }
+  _favListen.timer=setTimeout(function(){
+   _favListen.timer=0;
+   resolve(tok===_favListen.token&&_favListen.playing);
+  }, ms);
+ });
+}
+function _buildFavListenList(scope){
+ const q=getFavRevQueue();
+ if(scope==='due'&&q.todayQueue.length) return q.todayQueue.slice();
+ if(scope==='due'&&q.dueAll.length) return q.dueAll.slice(0, FAV_REV_DAILY_CAP);
+ return q.allItems.slice();
+}
+function startFavListen(scope){
+ const sc=(scope==='due')?'due':'all';
+ const list=_buildFavListenList(sc);
+ if(!list.length){ toast('收藏夹里还没有表达可以连播'); return; }
+ _favListen.scope=sc;
+ _favListen.list=list;
+ _favListen.idx=0;
+ _favListen.active=true;
+ _favListen.playing=true;
+ _favListen.phase=(_favListen.mode==='zh-en')?'zh':'en';
+ _favListen.token++;
+ renderFavListenBar();
+ runFavListenLoop(_favListen.token);
+}
+function pauseFavListenIfPlaying(){
+ if(!_favListen.playing) return;
+ _favListen.playing=false;
+ _favListen.token++;
+ _clearFavListenTimer();
+ renderFavListenBar();
+}
+function toggleFavListenPlay(){
+ if(!_favListen.active) return;
+ if(_favListen.playing){
+  _favListen.playing=false;
+  _favListen.token++;
+  _clearFavListenTimer();
+  stopSpeak();
+  renderFavListenBar();
+ }else{
+  if(!_favListen.list.length) _favListen.list=_buildFavListenList(_favListen.scope);
+  if(!_favListen.list.length){ closeFavListen(); return; }
+  _favListen.playing=true;
+  _favListen.token++;
+  renderFavListenBar();
+  runFavListenLoop(_favListen.token);
+ }
+}
+function stepFavListen(delta){
+ if(!_favListen.active||!_favListen.list.length) return;
+ _favListen.token++;
+ _clearFavListenTimer();
+ stopSpeak();
+ const n=_favListen.list.length;
+ _favListen.idx=(_favListen.idx+(Number(delta)||0)+n)%n;
+ _favListen.phase=(_favListen.mode==='zh-en')?'zh':'en';
+ if(_favListen.playing){
+  renderFavListenBar();
+  runFavListenLoop(_favListen.token);
+ }else{
+  renderFavListenBar();
+ }
+}
+function toggleFavListenMode(){
+ _favListen.mode=(_favListen.mode==='zh-en')?'en-only':'zh-en';
+ toast(_favListen.mode==='zh-en'?'已切到中英记忆模式（播中文停顿2秒再播英文）':'已切到纯英磨耳朵模式');
+ if(_favListen.playing){
+  _favListen.token++;
+  _clearFavListenTimer();
+  stopSpeak();
+  runFavListenLoop(_favListen.token);
+ }else{
+  renderFavListenBar();
+ }
+}
+function toggleFavListenScope(){
+ const next=_favListen.scope==='all'?'due':'all';
+ const list=_buildFavListenList(next);
+ if(!list.length){ toast('暂无待复习条目'); return; }
+ _favListen.scope=next;
+ _favListen.list=list;
+ _favListen.idx=0;
+ _favListen.token++;
+ _clearFavListenTimer();
+ stopSpeak();
+ if(_favListen.playing) runFavListenLoop(_favListen.token);
+ else renderFavListenBar();
+}
+function toggleFavListenLoop(){
+ _favListen.loop=!_favListen.loop;
+ renderFavListenBar();
+}
+function closeFavListen(){
+ _favListen.active=false;
+ _favListen.playing=false;
+ _favListen.token++;
+ _clearFavListenTimer();
+ stopSpeak();
+ renderFavListenBar();
+}
+function renderFavListenBar(){
+ const bar=document.getElementById('fav-listen-bar');
+ if(!bar) return;
+ if(!_favListen.active||!_favListen.list.length){
+  bar.style.display='none';
+  bar.innerHTML='';
+  return;
+ }
+ const cur=_favListen.list[_favListen.idx]||_favListen.list[0];
+ let phaseTxt='已暂停', mainTxt=cur.en, subTxt=cur.cn||'';
+ if(_favListen.playing){
+  if(_favListen.mode==='zh-en'&&_favListen.phase==='zh'){
+   phaseTxt='中文提示';
+   mainTxt=cur.cn||'（无中文，即将播英文）';
+   subTxt='听中文回想英文表达…';
+  }else if(_favListen.mode==='zh-en'&&_favListen.phase==='wait'){
+   phaseTxt='思考 2s';
+   mainTxt=cur.cn||'想一想英文怎么说…';
+   subTxt='想一想英文怎么说…';
+  }else{
+   phaseTxt='朗读英文';
+   mainTxt=cur.en;
+   subTxt=cur.cn||'';
+  }
+ }
+ bar.style.display='flex';
+ bar.innerHTML=
+  '<div class="fl-top">'+
+   '<span class="fl-phase">'+esc(phaseTxt)+'</span>'+
+   '<div class="fl-texts"><div class="fl-main">'+esc(mainTxt)+'</div>'+(subTxt?'<div class="fl-sub">'+esc(subTxt)+'</div>':'')+'</div>'+
+   '<span class="fl-count">'+(_favListen.idx+1)+'/'+_favListen.list.length+'</span>'+
+   '<button type="button" class="fl-close" aria-label="关闭盲听" onclick="closeFavListen()">×</button>'+
+  '</div>'+
+  '<div class="fl-controls">'+
+   '<div class="fl-btns">'+
+    '<button type="button" class="fl-btn" onclick="stepFavListen(-1)" title="上一条">⏮</button>'+
+    '<button type="button" class="fl-btn play" onclick="toggleFavListenPlay()">'+(_favListen.playing?'⏸ 暂停':'▶ 继续')+'</button>'+
+    '<button type="button" class="fl-btn" onclick="stepFavListen(1)" title="下一条">⏭</button>'+
+   '</div>'+
+   '<div class="fl-btns">'+
+    '<button type="button" class="fl-btn'+(_favListen.mode==='zh-en'?' on':'')+'" onclick="toggleFavListenMode()">'+(_favListen.mode==='zh-en'?'中→英':'纯英')+'</button>'+
+    '<button type="button" class="fl-btn'+(_favListen.scope==='due'?' on':'')+'" onclick="toggleFavListenScope()">'+(_favListen.scope==='due'?'仅待复习':'全部')+'</button>'+
+    '<button type="button" class="fl-btn'+(_favListen.loop?' on':'')+'" onclick="toggleFavListenLoop()">'+(_favListen.loop?'循环':'单轮')+'</button>'+
+   '</div>'+
+  '</div>';
+}
+async function runFavListenLoop(tok){
+ const alive=function(){ return tok===_favListen.token&&_favListen.playing&&_favListen.active; };
+ while(alive()){
+  const n=_favListen.list.length;
+  if(!n){ closeFavListen(); return; }
+  if(_favListen.idx>=n) _favListen.idx=0;
+  const cur=_favListen.list[_favListen.idx];
+  if(_favListen.mode==='zh-en'){
+   _favListen.phase='zh';
+   renderFavListenBar();
+   if(cur.cn) await speakAsync(cur.cn, {lang:'zh', isAlive:alive});
+   if(!alive()) return;
+   _favListen.phase='wait';
+   renderFavListenBar();
+   const w=await _favListenSleep(2000, tok);
+   if(!w||!alive()) return;
+  }
+  _favListen.phase='en';
+  renderFavListenBar();
+  await speakAsync(cur.en, {lang:'en', isAlive:alive});
+  if(!alive()) return;
+  if(cur.ex){
+   const g=await _favListenSleep(450, tok);
+   if(!g||!alive()) return;
+   await speakAsync(cur.ex, {lang:'en', isAlive:alive});
+   if(!alive()) return;
+  }
+  const nxt=await _favListenSleep(_favListen.mode==='zh-en'?1100:900, tok);
+  if(!nxt||!alive()) return;
+  if(_favListen.idx+1>=_favListen.list.length){
+   if(_favListen.loop){ _favListen.idx=0; }
+   else {
+    _favListen.playing=false;
+    _favListen.phase='';
+    renderFavListenBar();
+    toast('本轮盲听已播完');
+    return;
+   }
+  }else{
+   _favListen.idx++;
+  }
+ }
+}
+
+/* ---- 5) 日记页「今日造句挑战 · 2 条收藏表达」 ---- */
+let _diaryFavSeed=0;
+let _diaryFavFold=false;
+const _diaryFavUsed={};
+function _hashStr32(str){
+ let h=2166136261;
+ for(let i=0;i<str.length;i++){
+  h^=str.charCodeAt(i);
+  h=Math.imul(h, 16777619);
+ }
+ return h>>>0;
+}
+function getDiaryFavPrompts(dk, seedOffset){
+ const q=getFavRevQueue();
+ if(!q.total) return [];
+ /* 优先从今日待复习 + 未掌握收藏中抽取，不足 2 条则用全部收藏补齐 */
+ const pool=[];
+ const seen=new Set();
+ const pushList=function(arr){
+  arr.forEach(function(it){
+   if(it&&!seen.has(it.key)){ seen.add(it.key); pool.push(it); }
+  });
+ };
+ pushList(q.todayQueue);
+ if(pool.length<4) pushList(q.dueAll);
+ if(pool.length<6) pushList(q.unmasteredItems);
+ if(pool.length<2) pushList(q.allItems);
+ if(pool.length<=2) return pool.slice();
+ const seed=_hashStr32(String(dk||todayKey())+'|'+String(Number(seedOffset)||0));
+ const first=seed%pool.length;
+ let second=(first+1+(Math.floor(seed/7)%(pool.length-1)))%pool.length;
+ if(second===first) second=(first+1)%pool.length;
+ return [pool[first], pool[second]];
+}
+function renderDiaryFavPromptInnerHtml(dk){
+ const prompts=getDiaryFavPrompts(dk, _diaryFavSeed);
+ if(!prompts.length) return '';
+ if(_diaryFavFold){
+  return '<div class="dfp-head"><span class="dfp-title">✍ 今日造句挑战（'+prompts.length+' 条收藏表达）</span>'+
+   '<button type="button" class="dfp-link" onclick="toggleDiaryFavFold()">展开</button></div>';
+ }
+ const cards=prompts.map(function(it){
+  const used=!!_diaryFavUsed[dk+'|'+it.key];
+  return '<div class="dfp-item'+(used?' used':'')+'">'+
+   '<div class="dfp-en en">'+esc(it.en)+'</div>'+
+   '<div class="dfp-cn">'+esc(favRevCnShort(it.cn,26))+'</div>'+
+   '<div class="dfp-actions">'+
+    '<button type="button" class="btn sm ghost" data-t="'+esc(it.en)+'" onclick="speak(this.dataset.t,this)">🔊</button>'+
+    '<button type="button" class="btn sm '+(used?'ghost':'primary')+'" data-e="'+esc(it.en)+'" onclick="insertFavIntoDiary(this.dataset.e)">'+(used?'✓ 已用':'插入正文')+'</button>'+
+   '</div>'+
+  '</div>';
+ }).join('');
+ return '<div class="dfp-head">'+
+  '<span class="dfp-title">✍ 今日造句挑战 · 顺手用进日记</span>'+
+  '<div class="dfp-ops">'+
+   '<button type="button" class="dfp-link" onclick="shuffleDiaryFavPrompt()">换一组</button>'+
+   '<button type="button" class="dfp-link" onclick="toggleDiaryFavFold()">收起</button>'+
+  '</div>'+
+ '</div>'+
+ '<div class="dfp-grid">'+cards+'</div>';
+}
+function renderDiaryFavPromptHtml(dk){
+ const inner=renderDiaryFavPromptInnerHtml(dk);
+ if(!inner) return '<div id="diary-fav-prompt" style="display:none"></div>';
+ return '<div class="diary-fav-prompt" id="diary-fav-prompt">'+inner+'</div>';
+}
+function refreshDiaryFavPromptIfVisible(){
+ const box=document.getElementById('diary-fav-prompt');
+ if(!box) return;
+ const dk=diaryCurDate||todayKey();
+ const inner=renderDiaryFavPromptInnerHtml(dk);
+ if(!inner){ box.style.display='none'; box.className=''; box.innerHTML=''; return; }
+ box.style.display='';
+ box.className='diary-fav-prompt';
+ box.innerHTML=inner;
+}
+function shuffleDiaryFavPrompt(){
+ _diaryFavSeed++;
+ refreshDiaryFavPromptIfVisible();
+}
+function toggleDiaryFavFold(){
+ _diaryFavFold=!_diaryFavFold;
+ refreshDiaryFavPromptIfVisible();
+}
+function insertFavIntoDiary(en){
+ const bodyEl=document.getElementById('diary-body');
+ if(!bodyEl||!en) return;
+ const val=bodyEl.value||'';
+ const start=(typeof bodyEl.selectionStart==='number')?bodyEl.selectionStart:val.length;
+ const end=(typeof bodyEl.selectionEnd==='number')?bodyEl.selectionEnd:start;
+ const needSpace=start>0&&!/\s/.test(val[start-1]);
+ const ins=(needSpace?' ':'')+en;
+ bodyEl.value=val.slice(0,start)+ins+val.slice(end);
+ const nextPos=start+ins.length;
+ try{
+  if(typeof bodyEl.focus==='function') bodyEl.focus();
+  if(typeof bodyEl.setSelectionRange==='function') bodyEl.setSelectionRange(nextPos, nextPos);
+ }catch(e){}
+ if(typeof onDiaryInput==='function') onDiaryInput();
+ const dk=diaryCurDate||todayKey();
+ const k=favRevKey(en);
+ _diaryFavUsed[dk+'|'+k]=true;
+ const info=getFavRevInfo(en, dk);
+ if(info.status==='due'){
+  gradeFavRev(en, true, {silentView:true});
+  renderHomeFavRevCard();
+  if(typeof refreshDiaryFavPromptIfVisible==='function') refreshDiaryFavPromptIfVisible();
+  toast('已插入正文，并记一次温故 ✓');
+ }else{
+  refreshDiaryFavPromptIfVisible();
+  toast('已插入正文');
+ }
+}
+
 
 /* ==================== 表达库查看器（中英文模糊搜索 · 点击展开例句） ==================== */
 function libCloseSvg(){
@@ -18962,12 +20079,14 @@ function toggleFavFromLib(rawEn){
  }else{
   S.fav.unshift(en);
   setFavLog('favLog',en,true);
+  if(typeof onFavAddedForRev==='function') onFavAddedForRev(en);
   toast('已加入收藏 ★');
  }
  save();
  renderLibFilters();
  renderExprLibList();
  if(typeof renderHomeNotes==='function') renderHomeNotes();
+ if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard();
  if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
  if(curMod==='favorites'&&typeof renderFavorites==='function') renderFavorites();
 }
@@ -20672,6 +21791,7 @@ function renderDiaryPane(opts){
      '<input type="date" class="diary-date-pick" id="diary-date-pick" max="'+tk+'" value="'+diaryCurDate+'" onchange="pickDiaryDate(this.value)">'+
     '</div>'+
     '<div class="diary-moods" id="diary-moods">'+moodBtns+'</div>'+
+    (typeof renderDiaryFavPromptHtml==='function'?renderDiaryFavPromptHtml(diaryCurDate):'')+
     '<input type="text" class="field-input diary-title-inp" id="diary-title" placeholder="给今天起个标题（选填）…" value="'+esc(cur?cur.title:'')+'" oninput="onDiaryInput()">'+
     '<textarea class="field-input diary-body-inp" id="diary-body" placeholder="记下今天的想法、开心或烦心的事，停笔自动保存并同步云端…" oninput="onDiaryInput()">'+esc(cur?cur.body:'')+'</textarea>'+
     '<div class="diary-ed-foot">'+
@@ -21791,7 +22911,8 @@ function progressState(s){
  todos:Array.isArray(s.todos)?s.todos:[], todosDel:Array.isArray(s.todosDel)?s.todosDel:[],
  plan:normPlan(s.plan),
  diary:normDiary(s.diary), diaryDel:normDiaryDel(s.diaryDel),
- epDrip:normEpDrip(s.epDrip)
+ epDrip:normEpDrip(s.epDrip),
+ favRev:normFavRev(s.favRev)
  };
  return JSON.parse(JSON.stringify(o));
 }
@@ -22133,6 +23254,7 @@ function mergeStates(lo,lb){
  o.plan=mergePlan(a.plan,b.plan);
  {const _dm=mergeDiary(a.diary,a.diaryDel,b.diary,b.diaryDel); o.diary=_dm.diary; o.diaryDel=_dm.diaryDel;}
  o.epDrip=mergeEpDrip(a.epDrip,b.epDrip);
+ o.favRev=mergeFavRev(a.favRev,b.favRev,new Set(o.deletedExprs||[]));
  ['examDate','nickname'].forEach(k=>{ if(!a[k]&&b[k]) o[k]=b[k]; });
  return o;
 }
@@ -22188,6 +23310,13 @@ function syncDiff(a,b){
   const newRej=eb.rejectedIds.filter(id=>!rejA.has(id)&&!accA.has(id)).length;
   const ne=newAcc+newRej;
   if(ne) L.push('剧集审核进度 '+ne+' 条');}
+ {const fa=normFavRev(a.favRev), fb=normFavRev(b.favRev);
+  let nf=0;
+  Object.keys(fb.items).forEach(k=>{
+   const vb=fb.items[k], va=fa.items[k];
+   if(!va||(vb.updatedAt||0)>(va.updatedAt||0)) nf++;
+  });
+  if(nf) L.push('收藏复习记录 '+nf+' 条');}
  return L;
 }
 /* —— 剪贴板 —— */
@@ -22536,6 +23665,7 @@ function refreshCurrentView(){
  }catch(e){}
  if(typeof updatePlanBadge==='function') updatePlanBadge();
  if(typeof renderEpDripEntry==='function') renderEpDripEntry();
+ if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard();
  schedulePrefetchVisible();
 }
 async function ghApi(path, method, token, body){
@@ -23841,7 +24971,7 @@ function renderHomeRadar(){
 function renderHomeExtras(){
  try{
   renderHomeJieqi();
-  renderNativeDaily(); renderEpDripEntry(); renderHomeAchieve(); renderHomeNotes(); renderHomeLibrary(); renderHomeRadar(); renderTodos();
+  renderNativeDaily(); renderEpDripEntry(); if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard(); renderHomeAchieve(); renderHomeNotes(); renderHomeLibrary(); renderHomeRadar(); renderTodos();
  }catch(e){console.warn('home extras',e);}
 }
 
@@ -24747,8 +25877,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.8.3';
-const WEB_APP_BUILD=1758;
+const WEB_APP_VERSION='1.8.4';
+const WEB_APP_BUILD=1759;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
