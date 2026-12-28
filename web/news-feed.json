@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T07:02:21Z",
+  "updatedAt": "2026-12-28T14:50:19Z",
   "date": "2026-12-28",
   "source": "IELTS Academic Journals",
   "topics": {
@@ -14,6 +14,37 @@
   "count": 36,
   "freshCount": 18,
   "articles": [
+    {
+      "id": "acad-9d9b216f9364",
+      "title": "Ten Top Smithsonian Stories of 2026, From a Lock of Thomas Jefferson's Hair to a Covid Climate Mystery",
+      "source": "Smithsonian Magazine",
+      "topic": "history",
+      "tag": "历史与社会",
+      "band": "7.0–8.0",
+      "url": "https://www.smithsonianmag.com/history/ten-top-smithsonian-stories-of-2026-from-a-lock-of-thomas-jeffersons-hair-to-a-covid-climate-mystery-180990056/",
+      "date": "2026-12-28",
+      "pubTs": 1798461900,
+      "words": 858,
+      "trimmed": true,
+      "summary": "The magazine's most-read articles of the year included a feature about a French couple's failed plot to steal Cambodian antiquities, a book excerpt that reveals new truths about a founding father and a profile of a teenage inventor",
+      "text": [
+        "In 2026, Smithsonian magazine celebrated the 250th anniversary of the nation’s founding with a commemorative print issue, a map highlighting 250 places to celebrate America and an array of articles reflecting on the legacy of the American Revolution. But the United States’ birthday was far from the only topic we covered this year.",
+        "Over the past 12 months, our editors have tracked major milestones in space exploration— including the Artemis 2 mission, the first trip outside of Earth’s orbit in more than 50 years—and cataloged a surge in infectious disease outbreaks around the world. We also chronicled intriguing finds like a fragment of the world’s oldest peace treaty and an intact cannonball from the Battle of the Alamo, in addition to assessing new research on GLP-1s and ancient Rome.",
+        "Four Smithsonian stories earned accolades from the Society of American Travel Writers Foundation in 2026: One, by photographer Erin Trieb, transported readers to Nepal’s mountainside teahouses, while another, by freelance writer Anna Fiorentino, spotlighted the race to preserve the Alps’ huts and trails in the face of climate change.",
+        "Closer to home, our writers visited major exhibitions staged across the Smithsonian Institution, such as a showcase of the National Portrait Gallery’s photography collection and the renovated Hirshhorn Sculpture Garden. We also paid tribute to towering figures who died this year, including country singer Dolly Parton, labor rights activist Dolores Huerta and civil rights leader Jesse Jackson.",
+        "From a Trojan coin found in Berlin to a water filter that eliminates microplastics, these were some of Smithsonian’s most-read stories of 2026.",
+        "The magazine’s most-read story of the year testified to our audience’s enduring interest in both archaeology and the doomed Roman city of Pompeii. In April, Ellen Wexler, a writer and special projects editor at Smithsonian, detailed the discovery of two skeletons that belonged to victims of Mount Vesuvius’ eruption in 79 C.E. One, a man in his mid-30s, died as volcanic ash rained down on Pompeii; the other, who was slightly younger, succumbed to pyroclastic flows a few hours after the initial eruption.",
+        "Researchers at the Archaeological Park of Pompeii were particularly intrigued by the first skeleton, which was found clutching a terra-cotta bowl, with an oil lamp and a cache of ten bronze coins nearby. As Wexler wrote, “This man likely fled with items that he thought would help him survive: money, light and shelter.”",
+        "The scholars used artificial intelligence to reconstruct the man’s final moments, envisioning him holding a bowl above his head in a futile attempt to protect himself from ash and debris. “If used well, artificial intelligence can contribute to a renewal of classical studies, illustrating the classical world in a more immersive way,” Gabriel Zuchtriegel, the archaeological park’s director, said in a statement.",
+        "A strand of hair preserved in Monticello’s collections for nearly 200 years has confirmed what many scholars have long suspected: Thomas Jefferson was the father of Sally Hemings’ children.",
+        "A team led by Richard Kurin, a cultural anthropologist and the Smithsonian’s ambassador at large, arrived at this conclusion by comparing DNA extracted from the hair with samples provided by descendants of both the third president and the Black woman he’d enslaved. The researchers found that Clara Lee-Nutt, a fourth-generation descendant of Hemings’ son Madison, shared 5 percent of Jefferson’s DNA—more than any of the other participants in the study, including the great-great-great-grandchildren of Jefferson and his wife, Martha. Overall, the group placed the odds that Jefferson didn’t father Hemings’ sons at less than 1 in 1,000.",
+        "Kurin detailed the lengthy investigation that led to the discovery in a September book titled History by a Hair: Thomas Jefferson, Sally Hemings & Solving a 200-Year-Old Mystery. As he wrote in an adapted excerpt, “Our findings do not in any way negate the aspirations expressed by Jefferson in the Declaration of Independence, nor his numerous contributions to our nation’s founding. Rather, our findings show us that despite the travails of a divided past, we are nonetheless all part of the same, albeit complicated, American family.”",
+        "The definitive account of how a discarded strand of hair found in Thomas Jefferson’s Bible led to a sweeping, multiyear genomic investigation, drawing on technological advances in DNA to finally resolve a 200-year national controversy.",
+        "When diver Mark Schachtner volunteered to pick up trash in Wisconsin’s Pewaukee Lake this year, he kept his eyes peeled for anything unusual. “There’s not much for big logs down there unless it’s a fish crib or something,” Schachtner said, so he was surprised to spot a long object resting on the lake floor.",
+        "The mysterious artifact turned out to be a dugout canoe used by Indigenous people in the late 10th or early 11th century, during the Late Woodland Period, “when the Mississippian culture was flourishing and Indigenous groups were building effigy mounds and growing maize,” according to Smithsonian correspondent Sarah Kuta.",
+        "The first of its kind found in Pewaukee Lake, the dugout canoe is one of dozens identified in Wisconsin in recent years. “This might be one of many more people will find,” said Larry Plucinski, tribal historic preservation officer for the Bad River Band of Lake Superior Chippewa, “No matter what lake you go to, there’s probably canoes out there.”"
+      ]
+    },
     {
       "id": "acad-d66b264cfd4e",
       "title": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
@@ -1203,33 +1234,6 @@
         "Normally, less than one wild rabbit in ten survives past one year of age. Many are eaten by predators. With fewer rabbits due to the virus, many native predators such as dingoes and birds of prey switched to eating native species and livestock, as did foxes and feral cats. Authorities dropped millions of aerial baits to contain the problem.",
         "First Nations communities who relied on rabbiting lost both income and a staple food. Many were forced back into poorly paid farm work.",
         "In 1952, Dr Paul-Félix Armand-Delille was much taken by the news out of Australia. The retired physician was troubled by rabbits on his walled 600-acre estate in France’s Loire Valley."
-      ]
-    },
-    {
-      "id": "acad-e9d39f148972",
-      "title": "Fifteen Fascinating Finds Revealed in 2026, From an Unopened Wardrobe in Pompeii to a Lost Georgia O'Keeffe Masterpiece",
-      "source": "Smithsonian Magazine",
-      "topic": "history",
-      "tag": "历史与社会",
-      "band": "6.5–7.5",
-      "url": "https://www.smithsonianmag.com/history/fifteen-fascinating-finds-revealed-in-2026-from-an-unopened-wardrobe-in-pompeii-to-a-lost-georgia-okeeffe-masterpiece-180990053/",
-      "date": "2026-12-21",
-      "pubTs": 1797857100,
-      "words": 865,
-      "trimmed": true,
-      "summary": "The year's most intriguing discoveries included a Viking coin hoard, a rare copy of the Declaration of Independence and what may be the world's oldest shipwreck",
-      "text": [
-        "Every December, Smithsonian magazine publishes a list of the most fascinating finds unveiled over the previous 12 months. The roundup reflects our readers’ enduring interest in archaeology, as well as their dreams of stumbling across long-lost masterpieces.",
-        "Spanning disciplines, historical eras, geographic locations and cultures, some of the objects highlighted below were unearthed years ago but only documented now, while others were first discovered more recently. From a Viking Age coin hoard to the first musical instrument ever identified in the ancient city of Troy, these 15 finds stood out in 2026, as covered by Smithsonian magazine.",
-        "Coins are common finds for metal detectorists surveying fields in Europe. But few have been lucky enough to chance upon caches that are now considered national treasures. Rune Sætre and Vegard Sørlie are among the exceptions.",
-        "On April 10, the pair found 19 silver coins in a field in eastern Norway. Suspecting that they’d stumbled onto something big, Sætre and Sørlie immediately contacted local authorities. In the weeks that followed, archaeologists uncovered a total of 2,970 coins at the site—a figure that would eventually rise to 5,500 and counting. Known as the Morstad hoard, after the farm where it was found, the trove is the largest Viking Age hoard ever unearthed in Norway. “This is a truly unique discovery of the kind one might only experience once in an entire career,” archaeologist May-Tove Smiseth said in a statement.",
-        "The coins in the cache span the late 10th century through the mid-11th century C.E. Some were minted in Norway, while others originated elsewhere in Europe. Rulers depicted on the coins include Cnut the Great, a Dane who united England, Denmark and Norway under one crown, and Aethelred II of England. The most significant item in the hoard is a silver piece minted by Olaf II Haraldsson, who ruled Norway between 1015 and 1028 and later became its patron saint. One of just five of its kind ever identified, the coin is a “national treasure,” according to archaeologist Anne Skogsfjord.",
-        "Based on the dates of the coins found in the hoard, researchers suggest that it was buried in 1046 or 1047. At the time, the Viking Age was nearing its end, and Olaf’s half-brother, Harald Hardrada, had recently come to power. Soon after his accession, Harald introduced Norway’s first national monetary system, standardizing the size and weight of his kingdom’s coinage. His silver pennies quickly replaced the foreign currencies that had previously been widely used in Norway. The cache boasts four such rare coins, all minted toward the beginning of Harald’s reign, when the pennies still contained a high amount of silver.",
-        "Research on the Morstad hoard is ongoing. Archaeologists hope to learn more about the circumstances that prompted the trove’s burial, as well as the stories behind each individual coin. In the meantime, visitors to Oslo’s Historical Museum can see some of the finds up close (including the rare Olaf piece) in a temporary exhibition slated to run through March 28, 2027.",
-        "Although humans have been making art for some 100,000 years, the vast majority of their creations no longer survive. Natural disasters, theft, iconoclasm and the ravages of time have destroyed countless works by great artists and novices alike. But some missing masterpieces remain tucked away in attics, basements and even thrift stores.",
-        "Earlier this year, a Rhode Island woman identified only as Betsy found a Georgia O’Keeffe landscape buried under fur coats in a closet in her aunt’s New York City apartment. The aunt, who has since died, received the artwork as a graduation gift from her mother roughly six decades ago. Purchased from O’Keeffe’s dealer in 1963 for $3,800 (around $42,000 today), the painting depicts Lobo Peak, a summit in northern New Mexico. Titled Near Abiquiu, New Mexico I, the 1930 painting is likely the first in a series of three works. One of its companions is housed at the Metropolitan Museum of Art, while the other was once owned by philanthropist Peggy Rockefeller. According to Christie’s, the landscape appears in a 1931 photo of several O’Keeffe paintings, but its whereabouts in the years that followed remained unclear.",
-        "Betsy told the New York Post that her aunt was “fully aware” of the painting’s value and had once proudly displayed it in her East Village home. In the mid-1980s, however, she noticed a guest “eyeing it a bit too closely” and decided to stash it in her closet, protected in its original box. “She disliked drawing attention to herself,” Betsy said. Christie’s put Near Abiquiu, New Mexico I up for auction in November, with an estimate of $3 million to $5 million. Ultimately, the canvas fetched $4.88 million, well below O’Keeffe’s auction record of $44.4 million but none too shabby for an artwork that spent decades hidden under a pile of coats.",
-        "Turkey laid claim to the title of the world’s oldest shipwreck this year, identifying ceramic jars discovered off the country’s coast as the cargo of a vessel that sank in the early Bronze Age, some 4,400 to 4,700 years ago. Because no fragments of the ship itself survive, archaeologists relied on these amphorae to pinpoint the timing of the wreck. Their analysis suggested that the jars’ shape was consistent with designs popular in Egypt and the Middle East during the Bronze Age."
       ]
     }
   ]
