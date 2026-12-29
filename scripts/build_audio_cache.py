@@ -27,10 +27,10 @@ from typing import Dict, List, Optional, Tuple
 
 VOICE_MAP = {
     "us": {
-        "main": "en-US-AvaMultilingualNeural",
+        "main": "en-US-AriaNeural",
         "main_fb": "en-US-JennyNeural",
-        "pair": "en-US-AndrewMultilingualNeural",
-        "pair_fb": "en-US-GuyNeural",
+        "pair": "en-US-GuyNeural",
+        "pair_fb": "en-US-ChristopherNeural",
     },
     "gb": {
         "main": "en-GB-SoniaNeural",
@@ -310,7 +310,7 @@ async def _edge_save(text: str, voice: str, dest: pathlib.Path) -> None:
     import edge_tts  # type: ignore
 
     comm = edge_tts.Communicate(text, voice)
-    await comm.save(str(dest))
+    await asyncio.wait_for(comm.save(str(dest)), timeout=30)
     if not dest.exists() or dest.stat().st_size < 200:
         raise RuntimeError(f"edge-tts produced tiny/empty file for voice={voice}")
 

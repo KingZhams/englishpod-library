@@ -100,7 +100,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
             FORCE_FLAG="--force"
           fi
-          python3 scripts/build_audio_cache.py --lang "${LANG_CODE}" --out-dir "$OUT_DIR" --concurrency 5 $FORCE_FLAG
+          python3 scripts/build_audio_cache.py --lang "${LANG_CODE}" --out-dir "$OUT_DIR" --concurrency 8 $FORCE_FLAG
 
       - name: Publish orphan audio branch
         if: steps.filter.outputs.run == 'true'
