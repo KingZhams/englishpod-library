@@ -1,0 +1,109 @@
+name: Build Neural Audio Cache
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'expressions.json'
+      - 'daily_sentences.json'
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: 'Audio language branch to rebuild (all, us, gb, zh)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - us
+          - gb
+          - zh
+      force:
+        description: 'Force regenerate all MP3 files'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: build-audio-cache
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_dispatch' || inputs.lang == 'all' || inputs.lang == matrix.lang
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [us, gb, zh]
+    env:
+      TZ: Asia/Shanghai
+      LANG_CODE: ${{ matrix.lang }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install edge-tts and ffmpeg
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "edge-tts>=7.0.0"
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Restore existing audio cache branch
+        run: |
+          OUT_DIR="/tmp/audio_out/${LANG_CODE}"
+          mkdir -p "$OUT_DIR"
+          if git ls-remote --exit-code --heads origin "audio-${LANG_CODE}" >/dev/null 2>&1; then
+            echo "Restoring existing audio-${LANG_CODE} branch..."
+            git fetch --depth=1 origin "audio-${LANG_CODE}"
+            git archive FETCH_HEAD | tar -x -C "$OUT_DIR"
+            echo "Restored $(find "$OUT_DIR" -maxdepth 1 -name '*.mp3' | wc -l) mp3 files."
+          else
+            echo "Branch audio-${LANG_CODE} does not exist yet; starting clean."
+          fi
+
+      - name: Generate neural audio files
+        run: |
+          OUT_DIR="/tmp/audio_out/${LANG_CODE}"
+          FORCE_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python3 scripts/build_audio_cache.py --lang "${LANG_CODE}" --out-dir "$OUT_DIR" --concurrency 5 $FORCE_FLAG
+
+      - name: Publish orphan audio branch
+        run: |
+          OUT_DIR="/tmp/audio_out/${LANG_CODE}"
+          cd "$OUT_DIR"
+          ls -lh manifest.json
+          SIZE_MB=$(du -sm . | awk '{print $1}')
+          echo "Total branch size for audio-${LANG_CODE}: ${SIZE_MB} MB"
+          git init -b "audio-${LANG_CODE}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(audio): update neural TTS cache (${LANG_CODE})"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/audio-${LANG_CODE}"
+
+      - name: Purge jsDelivr manifest cache
+        run: |
+          sleep 3
+          curl -sS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@audio-${LANG_CODE}/manifest.json" || true
+          echo ""
