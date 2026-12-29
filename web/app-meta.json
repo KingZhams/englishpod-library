@@ -1,10 +1,10 @@
 {
-  "version": "1.8.5",
-  "build": 1760,
+  "version": "1.8.6",
+  "build": 1761,
   "file": "web/app.bundle.txt",
-  "sha256": "ad934e908e7890626d1ee7f222e79eb56956fa3d5205c68a061ff1a1b19ca44d",
-  "blobSha": "b024a0c43aea369bd4ead50bd878e47fb832a480",
-  "size": 2132894,
-  "notes": "feat(speak): switch daily expressions default to 5 with 5/10 toggle (v1.8.5)",
-  "updatedAt": "2026-12-28T07:45:35Z"
+  "sha256": "0ab034fb4c9bdbfe01f5726dfb4ae9eaaecbe5ab95a3145fc0b8be878e65c997",
+  "blobSha": "c61d8370a337f61d02d0e18026dce605f2b23ecd",
+  "size": 2143441,
+  "notes": "feat(tts,review): add Microsoft Neural audio cache (dual-voice dialogues) & 10-card random EN-front review (v1.8.6)",
+  "updatedAt": "2026-12-29T06:05:53Z"
 }

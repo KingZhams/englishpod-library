@@ -2161,16 +2161,16 @@ input[type=checkbox]{accent-color:var(--p1)}
           <div class="card">
             <h3>朗读与考试</h3>
             <div class="set-row" style="flex-wrap:wrap">
-              <div><div class="sr-label">朗读发音（美式 / 英式）</div><div class="sr-desc">单词与短语采用真人词典音，例句与长句自动选用地道美式或英式自然朗读（断网时自动切本机语音兜底）</div></div>
+              <div><div class="sr-label">朗读发音（美式 / 英式）</div><div class="sr-desc">全库优先播放微软 Edge Neural 神经真人语音（对话自动男女双声混配），库外临时句子自动走词典/自然音兜底</div><div class="sr-desc" id="neural-tts-status" style="margin-top:4px;color:var(--p2)">神经真人语音库加载中…</div></div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:210px">
                 <div class="voice-accent-pills" id="voice-accent-pills">
                   <button type="button" class="voice-pill" data-accent="us" onclick="quickSetVoiceAccent('us')">美式发音 (US)</button>
                   <button type="button" class="voice-pill" data-accent="gb" onclick="quickSetVoiceAccent('gb')">英式发音 (UK)</button>
                 </div>
-                <select class="sl" id="sel-voice">
-                  <option value="pro:us">地道美式 · 自然真人音（US · 推荐）</option>
-                  <option value="pro:gb">地道英式 · 自然真人音（UK · 推荐）</option>
-                </select>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><select class="sl" id="sel-voice">
+                  <option value="pro:us">微软神经真人 · 自然美式（Aria + 男女对话）</option>
+                  <option value="pro:gb">微软神经真人 · 自然英式（Sonia + 男女对话）</option>
+                </select><button type="button" class="btn sm ghost" onclick="refreshNeuralManifests(true)">刷新语音库</button></div>
               </div>
             </div>
             <div class="set-row">
@@ -2183,7 +2183,7 @@ input[type=checkbox]{accent-color:var(--p1)}
             <div class="set-row" style="flex-wrap:wrap">
               <div>
                 <div class="sr-label">每日新学口语表达数</div>
-                <div class="sr-desc">默认 5 条新表达 + 5 条收藏温故（总计 10 条，学一句留一句）；随时可切回 10 条</div>
+                <div class="sr-desc">默认 5 条新表达 + 10 句收藏随机复习；随时可切回 10 条新表达</div>
               </div>
               <div class="voice-accent-pills" id="speak-daily-count-pills">
                 <button type="button" class="voice-pill" data-cnt="5" onclick="setSpeakDailyCount(5)">5 条（推荐）</button>
@@ -15704,8 +15704,199 @@ function buildYoudaoTtsUrl(text, accent){
  return YOUDAO_URL+'?audio='+encodeURIComponent(text)+'&type='+(accent==='gb'?1:2);
 }
 function buildBaiduTtsUrl(segment, accent){
- return BAIDU_TTS_URL+'?lan='+(accent==='gb'?'uk':'en')+'&text='+encodeURIComponent(segment)+'&spd=3&source=web';
+ return BAIDU_TTS_URL+'?lan='+(accent==='gb'?'uk':'en')+'&text='+encodeURIComponent(segment)+'&spd=5&source=web';
 }
+
+/* ==================== 微软 Edge Neural 神经真人语音库（3 分支 CDN 预生成 + 零 404 索引） ==================== */
+const AUDIO_CDN_BASES = [
+ 'https://cdn.jsdelivr.net/gh/KingZhams/englishpod-library@audio-',
+ 'https://fastly.jsdelivr.net/gh/KingZhams/englishpod-library@audio-',
+ 'https://raw.githubusercontent.com/KingZhams/englishpod-library/audio-'
+];
+const NEURAL_LS_PREFIX = 'kj_neural_manifest_v1_';
+const NEURAL_TTL_MS = 6 * 3600 * 1000;
+const _neuralManifest = { us: new Set(), gb: new Set(), zh: new Set() };
+const _neuralMeta = { us: null, gb: null, zh: null };
+let _neuralInitDone = false;
+
+function cleanEnForAudioKey(raw){
+ let s=String(raw==null?'':raw);
+ s=s.replace(/[（(][^）)]*[\u4e00-\u9fa5][^）)]*[）)]/g,' ');
+ s=s.replace(/[\u4e00-\u9fa5]+/g,' ');
+ s=s.replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'");
+ s=s.replace(/\s+/g,' ').trim().toLowerCase();
+ return s;
+}
+function cleanZhForSpeech(raw){
+ let s=String(raw==null?'':raw);
+ for(let r=0;r<2;r++){
+  s=s.replace(/[（(][^（）()]*[）)]/g,' ');
+  s=s.replace(/[【\[][^】\]]*[】\]]/g,' ');
+ }
+ s=s.replace(/[⚠️★☆✓✗→←•·|`~^*]+/g,' ');
+ s=s.replace(/\s+/g,' ').trim();
+ const parts=s.split(/[；;]/);
+ if(parts.length&&parts[0].trim().length>=4) s=parts[0].trim();
+ if(s.length>38){
+  const head=s.slice(0,38);
+  let cut=-1;
+  ['，','、',','].forEach(function(sep){
+   const pos=head.lastIndexOf(sep);
+   if(pos>=6&&pos>cut) cut=pos;
+  });
+  s=(cut>=6?head.slice(0,cut):head).trim();
+ }
+ return s;
+}
+function audioHash64(str){
+ const bytes=new TextEncoder().encode(String(str||''));
+ let h1=0x811c9dc5, h2=0x050c5d1f;
+ for(let i=0;i<bytes.length;i++){
+  const b=bytes[i];
+  h1=Math.imul(h1^b, 0x01000193)>>>0;
+  h2=Math.imul(h2^((b+0x55)&0xff), 0x01000193)>>>0;
+ }
+ return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
+}
+function audioCacheKey(raw, lang){
+ const cleaned=(lang==='zh')?cleanZhForSpeech(raw):cleanEnForAudioKey(raw);
+ return cleaned?audioHash64(cleaned):'';
+}
+function _applyNeuralManifest(lang, obj){
+ if(!obj||!Array.isArray(obj.keys)) return false;
+ _neuralManifest[lang]=new Set(obj.keys.map(String));
+ _neuralMeta[lang]={
+  count:_neuralManifest[lang].size,
+  voice:obj.voice||'',
+  pairVoice:obj.pairVoice||'',
+  updatedAt:obj.updatedAt||'',
+  totalMB:obj.totalMB||0,
+  fetchedAt:Date.now()
+ };
+ return true;
+}
+function _restoreNeuralManifestsFromStorage(){
+ ['us','gb','zh'].forEach(function(lang){
+  try{
+   const raw=localStorage.getItem(NEURAL_LS_PREFIX+lang);
+   if(!raw) return;
+   const obj=JSON.parse(raw);
+   if(obj&&Array.isArray(obj.keys)){
+    _neuralManifest[lang]=new Set(obj.keys.map(String));
+    _neuralMeta[lang]={
+     count:_neuralManifest[lang].size,
+     voice:obj.voice||'',
+     pairVoice:obj.pairVoice||'',
+     updatedAt:obj.updatedAt||'',
+     totalMB:obj.totalMB||0,
+     fetchedAt:Number(obj.fetchedAt)||0
+    };
+   }
+  }catch(e){}
+ });
+}
+async function _fetchNeuralManifestOne(lang, force){
+ const meta=_neuralMeta[lang];
+ if(!force&&meta&&meta.fetchedAt&&(Date.now()-meta.fetchedAt<NEURAL_TTL_MS)&&_neuralManifest[lang].size>0){
+  return true;
+ }
+ for(let i=0;i<AUDIO_CDN_BASES.length;i++){
+  const url=AUDIO_CDN_BASES[i]+lang+'/manifest.json'+(force?('?_t='+Date.now()):'');
+  let ac=null, tm=0;
+  try{
+   if(typeof AbortController==='function'){
+    ac=new AbortController();
+    tm=setTimeout(function(){ try{ac.abort();}catch(e){} }, 6000);
+   }
+   const res=await fetch(url, {cache:force?'no-store':'default', signal:ac?ac.signal:undefined});
+   if(tm) clearTimeout(tm);
+   if(!res||!res.ok) continue;
+   const data=await res.json();
+   if(_applyNeuralManifest(lang, data)){
+    try{
+     localStorage.setItem(NEURAL_LS_PREFIX+lang, JSON.stringify({
+      keys:data.keys, voice:data.voice||'', pairVoice:data.pairVoice||'',
+      updatedAt:data.updatedAt||'', totalMB:data.totalMB||0, fetchedAt:Date.now()
+     }));
+    }catch(e){}
+    return true;
+   }
+  }catch(e){
+   if(tm) clearTimeout(tm);
+  }
+ }
+ return false;
+}
+async function refreshNeuralManifests(force){
+ _restoreNeuralManifestsFromStorage();
+ const results=await Promise.all(['us','gb','zh'].map(function(lang){ return _fetchNeuralManifestOne(lang, !!force); }));
+ renderNeuralTtsStatus();
+ if(force){
+  const okN=(_neuralManifest.us.size||0)+(_neuralManifest.gb.size||0)+(_neuralManifest.zh.size||0);
+  if(results.some(Boolean)&&okN>0) toast('神经真人语音库已刷新（美 '+_neuralManifest.us.size+' / 英 '+_neuralManifest.gb.size+' / 中 '+_neuralManifest.zh.size+' 条）');
+  else toast('暂未连上神经真人语音库，当前仍自动走在线兜底发音');
+ }
+ return results;
+}
+function initNeuralManifests(){
+ if(_neuralInitDone) return;
+ _neuralInitDone=true;
+ _restoreNeuralManifestsFromStorage();
+ renderNeuralTtsStatus();
+ setTimeout(function(){ refreshNeuralManifests(false); }, 450);
+}
+function getNeuralAudioUrls(rawText, lang){
+ const code=(lang==='zh')?'zh':(lang==='gb'?'gb':'us');
+ const set=_neuralManifest[code];
+ if(!set||!set.size) return null;
+ const key=audioCacheKey(rawText, code);
+ if(!key||!set.has(key)) return null;
+ return AUDIO_CDN_BASES.map(function(base){ return base+code+'/'+key+'.mp3'; });
+}
+function renderNeuralTtsStatus(){
+ const el=document.getElementById('neural-tts-status');
+ if(!el) return;
+ const usN=_neuralManifest.us.size||0;
+ const gbN=_neuralManifest.gb.size||0;
+ const zhN=_neuralManifest.zh.size||0;
+ if(usN||gbN||zhN){
+  el.textContent='✓ 神经真人语音已就绪：美式 '+usN+' 条 · 英式 '+gbN+' 条 · 盲听中文 '+zhN+' 条（对话自动男女双声混配）';
+ }else{
+  el.textContent='神经真人语音库索引拉取中或暂未发布；未命中时自动走在线词典/长句兜底。';
+ }
+}
+/* 依次尝试多个 CDN 源播放神经真人 MP3，全部失败才回退有道 / 百度 / 本机 */
+function speakNeuralUrls(urls, rate, btn, fallbackClean, accent){
+ const token=cloudToken;
+ let idx=0;
+ function fallback(){
+  if(token!==cloudToken) return;
+  if(isShortPhraseForYoudao(fallbackClean)){ speakYoudao(fallbackClean, accent, btn); return; }
+  speakBaiduSegments(splitForTts(fallbackClean), accent, btn, fallbackClean);
+ }
+ function tryNext(){
+  if(token!==cloudToken) return;
+  if(idx>=urls.length){ fallback(); return; }
+  const url=urls[idx++];
+  let started=false, settled=false;
+  const fail=function(){
+   if(settled||token!==cloudToken) return;
+   settled=true;
+   tryNext();
+  };
+  audioEl.onloadedmetadata=function(){ applyAudioRate(rate); };
+  audioEl.onplaying=function(){ started=true; applyAudioRate(rate); };
+  audioEl.onended=function(){ if(settled) return; settled=true; if(btn)btn.classList.remove('speaking'); };
+  audioEl.onerror=fail;
+  audioEl.src=url;
+  applyAudioRate(rate);
+  const p=audioEl.play();
+  if(p&&p.catch) p.catch(fail);
+  setTimeout(function(){ if(!started&&!settled&&token===cloudToken) fail(); }, 5000);
+ }
+ tryNext();
+}
+
 /* 轻量预热短表达发音，保证点击瞬间响应 */
 const preloadedUrls={};
 function warmMedia(url){
@@ -15716,6 +15907,8 @@ function prefetchSpeak(text){
  try{
   const info=parseVoiceId();
   if(info.engine==='native') return;
+  const nUrls=getNeuralAudioUrls(text, info.accent);
+  if(nUrls&&nUrls[0]){ warmMedia(nUrls[0]); return; }
   const clean=normalizeForSpeak(text);
   if(!clean) return;
   if(isShortPhraseForYoudao(clean)) warmMedia(buildYoudaoTtsUrl(clean,info.accent));
@@ -15884,6 +16077,8 @@ function speak(text, btn){
   if(localOk){ speakLocal(clean,btn,info.accent); return; }
   /* 本机无可用英文引擎：自动改走云端真人发音，不再报“离线不可用” */
  }
+ const nUrls=getNeuralAudioUrls(text,info.accent);
+ if(nUrls){ speakNeuralUrls(nUrls,Number(S.voiceRate)||1,btn,clean,info.accent); return; }
  if(isShortPhraseForYoudao(clean)){ speakYoudao(clean,info.accent,btn); return; }
  speakBaiduSegments(splitForTts(clean),info.accent,btn,clean);
 }
@@ -15980,7 +16175,7 @@ async function speakAsync(text, opts){
  const lang=o.lang==='zh'?'zh':'en';
  const isAlive=typeof o.isAlive==='function'?o.isAlive:null;
  const clean=lang==='zh'
-  ? String(text||'').replace(/\s+/g,' ').replace(/[（）()【】\[\]「」『』]/g,' ').trim()
+  ? cleanZhForSpeech(text)
   : normalizeForSpeak(text);
  if(!clean) return true;
  const info=parseVoiceId();
@@ -15988,6 +16183,15 @@ async function speakAsync(text, opts){
  stopSpeak();
  const token=cloudToken;
  const alive=function(){ return token===cloudToken&&(!isAlive||isAlive()); };
+ const nUrls=getNeuralAudioUrls(lang==='zh'?clean:text, lang==='zh'?'zh':info.accent);
+ if(nUrls){
+  for(let ni=0;ni<nUrls.length;ni++){
+   if(!alive()) return false;
+   const ok=await playAudioUrlOnce(nUrls[ni], rate, 5500, token, alive);
+   if(ok) return true;
+  }
+  if(!alive()) return false;
+ }
  if(lang==='zh'){
   const segs=clean.length>60?clean.match(/.{1,58}(?:[，。；、,.; ]|$)/g)||[clean]:[clean];
   let anyOk=false;
@@ -16686,7 +16890,7 @@ function setSpeakDailyCount(cnt){
  if(typeof renderCheckin==='function'&&curPage==='checkin') renderCheckin();
  if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
  if(typeof renderHomeExtras==='function') renderHomeExtras();
- toast('已切换为每日新学 '+v+' 条'+(v===5?'（配合 5 条收藏温故）':''));
+ toast('已切换为每日新学 '+v+' 条'+(v===5?'（配合 10 句收藏随机复习）':''));
 }
 
 function rotationInit(){
@@ -19352,7 +19556,7 @@ function renderFavorites(){
   const x=exprs.find(function(y){return y.en===en;})||{};
   return {_idx:idx, en:en, cn:x.cn||'', ex:x.ex||'', exCn:x.exCn||'', ex2:x.ex2||'', exCn2:x.exCn2||''};
  });
- let h='<div class="page-head"><h1>我的收藏</h1><p>收藏的每日一句、口语表达和自己添加的句子都在这里；每天会自动推送 5 条到期表达，点「快刷」或「盲听」随时温故。</p></div>';
+ let h='<div class="page-head"><h1>我的收藏</h1><p>收藏的每日一句、口语表达和自己添加的句子都在这里；每天会自动随机挑选 10 句收藏表达（先看英语、点击看翻译与例句），也支持一键盲听。</p></div>';
  h+=(typeof renderFavRevHubHtml==='function'?renderFavRevHubHtml():'');
  h+='<div class="fav-group-head"><h3>我添加的句子</h3><span class="tag">'+S.favCustom.length+'</span>'+
   '<button class="btn sm primary" style="margin-left:6px" onclick="openAddFavCustom()">＋ 添加句子</button></div>';
@@ -19374,7 +19578,8 @@ function unstarExpr(i){ const en=S.fav[i]; if(en) setFavLog('favLog',en,false); 
 
 /* ==================== 收藏表达自动复习闭环（SRS + 闪卡快刷 + 一键盲听连播 + 日记造句挑战） ==================== */
 const FAV_REV_INTERVALS = [1, 3, 7, 15, 30];
-const FAV_REV_DAILY_CAP = 5;
+const FAV_REV_DAILY_CAP = 10;
+let _favRevShuffleSeed = 0;
 
 function favRevKey(en){
  return String(en||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -19490,6 +19695,20 @@ function getFavRevInfo(en, tk){
  }
  return {status:'scheduled',box:rec.box,due:rec.due,daysLeft:Math.max(1,diffDaysKey(day,rec.due)),ok:rec.ok,fail:rec.fail,lastAt:rec.lastAt,isNewLegacy:false};
 }
+function _favRevRandomPick(arr, seedTag){
+ if(!arr.length) return [];
+ return seededPick(arr, seedTag, arr.length);
+}
+function shuffleFavRevBatch(){
+ _favRevShuffleSeed++;
+ _spkFavReveal=false;
+ if(typeof renderHomeFavRevCard==='function') renderHomeFavRevCard();
+ if(curMod==='speak'&&stab==='today'&&typeof renderSpeak==='function') renderSpeak();
+ if($('#modal-mask')&&$('#modal-mask').classList.contains('show')&&document.querySelector('.fr-modal-scopes')){
+  openFavFlashModal(_ffState.scope||'due');
+ }
+ toast('已重新随机抽取复习列表');
+}
 function getFavRevQueue(){
  const tk=todayKey();
  const st=normFavRev(S.favRev);
@@ -19506,22 +19725,30 @@ function getFavRevQueue(){
    else learning.push(it);
   }
  });
- /* 排序：先到期且未复习的老项优先（按 due 升序、有记录优先于无记录或保持稳定顺序） */
- const dueSorted=dueAll.slice().sort(function(a,b){
-  if(a.rev.due!==b.rev.due) return String(a.rev.due).localeCompare(String(b.rev.due));
-  if(a.rev.isNewLegacy!==b.rev.isNewLegacy) return a.rev.isNewLegacy?1:-1;
-  return a._idx-b._idx;
- });
  const doneTodayValid=Array.from(doneSet).filter(function(k){ return allItems.some(it=>it.key===k); });
- const dueNotDoneToday=dueSorted.filter(it=>!doneSet.has(it.key));
+ const dueNotDoneToday=dueAll.filter(it=>!doneSet.has(it.key));
+ const learnNotDoneToday=learning.filter(it=>!doneSet.has(it.key));
+ const masteredNotDoneToday=mastered.filter(it=>!doneSet.has(it.key));
  const todayDoneCount=doneTodayValid.length;
  const remainCap=Math.max(0, FAV_REV_DAILY_CAP-todayDoneCount);
- const todayQueue=dueNotDoneToday.slice(0, remainCap);
- const todayTarget=Math.min(FAV_REV_DAILY_CAP, todayDoneCount+dueNotDoneToday.length);
+ /* 每日随机挑选最多 10 句：优先到期项随机抽，不足时从未掌握、再从已掌握中随机补足 */
+ const seedBase=tk+'|'+String(_favRevShuffleSeed);
+ const picked=[];
+ const pickFrom=function(arr, tag){
+  if(picked.length>=remainCap||!arr.length) return;
+  const sh=_favRevRandomPick(arr, seedBase+'|'+tag);
+  for(let i=0;i<sh.length&&picked.length<remainCap;i++){
+   picked.push(sh[i]);
+  }
+ };
+ pickFrom(dueNotDoneToday,'due');
+ pickFrom(learnNotDoneToday,'learn');
+ pickFrom(masteredNotDoneToday,'mastered');
+ const todayTarget=Math.min(FAV_REV_DAILY_CAP, allItems.length);
  return {
   tk:tk, total:allItems.length,
-  dueAll:dueSorted, dueNotDoneToday:dueNotDoneToday,
-  todayQueue:todayQueue, todayDoneCount:todayDoneCount, todayTarget:todayTarget,
+  dueAll:dueAll, dueNotDoneToday:dueNotDoneToday,
+  todayQueue:picked, todayDoneCount:todayDoneCount, todayTarget:todayTarget,
   learning:learning, mastered:mastered,
   allItems:allItems, unmasteredItems:unmasteredItems
  };
@@ -19603,17 +19830,18 @@ function renderHomeFavRevCard(){
  const preview=q.todayQueue.slice(0,3);
  const more=Math.max(0, q.todayQueue.length-preview.length);
  const chipsHtml=preview.map(function(it){
-  return '<span class="fr-chip" title="'+esc(it.cn||'')+'">'+esc(favRevCnShort(it.cn,14))+'</span>';
+  const shortEn=String(it.en||'').length>26?String(it.en||'').slice(0,26)+'…':String(it.en||'');
+  return '<span class="fr-chip en">'+esc(shortEn)+'</span>';
  }).join('')+(more>0?'<span class="fr-chip more">+'+more+' 条</span>':'');
  card.style.display='flex';
  card.innerHTML=
   '<div class="fav-rev-home-info">'+
-   '<div class="fav-rev-home-title"><span class="fav-rev-dot" aria-hidden="true"></span><span>今日收藏待复习 '+q.todayQueue.length+' 条'+(q.todayTarget?'（已复 '+q.todayDoneCount+'/'+q.todayTarget+'）':'')+'</span></div>'+
+   '<div class="fav-rev-home-title"><span class="fav-rev-dot" aria-hidden="true"></span><span>今日收藏随机复习 '+q.todayQueue.length+' 句'+(q.todayTarget?'（已复 '+q.todayDoneCount+'/'+q.todayTarget+'）':'')+'</span></div>'+
    '<div class="fav-rev-chips">'+chipsHtml+'</div>'+
   '</div>'+
   '<div class="fav-rev-home-ops">'+
    '<button type="button" class="btn sm ghost" onclick="startFavListen(\'due\')">🎧 盲听连播</button>'+
-   '<button type="button" class="btn sm primary" onclick="openFavFlashModal(\'due\')">1 分钟快刷 →</button>'+
+   '<button type="button" class="btn sm primary" onclick="openFavFlashModal(\'due\')">随机复习 '+q.todayTarget+' 句 →</button>'+
   '</div>';
 }
 
@@ -19641,34 +19869,44 @@ function renderSpeakFavRevHtml(){
  if(!_spkFavReveal){
   bodyHtml=
    '<div class="spk-rev-prompt" role="button" tabindex="0" onclick="revealSpeakFavRev()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();revealSpeakFavRev();}">'+
-    '<div class="spk-rev-cn">'+esc(cur.cn||'（这条收藏暂未填中文释义，点此看英文）')+'</div>'+
-    '<div class="spk-rev-hint">先在心里说一遍英文，再点这里翻面核对</div>'+
+    '<div class="spk-rev-en en" style="font-size:19px">'+esc(cur.en)+'</div>'+
+    '<div style="margin-top:9px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">'+
+     '<button type="button" class="btn sm ghost" data-t="'+esc(cur.en)+'" onclick="event.stopPropagation();speak(this.dataset.t,this)">🔊 听发音</button>'+
+     '<span class="spk-rev-hint" style="margin:0">点击查看翻译、解释与例句</span>'+
+    '</div>'+
    '</div>';
  }else{
-  const ex1=cur.ex||'';
-  const ex1Cn=cur.exCn||'';
+  const ex1=cur.ex||'', ex1Cn=cur.exCn||'', ex2=cur.ex2||'', ex2Cn=cur.exCn2||'';
   bodyHtml=
    '<div class="spk-rev-ans">'+
     '<div class="spk-rev-en en">'+esc(cur.en)+'</div>'+
-    (cur.cn?'<div class="small muted" style="margin-top:4px">'+esc(cur.cn)+'</div>':'')+
-    (ex1?'<div class="spk-rev-ex en">'+esc(ex1)+'</div>':'')+
-    (ex1Cn?'<div class="spk-rev-ex-cn">'+esc(ex1Cn)+'</div>':'')+
+    (cur.cn?'<div style="margin-top:6px;font-size:13.5px;color:var(--text);line-height:1.6">'+esc(cur.cn)+'</div>':'<div class="small muted" style="margin-top:4px">（暂无中文解释）</div>')+
+    (ex1?'<div style="margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)">'+
+     '<div class="spk-rev-ex en" style="margin:0"><span class="ex-tag">例句 1</span>'+esc(ex1)+'</div>'+
+     (ex1Cn?'<div class="spk-rev-ex-cn">'+esc(ex1Cn)+'</div>':'')+
+    '</div>':'')+
+    (ex2?'<div style="margin-top:7px">'+
+     '<div class="spk-rev-ex en" style="margin:0"><span class="ex-tag">例句 2</span>'+esc(ex2)+'</div>'+
+     (ex2Cn?'<div class="spk-rev-ex-cn">'+esc(ex2Cn)+'</div>':'')+
+    '</div>':'')+
    '</div>'+
    '<div class="spk-rev-actions">'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
      '<button type="button" class="btn sm" data-t="'+esc(cur.en)+'" onclick="speak(this.dataset.t,this)">🔊 听表达</button>'+
-     (ex1?'<button type="button" class="btn sm ghost" data-t="'+esc(ex1)+'" onclick="speak(this.dataset.t,this)">听例句</button>':'')+
+     (ex1?'<button type="button" class="btn sm ghost" data-t="'+esc(ex1)+'" onclick="speak(this.dataset.t,this)">例句 1</button>':'')+
+     (ex2?'<button type="button" class="btn sm ghost" data-t="'+esc(ex2)+'" onclick="speak(this.dataset.t,this)">例句 2</button>':'')+
     '</div>'+
     '<div class="spk-rev-grade">'+
      '<button type="button" class="btn sm fr-miss" data-e="'+esc(cur.en)+'" onclick="gradeSpeakFavRev(this.dataset.e,false)">想不起来</button>'+
-     '<button type="button" class="btn sm primary" data-e="'+esc(cur.en)+'" onclick="gradeSpeakFavRev(this.dataset.e,true)">脱口而出</button>'+
+     '<button type="button" class="btn sm primary" data-e="'+esc(cur.en)+'" onclick="gradeSpeakFavRev(this.dataset.e,true)">记住了 ✓</button>'+
     '</div>'+
    '</div>';
  }
  return '<div class="card spk-rev-card" id="spk-fav-rev-card">'+
   '<div class="spk-rev-head">'+
-   '<div class="spk-rev-title"><span class="fav-rev-dot" aria-hidden="true"></span><span>今日收藏温故</span><span class="spk-rev-meta">'+esc(stepTxt)+'</span></div>'+
+   '<div class="spk-rev-title"><span class="fav-rev-dot" aria-hidden="true"></span><span>今日收藏随机复习</span><span class="spk-rev-meta">'+esc(stepTxt)+'</span></div>'+
    '<div class="spk-rev-head-ops">'+
+    '<button type="button" class="btn sm ghost" onclick="shuffleFavRevBatch()">🎲 换一批</button>'+
     '<button type="button" class="btn sm ghost" onclick="startFavListen(\'due\')">🎧 盲听</button>'+
     '<button type="button" class="btn sm ghost" onclick="toggleSpeakFavFold()">先收起</button>'+
    '</div>'+
@@ -19678,9 +19916,6 @@ function renderSpeakFavRevHtml(){
 }
 function revealSpeakFavRev(){
  _spkFavReveal=true;
- const q=getFavRevQueue();
- const cur=q.todayQueue[0];
- if(cur) speak(cur.en);
  if(curMod==='speak'&&typeof renderSpeak==='function') renderSpeak();
 }
 function toggleSpeakFavFold(){
@@ -19701,7 +19936,7 @@ function gradeSpeakFavRev(en, known){
 function renderFavRevHubHtml(){
  const q=getFavRevQueue();
  if(!q.total) return '';
- const dueLabel=q.todayQueue.length>0?q.todayQueue.length:(q.dueAll.length>0?0:0);
+ const dueLabel=q.todayQueue.length;
  return '<div class="card fav-rev-hub">'+
   '<div class="fav-rev-stats">'+
    '<div class="fav-rev-stat due"><b>'+dueLabel+'</b><span>今日待复习</span></div>'+
@@ -19709,7 +19944,7 @@ function renderFavRevHubHtml(){
    '<div class="fav-rev-stat"><b>'+q.mastered.length+'</b><span>已掌握毕业</span></div>'+
   '</div>'+
   '<div class="fav-rev-hub-ops">'+
-   '<button type="button" class="btn sm primary" onclick="openFavFlashModal(\''+(q.todayQueue.length?'due':'unmastered')+'\')">⚡ 1 分钟闪卡快刷</button>'+
+   '<button type="button" class="btn sm primary" onclick="openFavFlashModal(\''+(q.todayQueue.length?'due':'unmastered')+'\')">⚡ 随机 10 句复习</button>'+
    '<button type="button" class="btn sm ghost" onclick="startFavListen(\'all\')">🎧 一键盲听连播</button>'+
   '</div>'+
  '</div>';
@@ -19724,9 +19959,13 @@ function _ffHintWords(en){
 }
 function _buildFavFlashList(scope, extraCap){
  const q=getFavRevQueue();
+ const seed=todayKey()+'|ff|'+String(_favRevShuffleSeed)+'|'+scope;
  if(scope==='due') return q.todayQueue.slice();
- if(scope==='unmastered') return q.unmasteredItems.slice(0, extraCap||20);
- return q.allItems.slice();
+ if(scope==='unmastered'){
+  const sh=_favRevRandomPick(q.unmasteredItems, seed);
+  return sh.slice(0, extraCap||Math.min(20, sh.length));
+ }
+ return _favRevRandomPick(q.allItems, seed);
 }
 function openFavFlashModal(scope){
  if(typeof pauseFavListenIfPlaying==='function') pauseFavListenIfPlaying();
@@ -19742,15 +19981,15 @@ function setFavFlashScope(scope){
  renderFavFlashModal();
 }
 function startFavFlashExtra(){
+ _favRevShuffleSeed++;
  const q=getFavRevQueue();
- const list=q.unmasteredItems.slice(0,5);
+ const base=q.unmasteredItems.length?q.unmasteredItems:q.allItems;
+ const list=_favRevRandomPick(base, todayKey()+'|extra|'+String(_favRevShuffleSeed)).slice(0, FAV_REV_DAILY_CAP);
  _ffState={scope:'unmastered',list:list,idx:0,reveal:false,hint:false,done:0,totalInit:list.length};
  renderFavFlashModal();
 }
 function revealFavFlash(){
  _ffState.reveal=true;
- const cur=_ffState.list[_ffState.idx];
- if(cur) speak(cur.en);
  renderFavFlashModal();
 }
 function hintFavFlash(){
@@ -19771,24 +20010,25 @@ function renderFavFlashModal(){
  const q=getFavRevQueue();
  const scopeBtn=(id,label)=>'<button type="button" class="fr-scope-btn'+(_ffState.scope===id?' active':'')+'" onclick="setFavFlashScope(\''+id+'\')">'+label+'</button>';
  const scopes='<div class="fr-modal-scopes">'+
-  scopeBtn('due','今日到期 '+q.todayQueue.length)+
-  scopeBtn('unmastered','全部未掌握 '+q.unmasteredItems.length)+
+  scopeBtn('due','今日随机 '+q.todayQueue.length)+
+  scopeBtn('unmastered','未掌握随机 '+q.unmasteredItems.length)+
   scopeBtn('all','全部收藏 '+q.allItems.length)+
+  '<button type="button" class="fr-scope-btn" style="margin-left:auto" onclick="shuffleFavRevBatch()">🎲 换一批</button>'+
  '</div>';
  let body='';
  if(!q.total){
-  body='<div class="fr-stage"><div class="fr-stage-cn" style="font-size:16px">还没有收藏任何口语表达</div><div class="small muted">在「口语练习」或表达库里点星标收藏，这里就会自动安排间隔复习。</div></div>';
+  body='<div class="fr-stage"><div class="fr-stage-cn" style="font-size:16px">还没有收藏任何口语表达</div><div class="small muted">在「口语练习」或表达库里点星标收藏，这里就会自动随机抽取复习。</div></div>';
  }else if(_ffState.idx>=_ffState.list.length){
   const finished=_ffState.totalInit>0;
   const msg=finished
-   ? ('这一轮 '+_ffState.totalInit+' 张闪卡已全部刷完！')
-   : (_ffState.scope==='due'?'今天的收藏复习任务已清空':'当前分类暂时没有需要刷的卡片');
+   ? ('这一轮 '+_ffState.totalInit+' 张随机闪卡已全部刷完！')
+   : (_ffState.scope==='due'?'今天的 10 句收藏复习已全部完成':'当前分类暂时没有需要刷的卡片');
   body='<div class="fr-stage">'+
    '<div style="font-size:34px;line-height:1">🎉</div>'+
    '<div class="fr-stage-cn" style="font-size:17px">'+esc(msg)+'</div>'+
-   '<div class="small muted">已掌握 '+q.mastered.length+' / '+q.total+' 条 · 明天会有新的到期表达自动浮现</div>'+
+   '<div class="small muted">已掌握 '+q.mastered.length+' / '+q.total+' 条 · 随时可以再随机抽 10 句</div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">'+
-    (q.unmasteredItems.length?'<button type="button" class="btn sm primary" onclick="startFavFlashExtra()">加练 5 条未掌握</button>':'')+
+    '<button type="button" class="btn sm primary" onclick="startFavFlashExtra()">再来随机 10 句</button>'+
     '<button type="button" class="btn sm ghost" onclick="closeModal()">完成收工</button>'+
    '</div></div>';
  }else{
@@ -19799,36 +20039,36 @@ function renderFavFlashModal(){
   if(!_ffState.reveal){
    body=prog+
     '<div class="fr-stage front" role="button" tabindex="0" onclick="revealFavFlash()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();revealFavFlash();}">'+
-     '<div class="fr-stage-tag">看中文 · 想英文怎么说</div>'+
-     '<div class="fr-stage-cn">'+esc(cur.cn||'（暂无中文释义，点此看英文）')+'</div>'+
-     (_ffState.hint?'<div class="fr-stage-hint en">首词提示：'+esc(_ffHintWords(cur.en))+'</div>':'')+
-     '<div class="small muted">点击卡片翻面核对并自动朗读</div>'+
+     '<div class="fr-stage-tag">看英语 · 回想翻译、解释与用法</div>'+
+     '<div class="fr-stage-en en" style="font-size:23px;color:var(--text)">'+esc(cur.en)+'</div>'+
+     '<button type="button" class="btn sm ghost" data-t="'+esc(cur.en)+'" onclick="event.stopPropagation();speak(this.dataset.t,this)">🔊 听发音</button>'+
+     '<div class="small muted">点击卡片查看中文翻译、解释与例句</div>'+
     '</div>'+
     '<div class="fr-modal-foot">'+
-     (!_ffState.hint?'<button type="button" class="btn ghost" onclick="hintFavFlash()">给个首词提示</button>':'')+
-     '<button type="button" class="btn primary" onclick="revealFavFlash()">翻面看答案</button>'+
+     '<button type="button" class="btn primary" onclick="revealFavFlash()">查看翻译与例句</button>'+
     '</div>';
   }else{
-   const ex1=cur.ex||'';
-   const ex1Cn=cur.exCn||'';
+   const ex1=cur.ex||'', ex1Cn=cur.exCn||'', ex2=cur.ex2||'', ex2Cn=cur.exCn2||'';
    body=prog+
     '<div class="fr-stage">'+
-     '<div class="fr-stage-tag">对照核对</div>'+
+     '<div class="fr-stage-tag">翻译 · 解释 · 例句</div>'+
      '<div class="fr-stage-en en">'+esc(cur.en)+'</div>'+
-     (cur.cn?'<div class="small muted">'+esc(cur.cn)+'</div>':'')+
-     (ex1?'<div class="fr-stage-ex"><div class="en">'+esc(ex1)+'</div>'+(ex1Cn?'<div class="fr-stage-ex-cn">'+esc(ex1Cn)+'</div>':'')+'</div>':'')+
+     (cur.cn?'<div style="font-size:14.5px;color:var(--text);line-height:1.65;max-width:480px">'+esc(cur.cn)+'</div>':'<div class="small muted">（暂无中文解释）</div>')+
+     (ex1?'<div class="fr-stage-ex"><div class="en"><span class="ex-tag">例句 1</span>'+esc(ex1)+'</div>'+(ex1Cn?'<div class="fr-stage-ex-cn">'+esc(ex1Cn)+'</div>':'')+'</div>':'')+
+     (ex2?'<div class="fr-stage-ex"><div class="en"><span class="ex-tag">例句 2</span>'+esc(ex2)+'</div>'+(ex2Cn?'<div class="fr-stage-ex-cn">'+esc(ex2Cn)+'</div>':'')+'</div>':'')+
      '<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:4px">'+
-      '<button type="button" class="btn sm" data-t="'+esc(cur.en)+'" onclick="speak(this.dataset.t,this)">🔊 再听表达</button>'+
-      (ex1?'<button type="button" class="btn sm ghost" data-t="'+esc(ex1)+'" onclick="speak(this.dataset.t,this)">听例句</button>':'')+
+      '<button type="button" class="btn sm" data-t="'+esc(cur.en)+'" onclick="speak(this.dataset.t,this)">🔊 听表达</button>'+
+      (ex1?'<button type="button" class="btn sm ghost" data-t="'+esc(ex1)+'" onclick="speak(this.dataset.t,this)">例句 1</button>':'')+
+      (ex2?'<button type="button" class="btn sm ghost" data-t="'+esc(ex2)+'" onclick="speak(this.dataset.t,this)">例句 2</button>':'')+
      '</div>'+
     '</div>'+
     '<div class="fr-modal-foot">'+
      '<button type="button" class="btn fr-miss" onclick="gradeFavFlash(false)">想不起来（明天再推）</button>'+
-     '<button type="button" class="btn primary" onclick="gradeFavFlash(true)">脱口而出</button>'+
+     '<button type="button" class="btn primary" onclick="gradeFavFlash(true)">记住了 ✓</button>'+
     '</div>';
   }
  }
- modal('<div class="close-row"><h3>1 分钟闪卡快刷</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+scopes+body);
+ modal('<div class="close-row"><h3>随机 10 句闪卡复习</h3><button class="icon-btn" onclick="closeModal()">'+libCloseSvg()+'</button></div>'+scopes+body);
 }
 
 /* ---- 4) 全局悬浮「一键盲听连播」 ---- */
@@ -22507,10 +22747,11 @@ function renderSettings(){
    if(!sel) return;
    const opt=(v,label)=>'<option value="'+v+'"'+(v===info.id?' selected':'')+'>'+label+'</option>';
    sel.innerHTML=
-    opt('pro:us','地道美式 · 自然真人音（US · 推荐）')+
-    opt('pro:gb','地道英式 · 自然真人音（UK · 推荐）');
+    opt('pro:us','微软神经真人 · 自然美式（Aria + 男女对话）')+
+    opt('pro:gb','微软神经真人 · 自然英式（Sonia + 男女对话）');
    sel.value=info.id;
  })();
+ if(typeof renderNeuralTtsStatus==='function') renderNeuralTtsStatus();
  $('#sel-rate').value=S.voiceRate; $('#rate-val').textContent=Number(S.voiceRate).toFixed(2)+'×';
  $('#sel-exam').value=S.examDate||'';
  $('#lib-count').textContent='共 '+EXPRS().length+' 条表达（云端基线 '+EP_BASELINE.length+' 条'+((S.deletedExprs&&S.deletedExprs.length)?'，我删除 '+S.deletedExprs.length+' 条':'')+'）';
@@ -25243,6 +25484,7 @@ if(typeof maybeShowPlanPrompt==='function') setTimeout(maybeShowPlanPrompt,2300)
   if(fixed>0){ save(); }
  }catch(e){}
 })();
+if(typeof initNeuralManifests==='function') initNeuralManifests();
 if(typeof initEpDripSilent==='function') setTimeout(function(){ initEpDripSilent(); }, autoEnabled()?2200:900);
 
 /* 自动同步表达库（默认开启；打开工作台时静默拉取，失败不弹窗、不影响其他功能） */
@@ -25997,8 +26239,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.8.5';
-const WEB_APP_BUILD=1760;
+const WEB_APP_VERSION='1.8.6';
+const WEB_APP_BUILD=1761;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
