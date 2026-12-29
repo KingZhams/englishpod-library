@@ -34,7 +34,6 @@ permissions:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_dispatch' || inputs.lang == 'all' || inputs.lang == matrix.lang
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -46,17 +45,30 @@ jobs:
       LANG_CODE: ${{ matrix.lang }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      - name: Check target filter
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.lang }}" != "all" ] && [ "${{ inputs.lang }}" != "${LANG_CODE}" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping ${LANG_CODE} (requested ${{ inputs.lang }})"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: steps.filter.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
       - name: Set up Python
+        if: steps.filter.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install edge-tts and ffmpeg
+        if: steps.filter.outputs.run == 'true'
         run: |
           python3 -m pip install --upgrade pip
           python3 -m pip install "edge-tts>=7.0.0"
@@ -67,6 +79,7 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Restore existing audio cache branch
+        if: steps.filter.outputs.run == 'true'
         run: |
           OUT_DIR="/tmp/audio_out/${LANG_CODE}"
           mkdir -p "$OUT_DIR"
@@ -80,6 +93,7 @@ jobs:
           fi
 
       - name: Generate neural audio files
+        if: steps.filter.outputs.run == 'true'
         run: |
           OUT_DIR="/tmp/audio_out/${LANG_CODE}"
           FORCE_FLAG=""
@@ -89,6 +103,7 @@ jobs:
           python3 scripts/build_audio_cache.py --lang "${LANG_CODE}" --out-dir "$OUT_DIR" --concurrency 5 $FORCE_FLAG
 
       - name: Publish orphan audio branch
+        if: steps.filter.outputs.run == 'true'
         run: |
           OUT_DIR="/tmp/audio_out/${LANG_CODE}"
           cd "$OUT_DIR"
@@ -103,6 +118,7 @@ jobs:
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/audio-${LANG_CODE}"
 
       - name: Purge jsDelivr manifest cache
+        if: steps.filter.outputs.run == 'true'
         run: |
           sleep 3
           curl -sS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@audio-${LANG_CODE}/manifest.json" || true
