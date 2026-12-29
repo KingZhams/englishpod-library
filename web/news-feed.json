@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T07:28:30Z",
+  "updatedAt": "2026-12-29T13:56:52Z",
   "date": "2026-12-29",
   "source": "IELTS Academic Journals",
   "topics": {
@@ -8,12 +8,40 @@
     "psychology": 5,
     "tech": 3,
     "environment": 3,
-    "history": 3,
-    "health": 17
+    "history": 4,
+    "health": 16
   },
   "count": 36,
   "freshCount": 18,
   "articles": [
+    {
+      "id": "acad-0318bf76880e",
+      "title": "How the Deadliest Bridge Disaster of the 19th Century Underscored the Need for Sweeping Reforms to the Railroad Industry",
+      "source": "Smithsonian Magazine",
+      "topic": "history",
+      "tag": "历史与社会",
+      "band": "6.5–7.5",
+      "url": "https://www.smithsonianmag.com/history/how-the-deadliest-bridge-disaster-of-the-19th-century-underscored-the-need-for-sweeping-reforms-to-the-railroad-industry-180990081/",
+      "date": "2026-12-29",
+      "pubTs": 1798548300,
+      "words": 819,
+      "trimmed": true,
+      "summary": "In December 1876, a luxury train fell into Ohio's Ashtabula River after the bridge it was crossing collapsed. The accident killed around 90 people, including the president-elect's cousin and a popular hymn composer",
+      "text": [
+        "The Pacific Express, a luxury train bound for Chicago, was supposed to reach Ashtabula, Ohio, in the early evening hours of December 29, 1876. But a relentless blizzard had other plans: As Ashtabula resident Stephen Denison Peet later recalled, “The snow had fallen all day long and was, at the dusk of night, still falling with blinding fury.”",
+        "Despite the delay and the cold, passengers in the train’s coaches—designated for sleeping, dining and socializing—stayed comfortable, warmed by stoves as the Pacific Express traversed miles of snowy track on the Lake Shore and Michigan Southern Railway. Strangers played cards and made casual conversation as the train approached a roughly 150-foot-long bridge over the Ashtabula River just before 7:30 p.m.",
+        "Among the 160 or so people on board that night were Mary Roxana Birchard, a cousin of Ohio Governor and President-elect Rutherford B. Hayes; celebrated hymn composer Philip Bliss and his wife, Lucy; an unaccompanied young woman named Marion Shepard; and families on their way to visit loved ones in the interlude between Christmas and New Year’s.",
+        "As the Pacific Express made its way westward over the iron bridge, passengers experienced a jolting sensation, as if the train had derailed, accompanied by the sound of lamps breaking. The gravity of the situation quickly dawned on them. Some instinctively gripped the seats in front of them as the car began to plummet some 70 feet. “Oh, my God, we’re going down,” one man exclaimed.",
+        "“For the first few seconds, we seemed to be dropping in silence,” Shepard recalled a few days after the accident. “I could hear the other passengers breathing. Then suddenly the car was filled with flying splinters and dust.” The young woman described seeing berths “slipping from their fastenings and falling upon the passengers” before hearing an “awful crash.” She added, “As the sound died away, we heard heavy groans all around us. It was as dark as the grave.”",
+        "Shepard survived the accident with minor injuries. Birchard, whose cousin was months away from his inauguration as the United States’ 19th president, died, as did the Blisses. The trio were among the more than 90 people believed to have been killed in the disaster—a preventable tragedy caused by poor bridge design and exacerbated by first responders’ inexperience. Remembered today as the “Ashtabula Horror,” the accident was the deadliest bridge failure of the 19th century; it placed the need for safety reforms in the railroad industry in stark relief at a pivotal moment in the nation’s history.",
+        "Dan McGuire, an engineer in the Pacific Express’ first engine car, Socrates, sprang into action at the first sign of trouble on that snowy night 150 years ago, driving forward onto the western abutment (structures that support the ends of a bridge) as the cars behind him fell into the ravine. His car was the only section of the train to make it across the river.",
+        "McGuire was the first person to reach the crash victims, rushing back into danger to help the injured. He found Gustavus Folsom, the engineer who’d been driving the second car, trapped under the rubble with serious injuries. “Another Angola Horror, Dan,” Folsom said upon spotting McGuire. He was referencing an infamous December 18, 1867, bridge derailment in New York that similarly plunged passengers into a gorge and trapped them in flames, killing nearly 50 people.",
+        "Folsom was right: This scene was about to repeat itself on the Ashtabula River, but this time, it would claim many more lives. Wind gusts spread the flames from overturned oil- and wood-burning stoves, producing a conflagration that spread quickly as passengers who’d survived the initial fall tried to free themselves. “The locomotive, the cars and the bridge were mixed up in one indistinguishable mass,” said Shepard, who was hailed as a hero for aiding the wounded. “From the burning heap came shrieks and the most piteous cries for help.”",
+        "Firefighters, locals and railroad employees rushed down to the ravine to offer what assistance they could. But the volunteer fire company that arrived on the scene didn’t actually extinguish the blaze. These first responders “seemed to have been so overwhelmed by the fearful calamity that they lost all presence of mind and failed to use the means at hand,” a coroner’s jury convened in the aftermath of the disaster concluded. Confusion, poor training and leadership, and a lack of adequate equipment proved insurmountable, with many who had survived the initial crash succumbing to the flames.",
+        "Just as in many American towns at the time, “there was no real coordinated safety infrastructure,” says Kevin Kern, a historian at the University of Akron. “It was just chaotic.”",
+        "By midnight, the wreckage was smoldering in silence, with rescue efforts abandoned in favor of tending to the injured. A single guard was left to watch over the eerie scene. But thieves still availed themselves of the deceased’s money, watches and other valuables. The looting cast a pall over an already bleak night."
+      ]
+    },
     {
       "id": "acad-2b09a374e3b4",
       "title": "How just 20 minutes of meditation could help you make fewer mistakes",
@@ -1099,48 +1127,6 @@
         "Think about a world in which every scientist, including postdocs and graduate students, is going to have their own virtual lab. With current multi-agent systems, AI models can essentially do the work for you. If you’re the head of a lab, you’d like to have many talented researchers going after questions, doing literature searches, generating hypotheses, building models. Now, AI can do that.",
         "There are a few bottlenecks that are emerging. One is: how are we going to do the review of all these papers [being constructed with the help of generative AI]? Google already made some progress with what we call Deep Review, which essentially is using AI to help with reviewing papers [by fact checking them, looking for logic gaps and more]. Reviewing papers was a big problem even before generative AI. So, now, the idea is to use AI to help reviewers, editors and authors. [Springer Nature, Nature’s publisher, is collaborating with Google’s subsidiary Deep Mind to design an AI peer-review assistant. Nature’s news team is editorially independent of its publisher.]",
         "A second bottleneck, in a world in which everybody could become a PI [principle investigator] is how we actually train people to be one. I’m quite optimistic that we can leverage AI to also help with the training. And then another bottleneck is the question of validation and verification."
-      ]
-    },
-    {
-      "id": "acad-72098beef619",
-      "title": "PubPeer to pay moderators as numbers of comments climb",
-      "source": "Nature",
-      "topic": "health",
-      "tag": "医疗与健康",
-      "band": "7.0–8.0",
-      "url": "https://www.nature.com/articles/d41586-026-04105-9",
-      "date": "2026-12-23",
-      "pubTs": 1797984000,
-      "words": 614,
-      "trimmed": false,
-      "summary": "",
-      "text": [
-        "The creators of PubPeer — a platform that enables researchers to comment publicly on papers after publication — have tripled the number of moderators on the site and say that they intend to start paying them.",
-        "These moves are part of a series of changes to the platform that were initiated in November, amid growing concerns that the volume of comments was overwhelming moderators. The site has expanded rapidly in the past few years, growing from 200,000 cumulative comments in 2022, ten years after its launch, to more than 500,000 in 2026.",
-        "The plan to pay moderators through the PubPeer Foundation — the non-profit organization in San Francisco, California, that owns and operates the site — comes after the launch of an initiative to award cash prizes for ‘outstanding’ comments in 2024. Brandon Stell, PubPeer co-founder and a neuroscientist at the French National Centre for Scientific Research in Paris, declined to provide specific information about the plan to pay moderators, such as how much they will be paid and when, because the details are still being finalized.",
-        "The science sleuth who made a fortune by flagging thousands of errors",
-        "It’s hoped that the changes to the site will speed up the comment-approval process. Sholto David, an independent molecular biologist and research-integrity sleuth in Arbroath, UK, says that approval from PubPeer moderators can take almost a week — particularly in the case of anonymous comments.",
-        "Users have previously criticized the moderators for being too heavy-handed when filtering out comment submissions — something that Stell says they are working to address. Moving forwards, comments will be filtered out only if they are inaccurate or make unsubstantiated claims, he says.",
-        "Alongside these changes, several updates to the site have been launched, including the ability for users to easily track their own comments. Furthermore, frequent contributors now have profiles, which display information such as their areas of interest, total comments posted and number of author responses.",
-        "But will the changes lead to a better experience for users?",
-        "According to David, one of the biggest challenges for PubPeer is finding a way to forge more valuable interactions between authors and those commenting on their papers. “A lot of comments are very much a one-way conversation,” he says. “What PubPeer lacks is participation from authors.”",
-        "David says that the new notifications page, which alerts users when an author responds to their comment on a paper, could help with this.",
-        "Nature Index’s news and supplement content is editorially independent of its publisher, Springer Nature. For more information about Nature Index, see the homepage.",
-        "Science sleuths flag hundreds of papers that use AI without disclosing it",
-        "Nature’s 10: Ten people who helped to shape science in 2026",
-        "How reliable is this research? Tool flags papers discussed on PubPeer",
-        "‘Everybody could become a PI’: Google research chief on how AI is changing science",
-        "Lost in the machine: what AI still can’t translate",
-        "Are you a budding science sleuth? Take our plagiarism quiz to test your skills",
-        "Journals mustn’t penalize authors who use AI for language support",
-        "Speed up retractions — or slow down publication",
-        "Job title: Associate or Senior Editor, Communications Materials Locations: Shanghai, Beijing or Milan - Hybrid Working Model Closing date: 8th Janu...",
-        "Shanghai, Beijing or Milan - Hybrid Working Model",
-        "Cluster hire of senior and junior scientists and postdocs in bioinformatics, genomics, AI, math, computer science, technology and related fields.",
-        "Job title: Associate or Senior Editor, Nature Chemical Engineering Locations: Shanghai, Beijing, Milan or Pune - Hybrid Working Model Closing date:...",
-        "Shanghai, Beijing, Milan or Pune - Hybrid Working Model",
-        "The Cancer & Blood Diseases Institute at Cincinnati Children’s invites applications for a faculty position in Cellular & Immune Therapy.",
-        "The Cancer & Blood Diseases Institute, Cincinnati Children’s, invites applications for a faculty position in Brain Tumor research or CNS malignancies."
       ]
     },
     {
