@@ -1,10 +1,10 @@
 {
-  "version": "1.8.6",
-  "build": 1761,
+  "version": "1.8.7",
+  "build": 1762,
   "file": "web/app.bundle.txt",
-  "sha256": "0ab034fb4c9bdbfe01f5726dfb4ae9eaaecbe5ab95a3145fc0b8be878e65c997",
-  "blobSha": "c61d8370a337f61d02d0e18026dce605f2b23ecd",
-  "size": 2143441,
-  "notes": "feat(tts,review): add Microsoft Neural audio cache (dual-voice dialogues) & 10-card random EN-front review (v1.8.6)",
-  "updatedAt": "2026-12-29T06:05:53Z"
+  "sha256": "1edde11c23969487cf7c005851fcd4bee092acc01ceccaaa86472142ba3d96a7",
+  "blobSha": "08a36f8e8d70106b1950a626e707ca814c535db3",
+  "size": 2157820,
+  "notes": "feat(plan): add Mon-Sun weekly workout schedule card (v1.8.7)",
+  "updatedAt": "2027-01-02T15:24:13Z"
 }
