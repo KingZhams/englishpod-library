@@ -1233,6 +1233,56 @@ input[type=checkbox]{accent-color:var(--p1)}
   .hb-mgr-row{grid-template-columns:1fr 80px 60px auto}
 }
 
+/* ============ 长期计划：本周锻炼课表（周一～周日） ============ */
+.fit-today-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:10px 0 11px;border-radius:11px;background:var(--p-soft2);border:1px solid color-mix(in srgb,var(--p1) 28%,var(--line))}
+.fit-today-bar.is-rest{background:var(--fill);border-color:var(--line-2)}
+.fit-today-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.fit-today-label{font-size:11.5px;font-weight:700;color:var(--p2);letter-spacing:.02em}
+.fit-today-bar.is-rest .fit-today-label{color:var(--text-3)}
+.fit-today-title{font-size:14px;font-weight:700;color:var(--text);line-height:1.35}
+.fit-today-sub{font-size:12px;color:var(--text-2);line-height:1.45}
+.fit-week-list{display:flex;flex-direction:column;gap:7px}
+.fit-day-row{border:1px solid var(--line-2);border-radius:11px;background:color-mix(in srgb,var(--paper) 68%,var(--paper-card));overflow:hidden;transition:border-color .16s var(--ease),background .16s var(--ease)}
+.fit-day-row.is-today{border-color:var(--p1);box-shadow:0 0 0 1px color-mix(in srgb,var(--p1) 22%,transparent);background:color-mix(in srgb,var(--p-soft2) 65%,var(--paper-card))}
+.fit-day-row.is-rest{opacity:.9}
+.fit-day-row.done{border-color:color-mix(in srgb,var(--ok) 36%,var(--line-2));background:color-mix(in srgb,var(--ok-soft) 45%,var(--paper-card))}
+.fit-day-head{display:flex;align-items:center;gap:10px;padding:10px 11px;cursor:pointer;user-select:none}
+.fit-day-head:hover{background:color-mix(in srgb,var(--fill) 45%,transparent)}
+.fit-chk-wrap{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;cursor:pointer}
+.fit-chk-wrap input[type=checkbox]{width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--p1)}
+.fit-chk-wrap input[type=checkbox]:disabled{opacity:.35;cursor:not-allowed}
+.fit-day-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fit-day-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fit-day-wk{font-size:12px;font-weight:700;color:var(--text-2);white-space:nowrap}
+.fit-day-dt{font-size:11.5px;color:var(--text-3);white-space:nowrap}
+.fit-today-pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--seal);color:#fff;white-space:nowrap}
+.fit-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.fit-tag.cardio{background:rgba(184,104,67,.14);color:#b05a33}
+.fit-tag.strength{background:rgba(63,107,88,.14);color:#35614e}
+.fit-tag.rest{background:rgba(92,115,136,.14);color:#506a82}
+[data-theme="dark"] .fit-tag.cardio{background:rgba(217,134,96,.2);color:#e9a788}
+[data-theme="dark"] .fit-tag.strength{background:rgba(108,165,139,.2);color:#8fc9ae}
+[data-theme="dark"] .fit-tag.rest{background:rgba(130,160,188,.2);color:#a8c3dc}
+.fit-day-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.35}
+.fit-day-row.done .fit-day-name{text-decoration:line-through;color:var(--text-3)}
+.fit-day-meta{font-size:12px;color:var(--text-2);line-height:1.45;word-break:break-word}
+.fit-day-opt{font-size:11px;color:var(--text-3);white-space:nowrap}
+.fit-chev{flex:none;color:var(--text-3);font-size:12px;transition:transform .18s var(--ease);padding:0 2px}
+.fit-day-row.open .fit-chev{transform:rotate(180deg);color:var(--p2)}
+.fit-day-detail{display:none;padding:0 12px 11px 45px;border-top:1px dashed var(--line-2)}
+.fit-day-row.open .fit-day-detail{display:block}
+.fit-detail-list{margin:8px 0 0;padding-left:16px;font-size:12.5px;color:var(--text-2);line-height:1.68}
+.fit-detail-list li{margin:2px 0}
+.fit-detail-list b{color:var(--text);font-weight:600}
+.fit-extra-head{font-size:12.5px;font-weight:600;color:var(--text-2);margin:14px 0 7px}
+.fit-prompt-box{padding:10px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--p1) 28%,var(--line));background:var(--p-soft2)}
+.fit-prompt-box.done{border-color:color-mix(in srgb,var(--ok) 36%,var(--line));background:var(--ok-soft)}
+.fit-prompt-box.is-rest{background:var(--fill);border-color:var(--line-2)}
+@media (max-width:720px){
+  .fit-day-head{padding:9px 9px;gap:8px}
+  .fit-day-detail{padding:0 10px 10px 38px}
+}
+
 /* ============ 打卡手账：日记手账与三重防丢备份 ============ */
 .diary-go-btn{border:none;background:var(--p-soft);color:var(--p2);font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:var(--font-ui)}
 .diary-go-btn:hover{background:var(--p1);color:var(--btn-ink)}
@@ -21287,10 +21337,22 @@ const HABIT_DEFAULTS=[
  {id:'h-diary',title:'写日记',freq:'daily',target:1,auto:'diary',order:1},
  {id:'h-photo',title:'备份相册',freq:'daily',target:1,auto:'',order:2},
  {id:'h-shave',title:'刮胡子',freq:'daily',target:1,auto:'',order:3},
- {id:'h-light',title:'吃一顿清淡饮食',freq:'daily',target:1,auto:'',order:4},
- {id:'h-run',title:'跑步 3 公里及以上',freq:'weekly',target:2,auto:'',order:5},
- {id:'h-swim',title:'游泳',freq:'weekly',target:2,auto:'',order:6}
+ {id:'h-light',title:'吃一顿清淡饮食',freq:'daily',target:1,auto:'',order:4}
 ];
+const FIT_LOG_ID='fit-day';
+const FIT_LEGACY_IDS=['h-run','h-swim'];
+const FIT_WK_LABELS=['周一','周二','周三','周四','周五','周六','周日'];
+const FIT_WEEK_SCHEDULE=[
+ {dow:0,title:'跑步（3 公里及以上）',type:'cardio',typeLabel:'有氧',dur:'3 公里及以上',train:true,summary:'轻松跑，保持稳定有氧节奏',details:['<b>目标</b>：跑步 3 公里及以上','<b>强度</b>：以能说完整句子、微微有点喘为宜，不追求速度，也无需跑到精疲力尽']},
+ {dow:1,title:'居家力量训练 A',type:'strength',typeLabel:'力量',dur:'25～30 分钟',train:true,summary:'深蹲 · 俯卧撑 · 臀桥 · 平板支撑',details:['<b>深蹲</b>：15 次 × 3 组（训练腿部和臀部肌肉）','<b>俯卧撑</b>：8～12 次 × 3 组（初期可跪姿；训练胸部、肩部和手臂）','<b>臀桥</b>：15 次 × 3 组（训练臀部和髋部）','<b>平板支撑</b>：20～40 秒 × 3 组（增强核心稳定性）']},
+ {dow:2,title:'休息或散步',type:'rest',typeLabel:'恢复',dur:'20～30 分钟',train:false,summary:'轻松活动，不需要刻意增加强度',details:['轻松散步或主动恢复 20～30 分钟，不需要刻意增加强度，给身体留出修复时间']},
+ {dow:3,title:'游泳',type:'cardio',typeLabel:'有氧',dur:'30～45 分钟',train:true,summary:'中等强度，保持稳定节奏',details:['<b>时长与强度</b>：30～45 分钟，中等强度、保持稳定节奏','<b>泳姿与间歇</b>：自由泳、蛙泳等熟悉泳姿为主，中间可适当休息，不必连续不停','<b>提醒</b>：游完容易饿，避免因为消耗增加就额外吃过多零食']},
+ {dow:4,title:'居家力量训练 B',type:'strength',typeLabel:'力量',dur:'25～30 分钟',train:true,summary:'弓步蹲 · 死虫式 · 侧平板 · 鸟狗式',details:['<b>弓步蹲</b>：2～3 组','<b>死虫式</b>：2～3 组','<b>侧平板</b>：2～3 组','<b>鸟狗式</b>：2～3 组','居家徒手或瑜伽垫完成，重点保持动作稳定与核心发力']},
+ {dow:5,title:'跑步或游泳',type:'cardio',typeLabel:'有氧',dur:'3 公里+ / 30～45 分钟',train:true,summary:'按身体状态二选一，轻松完成',details:['<b>方案一</b>：跑步 3 公里及以上（轻松节奏）','<b>方案二</b>：游泳 30～45 分钟（中等强度）','根据当天身体状态任选一种，轻松完成即可']},
+ {dow:6,title:'休息',type:'rest',typeLabel:'恢复',dur:'充分恢复',train:false,summary:'恢复体力，为下一周做准备',details:['充分休息恢复体力，保持 7～8 小时睡眠，为下一周训练做好准备']}
+];
+const FIT_TRAIN_TARGET=5;
+let _fitOpenDays=null;
 const _PLAN_VALID_TAGS=['en','fit','sleep','sci','read','other'];
 let ckTab='today';
 const DIARY_MOODS=[
@@ -21515,7 +21577,15 @@ function normPlan(p){
    weeks[wk]={items,review:rv};
   });
  }
- return {goals,goalsDel,msDel,itemDel,weeks,habits,habitsDel,log,habitsSeeded:!!src.habitsSeeded};
+ return {goals,goalsDel,msDel,itemDel,weeks,habits,habitsDel,log,habitsSeeded:!!src.habitsSeeded,fitMigrated:!!src.fitMigrated};
+}
+function migrateLegacyFitHabits(pl){
+ if(!pl||typeof pl!=='object'||pl.fitMigrated) return pl;
+ pl.habitsDel=Array.from(new Set((pl.habitsDel||[]).concat(FIT_LEGACY_IDS)));
+ const legS=new Set(FIT_LEGACY_IDS);
+ pl.habits=(pl.habits||[]).filter(h=>h&&h.id&&!legS.has(String(h.id)));
+ pl.fitMigrated=true;
+ return pl;
 }
 function getPlan(){
  S.plan=normPlan(S.plan);
@@ -21527,7 +21597,74 @@ function getPlan(){
   }));
   S.plan.habitsSeeded=true;
  }
+ migrateLegacyFitHabits(S.plan);
  return S.plan;
+}
+(function(){try{ if(typeof S==='object'&&S&&S.plan){ S.plan=normPlan(S.plan); migrateLegacyFitHabits(S.plan); } }catch(e){}})();
+function fitDowFromKey(dk){
+ const dt=parseLocalDate(dk);
+ if(!dt) return 0;
+ return (dt.getDay()+6)%7;
+}
+function fitDayDone(pl, dk, dow){
+ const p=pl||getPlan();
+ const day=p.log&&p.log[dk];
+ if(day&&Object.prototype.hasOwnProperty.call(day, FIT_LOG_ID)){
+  return !!(day[FIT_LOG_ID]&&day[FIT_LOG_ID].done);
+ }
+ if(!day) return false;
+ const idx=(typeof dow==='number')?dow:fitDowFromKey(dk);
+ if(idx===0) return !!(day['h-run']&&day['h-run'].done);
+ if(idx===3) return !!(day['h-swim']&&day['h-swim'].done);
+ if(idx===5) return !!(day['h-run']&&day['h-run'].done)||!!(day['h-swim']&&day['h-swim'].done);
+ return false;
+}
+function setFitDayDone(dk, val){
+ if(!dk) return;
+ if(dk>todayKey()){ toast('未来的日期还不能打卡'); return; }
+ const pl=getPlan();
+ if(!pl.log[dk]) pl.log[dk]={};
+ pl.log[dk][FIT_LOG_ID]={done:!!val, at:Date.now()};
+ save();
+ if(curPage==='checkin'&&ckTab==='plan') renderPlanPane();
+ updatePlanBadge();
+}
+function toggleFitDayOpen(dk){
+ if(!dk) return;
+ if(!_fitOpenDays) _fitOpenDays=new Set([todayKey()]);
+ const open=!_fitOpenDays.has(dk);
+ if(open) _fitOpenDays.add(dk);
+ else _fitOpenDays.delete(dk);
+ const rows=document.querySelectorAll('.fit-day-row');
+ rows.forEach(row=>{
+  if(row.getAttribute('data-fit-dk')===dk){
+   row.classList.toggle('open', open);
+   const head=row.querySelector('.fit-day-head');
+   if(head) head.setAttribute('aria-expanded', open?'true':'false');
+  }
+ });
+}
+function fitWeekStats(pl, wk){
+ const p=pl||getPlan();
+ const mon=parseLocalDate(wk);
+ if(!mon) return {trainDone:0,trainTarget:FIT_TRAIN_TARGET,restDone:0,hasNewLog:false};
+ let trainDone=0, restDone=0, hasNewLog=false, legacyCnt=0;
+ for(let i=0;i<7;i++){
+  const d=new Date(mon.getTime()); d.setDate(mon.getDate()+i);
+  const dk=dateKey(d);
+  const day=p.log&&p.log[dk];
+  if(day&&Object.prototype.hasOwnProperty.call(day, FIT_LOG_ID)) hasNewLog=true;
+  if(day){
+   if(day['h-run']&&day['h-run'].done) legacyCnt++;
+   if(day['h-swim']&&day['h-swim'].done) legacyCnt++;
+  }
+  const done=fitDayDone(p, dk, i);
+  if(FIT_WEEK_SCHEDULE[i].train){ if(done) trainDone++; }
+  else { if(done) restDone++; }
+ }
+ if(!hasNewLog) trainDone=Math.min(FIT_TRAIN_TARGET, Math.max(trainDone, legacyCnt));
+ else trainDone=Math.min(FIT_TRAIN_TARGET, trainDone);
+ return {trainDone,trainTarget:FIT_TRAIN_TARGET,restDone,hasNewLog};
 }
 function ensureWeek(pl, wk){
  if(!pl.weeks[wk]) pl.weeks[wk]={items:[],review:null};
@@ -21594,6 +21731,9 @@ function weekStats(pl, wk, uptoToday){
   total+=t;
   done+=Math.min(weekCount(p, h, wk), t);
  });
+ {const fst=fitWeekStats(p, wk);
+  total+=fst.trainTarget;
+  done+=Math.min(fst.trainDone, fst.trainTarget);}
  return {done,total,rate:total?done/total:0};
 }
 function needReview(p, refDate){
@@ -21698,18 +21838,12 @@ function renderPlanPane(){
  const dateTitle=(now.getMonth()+1)+'月'+now.getDate()+'日 '+WEEK[now.getDay()];
  let html='';
  // 1. 标题行
- html+='<div class="plan-head"><div><h2>长期计划</h2><p>每日习惯 + 每周运动 · 跨设备自动同步</p></div>'+
+ html+='<div class="plan-head"><div><h2>长期计划</h2><p>每日习惯 + 周一至周日锻炼课表 · 跨设备自动同步</p></div>'+
   '<button type="button" class="btn sm ghost" onclick="openHabitManager()">管理习惯</button></div>';
  // 2. 复盘提醒横幅
  if(rvWk){
   html+='<div class="plan-banner"><span><b>'+esc(weekRangeLabel(rvWk))+' 周复盘还没写</b>，及时复盘才能看清哪里卡住了。</span>'+
    '<button type="button" class="btn sm danger" onclick="openReviewEditor(\''+esc(rvWk)+'\')">现在写</button></div>';
- }
- if(!hs.length){
-  html+='<div class="card"><div class="plan-empty">还没有习惯项。<br>添加你每天或每周必须坚持的事，督促自己持续改变。<br><br>'+
-   '<button type="button" class="btn sm primary" onclick="openHabitManager()">添加习惯</button></div></div>';
-  box.innerHTML=html;
-  return;
  }
  // 3. 今日习惯
  html+='<div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
@@ -21732,37 +21866,83 @@ function renderPlanPane(){
   html+='<div class="small muted">暂无每日习惯，可点右上角「管理习惯」添加。</div>';
  }
  html+='</div>';
- // 4. 本周运动 + 本周复盘
- html+='<div class="card" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
-  '<span>本周运动 <span class="small muted" style="font-weight:400">'+esc(weekRangeLabel(curWk))+'</span></span>'+
-  '<button type="button" class="btn sm ghost" onclick="openReviewEditor(\''+esc(curWk)+'\')">'+(cw.review?'编辑本周复盘':'写本周复盘')+'</button></h3>';
- if(weeklies.length){
-  html+='<div class="hb-list">';
-  weeklies.forEach(h=>{
-   const cnt=weekCount(pl, h, curWk);
-   const pct=Math.min(100, Math.round(cnt*100/Math.max(1,h.target)));
-   const met=cnt>=h.target;
-   const tRec=pl.log&&pl.log[tk]&&pl.log[tk][h.id];
-   const tDone=!!(tRec&&tRec.done);
-   html+='<div class="hb-wk-card">'+
-    '<div class="hb-wk-top"><span class="hb-name" style="font-weight:600">'+esc(h.title)+(met?' <span class="hb-met" style="margin-left:6px">本周已达标</span>':'')+'</span>'+
-    '<span class="hb-wk-cnt">本周 '+cnt+' / '+h.target+'</span></div>'+
-    '<div class="progress" style="height:8px"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="hb-wk-bot"><label class="hb-wk-chk"><input type="checkbox"'+(tDone?' checked':'')+' onchange="setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)">今天已完成</label>'+
-    renderHabitDots(pl, h, curWk)+'</div></div>';
-  });
+ // 4. 本周锻炼课表（周一～周日） + 本周复盘
+ {const fst=fitWeekStats(pl, curWk);
+  const fPct=Math.min(100, Math.round(fst.trainDone*100/fst.trainTarget));
+  const fMet=fst.trainDone>=fst.trainTarget;
+  if(!_fitOpenDays) _fitOpenDays=new Set([tk]);
+  const todayDow=(now.getDay()+6)%7;
+  const todaySch=FIT_WEEK_SCHEDULE[todayDow];
+  const todayFitDone=fitDayDone(pl, tk, todayDow);
+  const curMonFit=parseLocalDate(curWk);
+  html+='<div class="card" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
+   '<span>本周锻炼课表 <span class="small muted" style="font-weight:400">'+esc(weekRangeLabel(curWk))+'</span>'+
+   (fMet?' <span class="hb-met" style="margin-left:6px">本周已达标</span>':'')+'</span>'+
+   '<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">'+
+   '<span class="hb-wk-cnt">核心训练 '+fst.trainDone+' / '+fst.trainTarget+'</span>'+
+   '<button type="button" class="btn sm ghost" onclick="openReviewEditor(\''+esc(curWk)+'\')">'+(cw.review?'编辑本周复盘':'写本周复盘')+'</button></span></h3>';
+  html+='<div class="progress" style="height:8px"><i style="width:'+fPct+'%"></i></div>';
+  html+='<div class="fit-today-bar'+(todaySch.train?'':' is-rest')+'">'+
+   '<div class="fit-today-info">'+
+   '<span class="fit-today-label">今天 · '+FIT_WK_LABELS[todayDow]+' · '+esc(todaySch.typeLabel)+(todaySch.train?'':'（可选恢复）')+'</span>'+
+   '<span class="fit-today-title">'+esc(todaySch.title)+' <span class="small muted" style="font-weight:400">· '+esc(todaySch.dur)+'</span></span>'+
+   '<span class="fit-today-sub">'+esc(todaySch.summary)+'</span></div>'+
+   '<button type="button" class="btn sm '+(todayFitDone?'ghost':'primary')+'" onclick="setFitDayDone(\''+esc(tk)+'\','+(todayFitDone?'false':'true')+')">'+
+   (todayFitDone?(todaySch.train?'✓ 今日已完成':'✓ 已记录休息'):(todaySch.train?'打卡今日':'标记已休息'))+'</button></div>';
+  html+='<div class="fit-week-list">';
+  for(let i=0;i<7;i++){
+   const sch=FIT_WEEK_SCHEDULE[i];
+   const d=new Date(curMonFit.getTime()); d.setDate(curMonFit.getDate()+i);
+   const dk=dateKey(d);
+   const isToday=(dk===tk), isFut=(dk>tk);
+   const done=fitDayDone(pl, dk, i);
+   const isOpen=_fitOpenDays.has(dk);
+   const dtLbl=(d.getMonth()+1)+'/'+d.getDate();
+   const detItems=sch.details.map(line=>'<li>'+line+'</li>').join('');
+   html+='<div class="fit-day-row'+(isToday?' is-today':'')+(sch.train?'':' is-rest')+(done?' done':'')+(isOpen?' open':'')+'" data-fit-dk="'+esc(dk)+'">'+
+    '<div class="fit-day-head" role="button" tabindex="0" aria-expanded="'+(isOpen?'true':'false')+'" onclick="toggleFitDayOpen(\''+esc(dk)+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleFitDayOpen(\''+esc(dk)+'\');}">'+
+    '<label class="fit-chk-wrap" onclick="event.stopPropagation()">'+
+    '<input type="checkbox"'+(done?' checked':'')+(isFut?' disabled':' onchange="setFitDayDone(\''+esc(dk)+'\',this.checked)"')+' aria-label="'+esc(FIT_WK_LABELS[i]+' '+sch.title+(done?' 已完成':' 未完成'))+'"></label>'+
+    '<div class="fit-day-main">'+
+    '<div class="fit-day-top">'+
+    '<span class="fit-day-wk">'+FIT_WK_LABELS[i]+'</span>'+
+    '<span class="fit-day-dt">'+dtLbl+'</span>'+
+    (isToday?'<span class="fit-today-pill">今天</span>':'')+
+    '<span class="fit-tag '+sch.type+'">'+esc(sch.typeLabel)+'</span>'+
+    '<span class="fit-day-name">'+esc(sch.title)+'</span>'+
+    (sch.train?'':'<span class="fit-day-opt">恢复 · 可选</span>')+
+    '</div>'+
+    '<div class="fit-day-meta">'+esc(sch.dur)+' · '+esc(sch.summary)+'</div>'+
+    '</div>'+
+    '<span class="fit-chev" aria-hidden="true">▾</span></div>'+
+    '<div class="fit-day-detail"><ul class="fit-detail-list">'+detItems+'</ul></div></div>';
+  }
   html+='</div>';
- }else{
-  html+='<div class="small muted">暂无每周目标，点右上角「管理习惯」添加每周频次任务。</div>';
- }
- if(cw.review){
-  html+='<div class="plan-rv-box"><div><b>本周复盘</b>（完成 '+cw.review.done+' / '+cw.review.total+' 次）</div>'+
-   (cw.review.stuck?'<div><b>卡点：</b>'+esc(cw.review.stuck)+'</div>':'')+
-   (cw.review.next?'<div><b>下周调整：</b>'+esc(cw.review.next)+'</div>':'')+'</div>';
- }else{
-  html+='<div class="small muted" style="margin-top:10px">本周累计进度：'+wkSt.done+' / '+wkSt.total+' 次（'+Math.round(wkSt.rate*100)+'%）</div>';
- }
- html+='</div>';
+  if(weeklies.length){
+   html+='<div class="fit-extra-head">其他每周习惯</div><div class="hb-list">';
+   weeklies.forEach(h=>{
+    const cnt=weekCount(pl, h, curWk);
+    const pct=Math.min(100, Math.round(cnt*100/Math.max(1,h.target)));
+    const met=cnt>=h.target;
+    const tRec=pl.log&&pl.log[tk]&&pl.log[tk][h.id];
+    const tDone=!!(tRec&&tRec.done);
+    html+='<div class="hb-wk-card">'+
+     '<div class="hb-wk-top"><span class="hb-name" style="font-weight:600">'+esc(h.title)+(met?' <span class="hb-met" style="margin-left:6px">本周已达标</span>':'')+'</span>'+
+     '<span class="hb-wk-cnt">本周 '+cnt+' / '+h.target+'</span></div>'+
+     '<div class="progress" style="height:8px"><i style="width:'+pct+'%"></i></div>'+
+     '<div class="hb-wk-bot"><label class="hb-wk-chk"><input type="checkbox"'+(tDone?' checked':'')+' onchange="setHabitDone(\''+esc(h.id)+'\',\''+esc(tk)+'\',this.checked)">今天已完成</label>'+
+     renderHabitDots(pl, h, curWk)+'</div></div>';
+   });
+   html+='</div>';
+  }
+  if(cw.review){
+   html+='<div class="plan-rv-box"><div><b>本周复盘</b>（完成 '+cw.review.done+' / '+cw.review.total+' 次）</div>'+
+    (cw.review.stuck?'<div><b>卡点：</b>'+esc(cw.review.stuck)+'</div>':'')+
+    (cw.review.next?'<div><b>下周调整：</b>'+esc(cw.review.next)+'</div>':'')+'</div>';
+  }else{
+   html+='<div class="small muted" style="margin-top:10px">本周累计进度：'+wkSt.done+' / '+wkSt.total+' 次（'+Math.round(wkSt.rate*100)+'%） · 点击任意一天可展开动作明细</div>';
+  }
+  html+='</div>';}
  // 5. 成长轨迹（近 26 周方格 + 复盘时间线）
  const curMon=parseLocalDate(curWk);
  let cells='';
@@ -21855,7 +22035,7 @@ function renderHabitManager(){
  });
  if(!rows) rows='<div class="small muted" style="padding:10px 0">列表为空，点击下方「＋ 添加一项」。</div>';
  modal('<h3>管理习惯（'+_hbDraft.length+' / 12）</h3>'+
-  '<div class="small muted" style="margin:4px 0 8px">可改名称、切换每天/每周、设定每周次数（1–7 次）或排序；保存后自动同步。</div>'+
+  '<div class="small muted" style="margin:4px 0 8px">周一～周日固定锻炼已移至「本周锻炼课表」，这里管理每日习惯与其他每周习惯；保存后自动同步。</div>'+
   '<div class="hb-mgr-list">'+rows+'</div>'+
   '<button type="button" class="btn sm ghost" style="width:100%;justify-content:center" onclick="hbMgrAdd()">＋ 添加一项</button>'+
   '<div class="plan-prompt-acts"><button type="button" class="btn sm ghost" onclick="closeModal()">取消</button>'+
@@ -21959,8 +22139,20 @@ function maybeShowPlanPrompt(){
   });
   body+='</div>';
  }
+ {const todayDow=(now.getDay()+6)%7;
+  const todaySch=FIT_WEEK_SCHEDULE[todayDow];
+  const todayFitDone=fitDayDone(pl, tk, todayDow);
+  const fst=fitWeekStats(pl, curWk);
+  body+='<div class="small muted" style="margin:4px 0 6px">今日锻炼</div>'+
+   '<div class="fit-prompt-box'+(todaySch.train?'':' is-rest')+(todayFitDone?' done':'')+'">'+
+   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'+
+   '<div style="min-width:0;flex:1">'+
+   '<div style="font-size:13.5px;font-weight:700;color:var(--text)">'+FIT_WK_LABELS[todayDow]+' · '+esc(todaySch.title)+' <span class="fit-tag '+todaySch.type+'" style="margin-left:4px">'+esc(todaySch.typeLabel)+'</span></div>'+
+   '<div class="small muted" style="margin-top:2px">'+esc(todaySch.dur)+' · '+esc(todaySch.summary)+'</div></div>'+
+   '<span class="hb-wk-cnt">本周 '+fst.trainDone+' / '+fst.trainTarget+'</span></div>'+
+   '<div style="margin-top:8px"><label class="hb-wk-chk"><input type="checkbox"'+(todayFitDone?' checked':'')+' onchange="this.closest(\'.fit-prompt-box\').classList.toggle(\'done\',this.checked);setFitDayDone(\''+esc(tk)+'\',this.checked)">'+(todaySch.train?'今天已完成':'标记已充分休息')+'</label></div></div>';}
  if(weeklies.length){
-  body+='<div class="small muted" style="margin:4px 0 6px">本周运动</div><div class="hb-list">';
+  body+='<div class="small muted" style="margin:10px 0 6px">其他每周习惯</div><div class="hb-list">';
   weeklies.forEach(h=>{
    const cnt=weekCount(pl, h, curWk);
    const tRec=pl.log&&pl.log[tk]&&pl.log[tk][h.id];
@@ -23420,7 +23612,8 @@ function mergePlan(pa,pb){
  return normPlan({
   goals:Array.from(gMap.values()),goalsDel,msDel,itemDel,weeks,
   habits:Array.from(hMap.values()),habitsDel,log,
-  habitsSeeded:!!(a.habitsSeeded||b.habitsSeeded)
+  habitsSeeded:!!(a.habitsSeeded||b.habitsSeeded),
+  fitMigrated:!!(a.fitMigrated||b.fitMigrated)
  });
 }
 /* 日记合并：按 updatedAt 最新胜出（LWW），墓碑按时间戳裁决（删后重写新稿胜出），绝不重复拼接 */
@@ -23644,14 +23837,18 @@ function syncDiff(a,b){
   const hA=new Set(pa.habits.map(h=>h.id)), hDelA=new Set(pa.habitsDel);
   const nh=pb.habits.filter(h=>!hA.has(h.id)&&!hDelA.has(h.id)).length;
   if(nh) L.push('习惯清单 '+nh+' 项');
-  let nl=0;
+  let nl=0, nFit=0;
   Object.keys(pb.log).forEach(dk=>{
    const dayB=pb.log[dk]||{};
    const dayA=pa.log[dk]||{};
    Object.keys(dayB).forEach(hid=>{
-    if(dayB[hid]&&dayB[hid].done&&!hDelA.has(hid)&&!(dayA[hid]&&dayA[hid].done)) nl++;
+    if(dayB[hid]&&dayB[hid].done&&!(dayA[hid]&&dayA[hid].done)){
+     if(hid===FIT_LOG_ID) nFit++;
+     else if(!hDelA.has(hid)) nl++;
+    }
    });
   });
+  if(nFit) L.push('锻炼课表打卡 '+nFit+' 次');
   if(nl) L.push('习惯打卡 '+nl+' 次');}
  {const da=normDiary(a.diary), delA=normDiaryDel(a.diaryDel), db=normDiary(b.diary);
   let nd=0;
@@ -26239,8 +26436,8 @@ function fpSend(m){
 }
 
 /* ==================== 应用内一键热更新（OTA，兼容 Android 与苹果独立版） ==================== */
-const WEB_APP_VERSION='1.8.6';
-const WEB_APP_BUILD=1761;
+const WEB_APP_VERSION='1.8.7';
+const WEB_APP_BUILD=1762;
 function hasNativeOta(){
  return !!(window.AndroidNative && typeof window.AndroidNative.checkWebUpdate==='function');
 }
